@@ -1,7 +1,9 @@
 ---
+schema_version: '1'
 local_id: raw-20260717T103026Z
 kind: raw
-phase_state: proposed
+phase_state: dropped
+absorbed_into: ''
 platform_ids:
   github:
     issue_id: '3973'
@@ -22,6 +24,10 @@ author: platform
 channel: github
 session_refs: []
 platform_state: closed
+promoted_children: []
+source_candidate: ''
+completed_at: '2026-11-26T00:00:00Z'
+closeout_note: '重复副本：与 raw-20260717T121710Z（#3977）同根因同症状、无独立诉求（goal-arch-debt.md:23,1864 已判重复）。随 #3977 规范判定 dropped，覆盖证据见 #3977 brainstorms.md。'
 ---
 
 \n\n## 根因
