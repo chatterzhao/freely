@@ -38,7 +38,9 @@ CORE=(
   test-evidence-equivalence.py
   test-updated-row-reconciliation.py
   test-close-orphans-command.py
+  test-close-orphans-batch.py
   test-wt-close-boundary.py
+  test-gitee-delete-branch-path.py
   test-review-intent-anchor.py
   test-bin-projection-classification.py
   test-raw-issue-pull-parity.py
@@ -55,6 +57,7 @@ CORE=(
   test-skill-merge-compat.py
   test-skill-frontmatter-contract.py
   test-a2a-task-cli-loadable.py
+  test-reviewer-assign-raw-key.py
   test-fail-semantics-preflight.py
   test-obs-ops-backlog.py
   test-platform-sync-entrypoint.py
@@ -101,7 +104,9 @@ CI_CORE=(
   test-evidence-equivalence.py
   test-updated-row-reconciliation.py
   test-close-orphans-command.py
+  test-close-orphans-batch.py
   test-wt-close-boundary.py
+  test-gitee-delete-branch-path.py
   test-review-intent-anchor.py
   test-bin-projection-classification.py
   test-raw-issue-pull-parity.py
@@ -118,6 +123,7 @@ CI_CORE=(
   test-skill-merge-compat.py
   test-skill-frontmatter-contract.py
   test-a2a-task-cli-loadable.py
+  test-reviewer-assign-raw-key.py
   test-fail-semantics-preflight.py
   test-obs-ops-backlog.py
   test-platform-sync-entrypoint.py
