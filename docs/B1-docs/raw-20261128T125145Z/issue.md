@@ -18,16 +18,16 @@ canonical_issue_path: docs/B2-docs/worktree-lifecycle/worktree-seed/raw-20261128
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-11-28T12:51:45Z'
-updated_at: '2026-11-28T12:51:55Z'
+updated_at: '2026-11-28T13:25:13Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261128T125145Z-A
 source_candidate: docs/B1-docs/raw-20261128T125145Z/candidates.md
-completed_at: ''
+completed_at: '2026-11-28T13:24:00Z'
 closeout_note: ''
 severity: P1
 ---
