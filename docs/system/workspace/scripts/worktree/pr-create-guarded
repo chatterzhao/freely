@@ -57,6 +57,14 @@ _raw_key=$(echo "$current_branch" | grep -oE 'raw-[0-9]{8}T[0-9]{6}Z' | head -1 
 if [[ -n "$_raw_key" ]]; then
   _issue_file="$ROOT_DIR/docs/B1-docs/${_raw_key}/issue.md"
   if [[ -f "$_issue_file" ]]; then
+    # Canonical policy lives in phase_gate.py: absorbed always allowed, dropped
+    # allowed only when the branch ships governance docs alone (closeout PR).
+    _phase_gate="$ROOT_DIR/docs/system/workspace/scripts/worktree/phase_gate.py"
+    if [[ -f "$_phase_gate" ]]; then
+      _phase_msg="$(python3 "$_phase_gate" --project "$ROOT_DIR" --raw-key "$_raw_key" --base "$base")" || exit 1
+      echo "Step 0b/4: ${_phase_msg}"
+      _phase="$(printf '%s\n' "$_phase_msg" | sed -n 's/^phase_state=\([a-z_]*\).*/\1/p' | head -1)"
+    else
     _phase="$(python3 -c "
 import yaml
 with open('$_issue_file') as f: c=f.read()
@@ -86,6 +94,8 @@ PHASE
       exit 1
     fi
     echo "Step 0b/4: phase_state=absorbed ✓"
+    fi
+    if [[ "$_phase" == "absorbed" ]]; then
     echo "Step 0b/4: raw replica reconciliation..."
     # Fallback for absorbed/CLOSED raws that scan never sees: normalise a
     # non-canonical title first, then re-run the read-only gate. Other facts
@@ -99,6 +109,7 @@ PHASE
       exit 1
     }
     echo "Step 0b/4: raw replicas reconciled ✓"
+    fi
   fi
 fi
 

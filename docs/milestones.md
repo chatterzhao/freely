@@ -1,3 +1,21 @@
+## M-20261128T125145Z-A
+- title: fix — dropped 判定文档的 PR 合法通道
+- status: active
+### candidate_issues
+1. `C-20261128T125145Z-A`
+- milestone: M-20261128T125145Z-A
+- status: promoted
+- promoted_issue_id: `I-20261128T125145Z-A`
+- promoted_issue_path: docs/B2-docs/worktree-lifecycle/worktree-seed/raw-20261128T125145Z/issues/I-20261128T125145Z-A.md
+### committed_issues
+1. `I-20261128T125145Z-A`
+- milestone: M-20261128T125145Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/worktree-lifecycle/worktree-seed/raw-20261128T125145Z/issues/I-20261128T125145Z-A.md
+
+### completed_issues
+1. `I-20261128T125145Z-A`
+
 ## M-20261113T110656Z-A
 - title: feat — 批次① sync+skills 投影化
 - status: active
