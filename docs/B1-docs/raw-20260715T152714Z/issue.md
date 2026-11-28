@@ -1,7 +1,7 @@
 ---
 local_id: raw-20260715T152714Z
 kind: raw
-phase_state: proposed
+phase_state: dropped
 platform_ids:
   github:
     issue_id: '3918'
@@ -21,6 +21,7 @@ intake_id: ''
 author: platform
 channel: github
 session_refs: []
+closeout_note: 'evidence-backed dropped 判定，见 brainstorms.md'
 platform_state: closed
 ---
 

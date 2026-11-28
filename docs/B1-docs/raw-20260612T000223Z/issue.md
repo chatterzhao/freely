@@ -2,7 +2,7 @@
 kind: raw
 local_id: raw-20260612T000223Z
 priority: P1
-phase_state: absorbed
+phase_state: dropped
 absorbed_into: I-20260612T000223Z-A
 source: platform
 created_at: '2026-06-12T00:02:23Z'
