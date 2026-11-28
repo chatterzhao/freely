@@ -1,3 +1,260 @@
+## M-20261128T125145Z-A
+- title: fix — dropped 判定文档的 PR 合法通道
+- status: active
+### candidate_issues
+1. `C-20261128T125145Z-A`
+- milestone: M-20261128T125145Z-A
+- status: promoted
+- promoted_issue_id: `I-20261128T125145Z-A`
+- promoted_issue_path: docs/B2-docs/worktree-lifecycle/worktree-seed/raw-20261128T125145Z/issues/I-20261128T125145Z-A.md
+### committed_issues
+1. `I-20261128T125145Z-A`
+- milestone: M-20261128T125145Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/worktree-lifecycle/worktree-seed/raw-20261128T125145Z/issues/I-20261128T125145Z-A.md
+
+### completed_issues
+1. `I-20261128T125145Z-A`
+
+## M-20261113T110656Z-A
+- title: feat — 批次① sync+skills 投影化
+- status: active
+### candidate_issues
+1. `C-20261113T110656Z-A`
+- milestone: M-20261113T110656Z-A
+- status: promoted
+- promoted_issue_id: `I-20261113T110656Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/implementation-projection/raw-20261113T110656Z/issues/I-20261113T110656Z-A.md
+### committed_issues
+1. `I-20261113T110656Z-A`
+- milestone: M-20261113T110656Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/command-wrapper/implementation-projection/raw-20261113T110656Z/issues/I-20261113T110656Z-A.md
+
+### completed_issues
+1. `I-20261113T110656Z-A`
+
+## M-20261113T141456Z-A
+- title: fix — governance-only lane 接线
+- status: active
+### candidate_issues
+1. `C-20261113T141456Z-A`
+- milestone: M-20261113T141456Z-A
+- status: promoted
+- promoted_issue_id: `I-20261113T141456Z-A`
+- promoted_issue_path: docs/B2-docs/gate/gate-dev-experience-preflight/raw-20261113T141456Z/issues/I-20261113T141456Z-A.md
+### committed_issues
+1. `I-20261113T141456Z-A`
+- milestone: M-20261113T141456Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/gate/gate-dev-experience-preflight/raw-20261113T141456Z/issues/I-20261113T141456Z-A.md
+
+### completed_issues
+1. `I-20261113T141456Z-A`
+
+## M-20261113T141512Z-A
+- title: fix — status 只读视图空表降级
+- status: active
+### candidate_issues
+1. `C-20261113T141512Z-A`
+- milestone: M-20261113T141512Z-A
+- status: promoted
+- promoted_issue_id: `I-20261113T141512Z-A`
+- promoted_issue_path: docs/B2-docs/gate/gate-dev-experience-preflight/raw-20261113T141512Z/issues/I-20261113T141512Z-A.md
+### committed_issues
+1. `I-20261113T141512Z-A`
+- milestone: M-20261113T141512Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/gate/gate-dev-experience-preflight/raw-20261113T141512Z/issues/I-20261113T141512Z-A.md
+
+### completed_issues
+1. `I-20261113T141512Z-A`
+
+## M-20261103T063354Z-A
+- title: fix — pr-merge 收尾平台名对齐
+- status: active
+### candidate_issues
+1. `C-20261103T063354Z-A`
+- milestone: M-20261103T063354Z-A
+- status: promoted
+- promoted_issue_id: `I-20261103T063354Z-A`
+- promoted_issue_path: docs/B2-docs/worktree-lifecycle/worktree-seed/raw-20261103T063354Z/issues/I-20261103T063354Z-A.md
+### committed_issues
+1. `I-20261103T063354Z-A`
+- milestone: M-20261103T063354Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/worktree-lifecycle/worktree-seed/raw-20261103T063354Z/issues/I-20261103T063354Z-A.md
+
+### completed_issues
+1. `I-20261103T063354Z-A`
+
+## M-20261128T065937Z-A
+- title: fix — 打包 parity 回归收口
+- status: active
+### candidate_issues
+1. `C-20261128T065937Z-A`
+- milestone: M-20261128T065937Z-A
+- status: promoted
+- promoted_issue_id: `I-20261128T065937Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261128T065937Z/issues/I-20261128T065937Z-A.md
+### committed_issues
+1. `I-20261128T065937Z-A`
+- milestone: M-20261128T065937Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261128T065937Z/issues/I-20261128T065937Z-A.md
+
+### completed_issues
+1. `I-20261128T065937Z-A`
+
+## M-20261108T134701Z-A
+- title: fix — 入口命令名与 dispatcher 对齐
+- status: active
+### candidate_issues
+1. `C-20261108T134701Z-A`
+- milestone: M-20261108T134701Z-A
+- status: promoted
+- promoted_issue_id: `I-20261108T134701Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261108T134701Z/issues/I-20261108T134701Z-A.md
+### committed_issues
+1. `I-20261108T134701Z-A`
+- milestone: M-20261108T134701Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261108T134701Z/issues/I-20261108T134701Z-A.md
+
+### completed_issues
+1. `I-20261108T134701Z-A`
+
+## M-20261127T131717Z-A
+- title: fix — 平台身份只由规范标题前缀决定
+- status: active
+### candidate_issues
+1. `C-20261127T131717Z-A`
+- milestone: M-20261127T131717Z-A
+- status: promoted
+- promoted_issue_id: `I-20261127T131717Z-A`
+- promoted_issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261127T131717Z/issues/I-20261127T131717Z-A.md
+### committed_issues
+1. `I-20261127T131717Z-A`
+- milestone: M-20261127T131717Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261127T131717Z/issues/I-20261127T131717Z-A.md
+
+### completed_issues
+1. `I-20261108T134701Z-A`
+1. `I-20261127T131717Z-A`
+
+## M-20261127T100325Z-A
+- title: fix — 全角标点变量边界
+- status: active
+### candidate_issues
+1. `C-20261127T100325Z-A`
+- milestone: M-20261127T100325Z-A
+- status: promoted
+- promoted_issue_id: `I-20261127T100325Z-A`
+- promoted_issue_path: docs/B2-docs/worktree-lifecycle/worktree-seed/raw-20261127T100325Z/issues/I-20261127T100325Z-A.md
+### committed_issues
+1. `I-20261127T100325Z-A`
+- milestone: M-20261127T100325Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/worktree-lifecycle/worktree-seed/raw-20261127T100325Z/issues/I-20261127T100325Z-A.md
+
+### completed_issues
+1. `I-20261127T100325Z-A`
+## M-20261127T120426Z-A
+- title: fix — 封装 comment-delete 入口
+- status: active
+### candidate_issues
+1. `C-20261127T120426Z-A`
+- milestone: M-20261127T120426Z-A
+- status: promoted
+- promoted_issue_id: `I-20261127T120426Z-A`
+- promoted_issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261127T120426Z/issues/I-20261127T120426Z-A.md
+### committed_issues
+1. `I-20261127T120426Z-A`
+- milestone: M-20261127T120426Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261127T120426Z/issues/I-20261127T120426Z-A.md
+
+### completed_issues
+1. `I-20261127T120426Z-A`
+
+## M-20261127T110239Z-A
+- title: fix — 可操作的评论失败诊断
+- status: active
+### candidate_issues
+1. `C-20261127T110239Z-A`
+- milestone: M-20261127T110239Z-A
+- status: promoted
+- promoted_issue_id: `I-20261127T110239Z-A`
+- promoted_issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261127T110239Z/issues/I-20261127T110239Z-A.md
+### committed_issues
+1. `I-20261127T110239Z-A`
+- milestone: M-20261127T110239Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261127T110239Z/issues/I-20261127T110239Z-A.md
+
+### completed_issues
+1. `I-20261127T110239Z-A`
+
+## M-20261127T085009Z-A
+- title: fix — 单平台 legacy raw 物化互锁
+- status: active
+### candidate_issues
+1. `C-20261127T085009Z-A`
+- milestone: M-20261127T085009Z-A
+- status: promoted
+- promoted_issue_id: `I-20261127T085009Z-A`
+- promoted_issue_path: docs/B2-docs/worktree-lifecycle/worktree-seed/raw-20261127T085009Z/issues/I-20261127T085009Z-A.md
+### committed_issues
+1. `I-20261127T085009Z-A`
+- milestone: M-20261127T085009Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/worktree-lifecycle/worktree-seed/raw-20261127T085009Z/issues/I-20261127T085009Z-A.md
+
+### completed_issues
+1. `I-20261127T085009Z-A`
+
+## M-20261126T130151Z-A
+- title: fix — pr-merge followthrough 自动沿袭证据
+- status: active
+### candidate_issues
+1. `C-20261126T130151Z-A`
+- milestone: M-20261126T130151Z-A
+- status: promoted
+- promoted_issue_id: `I-20261126T130151Z-A`
+- promoted_issue_path: docs/B2-docs/worktree-lifecycle/merge-guard-issue-sync-scope/raw-20261126T130151Z/issues/I-20261126T130151Z-A.md
+### committed_issues
+1. `I-20261126T130151Z-A`
+- milestone: M-20261126T130151Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/worktree-lifecycle/merge-guard-issue-sync-scope/raw-20261126T130151Z/issues/I-20261126T130151Z-A.md
+
+### completed_issues
+1. `I-20261126T130151Z-A`
+- milestone: M-20261126T130151Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/worktree-lifecycle/merge-guard-issue-sync-scope/raw-20261126T130151Z/issues/I-20261126T130151Z-A.md
+
+## M-20261126T120834Z-A
+- title: fix — 退役门禁删除失效的 freshness check
+- status: active
+### candidate_issues
+1. `C-20261126T120834Z-A`
+- milestone: M-20261126T120834Z-A
+- status: promoted
+- promoted_issue_id: `I-20261126T120834Z-A`
+- promoted_issue_path: docs/B2-docs/worktree-lifecycle/wt-close/raw-20261126T120834Z/issues/I-20261126T120834Z-A.md
+### committed_issues
+1. `I-20261126T120834Z-A`
+- milestone: M-20261126T120834Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/worktree-lifecycle/wt-close/raw-20261126T120834Z/issues/I-20261126T120834Z-A.md
+
+### completed_issues
+1. `I-20261126T120834Z-A`
+- milestone: M-20261126T120834Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/worktree-lifecycle/wt-close/raw-20261126T120834Z/issues/I-20261126T120834Z-A.md
 ## M-20261126T114403Z-A
 - title: feat — close-orphans 批量模式复用平台读取
 - status: active

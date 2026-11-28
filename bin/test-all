@@ -36,11 +36,18 @@ CORE=(
   test-pr-merge-push-receipt.py
   test-feedback-edit-platform-discovery.py
   test-evidence-equivalence.py
+  test-merge-followthrough-evidence.py
+  test-retirement-gate-equivalence.py
   test-updated-row-reconciliation.py
   test-close-orphans-command.py
   test-close-orphans-batch.py
   test-wt-close-boundary.py
   test-gitee-delete-branch-path.py
+  test-single-platform-materialize.py
+  test-fullwidth-variable-boundary.py
+  test-actionable-comment-error.py
+  test-comment-delete-command.py
+  test-title-only-identity.py
   test-review-intent-anchor.py
   test-bin-projection-classification.py
   test-raw-issue-pull-parity.py
@@ -76,6 +83,7 @@ CORE=(
   test-issue-sync-write-result.py
   test-session-restore-exit-code.py
   test-b0-keyword-broad-search.py
+  test-command-name-contract.py
   test-comment-root-variable.py
   test-raw-replica-degraded.py
   test-command-lifecycle-raw-metadata.py
@@ -102,11 +110,18 @@ CI_CORE=(
   test-pr-merge-push-receipt.py
   test-feedback-edit-platform-discovery.py
   test-evidence-equivalence.py
+  test-merge-followthrough-evidence.py
+  test-retirement-gate-equivalence.py
   test-updated-row-reconciliation.py
   test-close-orphans-command.py
   test-close-orphans-batch.py
   test-wt-close-boundary.py
   test-gitee-delete-branch-path.py
+  test-single-platform-materialize.py
+  test-fullwidth-variable-boundary.py
+  test-actionable-comment-error.py
+  test-comment-delete-command.py
+  test-title-only-identity.py
   test-review-intent-anchor.py
   test-bin-projection-classification.py
   test-raw-issue-pull-parity.py
@@ -142,6 +157,7 @@ CI_CORE=(
   test-issue-sync-write-result.py
   test-session-restore-exit-code.py
   test-b0-keyword-broad-search.py
+  test-command-name-contract.py
   test-comment-root-variable.py
   test-raw-replica-degraded.py
   test-command-lifecycle-raw-metadata.py

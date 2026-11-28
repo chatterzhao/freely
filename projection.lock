@@ -115,9 +115,17 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/skills/deploy-skills",
+      "target": "bin/deploy-skills",
+      "sha256": "156885e87538fb46fc99f852ea1802f04fda092df461fd45076d383b3de3eb38",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/runtime/gitee-issue.py",
       "target": "bin/gitee-issue",
-      "sha256": "5df833decd4ae6b8652a38d580f29b98eb2038a6dded95fc97154fda78c45ae6",
+      "sha256": "d762cf6fe472555a7490ae9f8ec7d3d4ac29319636ea96f40ac9e2c90f797847",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -141,7 +149,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/governance-merge-gate",
       "target": "bin/governance-merge-gate",
-      "sha256": "9ffa2c53639d0ae0b863c324c50abe1039e9b25af603be50a6625ffa99467398",
+      "sha256": "13051bbd6059c82be726f8935187b63c862bcd5296d77023a0027929dd7c6edc",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -173,7 +181,15 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/runtime/freely",
       "target": "bin/install-state-check",
-      "sha256": "f4ca100a61fb8a32545df15a361ac88602ab9c9335e021f80fd88f1ecaea6ace",
+      "sha256": "1b320d10e897a3b2415020c1888a3e8f73f31bf9c0570263b4cc702057889062",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/sync/issue-sync-bootstrap",
+      "target": "bin/issue-sync-bootstrap",
+      "sha256": "7570a590c2f10a53ff42d4af66dabe1b5094675a82cf41b05a78420409b1a2ba",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -189,7 +205,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-create-guarded",
       "target": "bin/pr-create-guarded",
-      "sha256": "98d3b53b442b99eb10ff8b3fe57c8a07bd1e357870fdc63f898e27f7ec094e9e",
+      "sha256": "3868fbb6be29ef46fa264a54016725e9615572b66e46f78007bbd7f0528b7bc7",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -197,7 +213,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-merge-guarded",
       "target": "bin/pr-merge-guarded",
-      "sha256": "e807282e78115203aae8069254833aedaff1d1f09b1b077e39c375f9967e616f",
+      "sha256": "40b3049fe4d2d61e76b6ab8d331fb685c93a78d3e7223f4c204ab5921af60361",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -221,7 +237,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/pretests-retirement-gate",
       "target": "bin/pretests-retirement-gate",
-      "sha256": "b29e8558f940c9ab229b5a3b4d1856973aa93a567dfb90629c6f87e533deb18f",
+      "sha256": "0b001391e2ff48af91ea2aa6df19d970f7048110fa6f2bcdc41615954faa4edb",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -230,6 +246,14 @@
       "source": "docs/system/workspace/scripts/quality/projection_verify.py",
       "target": "bin/projections",
       "sha256": "db18a2c7f532e02074e4bb13108f79c17ffed4137072aaaf1c4c8eeeeb0c06b0",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/sync/raw-issue-pull",
+      "target": "bin/raw-issue-pull",
+      "sha256": "44f5baba6878ce8c357dd1495a15b404d22097a926ac3702b4459a7fafc4cdbc",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -485,7 +509,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-create",
       "target": "bin/wt-create",
-      "sha256": "0c0d1ac7c23f8fadf02d4ecadacb1f052bf01be8b4f3823ce0bd1d9ef24ca1fa",
+      "sha256": "fb3d02a459d2452f01c97a82b50ed5ff31897bbf15be9f08b09937b9a992354c",
       "mode": "delegate",
       "note": "exec projection"
     },

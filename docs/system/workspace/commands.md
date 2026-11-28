@@ -13,7 +13,7 @@ Freely 的每条封装命令内部都执行了多个关键步骤。直接用 `gi
 | `freely pr-merge-guarded` | PR gate → promotion gate → merge → develop-push → 双平台同步 |
 | `freely wt-close` | 终态门禁 + 不可逆清理：`--raw-key` 单入口，正常路径 write-free（只删工位/分支），平台写由 pr-review / pr-merge / issue-sync 负责 |
 | `freely develop-push` | 受控 develop push → 审计日志 |
-| `freely issue-sync` | 双平台 issue 同步（create/update/comment/close/promote/batch） |
+| `freely issue-sync` | 双平台 issue 同步（create/update/comment/comment-delete/close/promote/batch） |
 | `freely deploy-skills` | 部署 workspace skills 到 AI 工具目录 |
 
 跳过任何一步 = 门禁拦截 = 必须回到正确命令重新走流程。
@@ -86,7 +86,9 @@ Freely 的每条封装命令内部都执行了多个关键步骤。直接用 `gi
 
 ### `freely wt-create`
 
-**语法**: `freely wt-create --raw-key <key> --source platform --kind <fix|feature|hotfix> --slug <slug> [--base <branch>] [--skill <name>]`
+**语法**: `freely wt-create --raw-key <key> --source platform --kind <fix|feature|hotfix> --slug <slug> [--base <branch>] [--skill <name>] [--source-platform <github|gitee>]`
+
+`--source-platform` 仅用于历史单平台 raw：显式指定读取来源，跳过全副本前置校验，物化后由 `issue-sync create` 补齐缺失平台副本；任一平台失败即拒绝创建工位。
 
 **执行位置**: `cd <project-root>`（develop 工位）。wt-create 会在 develop 上创建新的 fix/feature worktree 并提示 cd 进入。
 **选项**:
