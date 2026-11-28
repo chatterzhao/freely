@@ -10,8 +10,11 @@
 ### committed_issues
 1. `I-20261128T125145Z-A`
 - milestone: M-20261128T125145Z-A
-- phase_state: in_b2_ibm
+- phase_state: completed
 - issue_path: docs/B2-docs/worktree-lifecycle/worktree-seed/raw-20261128T125145Z/issues/I-20261128T125145Z-A.md
+
+### completed_issues
+1. `I-20261128T125145Z-A`
 
 ## M-20261113T110656Z-A
 - title: feat — 批次① sync+skills 投影化
