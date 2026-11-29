@@ -55,11 +55,29 @@ def _local_record(path: Path, raw_key: str) -> dict:
     }
 
 
+def local_checks_enabled(require_local: bool, dropped_docs_only: bool) -> bool:
+    """Whether the LOCAL dimension participates in reconciliation.
+
+    A dropped closeout document is judgment evidence, not a platform mirror:
+    it carries no H1 and its body deliberately differs from the original
+    issue.  Comparing it field-by-field is a category error (raw-20261129T064402Z),
+    so callers pass ``--dropped-docs-only`` to skip that dimension while every
+    platform-to-platform fact stays fail-closed.
+    """
+    return bool(require_local and not dropped_docs_only)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--project", required=True)
     parser.add_argument("--raw-key", required=True)
     parser.add_argument("--require-local", action="store_true")
+    parser.add_argument(
+        "--dropped-docs-only",
+        action="store_true",
+        help="dropped closeout docs are judgment evidence, not platform mirrors: "
+             "skip the LOCAL dimension; platform facts still block",
+    )
     parser.add_argument(
         "--allow-degraded",
         action="store_true",
@@ -70,15 +88,21 @@ def main() -> int:
     os.environ.setdefault("FREELY_PROJECT_ROOT", str(project))
     adapter = _load_adapter()
     local_path = project / "docs" / "B1-docs" / f"raw-{args.raw_key}" / "issue.md"
-    local = _local_record(local_path, args.raw_key) if local_path.is_file() else None
+    check_local = local_checks_enabled(args.require_local, args.dropped_docs_only)
+    local = _local_record(local_path, args.raw_key) if (check_local and local_path.is_file()) else None
     replicas = adapter.discover_raw_replicas(args.raw_key)
     receipt = reconcile(
         raw_key=args.raw_key,
         configured_platforms=adapter.configured_platforms(),
         replicas=replicas,
-        local=local if args.require_local else None,
+        local=local,
         allow_degraded=args.allow_degraded,
     )
+    if args.dropped_docs_only:
+        # Auditability: a read-only gate must record that it skipped a dimension,
+        # never degrade silently.
+        receipt["lane"] = "dropped-docs-only"
+        receipt["local_checks"] = "skipped"
     # Title identity is a fact just like divergence, but it stays a separate
     # diagnostic: callers may normalise it externally and re-run this gate.
     for platform, replica in replicas.items():
@@ -88,10 +112,10 @@ def main() -> int:
     if any(item.get("code") == "non_canonical_title" for item in receipt["diagnostics"]):
         receipt["ok"] = False
         receipt["decision"] = "block"
-    if args.require_local and local is None:
+    if check_local and local is None:
         receipt["ok"] = False
         receipt["diagnostics"].append({"scope": "local", "code": "missing_local", "detail": str(local_path)})
-    elif args.require_local and not local.get("title"):
+    elif check_local and not local.get("title"):
         # Fail with an actionable reason: the document has no real H1, so
         # `raw-issue-pull` (or a manual edit) must restore it. Never silently
         # fall back to a code comment and report a misleading divergence.
