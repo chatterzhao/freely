@@ -1,7 +1,9 @@
 ---
+schema_version: '1'
 local_id: raw-20260717T121710Z
 kind: raw
-phase_state: proposed
+phase_state: dropped
+absorbed_into: ''
 platform_ids:
   github:
     issue_id: '3977'
@@ -16,12 +18,18 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-07-17T12:17:33Z'
-updated_at: '2026-07-17T12:17:33Z'
+updated_at: '2026-11-29T08:13:39Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
 platform_state: closed
+promoted_children: []
+source_candidate: ''
+completed_at: '2026-11-26T00:00:00Z'
+closeout_note: 已被合并工作覆盖（同根因 raw-20260621T090002Z/#3210 + commit dc05ec9da/e57ff1880
+  + 7fd1c9f47/0cb64a54c）；当前 launch/rebind 路径对不完整验证元数据仅告警并继续，12 字段只在 test-pre-merge
+  merge gate 强制。判定见本目录 brainstorms.md；#3973 为重复副本。
 ---
 
 \n\n## 根因

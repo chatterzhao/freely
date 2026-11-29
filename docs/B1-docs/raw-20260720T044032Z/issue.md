@@ -1,7 +1,9 @@
 ---
+schema_version: '1'
 local_id: raw-20260720T044032Z
 kind: raw
-phase_state: proposed
+phase_state: dropped
+absorbed_into: ''
 platform_ids:
   github:
     issue_id: '4049'
@@ -22,6 +24,10 @@ author: platform
 channel: github
 session_refs: []
 platform_state: closed
+promoted_children: []
+source_candidate: ''
+completed_at: '2026-11-26T00:00:00Z'
+closeout_note: '同簇 #3977 规范判定：恢复路径 fail-closed 是刻意设计，常规 worker 启动阻断已由 #3210 + dc05ec9da + 7fd1c9f47 覆盖修复；不放宽任何门禁。判定见本目录 brainstorms.md。'
 ---
 
 \n\n## Root Cause

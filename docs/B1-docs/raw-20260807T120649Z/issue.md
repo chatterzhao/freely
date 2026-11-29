@@ -2,7 +2,7 @@
 schema_version: '1'
 local_id: raw-20260807T120649Z
 kind: raw
-phase_state: proposed
+phase_state: dropped
 absorbed_into: ''
 platform_ids:
   github:
@@ -26,8 +26,8 @@ session_refs: []
 platform_state: open
 promoted_children: []
 source_candidate: ''
-completed_at: ''
-closeout_note: ''
+completed_at: '2026-11-28T13:00:00Z'
+closeout_note: 'evidence-backed dropped 判定，见 brainstorms.md'
 ---
 
 workflow_kind: fix

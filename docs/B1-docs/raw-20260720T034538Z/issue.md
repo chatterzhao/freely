@@ -1,7 +1,9 @@
 ---
+schema_version: '1'
 local_id: raw-20260720T034538Z
 kind: raw
-phase_state: proposed
+phase_state: dropped
+absorbed_into: ''
 platform_ids:
   github:
     issue_id: '4044'
@@ -22,6 +24,10 @@ author: platform
 channel: github
 session_refs: []
 platform_state: closed
+promoted_children: []
+source_candidate: ''
+completed_at: '2026-11-26T00:00:00Z'
+closeout_note: '同簇 #3977 规范判定：已被 raw-20260621T090002Z/#3210 + dc05ec9da + 7fd1c9f47 覆盖；当前 launch/rebind 路径不因缺验证元数据而阻断，12 字段只在 merge gate 强制。判定见本目录 brainstorms.md。'
 ---
 
 \n\n## 根因
