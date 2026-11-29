@@ -22,6 +22,7 @@ author: platform
 channel: github
 session_refs: []
 closeout_note: 'evidence-backed dropped 判定，见 brainstorms.md'
+completed_at: '2026-11-28T12:46:40Z'
 platform_state: closed
 ---
 
