@@ -73,6 +73,21 @@ def _report_platform_statuses(results: object) -> None:
         print(f"[raw-lifecycle] close {platform}: {status}{suffix}", file=sys.stderr)
 
 
+# The platform close reason is a property of the LOCAL terminal phase, not of
+# the command that happens to run the close. GitHub records `not planned` for a
+# dropped judgement and `completed` for an absorbed one; the adapter only
+# executes what it is told (raw-20261129T083916Z).
+_PLATFORM_CLOSE_REASONS = {"absorbed": "completed", "dropped": "not planned"}
+
+
+def _close_reason_for(metadata: dict[str, object]) -> str:
+    phase = str(metadata.get("phase_state") or "").strip()
+    reason = _PLATFORM_CLOSE_REASONS.get(phase)
+    if not reason:
+        raise ValueError(f"no platform close reason for phase_state={phase!r}")
+    return reason
+
+
 def close_platforms(arguments: list[str]) -> int:
     file_path, root_dir = arguments
     metadata, body = read_issue(file_path)
@@ -89,6 +104,9 @@ def close_platforms(arguments: list[str]) -> int:
     target = contract_transition(
         metadata, "platform_closed", base_dir=root_dir, at=closed_at
     )
+    # Same rule for the reason: a phase without a platform meaning must fail
+    # here too, never after the platform has already been written.
+    close_reason = _close_reason_for(metadata)
 
     # Phase 2 — perform the platform write.
     adapter = Path(root_dir) / "docs/system/workspace/scripts/sync/platform-adapter.py"
@@ -101,7 +119,7 @@ def close_platforms(arguments: list[str]) -> int:
     local_id = str(metadata.get("local_id") or f"raw-{Path(file_path).parent.name}")
     result = subprocess.run(
         [sys.executable, str(adapter), "close-local-id", local_id,
-         json.dumps(platform_ids), "raw"],
+         json.dumps(platform_ids), "raw", close_reason],
         env=environment,
         capture_output=True,
         text=True,
@@ -216,7 +234,8 @@ def close_linked(arguments: list[str]) -> int:
     # only ever saw the mapping, so those replicas stayed OPEN while the local
     # cache was written `closed`.
     result = subprocess.run(
-        [sys.executable, str(adapter), "close-local-id", local_id, json.dumps(platform_ids)],
+        [sys.executable, str(adapter), "close-local-id", local_id,
+         json.dumps(platform_ids), "linked"],
         env=environment,
         capture_output=True,
         text=True,
