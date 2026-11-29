@@ -1,3 +1,20 @@
+## M-20261129T083916Z-A
+- title: fix — close dropped raw replicas left open on GitHub and Gitee
+- status: active
+### candidate_issues
+1. `C-20261129T083916Z-A`
+- milestone: M-20261129T083916Z-A
+- status: promoted
+- promoted_issue_id: `I-20261129T083916Z-A`
+- promoted_issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261129T083916Z/issues/I-20261129T083916Z-A.md
+- next_action: 进入 RED（test-close-reason-phase-aware.py 全红）→ dev-loop 实现 → GREEN → 关闭三条 dropped raw 副本 → guarded PR
+- revisit_trigger: AT-004 真实平台关闭出现 partial 且重试仍失败
+### committed_issues
+1. `I-20261129T083916Z-A`
+- milestone: M-20261129T083916Z-A
+- phase_state: done_b2_ibm
+- issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261129T083916Z/issues/I-20261129T083916Z-A.md
+
 ## M-20261129T064402Z-A
 - title: feat — dropped docs-only closeout lane（四命令放行）
 - status: active
