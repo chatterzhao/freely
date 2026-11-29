@@ -1,3 +1,24 @@
+## M-20261129T064402Z-A
+- title: feat — dropped docs-only closeout lane（四命令放行）
+- status: active
+### candidate_issues
+1. `C-20261129T064402Z-A`
+- milestone: M-20261129T064402Z-A
+- status: promoted
+- promoted_issue_id: `I-20261129T064402Z-A`
+- promoted_issue_path: docs/B2-docs/worktree-lifecycle/worktree-seed/raw-20261129T064402Z/issues/I-20261129T064402Z-A.md
+### committed_issues
+1. `I-20261129T064402Z-A`
+- milestone: M-20261129T064402Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/worktree-lifecycle/worktree-seed/raw-20261129T064402Z/issues/I-20261129T064402Z-A.md
+
+### completed_issues
+1. `I-20261129T064402Z-A`
+- milestone: M-20261129T064402Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/worktree-lifecycle/worktree-seed/raw-20261129T064402Z/issues/I-20261129T064402Z-A.md
+
 ## M-20261128T125145Z-A
 - title: fix — dropped 判定文档的 PR 合法通道
 - status: active

@@ -54,6 +54,8 @@ echo "Step 0a/4: worktree clean ✓"
 
 # ── Step 0b: Worktree phase_state check ──
 _raw_key=$(echo "$current_branch" | grep -oE 'raw-[0-9]{8}T[0-9]{6}Z' | head -1 || true)
+# Declared before the conditional so later steps can test it under `set -u`.
+_phase=""
 if [[ -n "$_raw_key" ]]; then
   _issue_file="$ROOT_DIR/docs/B1-docs/${_raw_key}/issue.md"
   if [[ -f "$_issue_file" ]]; then
@@ -116,7 +118,9 @@ fi
 # ── Step 0c: Dev↔Test consistency check ──
 if [[ "$current_branch" == fix/raw-* || "$current_branch" == feature/raw-* ]]; then
   _raw_key_ts=$(echo "$current_branch" | grep -oE '[0-9]{8}T[0-9]{6}Z' | head -1 || true)
-  if [[ -n "$_raw_key_ts" ]]; then
+  if [[ -n "$_raw_key_ts" && "$_phase" == "dropped" ]]; then
+    echo "Step 0c/4: dropped docs-only closeout — dev↔test consistency not applicable ✓"
+  elif [[ -n "$_raw_key_ts" ]]; then
     echo "Step 0c/4: dev↔test consistency..."
     freely_wt_assert_dev_test_consistent "$_raw_key_ts" || {
       echo ""
@@ -235,7 +239,11 @@ echo ""
 # Missing review → block. Upstream phase change invalidates downstream → all must redo.
 _raw_key=$(echo "$current_branch" | grep -oE '[0-9]{8}T[0-9]{6}Z' | head -1 || true)
 echo "Step 2c2/4: review signature check..."
-if [[ -n "$_raw_key" ]]; then
+if [[ "$_phase" == "dropped" ]]; then
+  # A dropped closeout never entered B2/RED/dev/GREEN. Demanding those
+  # signatures is a category error; the single review happens in pr-review.
+  echo "[REVIEW-GATE] dropped docs-only closeout: phase review chain not applicable ✓"
+elif [[ -n "$_raw_key" ]]; then
   _review_check=$(python3 -c "
 import sys
 sys.path.insert(0, '$ROOT_DIR/docs/system/workspace/scripts/runtime')
@@ -316,7 +324,11 @@ _test_wt=$(git worktree list --porcelain 2>/dev/null | awk -v k="test-pre-merge-
   $1=="branch" && $2 ~ k { print wt; exit }
 ')
 _wt_path="${_test_wt:-$ROOT_DIR}"
-if [[ -x "$ROOT_DIR/bin/pretests-retirement-gate" ]]; then
+if [[ "$_phase" == "dropped" ]]; then
+  # No executable surface: B2 never ran, so pretest evidence cannot exist.
+  # The `.freely` tracked guard above still ran — it protects every lane.
+  echo "[PRETESTS-GATE] dropped docs-only closeout: no executable surface; pretests not applicable ✓"
+elif [[ -x "$ROOT_DIR/bin/pretests-retirement-gate" ]]; then
   set +e
   _gate_output="$("$ROOT_DIR/bin/pretests-retirement-gate" --project "$ROOT_DIR" --worktree-path "$_wt_path" 2>&1)"
   _gate_rc=$?

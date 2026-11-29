@@ -245,7 +245,22 @@ for _sr in "${_search_roots[@]}"; do
   _i_issue_file=$(find "$_sr/docs/B2-docs" -path "*/issues/${_issue_id}.md" -print -quit 2>/dev/null || true)
   [[ -n "$_i_issue_file" ]] && break
 done
-if [[ -z "$_i_issue_file" || ! -f "$_i_issue_file" ]]; then
+# dropped docs-only closeout (raw-20261129T064402Z): a dropped raw has no B2
+# node, so no I-* issue and no verification_artifact_dir exist. Reviewing is
+# still mandatory (verdict=pass remains a hard gate) — only the artifact
+# location moves next to the judgment evidence.
+_dropped_lane=0
+for _sr in "${_search_roots[@]}"; do
+  _b1_doc="$_sr/docs/B1-docs/raw-${_raw_key}/issue.md"
+  [[ -f "$_b1_doc" ]] || continue
+  if grep -qE "^phase_state:[[:space:]]*['\"]?dropped['\"]?[[:space:]]*$" "$_b1_doc"; then
+    _dropped_lane=1
+  fi
+  break
+done
+if [[ "$_dropped_lane" == "1" ]]; then
+  _verification_dir="docs/B1-docs/raw-${_raw_key}/code-reviews"
+elif [[ -z "$_i_issue_file" || ! -f "$_i_issue_file" ]]; then
   echo >&2 "[pr-review-guarded] ERROR: I-* issue file not found for issue ${_issue_id}"
   echo >&2 "  Expected: docs/B2-docs/{epic-name}/{story-name}/raw-*/issues/${_issue_id}.md"
   exit 1
@@ -253,6 +268,7 @@ fi
 	# Quote-optional value extraction: accept bare, 'single', "double", or `backtick`
 	# wrapped values (pretests-gate historically demanded bare while this sed
 	# demanded single quotes — both parsers now accept all four).
+if [[ "$_dropped_lane" != "1" ]]; then
 	_verification_dir=$(grep "verification_artifact_dir:" "$_i_issue_file" 2>/dev/null | head -1 | sed -e 's/^[^:]*:[[:space:]]*//' -e $'s/^[\'"`]//' -e $'s/[\'"`][[:space:]]*$//' || true)
 	if [[ -z "$_verification_dir" ]]; then
 	  echo >&2 "[pr-review-guarded] ERROR: verification_artifact_dir missing in $_i_issue_file"
@@ -266,6 +282,7 @@ fi
 	  echo >&2 "  Required: 4 levels under docs/B2-docs/ — epic/story/raw-{key}/code-reviews"
 	  exit 1
 	fi
+fi
 	_epic_dir="$_verification_dir"
 	mkdir -p "$_epic_dir"
 	review_file="$_epic_dir/pr-review-raw-${_raw_key}.md"
