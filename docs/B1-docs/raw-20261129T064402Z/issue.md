@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/worktree-lifecycle/worktree-seed/raw-20261129
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-11-29T06:44:02Z'
-updated_at: '2026-11-29T06:44:12Z'
+updated_at: '2026-11-29T07:26:40Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261129T064402Z-A
 source_candidate: docs/B1-docs/raw-20261129T064402Z/candidates.md
@@ -110,3 +110,4 @@ lane 的修复必须改 `docs/system/workspace/scripts/`，而 `phase_gate.py:64
 - GREEN：`absorbed` 分支行为零变化（回归）。
 - GREEN：白名单两处判据对同一份变更给出相同结论（新增测试守护）。
 - 端到端：`fix/raw-20260717T121710Z-cluster-drop-verdict` rebase 后作为首个 dropped docs-only closeout 真实走通并合入 develop。
+
