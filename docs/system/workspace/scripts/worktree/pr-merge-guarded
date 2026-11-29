@@ -730,7 +730,7 @@ do_initial_merge() {
   if [[ "$dry_run" != "1" ]]; then
     _raw_key=$(echo "$source_branch" | grep -oE '[0-9]{8}T[0-9]{6}Z' | head -1 || true)
     if [[ -n "$_raw_key" ]]; then
-      _review_file="$(find docs/B2-docs -name "pr-review-raw-${_raw_key}.md" 2>/dev/null | head -1 || true)"
+      _review_file="$(find docs/B2-docs docs/B1-docs -name "pr-review-raw-${_raw_key}.md" 2>/dev/null | head -1 || true)"  # B1-docs: dropped closeout
       _review_text=""
       if [[ -n "$_review_file" && -f "$_review_file" ]]; then
         _review_text="$(cat "$_review_file")"

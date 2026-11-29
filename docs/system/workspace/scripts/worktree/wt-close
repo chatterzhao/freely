@@ -609,11 +609,12 @@ fi
 
 if [[ "$FORCE" == false && -n "$issue_id" && -f "${issue_file:-}" ]]; then
   phase_state="$(_fm_get "$issue_file" "phase_state")"
-  if [[ -z "$phase_state" || ( "$phase_state" != "completed" && "$phase_state" != "absorbed" ) ]]; then
+  if [[ -z "$phase_state" || ( "$phase_state" != "completed" && "$phase_state" != "absorbed" && "$phase_state" != "dropped" ) ]]; then
     cat >&2 <<PHASE_GATE
-[wt-close] $issue_id 的 phase_state='${phase_state:-<empty>}'，不满足 wt-close 要求的 'completed' 或 'absorbed'
+[wt-close] $issue_id 的 phase_state='${phase_state:-<empty>}'，不满足 wt-close 要求的 'completed' / 'absorbed' / 'dropped'
 
   'absorbed' 是正常完成状态——pr-merge-guarded 将 raw issue 吸收到 I-* issue，表示工作已完成。
+  'dropped' 是治理终态——判定证据已随 docs-only PR 进入 develop，走正常收口；
 
   请判断属于以下哪种情况，然后采取对应措施:
 
@@ -647,7 +648,13 @@ PHASE_GATE
       $1=="branch" && $2 ~ k { print wt; exit }
     ')
   fi
-  if [[ -z "$_test_wt" || ! -d "$_test_wt" ]]; then
+  if [[ "$phase_state" == "dropped" ]]; then
+    # A dropped closeout ships judgment evidence only: B2 never ran, so there
+    # is no test worktree and no test-gate.env.  Say so explicitly instead of
+    # silently skipping — otherwise a genuinely missing test worktree and an
+    # intentional lane skip would look identical (raw-20261129T064402Z).
+    echo "wt-close: dropped docs-only closeout — test worktree / pretests not applicable ✓"
+  elif [[ -z "$_test_wt" || ! -d "$_test_wt" ]]; then
     cat >&2 <<TEST_MISSING
 [wt-close] 找不到对应的测试工位 test-pre-merge-${_raw_key_ts}-*
 
@@ -659,7 +666,7 @@ PHASE_GATE
 TEST_MISSING
     exit 1
   fi
-  if [[ -x "$PROJECT_ROOT/bin/pretests-retirement-gate" ]]; then
+  if [[ "$phase_state" != "dropped" && -x "$PROJECT_ROOT/bin/pretests-retirement-gate" ]]; then
     if "$PROJECT_ROOT/bin/pretests-retirement-gate" --project "$PROJECT_ROOT" --worktree-path "$_test_wt" 2>/dev/null; then
       echo "wt-close: pretests-retirement-gate passed ✓"
     else

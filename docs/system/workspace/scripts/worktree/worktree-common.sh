@@ -303,6 +303,28 @@ print(f"[raw-reconciliation] full receipt: {path}", file=sys.stderr)
 PY
 }
 
+# ── dropped docs-only closeout lane (raw-20261129T064402Z) ──
+# A dropped raw's issue.md is judgment evidence, not a platform mirror: it has
+# no H1 and its body intentionally differs from the original issue.  The lane
+# check reads the phase ALONE — never `git diff` — because reconciliation also
+# runs after the merge, when `develop...HEAD` is empty and a diff-based test
+# would silently stop firing exactly when wt-close needs it.
+# Returns 0 when this raw is a dropped closeout.
+freely_wt_raw_closeout_lane() {
+  local _raw_key="$1" _project="${2:-$(git rev-parse --show-toplevel)}"
+  [[ -n "$_raw_key" ]] || return 1
+  _raw_key="${_raw_key#raw-}"
+  local _doc="$_project/docs/B1-docs/raw-$_raw_key/issue.md"
+  [[ -f "$_doc" ]] || return 1
+  local _phase
+  _phase="$(sed -n '/^---$/,/^---$/p' "$_doc" 2>/dev/null \
+    | sed -n 's/^phase_state:[[:space:]]*//p' \
+    | tr -d "'\"" \
+    | tr -d '[:space:]' \
+    | head -1)"
+  [[ "$_phase" == "dropped" ]]
+}
+
 freely_wt_assert_raw_reconciled_readonly() {
   local _raw_key="$1" _project="${2:-$(git rev-parse --show-toplevel)}"
   [[ -n "$_raw_key" ]] || return 0
@@ -311,6 +333,13 @@ freely_wt_assert_raw_reconciled_readonly() {
   _script_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
   local _gate="$_script_root/lifecycle/raw-reconciliation-gate.py"
   [[ -f "$_gate" ]] || { echo "[raw-reconciliation] gate script missing: $_gate" >&2; return 1; }
+  # One place decides the lane; every caller (pr-create / pr-review / pr-merge /
+  # wt-close) inherits it.  Build the argv explicitly: macOS bash 3.2 expands an
+  # empty array under `set -u` into a stray empty argument.
+  local _gate_args=(--project "$_project" --raw-key "$_raw_key" --require-local)
+  if freely_wt_raw_closeout_lane "$_raw_key" "$_project"; then
+    _gate_args+=(--dropped-docs-only)
+  fi
   # A transport blip is not a verdict.  Retry only while the receipt carries no
   # fact-level diagnostic: `missing`/`diverged`/`ambiguous` never improve with
   # another attempt, so we fail fast on those and retry on `unknown` alone.
@@ -319,7 +348,7 @@ freely_wt_assert_raw_reconciled_readonly() {
   local _attempt _receipt _verdict
   for _attempt in 1 2 3; do
     _receipt="$(mktemp -t freely-replica-assert.XXXXXX)"
-    if FREELY_PROJECT_ROOT="$_project" python3 "$_gate" --project "$_project" --raw-key "$_raw_key" --require-local > "$_receipt" 2>&1; then
+    if FREELY_PROJECT_ROOT="$_project" python3 "$_gate" "${_gate_args[@]}" > "$_receipt" 2>&1; then
       rm -f "$_receipt"
       return 0
     fi
