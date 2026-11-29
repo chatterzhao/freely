@@ -18,7 +18,7 @@ canonical_issue_path: docs/B2-docs/worktree-lifecycle/worktree-seed/raw-20261129
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-11-29T06:44:02Z'
-updated_at: '2026-11-29T07:26:40Z'
+updated_at: '2026-11-29T07:48:14Z'
 intake_id: ''
 author: platform
 channel: github
