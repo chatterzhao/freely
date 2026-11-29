@@ -15,6 +15,9 @@
 
 ### completed_issues
 1. `I-20261129T064402Z-A`
+- milestone: M-20261129T064402Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/worktree-lifecycle/worktree-seed/raw-20261129T064402Z/issues/I-20261129T064402Z-A.md
 
 ## M-20261128T125145Z-A
 - title: fix — dropped 判定文档的 PR 合法通道
