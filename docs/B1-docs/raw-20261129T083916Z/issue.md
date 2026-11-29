@@ -38,6 +38,21 @@ severity: P1
 
 workflow_kind: fix
 
+## fix: close dropped raw replicas with not-planned semantics and retryable cert
+
+| Field | Value |
+|-------|-------|
+| local_id | `raw-20261129T083916Z` |
+| kind | `raw` |
+| phase_state | `absorbed` |
+| canonical | `docs/B2-docs/platform/raw-replica-reconciliation/raw-20261129T083916Z/issues/I-20261129T083916Z-A.md` |
+| created | 2026-11-29T08:39:16Z |
+| updated | 2026-11-29T09:42:35Z |
+
+---
+
+> **Freely 治理**：这是 raw issue `raw-20261129T083916Z`。实现前请用 `wt-create --raw-key 20261129T083916Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+
 ## Symptom
 Three dropped raw issues remain OPEN on GitHub/Gitee even though local phase_state is dropped:
 - raw-20260725T072209Z — GitHub #4075 / Gitee IK3YJ0
