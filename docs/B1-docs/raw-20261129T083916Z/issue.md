@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261129T083916Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261129T083916Z-A
 platform_ids:
   github:
     issue_id: '4774'
@@ -14,20 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IKYR4F
     synced_at: ''
 primary_platform: github
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261129T083916Z/issues/I-20261129T083916Z-A.md
+last_synced_comment_at:
+  github: '2026-11-29T09:42:25Z'
+  gitee: '2026-11-29T09:42:25Z'
 hash: ''
 created_at: '2026-11-29T08:39:16Z'
-updated_at: '2026-11-29T09:28:42Z'
+updated_at: '2026-11-29T09:42:35Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261129T083916Z-A
 source_candidate: docs/B1-docs/raw-20261129T083916Z/candidates.md#C-20261129T083916Z-A
-completed_at: ''
+completed_at: '2026-11-29T09:42:24Z'
 closeout_note: ''
 severity: P1
 ---
@@ -62,3 +64,10 @@ The existing effect is not externally atomic. It may close one platform before t
 - Local phase_state stays dropped with completed_at/closeout_note preserved.
 - Six real platform replicas are closed and fresh scan is clean.
 - The lane completes B1/B2/RED/GREEN/pre-merge/guarded PR/review/merge/wt-close.
+### comment-20261129T094225Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261129T083916Z-A"]
+
+拆解为以下任务:
+1. [I-20261129T083916Z-A](will-be-updated)
