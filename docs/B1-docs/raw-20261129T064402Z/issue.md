@@ -27,7 +27,7 @@ platform_state: open
 promoted_children:
 - I-20261129T064402Z-A
 source_candidate: docs/B1-docs/raw-20261129T064402Z/candidates.md
-completed_at: ''
+completed_at: '2026-11-29T07:17:14Z'
 closeout_note: ''
 severity: P1
 ---
