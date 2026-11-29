@@ -1940,6 +1940,23 @@ def _gitee_repo():
 # CLI (unchanged interface)
 # ══════════════════════════════════════════════
 
+# GitHub styles a close as `completed` or `not planned`. Only the local
+# terminal phase knows which one a replica deserves, so the caller passes it;
+# anything else is a caller bug that must fail HERE, before a replica is
+# touched — not as an opaque `gh --reason` error on the far side.
+_CLOSE_REASONS = frozenset({"completed", "not planned"})
+
+
+def _close_reason_arg(value: str) -> str:
+    reason = (value or "").strip() or "completed"
+    if reason not in _CLOSE_REASONS:
+        raise SystemExit(
+            f"[ERROR] unsupported close reason: {reason!r} "
+            f"(expected one of {sorted(_CLOSE_REASONS)})"
+        )
+    return reason
+
+
 if __name__ == "__main__":
     a = sys.argv
     if len(a) > 1 and a[1] == "search":
@@ -1976,16 +1993,20 @@ if __name__ == "__main__":
             raise SystemExit(1)
         raise SystemExit(3 if summary.get("open_count") else 0)
     elif len(a) > 1 and a[1] == "close-local-id":
+        # argv: close-local-id <local_id> <platform_ids-json> [kind] [reason]
         local_id = a[2] if len(a) > 2 else ""
         platform_ids = json.loads(a[3]) if len(a) > 3 else {}
-        result = close_local_id(local_id, platform_ids, "completed",
-                                a[4] if len(a) > 4 else "linked")
+        kind = (a[4] if len(a) > 4 else "") or "linked"
+        close_reason = _close_reason_arg(a[5] if len(a) > 5 else "")
+        result = close_local_id(local_id, platform_ids, close_reason, kind)
         print(json.dumps(result, indent=2, ensure_ascii=False))
         raise SystemExit(_close_local_id_exit_code(result))
     elif len(a) > 1 and a[1] == "close-local-ids":
+        # argv: close-local-ids <ids-json> [kind] [reason]
         local_ids = json.loads(a[2]) if len(a) > 2 else []
-        kind = a[3] if len(a) > 3 else "linked"
-        result = close_local_ids(local_ids, kind, "completed")
+        kind = (a[3] if len(a) > 3 else "") or "linked"
+        close_reason = _close_reason_arg(a[4] if len(a) > 4 else "")
+        result = close_local_ids(local_ids, kind, close_reason)
         print(json.dumps(result, indent=2, ensure_ascii=False))
         raise SystemExit(_close_local_ids_exit_code(result))
     elif len(a) > 1 and a[1] == "close":

@@ -14,7 +14,7 @@
 | 1 | `docs/system/workspace/scripts/lifecycle/raw_lifecycle_effects.py:102-108` | 调 `close-local-id` 时无 reason 实参 | 相位信息在 effect 层丢失 |
 | 2 | `docs/system/workspace/scripts/sync/platform-adapter.py:1978-1983` | CLI 把 `close_reason` 硬编码为 `"completed"` | dropped 在平台被标成 completed |
 | 3 | `bin/issue-sync.d/cmd-close.sh:157` | `close-local-id "$local_id" "$platform_ids" "completed" "$kind"` | `"completed"` 占 kind 位，kind 落到被忽略的 `a[5]`，标题族过滤失真 |
-| 4 | `docs/B1-docs/raw-20260725T072209Z` / `raw-20260807T120649Z` / `raw-20261103T063348Z` | `phase_state=dropped` + `platform_state=open` | 每次 scan 重新排队（`task-lifecycle-scan.py:988`） |
+| 4 | `docs/B1-docs/raw-20260725T072209Z` / `raw-20260807T120649Z` / `raw-20261103T063348Z` | `phase_state=dropped` + `platform_state=open`（平台副本实际已于 2026-11-26 CLOSED，缓存未认证） | 每次 scan 重新排队（`task-lifecycle-scan.py:988`） |
 
 执行原语侧已具备能力：`close_local_id(close_reason=...)`（`:1325-1326`）→ `_close_from_truth`（`:1376` `handler.close_issue(issue_id, close_reason, "")`）。缺口只在「谁选原因」与「CLI 是否透传」。
 
@@ -91,6 +91,7 @@ result=$(python3 "$adapter" close-local-id "$local_id" "$platform_ids" "$kind" "
 ## Dev-Loop Handoff
 
 - 顺序：先写测试（AT-001/002/003）→ RED 确认 → 改 effect + adapter CLI + cmd-close.sh → GREEN → AT-004 真实关闭 → pr-create-guarded。
+- **RED 阶段事实纠正（B1 §0.4）**：三条 raw 的六份副本已于 2026-11-26 CLOSED，本地 `platform_state=open` 是未认证缓存。因此 AT-004 的语义是「用封装 close 认证本地状态」，不是「重新关闭平台副本」；平台原因不可回改，原因修复的正确验收面是 AT-001/002/003（open 副本关闭时的 argv 与 handler 断言）。
 - 三条 raw 的真实关闭必须在 GREEN 之后执行，且逐条留回执；不得用 `--force`/`--allow-degraded` 绕过。
 - 若 AT-004 出现 partial（rc 3），按幂等重试一次并留证据，不得手工逐平台调用。
 - 交付物：`docs/system/workspace/scripts/tests/test-close-reason-phase-aware.py`、改动四处调用点/实现、三条 raw 的关闭回执与 fresh scan 输出。

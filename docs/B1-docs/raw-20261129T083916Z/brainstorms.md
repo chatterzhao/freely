@@ -84,15 +84,42 @@ close-local-ids <ids-json> [kind] [reason]
 - 边界声明：`close-orphans`（`cmd-close.sh:157`）固定传 `completed`，它不承担 dropped 语义；dropped 副本只能走 strict `freely issue-sync close`，在 B2 与 pre-tests 中显式写明。
 - 断言：`close-local-id` 收到的 kind 必须等于调用方传入的 kind（不等于 `"completed"`），reason 必须等于 phase 推导值。
 
+## 0.4 RED 阶段事实纠正（B0 结论被平台事实推翻）
+
+### 纠正内容
+
+原 B1 的 §0/Input 把问题描述为「双平台副本仍 OPEN」，依据是本地 `platform_state: open` 与 `task-source-scan` 的 `2a_state_mismatch`。RED 阶段用 adapter 读路径（`fetch`）核实平台事实，结论不同：
+
+| key | GitHub | Gitee | 平台最后更新 |
+|---|---|---|---|
+| raw-20260725T072209Z | #4075 CLOSED | IK3YJ0 CLOSED | 2026-11-26T13:25:15Z / 21:25:17+08:00 |
+| raw-20260807T120649Z | #4108 CLOSED | IK7894 CLOSED | 同上（同批关闭） |
+| raw-20261103T063348Z | #4135 CLOSED | IKSKUZ CLOSED | 同上（同批关闭） |
+
+即：**平台侧六份副本早在 2026-11-26 的批量关闭中已经 CLOSED**，本地 `platform_state: open` 是一个从未被认证回写的陈旧缓存。`task-lifecycle-scan` 比对的是本地 `platform_state` 字段（`task-lifecycle-scan.py:988`），因此它报的 `2a_state_mismatch` 语义是「缓存未认证」，**不是**「副本仍开放」。
+
+### 对判定的影响
+
+- 判定不变（仍是 bug），但根因重述为两条，而不是「副本开放 + 原因丢失」：
+  1. **陈旧缓存无认证出口**：dropped raw 的平台状态只能由 strict close 回写；三条 raw 从未跑过 strict close，缓存停在 `open`，scan 持续重新排队。
+  2. **关闭原因丢失**（原判定，仍成立）：`close_platforms()` 不传原因、`close-local-id` 硬编码 `completed`，会让**未来**的 dropped 关闭在平台留下 `completed`。
+- 处置不变：仍走 `freely issue-sync close` 逐条认证。实测三条全部 rc=0、`platform_state` 写为 `closed`、`phase_state`/`completed_at`/`closeout_note` 保留、fresh scan 对三条 key 清零。
+- 收窄：AT-004 不再断言「三条 raw 的 GitHub 原因变为 not planned」——历史已关闭副本的原因**不可回改**（实测 `gh issue close --reason` 对已关闭 issue 返回 0 但不改 `state_reason`，#4075 仍为 `COMPLETED`）。原因修复的正确验收面是「关闭 open 副本时传对原因」，由 AT-001/002/003 的 argv/handler 断言覆盖。
+
+### 教训（写进本轮 review 证据）
+
+B0 的「fresh scan」只证明缓存与相位不一致，**不能**当作平台事实；平台副本的真假必须用 adapter 读路径（`fetch` / `verify-local-id`）核实。原 B1 把缓存当平台事实，属于同一条「缓存 vs 真相」错误，与本 lane 要修的 bug 同源。
+
 ## Input
 
 - raw-20261129T083916Z / GitHub #4774 / Gitee IKYR4F。
 - 目标 key：raw-20260725T072209Z、raw-20260807T120649Z、raw-20261103T063348Z。
 - 三条目标 raw 已是 dropped，具备 `completed_at` 与 `closeout_note`，没有 promoted children。
+- **平台事实（RED 阶段核实，见 §0.4）**：六份副本已于 2026-11-26 全部 CLOSED；本地 `platform_state: open` 为未认证缓存。
 
 ## Problem
 
-本地 canonical 文档已经完成 dropped 举证，但双平台副本仍开放，导致 scan 持续把同一终态失配重新排入 manager queue。strict close 还会把 dropped 硬编码成 `completed`，即使副本关闭也会丢失 `not planned` 语义；原方案对“原子”的表述也没有覆盖单平台部分成功。
+三条 raw 的本地 `platform_state` 从未被 strict close 认证，停在 `open`，`task-lifecycle-scan` 每次扫到都把同一「缓存 vs 相位」失配重新排回 manager queue（`task-lifecycle-scan.py:988`）。同时 strict close 链路丢失阶段原因：`close_platforms()` 调 adapter 不传原因，`close-local-id` 把 `completed` 硬编码，未来任何 dropped 关闭都会在平台留下 `completed`，与 `close_dropped:1018` 的 `not planned` 正解冲突。
 
 ## Brainstorm
 

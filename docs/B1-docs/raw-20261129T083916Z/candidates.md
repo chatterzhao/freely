@@ -24,13 +24,14 @@ milestone: M-20261129T083916Z-A
 - revisit_trigger: 上述各轮 required fixes 全部闭环，且新 review verdict=pass。
 - acceptance_criteria:
   - dropped raw 通过 strict close 向 GitHub 传递 not planned，absorbed raw 仍传递 completed。
-  - 三条 raw 的 GitHub 与 Gitee 副本全部关闭。
+  - 三条 raw 的 GitHub 与 Gitee 副本处于 CLOSED（RED 阶段核实：2026-11-26 已关闭，见 brainstorms §0.4），且本地 `platform_state` 经封装关闭认证为 `closed`。
   - 本地 platform_state 为 closed，phase_state 仍为 dropped，completed_at/closeout_note 保留。
   - partial 失败返回 3，本地 platform_state 保持 open，dropped 证据不变；幂等重试可成功。
   - fresh task-source-scan 不再为三条 key 产生 platform_close/state_mismatch。
   - 不直接调用平台 API、不伪造 absorbed/completed、不绕过门禁。
   - 单平台失败可被确定性注入（stub `configured_platforms` / `find_open_replicas_by_local_id` / `_handler_for` 与 effect 的 `subprocess.run`），不依赖真实网络故障。
   - `close-local-id` 的 kind 位不再被 `"completed"` 占用（修复 cmd-close.sh:157 漂移），reason 由 phase 推导。
+  - 不承诺回改已关闭历史副本的平台原因（实测不可改，见 §0.4）。
 - promotion_gate:
   - B1 引用当前实现与 fresh scan，明确阶段原因与 partial 认证边界。
   - 文档不再把当前实现陈述为「原子」；统一为「全平台门禁认证（partial→rc 3、本地不认证、可幂等重试）」。

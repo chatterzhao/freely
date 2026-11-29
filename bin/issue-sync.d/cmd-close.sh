@@ -154,7 +154,11 @@ print(json.dumps((meta or {}).get("platform_ids") or {}))
 PY
   ) || { echo "[ERROR] issue-sync close-orphans: cannot read platform_ids for $local_id" >&2; return 1; }
   local adapter="$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py"
-  result=$(python3 "$adapter" close-local-id "$local_id" "$platform_ids" "completed" "$kind" 2>&1) || rc=$?
+  # argv contract: close-local-id <local_id> <platform_ids-json> [kind] [reason]
+  # close-orphans repairs linked/raw replicas regardless of phase, so it always
+  # asks for `completed`; dropped replicas are closed by the strict raw path
+  # (`issue-sync close`), which derives the reason from the local phase.
+  result=$(python3 "$adapter" close-local-id "$local_id" "$platform_ids" "$kind" "completed" 2>&1) || rc=$?
   printf '%s\n' "$result"
   if [[ "$rc" -eq 0 ]]; then
     echo "[issue-sync] close-orphans complete: $local_id"
