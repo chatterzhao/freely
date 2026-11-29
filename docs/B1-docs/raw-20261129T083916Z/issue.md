@@ -34,6 +34,8 @@ closeout_note: ''
 severity: P1
 ---
 
+# fix: close dropped raw replicas with not-planned semantics and retryable cert
+
 workflow_kind: fix
 
 ## Symptom
