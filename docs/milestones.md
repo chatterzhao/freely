@@ -12,7 +12,7 @@
 ### committed_issues
 1. `I-20261129T083916Z-A`
 - milestone: M-20261129T083916Z-A
-- phase_state: done_b2_ibm
+- phase_state: completed
 - issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261129T083916Z/issues/I-20261129T083916Z-A.md
 
 ## M-20261129T064402Z-A

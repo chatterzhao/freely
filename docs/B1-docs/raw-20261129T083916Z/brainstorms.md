@@ -106,6 +106,16 @@ close-local-ids <ids-json> [kind] [reason]
 - 处置不变：仍走 `freely issue-sync close` 逐条认证。实测三条全部 rc=0、`platform_state` 写为 `closed`、`phase_state`/`completed_at`/`closeout_note` 保留、fresh scan 对三条 key 清零。
 - 收窄：AT-004 不再断言「三条 raw 的 GitHub 原因变为 not planned」——历史已关闭副本的原因**不可回改**（实测 `gh issue close --reason` 对已关闭 issue 返回 0 但不改 `state_reason`，#4075 仍为 `COMPLETED`）。原因修复的正确验收面是「关闭 open 副本时传对原因」，由 AT-001/002/003 的 argv/handler 断言覆盖。
 
+## 0.5 交付切分（跨 raw 状态同步不得混入本 lane）
+
+实测三次 `freely issue-sync close` 后，三条 raw 的 `platform_state` 已被认证为 `closed`，但该改动落在 `docs/B1-docs/raw-<其它 key>/issue.md` 上。`pr-create-guarded` 的 GATE 1 按「一个工位一个 issue」判定这是另一 issue 的文件，并进一步把本 lane 的 4 个代码文件归到那两个 dropped raw 名下（dropped 不允许携带代码），形成结构性冲突。
+
+处置：
+- 本 lane 只交付**代码修复 + B1/B2 文档 + 验收证据**（`verification/test-evidence/acceptance-4.log` 记录三条关闭实测）。
+- 三条 raw 的 `platform_state` 文档镜像**不在本 PR 提交**；还原为 develop 状态，由独立 governance-only lane（仅 `docs/B1-docs/` 路径）落地。
+- 该同步无信息损失：`freely issue-sync close` 是幂等封装命令，任何时刻重跑即可重新认证，平台副本无需再写。
+- 教训：跨 raw 的状态回写属于治理变更，不能依附实现 PR；否则要么触发 GATE 1，要么被迫用 `FREELY_SKIP_IBM_GATE` 把实现路径一起放行——后者明确被禁止。
+
 ### 教训（写进本轮 review 证据）
 
 B0 的「fresh scan」只证明缓存与相位不一致，**不能**当作平台事实；平台副本的真假必须用 adapter 读路径（`fetch` / `verify-local-id`）核实。原 B1 把缓存当平台事实，属于同一条「缓存 vs 真相」错误，与本 lane 要修的 bug 同源。

@@ -74,7 +74,7 @@
 
 ### acceptance-4
 - id: AT-004
-- requirement: 三条 raw 的六份副本实测 CLOSED；`freely issue-sync close` 逐条 rc=0 并把本地 `platform_state` 认证为 `closed`；`phase_state=dropped`、`completed_at`、`closeout_note` 保留；fresh `task-source-scan` 对三条 key 零 `platform_close`/`state_mismatch`。**不**断言回改历史已关闭副本的 GitHub `state_reason`（实测不可改）
+- requirement: 三条 raw 的六份副本实测 CLOSED；`freely issue-sync close` 逐条 rc=0 并把本地 `platform_state` 认证为 `closed`；`phase_state=dropped`、`completed_at`、`closeout_note` 保留；fresh `task-source-scan` 对三条 key 零 `platform_close`/`state_mismatch`。**不**断言回改历史已关闭副本的 GitHub `state_reason`（实测不可改）；三条 raw 的 `platform_state` 文档镜像按 B1 §0.5 由独立 governance-only lane 落地，本 PR 仅保留实测证据
 - acceptance_target: 目标 5
 - testing_layer: end-to-end
 - target_environment: fix-raw-20261129T083916Z-close-dropped-platform-replicas（真实双平台）

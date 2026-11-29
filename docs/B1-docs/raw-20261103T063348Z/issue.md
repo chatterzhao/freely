@@ -18,16 +18,16 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-11-03T06:33:48Z'
-updated_at: '2026-11-29T09:37:46Z'
+updated_at: '2026-11-03T06:33:53Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: closed
+platform_state: open
 promoted_children: []
 source_candidate: ''
 completed_at: '2026-11-28T13:00:00Z'
-closeout_note: evidence-backed dropped 判定，见 brainstorms.md
+closeout_note: 'evidence-backed dropped 判定，见 brainstorms.md'
 ---
 
 workflow_kind: fix

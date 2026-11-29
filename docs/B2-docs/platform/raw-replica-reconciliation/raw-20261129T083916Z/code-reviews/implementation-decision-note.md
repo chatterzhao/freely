@@ -4,7 +4,7 @@ issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261129T083916
 phase_state: done_b2_ibm
 ---
 
-# Implementation Decision Note
+## Implementation Decision Note
 
 - issue_id: I-20261129T083916Z-A
 - issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261129T083916Z/issues/I-20261129T083916Z-A.md

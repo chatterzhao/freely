@@ -24,7 +24,7 @@ milestone: M-20261129T083916Z-A
 - revisit_trigger: 上述各轮 required fixes 全部闭环，且新 review verdict=pass。
 - acceptance_criteria:
   - dropped raw 通过 strict close 向 GitHub 传递 not planned，absorbed raw 仍传递 completed。
-  - 三条 raw 的 GitHub 与 Gitee 副本处于 CLOSED（RED 阶段核实：2026-11-26 已关闭，见 brainstorms §0.4），且本地 `platform_state` 经封装关闭认证为 `closed`。
+  - 三条 raw 的 GitHub 与 Gitee 副本处于 CLOSED（RED 阶段核实：2026-11-26 已关闭，见 brainstorms §0.4）；封装关闭实测 rc=0 并认证本地 `platform_state=closed`（证据 `acceptance-4.log`）。文档镜像回写按 §0.5 由独立 governance-only lane 落地。
   - 本地 platform_state 为 closed，phase_state 仍为 dropped，completed_at/closeout_note 保留。
   - partial 失败返回 3，本地 platform_state 保持 open，dropped 证据不变；幂等重试可成功。
   - fresh task-source-scan 不再为三条 key 产生 platform_close/state_mismatch。
