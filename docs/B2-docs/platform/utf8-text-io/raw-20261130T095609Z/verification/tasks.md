@@ -7,6 +7,7 @@
 - [x] B5: hostile-locale 矩阵（Windows GBK + LC_ALL=C）与 seed 回归 18/18 通过。
 - [x] B6: POSIX 车道落地——WSL Ubuntu 22.04 LC_ALL=C 复跑 18/18；修复 stdio 测试用 argv 传非 ASCII 源码的跨平台缺陷（改 stdin）。
 - [x] B7: IBM 收口物料对齐（candidate milestone bullet、milestone committed/completed 队列、issue strict frontmatter、review artifact、Real-Environment pass）。
+- [x] B8: 测试工位 `bin/test-all --ci` 对照 develop 基线：失败集 35=35，0 新增（WinError 193/rc=127 等 Windows 环境项）；并修复 `run_text` 对无 `args`/`stderr` 测试替身的不兼容。
 
 后续受门禁保护的收口切片（按 pipeline 顺序执行）：
 1. `test-pre-merge` 工位跑 `test-gate run --command "bin/test-all --ci"` → GREEN
