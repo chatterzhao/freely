@@ -1,0 +1,7 @@
+[config-keys] FAIL — schema=58 example=52 missing=['AGENT_AI_TOOL_ADAPTER', 'AGENT_AI_TOOL_ADAPTER_POLICY', 'AGENT_AI_TOOL_CAPABILITIES', 'AGENT_AI_TOOL_POLICY', 'AI_MODEL', 'AI_REASONING_EFFORT']
+[guidance] FAIL — guidance parity: FAIL docs/system/workspace/AGENTS.md.example:58 feedback --repo; docs/system/workspace/AGENTS.md.example:98 feedback --repo
+[agents] FAIL — agents.example parity: FAIL missing_headings=16 ['CLI 回复风格（当前实验）', 'Freely 命令速查 — 禁止使用原始 git/gh 命令', 'Freely 自举首跳', 'Skill 管理', '仓库分层'] missing_anchors=['freely pr-create-guarded', '指导开发 Freely 的目录', 'IBM Framework 路由']
+[ai-auth] FAIL — ai-auth parity: FAIL claude=unsupported key apiKeyHelper; claude=unsupported key autoUpdatesChannel; claude=unsupported key editor; claude=unsupported key hooks; claude=unsupported key skipDangerousModePermissionPrompt; claude=unsupported key statusLine; claude=unsupported key theme; opencode=missing $schema; opencode=missing permission; opencode=missing provider; opencode=legacy providerConfig; opencode=missing provider.*.models
+[e2e-config] FAIL — e2e config_schema: FAIL rc=0 missing_optional=['AGENT_AI_TOOL_ADAPTER', 'AGENT_AI_TOOL_ADAPTER_POLICY', 'AGENT_AI_TOOL_CAPABILITIES', 'AGENT_AI_TOOL_POLICY', 'AI_MODEL', 'AI_REASONING_EFFORT'] out='config_schema: ok (58 declared keys validated)'
+[wired] FAIL — wired: FAIL occurrences=0 (need CORE + ci)
+SUMMARY: 0 ok, 6 failed
