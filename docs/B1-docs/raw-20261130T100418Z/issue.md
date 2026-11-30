@@ -18,7 +18,7 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-11-30T10:04:18Z'
-updated_at: '2026-11-30T10:04:27Z'
+updated_at: '2026-11-30T10:27:15Z'
 intake_id: ''
 author: platform
 channel: github
@@ -44,7 +44,7 @@ workflow_kind: fix
 | phase_state | `proposed` |
 | canonical | `none` |
 | created | 2026-11-30T10:04:18Z |
-| updated | 2026-11-30T10:04:18Z |
+| updated | 2026-11-30T10:04:27Z |
 
 ---
 

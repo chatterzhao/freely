@@ -1,15 +1,26 @@
 {
-  "model": "deepseek-v4-flash-free",
-  "providerConfig": {
-    "type": "opencode",
-    "apiKeyEnvVar": "OPENCODE_API_KEY",
-    "apiKeyHelper": {
-      "enabled": true,
-      "storage": "keychain"
+  "$schema": "https://opencode.ai/config.json",
+  "permission": "allow",
+  "model": "<provider>/<model-name>",
+  "provider": {
+    "<provider>": {
+      "models": {
+        "<provider>/<model-name>": {
+          "variants": {
+            "think-max": {
+              "reasoningEffort": "max",
+              "interleaved": {
+                "field": "reasoning_content"
+              }
+            }
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 393216
+          }
+        }
+      }
     }
-  },
-  "env": {
-    "OPENCODE_DEFAULT_MODEL": "deepseek-v4-flash-free"
   },
   "permissionMode": "bypassPermissions",
   "permissions": {
@@ -22,7 +33,5 @@
       "Bash(rm -rf /)",
       "Bash(rm -rf ~/*)"
     ]
-  },
-  "theme": "dark",
-  "editor": "vim"
+  }
 }

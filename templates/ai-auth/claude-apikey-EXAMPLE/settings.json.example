@@ -1,13 +1,10 @@
 {
-  "model": "claude-opus-4-8",
+  "model": "<provider>/<model-name>",
   "env": {
     "ANTHROPIC_AUTH_TOKEN": "your-apikey",
-    "ANTHROPIC_BASE_URL": "https://api.anthropic.com",
-    "ANTHROPIC_MODEL": "claude-opus-4-8",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-4-8",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-4-6",
-    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-haiku-4-5",
-    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-4-6"
+    "ANTHROPIC_BASE_URL": "https://api.example.com/anthropic",
+    "ANTHROPIC_MODEL": "<provider>/<model-name>",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "<provider>/<model-name>"
   },
   "permissionMode": "bypassPermissions",
   "permissions": {
@@ -25,30 +22,7 @@
       "Bash(git push --delete origin main:*)",
       "Bash(git push --delete origin develop:*)",
       "Bash(rm -rf /)",
-      "Bash(rm -rf ~/*)",
-      "Bash(> /dev/sd*)"
+      "Bash(rm -rf ~/*)"
     ]
-  },
-  "apiKeyHelper": {
-    "enabled": true,
-    "storage": "keychain"
-  },
-  "hooks": {
-    "pre": {},
-    "post": {},
-    "onFailure": {}
-  },
-  "statusLine": {
-    "enabled": true,
-    "position": "bottom",
-    "showKeyBindings": true,
-    "showModel": true,
-    "showTokens": false,
-    "showActivity": true,
-    "style": "default"
-  },
-  "autoUpdatesChannel": "latest",
-  "skipDangerousModePermissionPrompt": true,
-  "theme": "dark",
-  "editor": "vim"
+  }
 }
