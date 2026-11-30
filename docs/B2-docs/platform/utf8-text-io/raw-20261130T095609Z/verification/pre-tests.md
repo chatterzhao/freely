@@ -10,7 +10,7 @@
 - testing_layer: unit
 - target_environment: Windows PYTHONUTF8=0；POSIX LC_ALL=C
 - required_evidence: test-utf8-text-io.py 通过；模块缺失时 RED
-- evidence_level: unit
+- evidence_level: integration
 - artifact_ref: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-1.log
 - test_command: python3 docs/system/workspace/scripts/tests/test-utf8-text-io.py
 - expected_output: read/write/dump_json/run_text/configure_stdio 全部按 UTF-8；坏字节 strict 失败；display_text 降级
@@ -19,7 +19,7 @@
 - actual_output: helper 单测 9/9 通过（PYTHONUTF8=1）
 - evidence_file: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-1.log
 - red-green-status: green
-- status: done
+- status: passed
 - blocker: none
 - red_how: 先写测试并运行，确认 ImportError；同时保留现场 GBK 日志
 - surface_kind: unit
@@ -44,7 +44,7 @@
 - actual_output: PYTHONUTF8=0 host-GBK 下 9/9 通过；configure_stdio 输出 utf-8 + emoji
 - evidence_file: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-2.log
 - red-green-status: green
-- status: done
+- status: passed
 - blocker: none
 - red_how: 在 PYTHONUTF8=0 下直接 print emoji 与 json.dump，记录异常
 - surface_kind: integration
@@ -69,7 +69,7 @@
 - actual_output: 中文 manifest 在 PYTHONUTF8=0 下 load 成功（path 完全相等）；package-seed-parity OK
 - evidence_file: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-3.log
 - red-green-status: green
-- status: done
+- status: passed
 - blocker: none
 - red_how: 用中文/破折号 manifest 在 PYTHONUTF8=0 下调用 load，记录异常
 - surface_kind: integration
@@ -94,7 +94,7 @@
 - actual_output: 真实 feedback 创建 raw-20261130T150738Z，Gitee #IKZ4S0 created，RC=0
 - evidence_file: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-4.log
 - red-green-status: green
-- status: done
+- status: passed
 - blocker: none
 - red_how: 真实平台创建中文 raw，记录 gitee-issue.py 失败
 - surface_kind: end_to_end
@@ -110,7 +110,7 @@
 - testing_layer: unit
 - target_environment: feature-local
 - required_evidence: helper 单测覆盖 strict/replace
-- evidence_level: unit
+- evidence_level: integration
 - artifact_ref: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-5.log
 - test_command: python3 docs/system/workspace/scripts/tests/test-utf8-text-io.py
 - expected_output: strict 读坏字节抛错；display_text 返回替换字符
@@ -119,7 +119,7 @@
 - actual_output: strict 读坏字节抛 UnicodeDecodeError；display_text 返回 U+FFFD；3 个 strict/display 用例通过
 - evidence_file: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-5.log
 - red-green-status: green
-- status: done
+- status: passed
 - blocker: none
 - red_how: 先写 contract 测试，确认无 helper
 - surface_kind: unit
@@ -144,7 +144,7 @@
 - actual_output: Windows 本地 hostile-locale 回归 18/18（PYTHONUTF8=1 与 PYTHONUTF8=0+LC_ALL=C 两模式）；WSL Ubuntu 22.04 LC_ALL=C 下同一脚本 18/18。POSIX 首跑暴露测试用 argv 传非 ASCII 源码的缺陷，改 stdin 后 GREEN
 - evidence_file: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-6.log, docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-6-posix.log
 - red-green-status: green
-- status: done
+- status: passed
 - blocker: none
 - red_how: 新增 hostile-locale 测试，先确认当前失败
 - surface_kind: integration
@@ -169,7 +169,7 @@
 - actual_output: seed-parity GBK 下 OK，package 已越过 manifest 解码缺陷；完整 activate 被非编码的 packaging/bootstrap 缺陷阻断（worktree 未物化 .freely/tool-boundary-bootstrap.md；sync-tooling 报 PROJECT_ROOT unbound），归 packaging 域 raw-20261130T153553Z / bootstrap 域 raw-20261130T073134Z，本 issue 只保证编码契约到 parity
 - evidence_file: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-7.log
 - red-green-status: green
-- status: done
+- status: passed
 - blocker: none
 - red_how: 真实 package 运行，记录 parity 解码失败
 - surface_kind: real_environment
