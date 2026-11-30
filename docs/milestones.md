@@ -1,3 +1,20 @@
+## M-20261130T100418Z-A
+- title: fix — 升级所有 example 模板与运行时真源同步进化
+- status: active
+### candidate_issues
+1. `C-20261130T100418Z-A`
+- milestone: M-20261130T100418Z-A
+- status: promoted
+- promoted_issue_id: `I-20261130T100418Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/guidance-text-single-source/raw-20261130T100418Z/issues/I-20261130T100418Z-A.md
+- next_action: 进入 B2 物化 I-20261130T100418Z-A → RED parity 测试全红 → dev-loop 升级 7 文件 → GREEN → guarded PR
+- revisit_trigger: parity 测试无法覆盖的真源变更类型出现时重审
+### committed_issues
+1. `I-20261130T100418Z-A`
+- milestone: M-20261130T100418Z-A
+- phase_state: in_dev
+- issue_path: docs/B2-docs/command-wrapper/guidance-text-single-source/raw-20261130T100418Z/issues/I-20261130T100418Z-A.md
+
 ## M-20261129T083916Z-A
 - title: fix — close dropped raw replicas left open on GitHub and Gitee
 - status: active
