@@ -14,15 +14,15 @@ canonical_issue_path: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/is
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-11-30T09:56:15Z'
-updated_at: '2026-11-30T17:57:20+08:00'
+updated_at: '2026-11-30T15:25:13Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children: []
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-11-30T15:23:58Z'
 closeout_note: ''
 severity: P1
 ---
