@@ -41,6 +41,14 @@ except Exception as _verdict_import_error:  # pragma: no cover - broken install
     def parse_review_verdict(text: str) -> str:  # type: ignore[misc]
         return "unknown"
 
+_RUNTIME_DIR = Path(__file__).resolve().parents[1] / "runtime"
+if str(_RUNTIME_DIR) not in sys.path:
+    sys.path.insert(0, str(_RUNTIME_DIR))
+try:
+    from utf8_text_io import configure_stdio
+except Exception:  # pragma: no cover - pre-migration install tree
+    configure_stdio = None
+
 try:
     import tomllib
 except ImportError:
@@ -95,7 +103,11 @@ PRETESTS_GATE_BIN = os.path.join(ROOT_DIR, "bin", "pretests-gate")
 
 
 def git(*args: str) -> str:
-    return subprocess.check_output(["git", *args], cwd=ROOT_DIR, text=True)
+    # Git emits UTF-8 bytes regardless of host code page (Windows cp936).
+    # Decode explicitly; diff content may carry arbitrary bytes, and the gate
+    # only derives diagnostics and line numbers from it.
+    raw = subprocess.check_output(["git", *args], cwd=ROOT_DIR)
+    return raw.decode("utf-8", errors="replace")
 
 
 def current_git_branch() -> Optional[str]:
@@ -1088,6 +1100,8 @@ def _validate_raw_issue(issue: IssueRecord, changed_paths: list = None, issues_i
 
 def main() -> int:
     global USE_STAGED_VIEW, USE_RANGE_VIEW, RANGE_SOURCE_REF
+    if configure_stdio is not None:
+        configure_stdio()
     parser = argparse.ArgumentParser(description="Develop-merge governance gate for raw/C/M/I lifecycle materialization.")
     parser.add_argument("--staged", action="store_true", help="Validate the staged merge result.")
     parser.add_argument("--range", help="Validate changed governance artifacts in the given git revision range.")

@@ -19,3 +19,4 @@
 - `bin/freely-package`：containment 预创建输出父目录，避免 `cd` 失败时把路径塌缩成 `/<basename>`。
 - `run-utf8-regression.sh`：Windows bootstrap 测试文件在合并前不存在时跳过（跨分支 tolerance）。
 - `test-utf8-text-io.py`：stdio 用例改从 stdin 喂脚本，避免 POSIX C locale 下 argv 编码失败。
+- `governance-merge-gate`：git 输出按 UTF-8 显式解码（GBK 下 `UnicodeDecodeError` 崩溃），并接入 `configure_stdio()` 修复警告中的 `→` 乱码。
