@@ -1,0 +1,7 @@
+=== unit: drive-letter path accepted ===
+test_abs_path_or_fail_accepts_drive_letter (__main__.WindowsBootstrapTests.test_abs_path_or_fail_accepts_drive_letter) ... ok
+
+=== integration: sync-tooling failure is visible (non-zero + reason) ===
+  ▸ freely [dev]
+[2026-11-30T14:16:12Z] [ERROR] source project not found: C:\Users\CHATTE~1\AppData\Local\Temp\nonexistent-source-xyz
+SYNC_RC=1

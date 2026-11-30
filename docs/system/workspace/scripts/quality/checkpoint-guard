@@ -134,7 +134,7 @@ array_contains() {
   return 1
 }
 
-for line in "${status_lines[@]:-}"; do
+for line in ${status_lines[@]+"${status_lines[@]}"}; do
   path="$(normalize_path "${line:3}")"
   [[ -n "$path" ]] || continue
   files+=("$path")
@@ -162,8 +162,10 @@ for line in "${status_lines[@]:-}"; do
 done
 
 checkpoint_required=0
-scope_count="${#scopes[@]}"
-story_scope_count="${#story_scopes[@]}"
+scope_count=0
+story_scope_count=0
+[[ -n "${scopes[*]:-}" ]] && scope_count="${#scopes[@]}"
+[[ -n "${story_scopes[*]:-}" ]] && story_scope_count="${#story_scopes[@]}"
 
 if [[ "$changed_count" -gt "$MAX_CHANGED_FILES" ]]; then
   checkpoint_required=1
@@ -219,12 +221,12 @@ else
   echo "untracked_files: $untracked_count"
   echo "scope_count: $scope_count"
   echo "story_scope_count: $story_scope_count"
-  if [[ "${#reasons[@]}" -gt 0 ]]; then
+  if [[ -n "${reasons[*]:-}" ]]; then
     echo "reason_codes: ${reasons[*]:-}"
   else
     echo "reason_codes: none"
   fi
-  if [[ "${#scopes[@]}" -gt 0 ]]; then
+  if [[ -n "${scopes[*]:-}" ]]; then
     echo "scopes:"
     printf '  - %s\n' "${scopes[@]}"
   fi

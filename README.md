@@ -114,6 +114,13 @@ issue / chat / 治理漂移
 - 一个支持 ACP 的 AI CLI：Claude Code、Codex、OpenCode 或 Cline
 - Node.js 20+（仅 TUI/GUI 构建需要；GUI 仍是 Tauri probe）
 
+### Windows 要求
+
+- 使用 Git for Windows 自带的 Git Bash 运行所有 `freely` 命令；原生 CMD/PowerShell 仅通过生成的 `freely.cmd` 转调。
+- Git Bash 的 `/d/...` 与原生 `D:/...` 两种绝对路径均被接受。
+- worktree seed 用符号链接共享 `.freely/agent-table.toml`。请先启用开发者模式（设置 → 系统 → 开发者选项），或以其他方式获得创建符号链接的权限；被拒绝时 `freely` 会立即失败并给出指引，不会静默复制配置。
+- `freely-package --activate` 会在 bin 目录同时生成 `freely` 与 `freely.cmd` 两个 launcher。
+
 ### 初始化一个项目
 
 ```bash

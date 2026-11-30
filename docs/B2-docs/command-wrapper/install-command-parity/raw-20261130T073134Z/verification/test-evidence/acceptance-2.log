@@ -1,0 +1,8 @@
+=== unit: doctor on uninitialized repo ===
+test_doctor_uninitialized_does_not_read_unset_candidate (__main__.WindowsBootstrapTests.test_doctor_uninitialized_does_not_read_unset_candidate) ... ok
+
+=== integration: doctor on fresh project (fail-closed with actionable message) ===
+config_schema: ok (58 declared keys validated)
+[2026-11-30T14:10:17Z] [ERROR] unable to resolve agent identity for /tmp/freely-e2e-init.kwa0dL: agent_working has no entry
+[2026-11-30T14:10:17Z] [ERROR] agent-table: unable to resolve agent identity (agent_working empty) — fail-closed
+DOCTOR_RC=1

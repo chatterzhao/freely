@@ -1,0 +1,18 @@
+=== real env: Windows symlink seed (Developer Mode on) ===
+{"copied": [], "linked": [".freely/agent-table.toml"], "skipped": [], "missing": [], "source": "manifest"}
+APPLY_RC=0
+total 0
+drwxr-xr-x 1 chatterzhao 197121  0 Nov 30 22:06 .
+drwxr-xr-x 1 chatterzhao 197121  0 Nov 30 22:06 ..
+lrwxrwxrwx 1 chatterzhao 197121 96 Nov 30 22:06 agent-table.toml -> /c/Users/chatterzhao/AppData/Local/Temp/freely-e2e-seed2.cZzY3Z/project/.freely/agent-table.toml
+READLINK=/c/Users/chatterzhao/AppData/Local/Temp/freely-e2e-seed2.cZzY3Z/project/.freely/agent-table.toml
+IS_SYMLINK True
+TARGET \\?\C:\Users\chatterzhao\AppData\Local\Temp\freely-e2e-seed2.cZzY3Z\project\.freely\agent-table.toml
+
+=== unit: symlink denial fails fast with Developer Mode guidance ===
+test_link_denied_fails_with_developer_mode_guidance (__main__.SeedManifestTests.test_link_denied_fails_with_developer_mode_guidance) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.118s
+
+OK

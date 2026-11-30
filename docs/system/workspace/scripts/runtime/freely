@@ -21244,7 +21244,7 @@ REASON_GATE
   # Creates config.toml from example if missing.  Handles --reset.
   local _cfg="$project/.freely/config.toml"
   local _example_src="$SELF_ROOT/templates/config.toml.example"
-  mkdir -p "$project/.freely"
+  mkdir -p "$project/.freely" "$project/.freely/run" "$project/.freely/state"
 
   if [[ "$reset_mode" == "true" && -f "$_cfg" ]]; then
     # --reset: confirm, backup, overwrite from example
