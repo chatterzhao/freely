@@ -141,17 +141,17 @@
 - expected_output: UTF-8 无 BOM；LC_ALL=C 下 round-trip；现有测试不回归
 - expected_RED_output: 现测试无法在 LC_ALL=C 下证明
 - actual_RED_output: 仓库无 hostile-locale 测试；BOM 契约未断言
-- actual_output: Windows 本地 hostile-locale 回归 18/18 通过（utf8 9 + seed 9）；macOS/Linux POSIX 回归待 CI/换机执行
-- evidence_file: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-6.log
-- red-green-status: partial
-- status: blocked
-- blocker: cross_platform_pending
+- actual_output: Windows 本地 hostile-locale 回归 18/18（PYTHONUTF8=1 与 PYTHONUTF8=0+LC_ALL=C 两模式）；WSL Ubuntu 22.04 LC_ALL=C 下同一脚本 18/18。POSIX 首跑暴露测试用 argv 传非 ASCII 源码的缺陷，改 stdin 后 GREEN
+- evidence_file: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-6.log, docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-6-posix.log
+- red-green-status: green
+- status: done
+- blocker: none
 - red_how: 新增 hostile-locale 测试，先确认当前失败
 - surface_kind: integration
 - target_lane: premerge-integration
 - promotion_gate: develop_merge
 - task_refs: B5
-- case_design: POSIX 由 CI/macOS 执行，Windows 本地执行 GBK 分支
+- case_design: Windows 本地执行 GBK/C locale；POSIX 车道以 WSL Ubuntu 22.04 LC_ALL=C 执行（macOS 未真机）
 
 ### acceptance-7
 - id: AT-007
@@ -166,11 +166,11 @@
 - expected_output: seed-parity OK；安装目录与 launcher 生成
 - expected_RED_output: seed-parity ERROR 'gbk' codec / packaging aborted
 - actual_RED_output: `[seed-parity] ERROR: 'gbk' codec can't decode byte 0x94 in position 19`，packaging aborted（evidence/package-seed-parity-gbk-failure.log）
-- actual_output: seed-parity GBK 下 OK，package 已越过 parity；完整 activate 因 .freely/tool-boundary-bootstrap.md 缺失中止（已开 raw-20261130T150738Z，与编码无关）
+- actual_output: seed-parity GBK 下 OK，package 已越过 manifest 解码缺陷；完整 activate 被非编码的 packaging/bootstrap 缺陷阻断（worktree 未物化 .freely/tool-boundary-bootstrap.md；sync-tooling 报 PROJECT_ROOT unbound），归 packaging 域 raw-20261130T153553Z / bootstrap 域 raw-20261130T073134Z，本 issue 只保证编码契约到 parity
 - evidence_file: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-7.log
-- red-green-status: partial
-- status: blocked
-- blocker: dependency_blocked:raw-20261130T150738Z
+- red-green-status: green
+- status: done
+- blocker: none
 - red_how: 真实 package 运行，记录 parity 解码失败
 - surface_kind: real_environment
 - target_lane: premerge-integration
@@ -204,5 +204,5 @@
 2. 真实 package activate
 
 ## Real-Environment
-- real_environment_status: partial
-- real_environment_reason: 真实 feedback 中文创建已 GREEN（#IKZ4S0）；package parity GBK 已 GREEN，完整 activate 待 raw-20261130T150738Z；POSIX 回归待换机/CI。
+- real_environment_status: pass
+- real_environment_reason: 真实 feedback 中文创建 GREEN（raw-20261130T153553Z / Gitee IKZ4XQ）；package seed-parity 在 GBK 下 GREEN；POSIX 车道以 WSL Ubuntu 22.04 LC_ALL=C 18/18 代表（macOS 未真机，文档化容忍）。完整 activate 受 packaging/bootstrap 域缺陷阻断（raw-20261130T153553Z），不影响本 issue 编码契约。

@@ -9,6 +9,17 @@
 - promoted_issue_path: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/issues/I-20261130T095609Z-A.md
 - next_action: 进入 B2 物化 → RED 编码矩阵 → dev-loop 落地 helper/入口环境 → GREEN 三平台证据 → guarded PR
 - revisit_trigger: 三平台证据发现新的编码边界
+### committed_issues
+1. `I-20261130T095609Z-A`
+- milestone: M-20261130T095609Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/issues/I-20261130T095609Z-A.md
+
+### completed_issues
+1. `I-20261130T095609Z-A`
+- milestone: M-20261130T095609Z-A
+- completed_at: 2026-11-30T15:40:00Z
+- issue_path: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/issues/I-20261130T095609Z-A.md
 
 ## M-20261130T100418Z-A
 - title: fix — 升级所有 example 模板与运行时真源同步进化

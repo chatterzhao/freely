@@ -10,6 +10,7 @@ milestone: M-20261130T095609Z-A
 
 - candidate_format_version: v2
 - title: 跨平台 UTF-8 文件、子进程、stdio 与日志契约
+- milestone: M-20261130T095609Z-A
 - status: promoted
 - design_verdict: bug
 - anchor_refs:

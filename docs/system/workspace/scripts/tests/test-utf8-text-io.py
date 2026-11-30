@@ -109,8 +109,11 @@ class Utf8TextIoTests(unittest.TestCase):
             "print(sys.stdout.encoding.lower())\n"
             "print(%r)\n" % (str(MODULE), TEXT)
         )
+        # Feed the script over stdin: non-ASCII argv cannot be decoded under a
+        # C locale, so a `-c` source would test argv, not stdio, on POSIX.
         result = subprocess.run(
-            [sys.executable, "-c", script],
+            [sys.executable, "-"],
+            input=script,
             capture_output=True, text=True, encoding="utf-8", errors="strict",
             env=hostile_env(),
         )
