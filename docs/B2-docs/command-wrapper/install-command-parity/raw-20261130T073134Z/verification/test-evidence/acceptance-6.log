@@ -1,0 +1,16 @@
+test_abs_path_or_fail_accepts_drive_letter (__main__.WindowsBootstrapTests.test_abs_path_or_fail_accepts_drive_letter) ... ok
+test_bootstrap_contract_helpers_exist (__main__.WindowsBootstrapTests.test_bootstrap_contract_helpers_exist) ... ok
+test_doctor_uninitialized_does_not_read_unset_candidate (__main__.WindowsBootstrapTests.test_doctor_uninitialized_does_not_read_unset_candidate) ... ok
+test_init_creates_state_directory_and_config (__main__.WindowsBootstrapTests.test_init_creates_state_directory_and_config) ... ok
+test_toml_writer_preserves_list_type (__main__.WindowsBootstrapTests.test_toml_writer_preserves_list_type) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 122.455s
+
+OK
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.882s
+
+OK
+RC=0
