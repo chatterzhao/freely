@@ -2,15 +2,15 @@
 schema_version: '1'
 local_id: raw-20261130T095609Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261130T095609Z-A
 platform_ids:
   gitee:
     issue_id: IKZ2BK
     url: https://gitee.com/zhaoquan/freely/issues/IKZ2BK
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
+canonical_issue_path: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/issues/I-20261130T095609Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-11-30T09:56:15Z'
