@@ -21,6 +21,7 @@ from pathlib import Path
 _RUNTIME = Path(__file__).resolve().parents[1] / "runtime"
 if str(_RUNTIME) not in sys.path:
     sys.path.insert(0, str(_RUNTIME))
+from bootstrap_contract import symlink_failure_guidance
 try:
     from utf8_text_io import read_text
 except ImportError:  # copied standalone into a fixture tree (tests)
@@ -134,7 +135,10 @@ def apply(project: str | os.PathLike, target: str | os.PathLike, entries: list |
             continue
         destination.parent.mkdir(parents=True, exist_ok=True)
         if str(entry.get("mode", "copy")).lower() == "link":
-            destination.symlink_to(source)
+            try:
+                destination.symlink_to(source)
+            except OSError as error:
+                raise SeedError(symlink_failure_guidance(error)) from error
             report["linked"].append(relative)
         elif source.is_dir():
             shutil.copytree(source, destination)

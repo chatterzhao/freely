@@ -23,6 +23,11 @@ from pathlib import Path
 import subprocess
 import sys
 
+_RUNTIME = Path(__file__).resolve().parents[1] / "runtime"
+if str(_RUNTIME) not in sys.path:
+    sys.path.insert(0, str(_RUNTIME))
+from bootstrap_contract import symlink_failure_guidance, windows_bash_executable
+
 # Files whose bytes decide whether "the installed freely is THIS source tree".
 # Directories are covered transitively by these entry points; keep the list small
 # so every packaging run stays cheap and the manifest stays human-reviewable.
@@ -186,7 +191,10 @@ def activate(home: Path, version_dir: Path, bin_path: Path) -> dict:
     # target, never a missing `latest`.
     tmp = versions / f".latest.tmp.{os.getpid()}"
     tmp.unlink(missing_ok=True)
-    os.symlink(version_dir.name, tmp)
+    try:
+        os.symlink(version_dir.name, tmp)
+    except OSError as error:
+        raise ValueError(symlink_failure_guidance(error)) from error
     os.replace(tmp, latest)
 
     # Only repair a broken/absent link. An existing healthy link may legitimately
@@ -198,8 +206,18 @@ def activate(home: Path, version_dir: Path, bin_path: Path) -> dict:
             if bin_path.is_symlink():
                 bin_path.unlink()
             bin_path.parent.mkdir(parents=True, exist_ok=True)
-            os.symlink(str(exe), bin_path)
+            try:
+                os.symlink(str(exe), bin_path)
+            except OSError as error:
+                raise ValueError(symlink_failure_guidance(error)) from error
             link_fixed = True
+    if os.name == "nt" and exe.is_file():
+        launcher = bin_path.with_name(bin_path.name + ".cmd")
+        if not launcher.exists():
+            launcher.write_text(
+                f'@echo off\r\n"{windows_bash_executable()}" "{exe}" %*\r\n',
+                encoding="utf-8",
+            )
 
     return {
         "ok": True,
