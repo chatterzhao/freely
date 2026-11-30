@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261130T100418Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261130T100418Z-A
 platform_ids:
   github:
     issue_id: '4779'
@@ -14,19 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IKZ2E9
     synced_at: ''
 primary_platform: github
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/command-wrapper/guidance-text-single-source/raw-20261130T100418Z/issues/I-20261130T100418Z-A.md
+last_synced_comment_at:
+  github: '2026-11-30T10:44:05Z'
+  gitee: '2026-11-30T10:44:05Z'
 hash: ''
 created_at: '2026-11-30T10:04:18Z'
-updated_at: '2026-11-30T10:27:15Z'
+updated_at: '2026-11-30T10:44:11Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261130T100418Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-11-30T10:44:03Z'
 closeout_note: ''
 severity: P1
 ---
@@ -102,3 +105,11 @@ workflow_kind: fix
 ## 相关
 
 - `raw-20261112T031638Z` / #4310（已完成）：幽灵 skill 名与 `--skill` 单一真源，与本 issue 的 `--repo` + 内容/键落后是不同缺口。
+
+### comment-20261130T104404Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261130T100418Z-A"]
+
+拆解为以下任务:
+1. [I-20261130T100418Z-A](will-be-updated)
