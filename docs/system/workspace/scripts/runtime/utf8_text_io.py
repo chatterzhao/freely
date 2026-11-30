@@ -59,8 +59,12 @@ def run_text(args, *, env=None, cwd=None, input=None, check=False, **kwargs) -> 
     kwargs.pop("capture_output", None)
     raw = subprocess.run(args, cwd=cwd, env=env, input=input,
                          check=check, **streams, **kwargs)
-    stdout = raw.stdout.decode("utf-8") if isinstance(raw.stdout, bytes) else raw.stdout
-    stderr = raw.stderr.decode("utf-8") if isinstance(raw.stderr, bytes) else raw.stderr
+    stdout = getattr(raw, "stdout", None)
+    stderr = getattr(raw, "stderr", None)
+    if isinstance(stdout, bytes):
+        stdout = stdout.decode("utf-8")
+    if isinstance(stderr, bytes):
+        stderr = stderr.decode("utf-8")
     # Test doubles often fake only returncode/stdout/stderr.
     return subprocess.CompletedProcess(getattr(raw, "args", args), raw.returncode, stdout, stderr)
 
