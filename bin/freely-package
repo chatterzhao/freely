@@ -19,11 +19,12 @@ set -euo pipefail
 ROOT_DIR="${FREELY_PACKAGE_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)}"
 ALLOWLIST="$ROOT_DIR/docs/system/workspace/package-allowlist.txt"
 INSTALL_STATE_LIB="$ROOT_DIR/docs/system/workspace/scripts/quality/install_state.py"
+BOOTSTRAP_CONTRACT="$ROOT_DIR/docs/system/workspace/scripts/runtime/bootstrap_contract.py"
 VERSION=""
 OUTPUT=""
 ACTIVATE=0
 HOME_DIR="${FREELY_HOME:-$HOME/.freely}"
-HOME_DIR="$(python3 -c 'import os,sys; print(os.path.abspath(sys.argv[1]))' "$HOME_DIR")"
+HOME_DIR="$(python3 "$BOOTSTRAP_CONTRACT" canonical "$HOME_DIR")"
 BIN_LINK="${FREELY_BIN_LINK:-$HOME/.local/bin/freely}"
 
 usage() {
@@ -81,28 +82,23 @@ validate_version "$VERSION"
 # ── 输出路径安全守卫 ──────────────────────────────────────
 # 必须在任何 rm -rf 之前执行：拒绝 /、$HOME、.. 等会删除仓库外内容的目标。
 refuse_dangerous_output() {
-  local raw="$1" abs
-  case "$raw" in
-    "/"|"."|".."|"$HOME"|"$HOME/")
-      echo "[ERROR] refusing dangerous output: $raw" >&2
-      return 1
-      ;;
-  esac
-  abs="$(cd "$(dirname "$raw")" 2>/dev/null && pwd -P)/$(basename "$raw")" || {
+  local raw="$1" abs home_abs
+  abs="$(python3 "$BOOTSTRAP_CONTRACT" canonical "$raw" 2>/dev/null)" || {
     echo "[ERROR] cannot resolve output path: $raw" >&2
     return 1
   }
-  abs="${abs%/}"
+  home_abs="$HOME_DIR"
   case "$abs" in
-    ""|"/"|"$HOME")
+    ""|"/"|"$home_abs"|"$home_abs/")
       echo "[ERROR] refusing dangerous output: $abs" >&2
       return 1
       ;;
   esac
-  if [[ "$abs" != "$HOME_DIR/versions/"* && "${FREELY_PACKAGE_ALLOW_OUTSIDE:-0}" != "1" ]]; then
-    echo "[ERROR] output outside $HOME_DIR/versions: $abs" >&2
-    echo "        set FREELY_PACKAGE_ALLOW_OUTSIDE=1 to override" >&2
-    return 1
+  if [[ "${FREELY_PACKAGE_ALLOW_OUTSIDE:-0}" != "1" ]]; then
+    if ! python3 "$BOOTSTRAP_CONTRACT" check-output "$abs" --home "$home_abs"; then
+      echo "        set FREELY_PACKAGE_ALLOW_OUTSIDE=1 to override" >&2
+      return 1
+    fi
   fi
   OUTPUT="$abs"
 }

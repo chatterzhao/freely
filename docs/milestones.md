@@ -1,3 +1,21 @@
+## M-20261130T073134Z-A
+- title: fix — Windows Git Bash fresh-clone bootstrap 路径与配置契约
+- status: active
+### candidate_issues
+1. `C-20261130T073134Z-A`
+- milestone: M-20261130T073134Z-A
+- status: promoted
+- promoted_issue_id: I-20261130T073134Z-A
+- promoted_issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261130T073134Z/issues/I-20261130T073134Z-A.md
+- depends_on: raw-20261130T095609Z
+- next_action: 进入 B2 物化；UTF-8 raw 先合并，再 restack 本分支
+- revisit_trigger: acceptance review 完成，或 UTF-8 raw 的边界/交付状态变化
+### committed_issues
+1. `I-20261130T073134Z-A`
+- milestone: M-20261130T073134Z-A
+- phase_state: done_b2_ibm
+- issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261130T073134Z/issues/I-20261130T073134Z-A.md
+
 ## M-20261129T083916Z-A
 - title: fix — close dropped raw replicas left open on GitHub and Gitee
 - status: active
