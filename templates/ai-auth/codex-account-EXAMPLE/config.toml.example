@@ -9,12 +9,20 @@
 # Replace "your-apikey" with your actual key.
 # Do NOT commit this file with real keys.
 # =============================================
+# Reference: https://developers.openai.com/codex/config-reference/
 
-model = "claude-sonnet-4-20250514"
-sandbox = false
-approval_policy = "auto"
-auto_approve = true
-api_key = "your-apikey"
+model = "<model-name>"
+approval_policy = "never"
+sandbox_mode = "danger-full-access"
+model_context_window = 1048576
+model_auto_compact_token_limit = 1048576
+project_doc_max_bytes = 32768
+context_window = 1048576
+effective_context_window_percent = 95
+max_context_window = 1048576
 
-[writable_roots]
-  "." = true
+# worktrees may live outside the project root; allow them explicitly.
+writable_roots = ["/absolute/path/to/your-worktrees"]
+
+[sandbox_workspace_write]
+network_access = true

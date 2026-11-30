@@ -160,7 +160,7 @@ Freely 开发 Freely 时，默认先问四件事：
 
 | 步骤 | 操作 | 类型 | 谁执行 |
 |------|------|------|--------|
-| 0. 反馈 | `freely feedback --repo <repo> --title "..." --body "..."` (raw issue 不存在时) | [命令] | Manager/开发者 |
+| 0. 反馈 | `freely feedback --title "..." --kind fix\|feature --body "..."` (raw issue 不存在时) | [命令] | Manager/开发者 |
 | 1. 开工位 | `freely wt-create --raw-key <key> --source platform --kind <fix|feature|hotfix> --slug <slug>`（创建工位后cd到工位进行工作） | [命令] | Manager/开发者 |
 | 2. B1_IBM 预研 | B1:IBM（brainstorm→candidate→milestone） | [skill] skill:freely-doc-B1_IBM-execution | Worker |
 | 3. B2_IBM 设计 | B2:IBM（物化 I-* issue + prd/pre-tests/tasks/code-reviews） | [skill] skill:freely-doc-B2_IBM-execution | Worker |
