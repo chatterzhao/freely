@@ -70,6 +70,15 @@ AI_TOOL_CAPABILITIES = ""
 # [可选] 全局 AI 策略。留空使用工具默认策略。
 AI_TOOL_POLICY = ""
 
+# [可选] Manager 使用的模型标识。留空 = 由 AI 工具的 settings.json 决定。
+# consumers: freely / interruption-manager-handler / signal-intent-handler
+# ⚠️ 这是 Manager 的模型，与 worker/reviewer 的 agent-* 对应项是两套独立配置。
+AI_MODEL = ""
+
+# [可选] Manager 的推理强度。留空使用工具默认值。
+# consumers: freely / interruption-manager-handler / signal-intent-handler
+AI_REASONING_EFFORT = ""
+
 
 # ══════════════════════════════════════════════════════════════════════
 # 三、自动切换
@@ -285,6 +294,28 @@ FREELY_ACP_CLAUDE_BIN = ""
 FREELY_ACP_CODEX_BIN = ""
 FREELY_ACP_OPENCODE_BIN = ""
 FREELY_ACP_CLINE_BIN = ""
+
+
+# ══════════════════════════════════════════════════════════════════════
+# 十四b、Agent 运行时覆盖 (worker / reviewer 各自的 AI 工具选择)
+# ══════════════════════════════════════════════════════════════════════
+# 这四项与上面的 AI_TOOL_* (Manager) 是两套独立配置：
+#   - AI_TOOL_*        → Manager 主循环使用的工具
+#   - AGENT_AI_TOOL_*  → 被委派出去的 worker / reviewer 使用的工具
+# 留空 = 继承 AI_TOOL_* 的同名策略；不为 worker/reviewer 单独切换时可全部留空。
+
+# [可选] Agent 通信协议。合法值: acp | direct。
+# consumers: freely / harness_status.py / monitor-ai-acp.sh
+AGENT_AI_TOOL_ADAPTER = ""
+
+# [可选] Agent 适配器策略。合法值: direct | acp | prefer_acp_fallback_direct。
+AGENT_AI_TOOL_ADAPTER_POLICY = ""
+
+# [可选] Agent 自定义能力列表（逗号分隔）。留空使用工具默认能力。
+AGENT_AI_TOOL_CAPABILITIES = ""
+
+# [可选] Agent 全局策略。留空使用工具默认策略。
+AGENT_AI_TOOL_POLICY = ""
 
 
 # ══════════════════════════════════════════════════════════════════════
