@@ -66,6 +66,7 @@ from freely_user_env import value as freely_env_value
 from freely_config import read_config
 from raw_title_contract import (canonical_raw_title, find_local_heading,
                                is_canonical_raw_title, local_heading_title)
+from utf8_text_io import configure_stdio, run_text
 
 # ══════════════════════════════════════════════
 # Abstract PlatformHandler — new platform? subclass this.
@@ -107,12 +108,12 @@ class PlatformHandler(ABC):
         return self.create_pr(branch, base, title, body)
     def remote_name(self) -> str:
         try:
-            remotes = subprocess.run(
+            remotes = run_text(
                 ["git", "remote"], capture_output=True, text=True, check=True
             ).stdout.splitlines()
             fallback = ""
             for remote in remotes:
-                url = subprocess.run(
+                url = run_text(
                     ["git", "remote", "get-url", remote], capture_output=True, text=True
                 ).stdout.strip()
                 if self.name in remote.lower() or self.name in url.lower():
@@ -130,7 +131,7 @@ class PlatformHandler(ABC):
 
         def run_git(args: list[str], *, check: bool = False):
             try:
-                return subprocess.run(
+                return run_text(
                     args, capture_output=True, text=True,
                     timeout=GIT_FETCH_TIMEOUT_SECS, check=check,
                 )
@@ -156,7 +157,7 @@ class PlatformHandler(ABC):
         remote = self.remote_name()
         if not remote:
             return {"status": "error", "error": f"no remote for {self.name}"}
-        pushed = subprocess.run(
+        pushed = run_text(
             ["git", "push", remote, f"{branch}:refs/heads/{branch}"],
             capture_output=True,
             text=True,
@@ -268,7 +269,7 @@ class GitHubHandler(PlatformHandler):
     def detect_reason(self) -> tuple[bool, str]:
         """Probe `gh` and say WHY it is unusable, not just that it is."""
         try:
-            r = subprocess.run(["gh", "repo", "view", "--json", "nameWithOwner"],
+            r = run_text(["gh", "repo", "view", "--json", "nameWithOwner"],
                                capture_output=True, text=True, timeout=10)
         except FileNotFoundError:
             return False, "gh not installed (gh: command not found)"
@@ -290,7 +291,7 @@ class GitHubHandler(PlatformHandler):
 
     def detect_repo(self) -> str:
         try:
-            r = subprocess.run(["gh", "repo", "view", "--json", "nameWithOwner",
+            r = run_text(["gh", "repo", "view", "--json", "nameWithOwner",
                                "-q", ".nameWithOwner"], capture_output=True, text=True, timeout=10)
             return r.stdout.strip()
         except Exception:
@@ -316,7 +317,7 @@ class GitHubHandler(PlatformHandler):
         """
         repo = self._repo()
         for name in self._label_names(labels):
-            subprocess.run(
+            run_text(
                 ["gh", "label", "create", name, "--repo", repo,
                  "--color", "0E8A16", "--description", "Freely issue label"],
                 capture_output=True, text=True,
@@ -326,7 +327,7 @@ class GitHubHandler(PlatformHandler):
         args = ["gh", "issue", "create", "--repo", self._repo(), "--title", title, "--body", body]
         if labels:
             args += ["--label", labels]
-        r = subprocess.run(args, capture_output=True, text=True)
+        r = run_text(args, capture_output=True, text=True)
         if r.returncode != 0 and labels:
             detail = ((r.stderr or "") + (r.stdout or "")).lower()
             # Only a missing-label failure is recoverable. Auth / permission /
@@ -334,7 +335,7 @@ class GitHubHandler(PlatformHandler):
             if "not found" in detail and "label" in detail:
                 self.ensure_github_labels(labels)
                 # Retry exactly once after bootstrapping the labels.
-                r = subprocess.run(args, capture_output=True, text=True)
+                r = run_text(args, capture_output=True, text=True)
         if r.returncode != 0:
             return {"status": "error", "error": r.stderr[:200]}
         url = r.stdout.strip()
@@ -344,12 +345,12 @@ class GitHubHandler(PlatformHandler):
         args = ["gh", "issue", "close", "--repo", self._repo(), issue_number]
         if close_reason:
             args += ["--reason", close_reason]
-        r = subprocess.run(args, capture_output=True, text=True)
+        r = run_text(args, capture_output=True, text=True)
         return {"status": "closed" if r.returncode == 0 else "error",
                 "error": r.stderr[:200] if r.returncode != 0 else ""}
 
     def add_comment(self, issue_number, comment_body):
-        r = subprocess.run(["gh", "issue", "comment", "--repo", self._repo(), issue_number, "--body", comment_body],
+        r = run_text(["gh", "issue", "comment", "--repo", self._repo(), issue_number, "--body", comment_body],
                           capture_output=True, text=True)
         return {"status": "created" if r.returncode == 0 else "error"}
 
@@ -357,13 +358,13 @@ class GitHubHandler(PlatformHandler):
         args = ["gh", "issue", "edit", "--repo", self._repo(), issue_number]
         if title: args += ["--title", title]
         if body: args += ["--body", body]
-        r = subprocess.run(args, capture_output=True, text=True)
+        r = run_text(args, capture_output=True, text=True)
         return {"status": "updated" if r.returncode == 0 else "error"}
 
     def delete_issue(self, issue_number):
         # #4166: issue-sync-bootstrap used to call `gh issue delete` itself,
         # which made it the only platform write outside this adapter.
-        r = subprocess.run(["gh", "issue", "delete", issue_number,
+        r = run_text(["gh", "issue", "delete", issue_number,
                             "--repo", self._repo(), "--yes"],
                            capture_output=True, text=True)
         return {"status": "deleted" if r.returncode == 0 else "error",
@@ -371,14 +372,14 @@ class GitHubHandler(PlatformHandler):
 
     def delete_comment(self, issue_number, comment_id):
         # #4740: the only GitHub comment write path stays inside the adapter.
-        r = subprocess.run(["gh", "api", f"repos/{self._repo()}/issues/comments/{comment_id}",
+        r = run_text(["gh", "api", f"repos/{self._repo()}/issues/comments/{comment_id}",
                             "-X", "DELETE"], capture_output=True, text=True)
         return {"status": "deleted" if r.returncode == 0 else "error",
                 "error": r.stderr[:200] if r.returncode != 0 else ""}
 
     def get_issue_state(self, issue_number):
         try:
-            r = subprocess.run(["gh", "issue", "view", issue_number, "--repo", self._repo(),
+            r = run_text(["gh", "issue", "view", issue_number, "--repo", self._repo(),
                                "--json", "state", "--jq", ".state"],
                               capture_output=True, text=True, timeout=10)
             return r.stdout.strip() if r.returncode == 0 else None
@@ -393,7 +394,7 @@ class GitHubHandler(PlatformHandler):
             matches = {}
             # #4743: query by title only and require the canonical identity
             # prefix. Body references are not replicas.
-            result = subprocess.run(
+            result = run_text(
                 ["gh", "issue", "list", "--repo", repo, "--state", "all",
                  "--search", f"raw-{raw_key} in:title", "--limit", "20",
                  "--json", "number,title,url"],
@@ -419,7 +420,7 @@ class GitHubHandler(PlatformHandler):
 
     def fetch_issue(self, issue_number):
         try:
-            r = subprocess.run(["gh", "issue", "view", issue_number, "--repo", self._repo(),
+            r = run_text(["gh", "issue", "view", issue_number, "--repo", self._repo(),
                                "--json", "title,body,createdAt,updatedAt,labels,state,comments"],
                               capture_output=True, text=True, timeout=15)
             if r.returncode == 0 and r.stdout.strip():
@@ -437,14 +438,14 @@ class GitHubHandler(PlatformHandler):
         cmd = ["gh", "pr", "create", "--repo", self._repo(), "--head", branch, "--base", base]
         if title: cmd.extend(["--title", title])
         if body: cmd.extend(["--body", body])
-        r = subprocess.run(cmd, capture_output=True, text=True)
+        r = run_text(cmd, capture_output=True, text=True)
         if r.returncode == 0:
             url = r.stdout.strip()
             return {"url": url, "number": url.split("/")[-1] if url else "", "status": "created"}
         return {"status": "error", "error": r.stderr[:200]}
 
     def ensure_pr(self, branch, base, title, body):
-        listed = subprocess.run(
+        listed = run_text(
             ["gh", "pr", "list", "--repo", self._repo(), "--head", branch,
              "--base", base, "--state", "open", "--json", "number,url,title,body"],
             capture_output=True,
@@ -462,7 +463,7 @@ class GitHubHandler(PlatformHandler):
         number = str(existing.get("number", ""))
         changed = existing.get("title", "") != title or existing.get("body", "") != body
         if changed:
-            edited = subprocess.run(
+            edited = run_text(
                 ["gh", "pr", "edit", number, "--repo", self._repo(),
                  "--title", title, "--body", body],
                 capture_output=True,
@@ -477,18 +478,18 @@ class GitHubHandler(PlatformHandler):
         }
 
     def merge_pr(self, pr_number):
-        r = subprocess.run(["gh", "pr", "merge", pr_number, "--repo", self._repo(),
+        r = run_text(["gh", "pr", "merge", pr_number, "--repo", self._repo(),
                            "--squash", "--delete-branch"], capture_output=True, text=True)
         return {"status": "merged", "platform": self.name, "number": pr_number} if r.returncode == 0 else {"status": "error", "error": r.stderr[:200]}
 
     def close_pr(self, pr_number):
-        r = subprocess.run(["gh", "pr", "close", pr_number, "--repo", self._repo()],
+        r = run_text(["gh", "pr", "close", pr_number, "--repo", self._repo()],
                           capture_output=True, text=True)
         return {"status": "closed", "platform": self.name, "number": pr_number} if r.returncode == 0 else {"status": "error", "error": r.stderr[:200]}
 
     def get_assignees(self, issue_number):
         try:
-            r = subprocess.run(["gh", "issue", "view", issue_number, "--repo", self._repo(),
+            r = run_text(["gh", "issue", "view", issue_number, "--repo", self._repo(),
                                "--json", "assignees", "--jq", ".[].login"],
                               capture_output=True, text=True)
             if r.returncode != 0:
@@ -499,7 +500,7 @@ class GitHubHandler(PlatformHandler):
 
     def set_assignee(self, issue_number, login):
         try:
-            subprocess.run(["gh", "api", "--method", "POST",
+            run_text(["gh", "api", "--method", "POST",
                            f"repos/{self._repo()}/issues/{issue_number}/assignees", "--input", "-"],
                           input=f'{{"assignees":["{login}"]}}', text=True, check=True, capture_output=True)
             return True, f"Assigned {login} to GitHub #{issue_number}"
@@ -519,7 +520,7 @@ class GitHubHandler(PlatformHandler):
             self.read_health = {"ok": False, "error": "REST fallback: repo unresolved", "partial": True}
             return {}
         try:
-            r = subprocess.run(["gh", "api", "--paginate", "--slurp",
+            r = run_text(["gh", "api", "--paginate", "--slurp",
                                 f"repos/{repo}/issues?state=open&per_page=100"],
                                capture_output=True, text=True, timeout=30)
             if r.returncode != 0 or not r.stdout.strip():
@@ -565,7 +566,7 @@ class GitHubHandler(PlatformHandler):
         errors: list[str] = []
         for attempt in range(2):
             try:
-                r = subprocess.run(["gh", "issue", "list", "--repo", repo, "--state", "open", "--limit", "1000",
+                r = run_text(["gh", "issue", "list", "--repo", repo, "--state", "open", "--limit", "1000",
                                     "--json", "number,title,body,state"], capture_output=True, text=True, timeout=30)
                 if r.returncode == 0 and r.stdout.strip():
                     self.read_health = {"ok": True, "error": "", "partial": False}
@@ -590,7 +591,7 @@ class GitHubHandler(PlatformHandler):
         repo = self._repo()
         if not repo:
             return None
-        r = subprocess.run(["gh", *args, "--repo", repo], capture_output=True, text=True, timeout=timeout)
+        r = run_text(["gh", *args, "--repo", repo], capture_output=True, text=True, timeout=timeout)
         if r.returncode != 0 or not r.stdout.strip():
             return None
         try:
@@ -620,7 +621,7 @@ class GitHubHandler(PlatformHandler):
         repo = self._repo()
         if not repo:
             return []
-        r = subprocess.run(["gh", "api", f"repos/{repo}/pulls/{pr_number}/comments", "--paginate"],
+        r = run_text(["gh", "api", f"repos/{repo}/pulls/{pr_number}/comments", "--paginate"],
                            capture_output=True, text=True, timeout=30)
         if r.returncode != 0 or not r.stdout.strip():
             return []
@@ -662,7 +663,7 @@ class GiteeHandler(PlatformHandler):
 
     def detect_repo(self) -> str:
         try:
-            r = subprocess.run(["git", "remote", "-v"], capture_output=True, text=True)
+            r = run_text(["git", "remote", "-v"], capture_output=True, text=True)
             for line in r.stdout.splitlines():
                 m = re.search(r"gitee[^:/]*[:/]([^/\s]+/[^/\s]+)", line)
                 if m: return m.group(1).replace('.git', '')
@@ -677,7 +678,7 @@ class GiteeHandler(PlatformHandler):
         return os.environ.get("FREELY_PLATFORM_REPO") or self.detect_repo()
 
     def _run(self, *args):
-        return subprocess.run([sys.executable, str(_RUNTIME_DIR / "gitee-issue.py"),
+        return run_text([sys.executable, str(_RUNTIME_DIR / "gitee-issue.py"),
                                "--repo", self._repo(), *args], capture_output=True, text=True)
 
     def create_issue(self, title, body, labels=""):
@@ -918,7 +919,7 @@ def configured_platforms() -> list[str]:
     if not configured:
         project = os.environ.get("FREELY_PROJECT_ROOT", "").strip()
         if not project:
-            resolved = subprocess.run(
+            resolved = run_text(
                 ["git", "rev-parse", "--show-toplevel"],
                 capture_output=True,
                 text=True,
@@ -1454,7 +1455,7 @@ def guarded_pr_update(
                               plan_platform_updates, recovery_for_plan)
 
     platforms = configured_platforms()
-    local = subprocess.run(
+    local = run_text(
         ["git", "rev-parse", branch], capture_output=True, text=True
     )
     if local.returncode != 0:
@@ -1463,7 +1464,7 @@ def guarded_pr_update(
     observations = {}
 
     def is_ancestor(left, right):
-        return subprocess.run(
+        return run_text(
             ["git", "merge-base", "--is-ancestor", left, right],
             capture_output=True,
         ).returncode == 0
@@ -1550,9 +1551,9 @@ def create_discussion(session_id: str, title: str, body: str = "") -> dict[str, 
         try:
             repo = h.detect_repo()
             owner, name = repo.split("/") if "/" in repo else ("", "")
-            gh_id = subprocess.run(["gh", "api", f"repos/{repo}", "--jq", ".node_id"],
+            gh_id = run_text(["gh", "api", f"repos/{repo}", "--jq", ".node_id"],
                                    capture_output=True, text=True).stdout.strip()
-            subprocess.run(["gh", "api", "graphql", "-f",
+            run_text(["gh", "api", "graphql", "-f",
                 f"query={{repository(owner:\"{owner}\",name:\"{name}\")"
                 f"{{createDiscussion(input:{{repositoryId:\"{gh_id}\","
                 f"categoryId:\"DIC_kwDOORxFVs4ClJqg\",title:\"{title}\","
@@ -1924,7 +1925,7 @@ def _close_exit_code(results: object) -> int:
 
 # Legacy helpers
 def _gh(*args, check=True):
-    return subprocess.run(["gh", *args], capture_output=True, text=True, check=check)
+    return run_text(["gh", *args], capture_output=True, text=True, check=check)
 
 def _gh_repo():
     for h in _handlers():
@@ -1958,6 +1959,7 @@ def _close_reason_arg(value: str) -> str:
 
 
 if __name__ == "__main__":
+    configure_stdio()
     a = sys.argv
     if len(a) > 1 and a[1] == "search":
         print(json.dumps(search_raw_issue(a[2]) if len(a) > 2 else {}, indent=2))

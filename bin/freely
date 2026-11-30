@@ -18,6 +18,12 @@ fi
 _SCRIPT="$(python3 -c "import os,sys; print(os.path.realpath(sys.argv[1]))" "${BASH_SOURCE[0]}")"
 ROOT_DIR="$(cd "$(dirname "$_SCRIPT")/.." && pwd -P)"
 
+# Machine data is UTF-8 regardless of host code page (Windows cp936).
+# shellcheck source=docs/system/workspace/scripts/runtime/utf8-env.sh
+if [[ -f "$ROOT_DIR/docs/system/workspace/scripts/runtime/utf8-env.sh" ]]; then
+  source "$ROOT_DIR/docs/system/workspace/scripts/runtime/utf8-env.sh"
+fi
+
 # ── dev vs prod detection ──
 # dev mode: running from a git checkout (not an installed package).
 # prod mode: running from a packaged release installed by

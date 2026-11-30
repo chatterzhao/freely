@@ -16,11 +16,11 @@
 - expected_output: read/write/dump_json/run_text/configure_stdio 全部按 UTF-8；坏字节 strict 失败；display_text 降级
 - expected_RED_output: utf8_text_io 模块不存在，测试 ImportError
 - actual_RED_output: 模块尚不存在；现场以 GBK stdout/subprocess 行为证明缺契约（evidence/windows-gbk-repro.log）
-- actual_output: (GREEN 阶段填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
-- blocker: execution_pending_or_failed
+- actual_output: helper 单测 9/9 通过（PYTHONUTF8=1）
+- evidence_file: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-1.log
+- red-green-status: green
+- status: done
+- blocker: none
 - red_how: 先写测试并运行，确认 ImportError；同时保留现场 GBK 日志
 - surface_kind: unit
 - target_lane: feature-local
@@ -41,11 +41,11 @@
 - expected_output: configure_stdio/dump_json 后 emoji 输出成功且可 round-trip
 - expected_RED_output: UnicodeEncodeError: 'gbk' codec can't encode character '\U0001f600'
 - actual_RED_output: 实测 `sys.stdout.encoding=gbk`，输出 emoji 抛 UnicodeEncodeError（evidence/windows-gbk-repro.log A 段）
-- actual_output: (GREEN 阶段填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
-- blocker: execution_pending_or_failed
+- actual_output: PYTHONUTF8=0 host-GBK 下 9/9 通过；configure_stdio 输出 utf-8 + emoji
+- evidence_file: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-2.log
+- red-green-status: green
+- status: done
+- blocker: none
 - red_how: 在 PYTHONUTF8=0 下直接 print emoji 与 json.dump，记录异常
 - surface_kind: integration
 - target_lane: feature-local
@@ -66,11 +66,11 @@
 - expected_output: manifest 正常解析；issue.md round-trip 无乱码
 - expected_RED_output: UnicodeDecodeError 'gbk' codec
 - actual_RED_output: `UnicodeDecodeError: 'gbk' codec can't decode byte 0xad in position 16`（evidence/manifest-gbk-repro.log）；package-seed-parity 同因失败（evidence/package-seed-parity-gbk-failure.log）
-- actual_output: (GREEN 阶段填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
-- blocker: execution_pending_or_failed
+- actual_output: 中文 manifest 在 PYTHONUTF8=0 下 load 成功（path 完全相等）；package-seed-parity OK
+- evidence_file: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-3.log
+- red-green-status: green
+- status: done
+- blocker: none
 - red_how: 用中文/破折号 manifest 在 PYTHONUTF8=0 下调用 load，记录异常
 - surface_kind: integration
 - target_lane: feature-local
@@ -91,11 +91,11 @@
 - expected_output: 平台创建成功，输出 issue 编号，命令退出 0
 - expected_RED_output: gitee 创建失败，adapter rc=1
 - actual_RED_output: `freely feedback` 输出 raw-20261130T135652Z 后 Gitee 创建失败：gitee-issue.py 异常，adapter rc=1（evidence/feedback-platform-create-failure.log）
-- actual_output: (GREEN 阶段填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
-- blocker: execution_pending_or_failed
+- actual_output: 真实 feedback 创建 raw-20261130T150738Z，Gitee #IKZ4S0 created，RC=0
+- evidence_file: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-4.log
+- red-green-status: green
+- status: done
+- blocker: none
 - red_how: 真实平台创建中文 raw，记录 gitee-issue.py 失败
 - surface_kind: end_to_end
 - target_lane: premerge-integration
@@ -116,11 +116,11 @@
 - expected_output: strict 读坏字节抛错；display_text 返回替换字符
 - expected_RED_output: 现有代码无 strict/replace 区分，无法断言
 - actual_RED_output: 现实现无统一 helper，机器数据与展示不分（issue.md:74-82 记录）
-- actual_output: (GREEN 阶段填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
-- blocker: execution_pending_or_failed
+- actual_output: strict 读坏字节抛 UnicodeDecodeError；display_text 返回 U+FFFD；3 个 strict/display 用例通过
+- evidence_file: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-5.log
+- red-green-status: green
+- status: done
+- blocker: none
 - red_how: 先写 contract 测试，确认无 helper
 - surface_kind: unit
 - target_lane: feature-local
@@ -141,11 +141,11 @@
 - expected_output: UTF-8 无 BOM；LC_ALL=C 下 round-trip；现有测试不回归
 - expected_RED_output: 现测试无法在 LC_ALL=C 下证明
 - actual_RED_output: 仓库无 hostile-locale 测试；BOM 契约未断言
-- actual_output: (GREEN 阶段填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
-- blocker: execution_pending_or_failed
+- actual_output: Windows 本地 hostile-locale 回归 18/18 通过（utf8 9 + seed 9）；macOS/Linux POSIX 回归待 CI/换机执行
+- evidence_file: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-6.log
+- red-green-status: partial
+- status: blocked
+- blocker: cross_platform_pending
 - red_how: 新增 hostile-locale 测试，先确认当前失败
 - surface_kind: integration
 - target_lane: premerge-integration
@@ -166,11 +166,11 @@
 - expected_output: seed-parity OK；安装目录与 launcher 生成
 - expected_RED_output: seed-parity ERROR 'gbk' codec / packaging aborted
 - actual_RED_output: `[seed-parity] ERROR: 'gbk' codec can't decode byte 0x94 in position 19`，packaging aborted（evidence/package-seed-parity-gbk-failure.log）
-- actual_output: (GREEN 阶段填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
-- blocker: execution_pending_or_failed
+- actual_output: seed-parity GBK 下 OK，package 已越过 parity；完整 activate 因 .freely/tool-boundary-bootstrap.md 缺失中止（已开 raw-20261130T150738Z，与编码无关）
+- evidence_file: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-7.log
+- red-green-status: partial
+- status: blocked
+- blocker: dependency_blocked:raw-20261130T150738Z
 - red_how: 真实 package 运行，记录 parity 解码失败
 - surface_kind: real_environment
 - target_lane: premerge-integration
@@ -204,5 +204,5 @@
 2. 真实 package activate
 
 ## Real-Environment
-- real_environment_status: fail
-- real_environment_reason: 修复前已记录 GBK stdout、manifest 解码与 package parity 失败；GREEN 需在实现后复测。
+- real_environment_status: partial
+- real_environment_reason: 真实 feedback 中文创建已 GREEN（#IKZ4S0）；package parity GBK 已 GREEN，完整 activate 待 raw-20261130T150738Z；POSIX 回归待换机/CI。

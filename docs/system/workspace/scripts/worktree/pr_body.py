@@ -25,6 +25,11 @@ import json
 import sys
 from pathlib import Path
 
+_RUNTIME = Path(__file__).resolve().parents[1] / "runtime"
+if str(_RUNTIME) not in sys.path:
+    sys.path.insert(0, str(_RUNTIME))
+from utf8_text_io import configure_stdio, run_text
+
 RUNTIME_PATH_PREFIXES = (
     "docs/system/workspace/scripts/runtime/",
 )
@@ -168,19 +173,17 @@ def touches_runtime(paths: list[str]) -> bool:
 
 
 def _read_changed_files(project: Path) -> list[str]:
-    import subprocess
-
     for ref in ("origin/develop", "develop", "origin/main", "main"):
-        proc = subprocess.run(
+        proc = run_text(
             ["git", "-C", str(project), "diff", "--name-only", f"{ref}...HEAD"],
-            capture_output=True, text=True,
         )
         if proc.returncode == 0:
-            return [line.strip() for line in proc.stdout.splitlines() if line.strip()]
+            return [line.strip() for line in (proc.stdout or "").splitlines() if line.strip()]
     return []
 
 
 def main(argv: list[str] | None = None) -> int:
+    configure_stdio()
     parser = argparse.ArgumentParser(description="PR body with RED evidence")
     sub = parser.add_subparsers(dest="cmd", required=True)
 

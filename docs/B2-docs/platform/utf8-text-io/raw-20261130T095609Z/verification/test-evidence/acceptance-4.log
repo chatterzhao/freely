@@ -1,0 +1,22 @@
+$ cd <utf8 worktree>
+$ bin/freely feedback --title "fix: freely-package 在缺少 .freely/tool-boundary-bootstrap.md 时打包中止" --kind fix --severity P2 --body "## 现象 ...（中文正文，含 emoji 无关内容）"
+  ▸ freely [dev]
+[feedback] raw issue created: raw-20261130T150738Z
+[feedback] adapter output:
+{
+  "gitee": {
+    "issue_id": "IKZ4S0",
+    "status": "created"
+  }
+}
+[feedback] gitee: created #IKZ4S0
+[feedback]
+[feedback] Next: create a worktree to fix or implement:
+[feedback]   wt-create --raw-key 20261130T150738Z --source platform --kind fix --slug <slug>
+[feedback]   wt-create --raw-key 20261130T150738Z --source platform --kind feature --slug <slug>
+raw-20261130T150738Z
+RC=0
+
+# GREEN: 中文标题 + 中文多行正文在 Windows Git Bash 默认环境（未导出任何编码变量）
+# 直接创建平台 issue 成功；修复前同路径 Gitee adapter rc=1
+# （evidence/feedback-platform-create-failure.log）。

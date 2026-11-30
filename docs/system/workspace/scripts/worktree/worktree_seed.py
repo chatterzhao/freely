@@ -18,6 +18,18 @@ import shutil
 import sys
 from pathlib import Path
 
+_RUNTIME = Path(__file__).resolve().parents[1] / "runtime"
+if str(_RUNTIME) not in sys.path:
+    sys.path.insert(0, str(_RUNTIME))
+try:
+    from utf8_text_io import read_text
+except ImportError:  # copied standalone into a fixture tree (tests)
+    def read_text(path):
+        data = Path(path).read_bytes()
+        if data.startswith(b"\xef\xbb\xbf"):
+            data = data[3:]
+        return data.decode("utf-8")
+
 MANIFEST = Path("docs") / "system" / "workspace" / "worktree-seed.toml"
 DEFAULT_SEEDS = [{"path": ".freely/agent-table.toml", "mode": "copy", "required": False}]
 
@@ -86,7 +98,7 @@ def load(project: str | os.PathLike) -> tuple[list, str]:
     """Return (entries, source) where source is 'manifest' or 'builtin'."""
     manifest = Path(project) / MANIFEST
     if manifest.is_file():
-        entries = _normalize(_parse(manifest.read_text()))
+        entries = _normalize(_parse(read_text(manifest)))
         if entries:
             return entries, "manifest"
     return [dict(item) for item in DEFAULT_SEEDS], "builtin"

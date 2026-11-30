@@ -36,6 +36,11 @@ set -euo pipefail
 ROOT_DIR="${ROOT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)}"
 ISSUES_DIR="$ROOT_DIR/docs/B1-docs"
 
+# Machine data is UTF-8 regardless of host code page (Windows cp936).
+if [[ -f "$ROOT_DIR/docs/system/workspace/scripts/runtime/utf8-env.sh" ]]; then
+  source "$ROOT_DIR/docs/system/workspace/scripts/runtime/utf8-env.sh"
+fi
+
 # ── YAML helpers — single owner: lifecycle/frontmatter_contract_cli.py ──
 _FM_CLI="$ROOT_DIR/docs/system/workspace/scripts/lifecycle/frontmatter_contract_cli.py"
 
