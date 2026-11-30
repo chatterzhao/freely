@@ -100,6 +100,21 @@ class Utf8TextIoTests(unittest.TestCase):
         with self.assertRaises(UnicodeDecodeError):
             self.subject.run_text([sys.executable, "-c", code], env=hostile_env())
 
+    def test_run_text_tolerates_result_doubles_without_args(self):
+        class FakeResult:
+            returncode = 0
+            stdout = TEXT + "\n"
+            stderr = ""
+
+        original = self.subject.subprocess.run
+        self.subject.subprocess.run = lambda *a, **k: FakeResult()
+        try:
+            result = self.subject.run_text(["git", "status"])
+        finally:
+            self.subject.subprocess.run = original
+        self.assertEqual(result.stdout, TEXT + "\n")
+        self.assertEqual(result.returncode, 0)
+
     def test_configure_stdio_makes_gbk_hostile_locale_print_unicode(self):
         script = (
             "import importlib.util, sys\n"
