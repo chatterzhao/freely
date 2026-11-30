@@ -1,3 +1,15 @@
+## M-20261130T095609Z-A
+- title: fix — 跨平台 UTF-8 文本 I/O 契约
+- status: active
+### candidate_issues
+1. `C-20261130T095609Z-A`
+- milestone: M-20261130T095609Z-A
+- status: promoted
+- promoted_issue_id: `I-20261130T095609Z-A`
+- promoted_issue_path: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/issues/I-20261130T095609Z-A.md
+- next_action: 进入 B2 物化 → RED 编码矩阵 → dev-loop 落地 helper/入口环境 → GREEN 三平台证据 → guarded PR
+- revisit_trigger: 三平台证据发现新的编码边界
+
 ## M-20261130T100418Z-A
 - title: fix — 升级所有 example 模板与运行时真源同步进化
 - status: active

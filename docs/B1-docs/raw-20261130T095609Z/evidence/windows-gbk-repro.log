@@ -1,0 +1,15 @@
+=== host: 3.12.6 Windows-10-10.0.19045-SP0 ===
+
+--- A. stdout encoding under PYTHONUTF8=0 ---
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+UnicodeEncodeError: 'gbk' codec can't encode character '\U0001f600' in position 2: illegal multibyte sequence
+stdout.encoding = gbk
+rc=0
+
+--- B. subprocess text=True without encoding ---
+stdout.encoding = gbk
+returncode = 0
+stdout repr = 'ÖÐÎÄ\n'
+stderr repr = ''
+rc=0

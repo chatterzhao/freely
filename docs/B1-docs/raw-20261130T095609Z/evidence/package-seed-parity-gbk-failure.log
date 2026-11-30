@@ -1,0 +1,14 @@
+--- NEG4: drive root C:/ ---
+refusing output outside versions root: C:/
+        set FREELY_PACKAGE_ALLOW_OUTSIDE=1 to override
+NEG4_RC=1
+--- POS: legitimate package + activate ---
+[package] version: 20261130T1400Z-nightly
+[package] output: C:/Users/chatterzhao/AppData/Local/Temp/freely-e2e-pkg.RvQArT/home/versions/20261130T1400Z-nightly
+[seed-parity] ERROR: 'gbk' codec can't decode byte 0x94 in position 19: illegal multibyte sequence
+[ERROR] packaging aborted: allowlist/seed parity check failed
+POS_RC=1
+--- installed tree ---
+ls: cannot access '/tmp/freely-e2e-pkg.RvQArT/home': No such file or directory
+ls: cannot access '/tmp/freely-e2e-pkg.RvQArT/home/versions': No such file or directory
+ls: cannot access '/tmp/freely-e2e-pkg.RvQArT/bin': No such file or directory
