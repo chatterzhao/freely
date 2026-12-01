@@ -385,7 +385,9 @@ def s16_root_dir_untouched() -> None:
 
 def s17_issue_sync_root_untouched() -> None:
     t = read(ISSUE_SYNC)
-    expect('ROOT_DIR="${ROOT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)}"' in t,
+    # 042749Z wrapped the default derivation in _issue_sync_native_path so the
+    # same '..' anchor keeps working on Windows; the default itself is unchanged.
+    expect('ROOT_DIR="$(_issue_sync_native_path "${ROOT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)}")"' in t,
            "S17 issue-sync ROOT_DIR default derivation unchanged (no blast radius on 14 modules)")
 
 
