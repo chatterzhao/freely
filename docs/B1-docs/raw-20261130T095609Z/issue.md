@@ -14,7 +14,7 @@ canonical_issue_path: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/is
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-11-30T09:56:15Z'
-updated_at: '2026-11-30T15:25:13Z'
+updated_at: '2026-12-01T03:23:13Z'
 intake_id: ''
 author: platform
 channel: github
