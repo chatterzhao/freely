@@ -53,7 +53,7 @@
 ### committed_issues
 1. `I-20261130T073134Z-A`
 - milestone: M-20261130T073134Z-A
-- phase_state: done_b2_ibm
+- phase_state: completed
 - issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261130T073134Z/issues/I-20261130T073134Z-A.md
 
 ## M-20261129T083916Z-A
