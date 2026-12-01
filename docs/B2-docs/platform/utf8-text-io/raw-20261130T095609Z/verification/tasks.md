@@ -21,3 +21,4 @@
 - `run-utf8-regression.sh`：Windows bootstrap 测试文件在合并前不存在时跳过（跨分支 tolerance）。
 - `test-utf8-text-io.py`：stdio 用例改从 stdin 喂脚本，避免 POSIX C locale 下 argv 编码失败。
 - `governance-merge-gate`：git 输出按 UTF-8 显式解码（GBK 下 `UnicodeDecodeError` 崩溃），并接入 `configure_stdio()` 修复警告中的 `→` 乱码。
+- `runtime/freely abs_path_or_fail`：接受 `D:/`、`D:\` 盘符绝对路径；否则 Windows 下 merge hook 的 `project_root` 原生路径被拒绝（AT-008，与 bootstrap raw-20261130T073134Z 同一契约）。

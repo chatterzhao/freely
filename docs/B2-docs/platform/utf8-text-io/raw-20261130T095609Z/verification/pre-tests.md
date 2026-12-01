@@ -178,6 +178,31 @@
 - task_refs: B4
 - case_design: 真机 package，不 mock 编码失败
 
+### acceptance-8
+- id: AT-008
+- requirement: 运行时/守卫在 Windows Git Bash 下接受原生盘符绝对路径
+- acceptance_target: abs_path_or_fail 接受 /posix 与 D:/、D:\，拒绝相对与空路径
+- testing_layer: unit
+- target_environment: Windows Git Bash
+- required_evidence: 函数级单测 RED→GREEN
+- evidence_level: integration
+- artifact_ref: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-8-path.log
+- test_command: bash docs/system/workspace/scripts/tests/unit/t-path-01-abs-path-guard.sh
+- expected_output: 7/7 ok；D:/ 与 D:\ 均原样返回
+- expected_RED_output: drive-letter path is refused (want rc=0, got rc=1)
+- actual_RED_output: `[FAIL] drive-letter path is accepted (want rc=0, got rc=1)` 等 3 项失败，SUMMARY: 4 ok, 3 failed（guard 回退运行时）
+- actual_output: SUMMARY: 7 ok, 0 failed
+- evidence_file: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/verification/test-evidence/acceptance-8-path.log
+- red-green-status: green
+- status: passed
+- blocker: none
+- red_how: 将 runtime 临时回退到修前行，运行同一单测并记录失败，随后恢复修复版
+- surface_kind: unit
+- target_lane: feature-local
+- promotion_gate: completion
+- task_refs: B6
+- case_design: 同一函数输入 POSIX、D:/、D:\、相对、空五种路径
+
 ## Unit
 - acceptance_target: helper strict/replace、BOM、JSON、subprocess
 - testing_layer: unit

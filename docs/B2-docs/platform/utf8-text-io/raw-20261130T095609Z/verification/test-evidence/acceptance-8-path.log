@@ -1,0 +1,25 @@
+# AT-008 abs_path_or_fail Windows drive-letter contract
+
+## RED (HEAD before fix: abs_path_or_fail rejects D:/ paths)
+command: bash docs/system/workspace/scripts/tests/unit/t-path-01-abs-path-guard.sh (runtime reverted to pre-fix guard)
+
+  [ok] POSIX absolute path is accepted
+  [ok] POSIX path echoed unchanged
+  [FAIL] drive-letter path is accepted (want rc=0, got rc=1)
+  [FAIL] drive-letter path echoed unchanged (want [D:/code/my-freely/freely], got [])
+  [FAIL] drive-letter path with backslashes is accepted (want rc=0, got rc=1)
+  [ok] relative path is refused
+  [ok] empty path is refused
+SUMMARY: 4 ok, 3 failed
+
+## GREEN (fixed guard)
+command: bash docs/system/workspace/scripts/tests/unit/t-path-01-abs-path-guard.sh
+
+  [ok] POSIX absolute path is accepted
+  [ok] POSIX path echoed unchanged
+  [ok] drive-letter path is accepted
+  [ok] drive-letter path echoed unchanged
+  [ok] drive-letter path with backslashes is accepted
+  [ok] relative path is refused
+  [ok] empty path is refused
+SUMMARY: 7 ok, 0 failed
