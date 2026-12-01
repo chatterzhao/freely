@@ -1,0 +1,3 @@
+=== worktree_seed manifest read under PYTHONUTF8=0 (Windows) ===
+python 3.12.6
+LOAD_ERROR UnicodeDecodeError 'gbk' codec can't decode byte 0xad in position 16: illegal multibyte sequence

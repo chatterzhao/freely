@@ -152,7 +152,7 @@ def get_worktree_text(path: str) -> str:
     target = project / path
     if not target.exists():
         return ""
-    return target.read_text()
+    return target.read_text(encoding="utf-8")
 
 
 def _field_line_value(text: str, key: str) -> tuple[bool, str]:

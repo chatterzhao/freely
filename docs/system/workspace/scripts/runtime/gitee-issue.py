@@ -16,6 +16,7 @@ from freely_user_env import checked_paths_hint as freely_checked_paths_hint
 from freely_user_env import default_path_hint as freely_default_env_path_hint
 from freely_user_env import path_hint as freely_env_path_hint
 from freely_user_env import value as freely_env_value
+from utf8_text_io import configure_stdio, run_text
 
 
 DEFAULT_API_BASE = "https://gitee.com/api/v5"
@@ -28,14 +29,13 @@ def detect_repo(explicit_repo: str | None) -> str:
     if explicit_repo:
         return explicit_repo
     try:
-        output = subprocess.check_output(
+        output = run_text(
             ["git", "remote", "-v"],
-            text=True,
             stderr=subprocess.DEVNULL,
         )
     except subprocess.CalledProcessError as exc:
         raise SystemExit(f"failed to read git remotes: {exc}") from exc
-    for line in output.splitlines():
+    for line in (output.stdout or "").splitlines():
         parts = line.split()
         if len(parts) < 2:
             continue
@@ -400,6 +400,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> int:
+    configure_stdio()
     parser = build_parser()
     args = parser.parse_args(normalize_global_repo_arg(sys.argv[1:]))
     payload = args.func(args)

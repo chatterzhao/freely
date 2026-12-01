@@ -12,6 +12,9 @@ source "$(dirname "$0")/worktree-common.sh" 2>/dev/null || true
 ROOT_DIR="$(git rev-parse --show-toplevel 2>/dev/null || true)"
 [[ -n "$ROOT_DIR" ]] || { echo "ERROR: not in a git repository" >&2; exit 1; }
 cd "$ROOT_DIR"
+if [[ -f "$ROOT_DIR/docs/system/workspace/scripts/runtime/utf8-env.sh" ]]; then
+  source "$ROOT_DIR/docs/system/workspace/scripts/runtime/utf8-env.sh"
+fi
 
 current_branch="$(git rev-parse --abbrev-ref HEAD)"
 case "$current_branch" in

@@ -1292,7 +1292,7 @@ validate_project_branch_names() {
 
 abs_path_or_fail() {
   local p="$1"
-  if [[ "$p" != /* ]]; then
+  if [[ "$p" != /* && ! "$p" =~ ^[A-Za-z]:[\\/] ]]; then
     log_error "path must be absolute: $p"
     exit 1
   fi

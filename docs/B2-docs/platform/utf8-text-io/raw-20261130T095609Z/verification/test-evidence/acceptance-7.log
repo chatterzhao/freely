@@ -1,0 +1,19 @@
+$ bash bin/freely-package --version 20261130T1200Z-nightly --home <tmp>/home --output <tmp>/out --activate --bin <tmp>/bin/freely
+[package] version: 20261130T1200Z-nightly
+[package] output: /c/Users/chatterzhao/AppData/Local/Temp/tmp.TYmnLsLQbd/out
+[seed-parity] OK: 1 gitignored allowlist path(s) all seeded
+[runtime-file-parity] OK: 0 runtime-referenced top-level file(s) all packaged
+  dir  docs/system/workspace/agents/ (4 files)
+  dir  docs/system/workspace/skills/ (85 files)
+  dir  docs/system/workspace/hooks/ (10 files)
+  dir  docs/system/workspace/scripts/ (837 files)
+  dir  bin/ (116 files)
+  dir  .githooks/ (11 files)
+  dir  templates/ (10 files)
+  dir  contracts/ (5 files)
+  [ERROR] missing file: .freely/tool-boundary-bootstrap.md
+[ERROR] 1 allowlist path(s) not found — packaging aborted
+package-rc=1
+
+# seed-parity passed under host GBK; package now proceeds past parity and aborts only because
+# .freely/tool-boundary-bootstrap.md is absent on this machine -> tracked as raw-20261130T150738Z

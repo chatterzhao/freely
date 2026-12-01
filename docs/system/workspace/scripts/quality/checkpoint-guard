@@ -134,7 +134,7 @@ array_contains() {
   return 1
 }
 
-for line in "${status_lines[@]:-}"; do
+for line in ${status_lines[@]+"${status_lines[@]}"}; do
   path="$(normalize_path "${line:3}")"
   [[ -n "$path" ]] || continue
   files+=("$path")
@@ -162,8 +162,12 @@ for line in "${status_lines[@]:-}"; do
 done
 
 checkpoint_required=0
-scope_count="${#scopes[@]:-0}"
-story_scope_count="${#story_scopes[@]:-0}"
+# MSYS/Git-Bash treats ${#arr[@]} on a declared-but-empty array as unbound
+# under `set -u`; count only when a first element exists.
+scope_count=0
+story_scope_count=0
+[[ -n "${scopes[*]:-}" ]] && scope_count="${#scopes[@]}"
+[[ -n "${story_scopes[*]:-}" ]] && story_scope_count="${#story_scopes[@]}"
 
 if [[ "$changed_count" -gt "$MAX_CHANGED_FILES" ]]; then
   checkpoint_required=1
@@ -192,12 +196,12 @@ fi
 
 if [[ "$FORMAT" == "json" ]]; then
   scope_json=""
-  for scope in "${scopes[@]:-}"; do
+  for scope in ${scopes[@]+"${scopes[@]}"}; do
     [[ -n "$scope_json" ]] && scope_json+=", "
     scope_json+="\"$scope\""
   done
   reason_json=""
-  for reason in "${reasons[@]:-}"; do
+  for reason in ${reasons[@]+"${reasons[@]}"}; do
     [[ -n "$reason_json" ]] && reason_json+=", "
     reason_json+="\"$reason\""
   done
@@ -219,14 +223,14 @@ else
   echo "untracked_files: $untracked_count"
   echo "scope_count: $scope_count"
   echo "story_scope_count: $story_scope_count"
-  if [[ "${#reasons[@]:-0}" -gt 0 ]]; then
+  if [[ -n "${reasons[*]:-}" ]]; then
     echo "reason_codes: ${reasons[*]:-}"
   else
     echo "reason_codes: none"
   fi
-  if [[ "${#scopes[@]:-0}" -gt 0 ]]; then
+  if [[ -n "${scopes[*]:-}" ]]; then
     echo "scopes:"
-    printf '  - %s\n' "${scopes[@]:-}"
+    printf '  - %s\n' "${scopes[@]}"
   fi
 fi
 

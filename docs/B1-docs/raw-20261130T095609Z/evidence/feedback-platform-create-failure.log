@@ -1,0 +1,14 @@
+[feedback] raw issue created: raw-20261130T135652Z
+[feedback] adapter output:
+{
+  "gitee": {
+    "status": "error",
+    "error": "Traceback (most recent call last):\n  File \"D:\\code\\my-freely\\freely\\docs\\system\\workspace\\scripts\\runtime\\gitee-issue.py\", line 412, in <module>\n    raise SystemExit(main())\n                     ^^^^^"
+  }
+}
+[feedback] ERROR: gitee platform creation failed: Traceback (most recent call last):
+[feedback] ERROR:   File "D:\code\my-freely\freely\docs\system\workspace\scripts\runtime\gitee-issue.py", line 412, in <module> platform creation failed: 
+[feedback] ERROR:     raise SystemExit(main()) platform creation failed: 
+[feedback] ERROR:                      ^^^^^ platform creation failed: 
+[feedback] ERROR: no platform issue created (adapter rc=1)
+RC=1

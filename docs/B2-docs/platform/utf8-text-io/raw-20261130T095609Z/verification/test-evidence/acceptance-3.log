@@ -1,0 +1,2 @@
+manifest-load-equal: True source: manifest
+[seed-parity] OK: 1 gitignored allowlist path(s) all seeded
