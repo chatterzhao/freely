@@ -40,10 +40,10 @@
 - expected_output: "self-check ok（posix_path/bash_args/run/decode 各断言通过）"
 - expected_RED_output: "ModuleNotFoundError: windows_test_support（模块尚不存在）"
 - actual_RED_output: "ModuleNotFoundError: windows_test_support（B2 时模块尚未创建）"
-- actual_output: "待 GREEN 填充"
+- actual_output: "GREEN：`python3 docs/system/workspace/scripts/tests/windows_test_support.py --self-check` 输出 `self-check ok: posix_path/bash_args/decode/run`，RC=0；迁移锚点：CI_CORE 用例以 `wbs.bash()/wbs.posix_path()/wbs.run()` 执行 .sh，不再 `subprocess.run([str(path)])` 直执行脚本。helper 文件名无 test- 前缀，不进入 667/668 与 69 名单。"
 - evidence_file: docs/B2-docs/platform/windows-test-lane/raw-20261201T054157Z/verification/test-evidence/acceptance-AT-002-support-contract.log
-- red-green-status: red
-- status: in_progress
+- red-green-status: green
+- status: pass
 - red_how: B2 阶段模块不存在，same command 必然 ModuleNotFoundError；GREEN 阶段模块带 --self-check 被子进程直接验证。
 - surface_kind: unit
 - target_lane: fix
@@ -64,10 +64,10 @@
 - expected_output: "ok  bin/test-all sources utf8-env.sh before first python3; ok  run-utf8-regression.sh sources utf8-env.sh before first python3; ok  no second PYTHONUTF8 export"
 - expected_RED_output: "FAIL  bin/test-all: no utf8-env.sh source; FAIL  run-utf8-regression.sh: hand-written export PYTHONUTF8"
 - actual_RED_output: "FAIL bin/test-all: 0 处 utf8-env.sh；FAIL run-utf8-regression.sh:5-6 手写 export（人工核对，见 B1 §0 关键词扫描）"
-- actual_output: "待 GREEN 填充"
+- actual_output: "GREEN：`verify-utf8-owner.sh` rc=0 —— bin/test-all 与 run-utf8-regression.sh 均在首个 python3 前 source utf8-env.sh；全仓库无第二份 PYTHONUTF8/PYTHONIOENCODING export。合并 bootstrap 后首轮发现 run-bootstrap-regression.sh 与 run-windows-bootstrap-e2e.sh 新增手写 export（第二 owner），已改为 source utf8-env.sh 并复验 rc=0。"
 - evidence_file: docs/B2-docs/platform/windows-test-lane/raw-20261201T054157Z/verification/test-evidence/acceptance-AT-003-utf8-owner.log
-- red-green-status: red
-- status: in_progress
+- red-green-status: green
+- status: pass
 - red_how: develop 上 `grep -c utf8-env.sh bin/test-all` = 0，且 run-utf8-regression.sh 自带 export；复核命令可重复。
 - surface_kind: unit
 - target_lane: fix
@@ -88,10 +88,10 @@
 - expected_output: "ok  import freely_db_manager on Windows; ok  fcntl.flock anchor retained; ok  msvcrt.locking path selected on win32; ok  both-missing raises (fail-closed)"
 - expected_RED_output: "Traceback ModuleNotFoundError: No module named 'fcntl'（t-db-01 / test-runtime-unit 基线）"
 - actual_RED_output: "ModuleNotFoundError: No module named 'fcntl'（station 日志 test-runtime-unit.log；dbm:15 无条件 import）"
-- actual_output: "待 GREEN 填充"
+- actual_output: "GREEN：`verify-portable-lock.sh` rc=0 —— Windows 下 fcntl 缺失、msvcrt 存在；freely_db_manager.py 保留 fcntl.flock 文本锚点；双后端缺失时 RuntimeError(fail-closed)；runtime/freely 内嵌锁 2 处委托 freely_lock。"
 - evidence_file: docs/B2-docs/platform/windows-test-lane/raw-20261201T054157Z/verification/test-evidence/acceptance-AT-004-lock-portable.log
-- red-green-status: red
-- status: in_progress
+- red-green-status: green
+- status: pass
 - red_how: Windows 原生 python import 即失败；锚点断言在 develop 上为真，修复后必须仍为真。
 - surface_kind: integration
 - target_lane: fix
