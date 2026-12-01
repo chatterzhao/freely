@@ -1299,15 +1299,6 @@ abs_path_or_fail() {
   echo "$p"
 }
 
-check_python_yaml_or_warn() {
-  if python3 -c 'import yaml' >/dev/null 2>&1; then
-    return 0
-  fi
-  log_warn "PyYAML is not installed for python3; skill frontmatter and document gates cannot run."
-  log_warn "  install: python3 -m pip install --user PyYAML"
-  return 0
-}
-
 parse_ai_spec() {
   local spec="$1"
   local tool="" model="" mode="auto"
@@ -2750,8 +2741,7 @@ with lock_path.open("a+") as lock:
                                          capture_output=True, text=True,
                                          timeout=3).stdout
                 except Exception:
-                    # Owner cannot be verified -> fail closed, do not
-                    # silently start a second consumer.
+                    # Owner unverifiable -> fail closed, never start a second consumer.
                     cmd = marker
                 if marker not in cmd:
                     pid_file.write_text(f"{pid}\n")
@@ -8089,9 +8079,7 @@ sync_tooling_before_workcell_launch() {
   source_bin="$(freely_bin_for_project "$source_project")"
   [[ -x "$source_bin" ]] || return 0
   local _sync_output
-  if ! _sync_output="$(bash "$source_bin" sync-tooling --source-project "$source_project" --project "$project" 2>&1)"; then
-    log_warn "sync-tooling failed for $project (source: $source_project): ${_sync_output:-unknown error}"
-  fi
+  _sync_output="$(bash "$source_bin" sync-tooling --source-project "$source_project" --project "$project" 2>&1)" || log_warn "sync-tooling failed for $project (source: $source_project): ${_sync_output:-unknown error}"
 }
 
 start_workcell_supervisor_async() {
@@ -21237,8 +21225,7 @@ REASON_GATE
 
   # ── Ensure config.toml exists ──────────────────────────────────────
   # Creates config.toml from example if missing.  Handles --reset.
-  local _cfg="$project/.freely/config.toml"
-  local _example_src="$SELF_ROOT/templates/config.toml.example"
+  local _cfg="$project/.freely/config.toml" _example_src="$SELF_ROOT/templates/config.toml.example"
   mkdir -p "$project/.freely" "$project/.freely/run" "$project/.freely/state"
 
   if [[ "$reset_mode" == "true" && -f "$_cfg" ]]; then
@@ -21313,30 +21300,10 @@ CFG_EXISTS
   fi
 
   # Platform configuration gate (#3336)
-  local _platforms _platforms_config
-  _platforms="$(grep -E "^\s*FREELY_REPO_PLATFORMS\s*=" "$project/.freely/config.toml" 2>/dev/null | sed 's/^[^=]*=\s*"\?//;s/"\s*$//' | head -1 || true)"
+  local _platforms _platforms_config; _platforms="$(grep -E "^\s*FREELY_REPO_PLATFORMS\s*=" "$project/.freely/config.toml" 2>/dev/null | sed 's/^[^=]*=\s*"\?//;s/"\s*$//' | head -1 || true)"
   if [[ -z "$_platforms" ]]; then
-    local _remote_urls="" _remote_name _remote_url _detected=""
-    while IFS= read -r _remote_name; do
-      [[ -n "$_remote_name" ]] || continue
-      _remote_url="$(git -C "$project" remote get-url "$_remote_name" 2>/dev/null || true)"
-      [[ -n "$_remote_url" ]] && _remote_urls="${_remote_urls}"$'\n'"${_remote_url}"
-    done < <(git -C "$project" remote 2>/dev/null || true)
-    if grep -qiE 'github\.com' <<<"$_remote_urls"; then
-      _detected="github"
-    fi
-    if grep -qiE 'gitee\.com' <<<"$_remote_urls"; then
-      if [[ -n "$_detected" ]]; then
-        _detected="${_detected},gitee"
-      else
-        _detected="gitee"
-      fi
-    fi
-    if [[ -n "$_detected" ]]; then
-      _platforms="$_detected"
-      upsert_config_key "$project" "FREELY_REPO_PLATFORMS" "$_detected"
-      log_info "detected FREELY_REPO_PLATFORMS=$_detected from git remotes"
-    fi
+    _platforms="$(detect_repo_platforms "$project")"
+    [[ -z "$_platforms" ]] || { upsert_config_key "$project" FREELY_REPO_PLATFORMS "$_platforms"; log_info "detected FREELY_REPO_PLATFORMS=$_platforms from git remotes"; }
   fi
   if [[ -z "$_platforms" ]]; then
     cat >&2 <<'PLATFORM_GATE'

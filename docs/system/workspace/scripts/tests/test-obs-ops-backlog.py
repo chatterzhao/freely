@@ -176,6 +176,11 @@ def package_checks(tmp: Path) -> None:
         return
     fake = tmp / "fake-root"
     (fake / "docs/system/workspace").mkdir(parents=True)
+    (fake / "docs/system/workspace/scripts/runtime").mkdir(parents=True)
+    # freely-package consults the shared bootstrap contract at startup; the
+    # allowlist ships it, so the minimal fixture must carry it too.
+    shutil.copy2(SRC / "docs/system/workspace/scripts/runtime/bootstrap_contract.py",
+                 fake / "docs/system/workspace/scripts/runtime/bootstrap_contract.py")
     (fake / "docs/__pycache__").mkdir()
     (fake / "docs/__pycache__/x.pyc").write_text("x")
     (fake / "docs/dead.bak.py").write_text("x")

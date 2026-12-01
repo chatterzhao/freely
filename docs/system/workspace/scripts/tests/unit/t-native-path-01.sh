@@ -64,9 +64,10 @@ mkdir -p "$sandbox/home/.freely/versions"
 home_abs="$(cd "$sandbox/home" && pwd -P)"
 home_dir="$(native "$home_abs")/.freely"
 inside="$home_abs/.freely/versions/probe"
+contract="$UT_PROJECT_ROOT/docs/system/workspace/scripts/runtime/bootstrap_contract.py"
 
 got="$(
-  HOME_DIR="$home_dir" FREELY_PACKAGE_ALLOW_OUTSIDE= \
+  HOME_DIR="$home_dir" BOOTSTRAP_CONTRACT="$contract" FREELY_PACKAGE_ALLOW_OUTSIDE= \
     bash -c 'eval "$1"; OUTPUT=""; refuse_dangerous_output "$2" >/dev/null 2>&1; rc=$?; printf "%s|%s" "$rc" "$OUTPUT"' \
     _ "$pkg_src" "$inside"
 )"
@@ -74,21 +75,21 @@ assert_eq "0|$(native "$home_abs")/.freely/versions/probe" "$got" \
   "MSYS path under HOME/versions is accepted and canonicalized to native"
 
 got="$(
-  HOME_DIR="$home_dir" \
+  HOME_DIR="$home_dir" BOOTSTRAP_CONTRACT="$contract" \
     bash -c 'eval "$1"; refuse_dangerous_output "$2" >/dev/null 2>&1; printf "%s" "$?"' \
     _ "$pkg_src" "$sandbox/outside/probe"
 )"
 assert_eq "1" "$got" "path outside HOME/versions is refused (no override)"
 
 got="$(
-  HOME_DIR="$home_dir" \
+  HOME_DIR="$home_dir" BOOTSTRAP_CONTRACT="$contract" \
     bash -c 'eval "$1"; FREELY_PACKAGE_ALLOW_OUTSIDE=1 refuse_dangerous_output "$2" >/dev/null 2>&1; printf "%s" "$?"' \
     _ "$pkg_src" "$sandbox/outside/probe"
 )"
 assert_eq "0" "$got" "explicit override still allows outside output"
 
 got="$(
-  HOME_DIR="$home_dir" \
+  HOME_DIR="$home_dir" BOOTSTRAP_CONTRACT="$contract" \
     bash -c 'eval "$1"; refuse_dangerous_output "/" >/dev/null 2>&1; printf "%s" "$?"' \
     _ "$pkg_src"
 )"
