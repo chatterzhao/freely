@@ -1,0 +1,27 @@
+# AT-002 freely-package containment compares native paths
+
+HOME_DIR=C:\Users\chatterzhao\.freely
+probe=C:\Users\chatterzhao\.freely/versions/__pathprobe
+
+## GREEN (fixed)
+OUTPUT=C:/Users/chatterzhao/.freely/versions/__pathprobe
+rc=0
+
+## RED (pre-fix HEAD)
+[ERROR] output outside C:\Users\chatterzhao\.freely/versions: /c/Users/chatterzhao/.freely/versions/__pathprobe
+        set FREELY_PACKAGE_ALLOW_OUTSIDE=1 to override
+rc=1
+
+## Reproduction (re-runnable, default env)
+
+git show HEAD:bin/freely-package > /tmp/pkg.pre
+sed -n '/^_as_native_path()/,/^}/p;/^refuse_dangerous_output()/,/^}/p' /tmp/pkg.pre > /tmp/pkg.fn.pre
+sed -n '/^_as_native_path()/,/^}/p;/^refuse_dangerous_output()/,/^}/p' bin/freely-package > /tmp/pkg.fn.post
+
+probe script: HOME_DIR="C:/Users/chatterzhao/.freely"; FREELY_PACKAGE_ALLOW_OUTSIDE=0;
+              source "$1"; refuse_dangerous_output "/c/Users/chatterzhao/.freely/versions/__pathprobe"
+
+PRE:  [ERROR] output outside C:/Users/chatterzhao/.freely/versions: /c/Users/chatterzhao/.freely/versions/__pathprobe
+      rc=1
+POST: OUTPUT=C:/Users/chatterzhao/.freely/versions/__pathprobe
+      rc=0

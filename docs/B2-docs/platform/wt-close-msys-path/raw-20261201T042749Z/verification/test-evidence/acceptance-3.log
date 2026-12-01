@@ -1,0 +1,60 @@
+# AT-003 real-environment: default env (no path overrides)
+
+All commands below ran in Windows Git Bash from
+`D:/code/my-freely/freely-worktrees/fix-raw-20261201T042749Z-wt-close-msys-path`
+with no PROJECT_WORKTREES_ROOT / PROJECT_WORKTREE_PATH / cygpath overrides.
+
+## RED (before fix, observed live)
+
+real `freely wt-close` on the merged UTF-8 raw:
+
+```
+wt-close: phase_state='<empty>' ...
+[wt-close] raw-20261130T095609Z 的 phase_state='<empty>'，不满足 wt-close 要求的 'completed' / 'absorbed' / 'dropped'
+```
+
+merge followthrough install-state refresh:
+
+```
+[ERROR] output outside C:\Users\chatterzhao\.freely/versions: /c/Users/chatterzhao/.freely/versions/20261201T0420Z-nightly
+        set FREELY_PACKAGE_ALLOW_OUTSIDE=1 to override
+[MERGE-GUARD] warning: install-state refresh failed
+```
+
+## GREEN-1: real freely-package, default env, MSYS --output
+
+command: `bin/freely-package --version 20261201T1300Z-nightly --output /c/Users/chatterzhao/.freely/versions/20261201T1300Z-nightly`
+
+```
+[package] version: 20261201T1300Z-nightly
+[package] output: C:/Users/chatterzhao/.freely/versions/20261201T1300Z-nightly
+[seed-parity] OK: 1 gitignored allowlist path(s) all seeded
+[runtime-file-parity] OK: 0 runtime-referenced top-level file(s) all packaged
+  dir  docs/system/workspace/agents/ (4 files)
+  dir  docs/system/workspace/skills/ (85 files)
+  ... (copied bin/, .githooks/, templates/, contracts/)
+  [ERROR] missing file: .freely/tool-boundary-bootstrap.md
+[ERROR] 1 allowlist path(s) not found — packaging aborted
+```
+
+The containment guard no longer reports `output outside`: the MSYS `--output`
+was normalized to `C:/Users/...` (printed as `[package] output:`), parity ran and
+the allowlist copy proceeded. The abort is a pre-existing, separately tracked
+allowlist/seed defect (`.freely/tool-boundary-bootstrap.md` is absent on
+develop too; raw-20261130T150738Z), not a path-representation failure.
+
+## GREEN-2: real freely wt-close, default env
+
+command: `bin/freely wt-close --raw-key 20261201T042749Z`
+
+```
+  ▸ freely [dev]
+[closeout-gate] DENIED foreign unfinished raw-20261201T042749Z
+  action: owner close, batch-reconcile, or --force
+```
+
+Pre-merge the closeout gate intentionally runs before the phase read and denies
+unfinished raws, so this run cannot reach the fixed `_fm_get` path. The read
+fix itself is proven in default env by AT-001 (real script, MSYS path, native
+python3, no overrides). The same command is re-run at retirement (post-merge,
+phase absorbed) as the full end-to-end closeout.

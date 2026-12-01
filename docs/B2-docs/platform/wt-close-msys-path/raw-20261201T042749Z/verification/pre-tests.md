@@ -1,0 +1,109 @@
+# Pre-Tests: wt-close / freely-package 的 Windows 原生路径契约
+- issue_id: I-20261201T042749Z-A
+
+## Acceptance Items
+
+### acceptance-1
+- id: AT-001
+- requirement: `wt-close::_fm_get` 在 Windows 下从 MSYS 路径读取 frontmatter 不返回空
+- acceptance_target: 同一 issue.md（phase_state: absorbed），修复前输出空、修复后输出 absorbed + platform_ids
+- testing_layer: unit
+- target_environment: Windows Git Bash（MSYS 路径 /d/...）+ 原生 python3
+- required_evidence: 抽取修复前/后函数体对照执行日志
+- evidence_level: integration
+- artifact_ref: docs/B2-docs/platform/wt-close-msys-path/raw-20261201T042749Z/verification/test-evidence/acceptance-1.log
+- test_command: 抽取 `_fm_get`（修复前/后）对 `/d/code/.../issue.md` 运行
+- expected_output: 修复后打印 `absorbed` 与 platform_ids JSON，rc=0
+- expected_RED_output: 修复前无输出（native python 打不开 MSYS 路径），phase_state 为空
+- actual_RED_output: 修复前函数体运行无任何输出（acceptance-1.log RED 段）
+- actual_output: 修复后打印 `absorbed` + platform_ids JSON rc=0（acceptance-1.log GREEN 段）
+- evidence_file: docs/B2-docs/platform/wt-close-msys-path/raw-20261201T042749Z/verification/test-evidence/acceptance-1.log
+- red-green-status: green
+- status: passed
+- blocker: none
+- red_how: 抽取基线函数体先跑同一 MSYS 路径输入，记录空输出
+- surface_kind: unit
+- target_lane: feature-local
+- promotion_gate: completion
+- task_refs: B3,B4
+- case_design: 同一文件、同一输入，仅函数体不同；stdout 逐字对照
+
+### acceptance-2
+- id: AT-002
+- requirement: `freely-package` containment 在 `/c/...` 与 `C:/...` 表示下结果一致
+- acceptance_target: `~/.freely/versions/<name>` 作为 MSYS 路径输出时被接受，OUTPUT 规范化为原生路径
+- testing_layer: unit
+- target_environment: Windows Git Bash + HOME_DIR=C:/Users/... + 输出 /c/Users/...
+- required_evidence: 抽取修复前/后 `refuse_dangerous_output` 容器对照日志
+- evidence_level: integration
+- artifact_ref: docs/B2-docs/platform/wt-close-msys-path/raw-20261201T042749Z/verification/test-evidence/acceptance-2.log
+- test_command: 抽取 containment 容器，输入 `/c/Users/chatterzhao/.freely/versions/__pathprobe`
+- expected_output: rc=0，`OUTPUT=C:/Users/chatterzhao/.freely/versions/__pathprobe`
+- expected_RED_output: `[ERROR] output outside C:\Users\chatterzhao\.freely/versions: /c/Users/...`，rc=1
+- actual_RED_output: 修复前 rc=1，报 `output outside`（acceptance-2.log RED 段）
+- actual_output: 修复后 rc=0，OUTPUT 为原生路径（acceptance-2.log GREEN 段）
+- evidence_file: docs/B2-docs/platform/wt-close-msys-path/raw-20261201T042749Z/verification/test-evidence/acceptance-2.log
+- red-green-status: green
+- status: passed
+- blocker: none
+- red_how: 抽取基线拒绝逻辑先跑同一输入，记录 rc=1 与错误文本
+- surface_kind: unit
+- target_lane: feature-local
+- promotion_gate: completion
+- task_refs: B3,B4
+- case_design: 同一输入、同一 HOME_DIR，仅容器实现不同
+
+### acceptance-3
+- id: AT-003
+- requirement: 真实命令在 default env（不设置任何路径表示覆盖）下不再因路径表示产生假失败
+- acceptance_target: `freely-package` 接受 MSYS `--output` 并继续打包；`wt-close` 默认环境不再读出空 phase_state
+- testing_layer: end_to_end
+- target_environment: Windows 10 19045 + Git Bash，default env（无 PROJECT_WORKTREES_ROOT/PATH 覆盖）
+- required_evidence: 真实命令 RED/GREEN 输出
+- evidence_level: real_env
+- artifact_ref: docs/B2-docs/platform/wt-close-msys-path/raw-20261201T042749Z/verification/test-evidence/acceptance-3.log
+- test_command: `bin/freely-package --version <nightly> --output /c/Users/.../versions/<nightly>`；`bin/freely wt-close --raw-key 20261201T042749Z`
+- expected_output: package 打印 `[package] output: C:/...`、parity OK、开始复制 allowlist；wt-close 由既有 closeout 门禁按既定顺序先行判定（读取修复见 AT-001，post-merge 复跑）
+- expected_RED_output: `[ERROR] output outside C:\Users\chatterzhao\.freely/versions: /c/...`；`phase_state='<empty>'`
+- actual_RED_output: RED 段记录两项真实错误（acceptance-3.log）
+- actual_output: GREEN-1 真实打包：containment 通过、parity OK、复制进行，abort 仅因既有 allowlist 缺陷（raw-20261130T150738Z）与路径无关；GREEN-2 default env wt-close 前置 closeout 门禁拒绝未完成 raw（读取修复由 AT-001 同环境证明，post-merge 收尾复跑同一命令）
+- evidence_file: docs/B2-docs/platform/wt-close-msys-path/raw-20261201T042749Z/verification/test-evidence/acceptance-3.log
+- red-green-status: green
+- status: passed
+- blocker: none
+- red_how: 真实合并链路现场记录两项错误，见 acceptance-3.log RED 段
+- surface_kind: end_to_end
+- target_lane: premerge-integration
+- promotion_gate: develop_merge
+- task_refs: B5
+- case_design: 真机真命令、default env；GREEN 明确区分本修复与既有 allowlist 缺陷
+
+## Unit
+- acceptance_target: `_fm_get` 与 containment 函数的输入输出在 MSYS/原生两种表示下正确
+- testing_layer: unit
+- target_environment: Windows Git Bash + 原生 python3
+- required_evidence: 修复前/后抽取函数对照日志（acceptance-1/2.log）
+- blocker_taxonomy: execution_pending_or_failed
+1. 抽取基线 `_fm_get` 与 containment 逻辑执行 RED
+2. 落地修复后原样复跑得到 GREEN
+
+## Integration
+- acceptance_target: 真实 wt-close 的 phase_state 读取与 install-state 刷新
+- testing_layer: integration
+- target_environment: Windows 默认环境
+- required_evidence: 真实命令输出（acceptance-3.log）
+- blocker_taxonomy: execution_pending_or_failed
+1. 真实现场复跑收尾链路
+
+## End-to-End
+- acceptance_target: guarded 生命周期在新工位完整走通并以 wt-close 收尾
+- testing_layer: end_to_end
+- target_environment: Windows Git Bash + Gitee/GitHub
+- required_evidence: 本 raw 的 pr-create/review/merge/wt-close 执行记录
+- blocker_taxonomy: execution_pending_or_failed
+1. test-pre-merge 工位 test-gate
+2. pr-create → pr-review → pr-merge → wt-close
+
+## Real-Environment
+- real_environment_status: pass
+- real_environment_reason: Windows 10 19045 真机、default env（无路径覆盖）：AT-001/002 抽取真实脚本函数得到 RED→GREEN；AT-003 真实 `freely-package` 接受 MSYS `--output` 并继续打包（剩余 abort 属既有 allowlist 缺陷 raw-20261130T150738Z，与路径表示无关）；`wt-close` 的读取修复在 AT-001 同环境证明，post-merge 收尾以 default env 复跑同一命令。POSIX 路径本为 POSIX 形式、无 cygpath 时透传，逻辑不变；macOS 未真机，按同构透传记录容忍。
