@@ -11,6 +11,7 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[5]
 MODULE = ROOT / "docs/system/workspace/scripts/worktree/worktree_seed.py"
@@ -147,6 +148,25 @@ path = "certs"
         report = self.subject.apply(self.project, self.target, entries)
         self.assertEqual(report["copied"], ["certs"])
         self.assertTrue((self.target / "certs" / "a.pem").is_file())
+
+    @unittest.skipUnless(os.name == "nt", "Windows symlink privilege guidance")
+    def test_link_denied_fails_with_developer_mode_guidance(self):
+        self._manifest('''
+version = 1
+
+[[seed]]
+path = ".freely/agent-table.toml"
+mode = "link"
+''')
+        entries, _ = self.subject.load(self.project)
+
+        def deny(*_args, **_kwargs):
+            raise OSError(22, "WinError 1314: A required privilege is not held by the client")
+
+        with mock.patch.object(Path, "symlink_to", deny):
+            with self.assertRaises(self.subject.SeedError) as caught:
+                self.subject.apply(self.project, self.target, entries)
+        self.assertIn("Developer Mode", str(caught.exception))
 
 
 if __name__ == "__main__":

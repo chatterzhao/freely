@@ -91,6 +91,8 @@ def _toml_quote(value: Any) -> str:
         return "true" if value else "false"
     if isinstance(value, (int, float)):
         return str(value)
+    if isinstance(value, (list, tuple)):
+        return "[" + ", ".join(_toml_quote(item) for item in value) + "]"
     s = str(value)
     s = s.replace("\\", "\\\\").replace('"', '\\"')
     return f'"{s}"'

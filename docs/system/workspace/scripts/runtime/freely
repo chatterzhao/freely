@@ -1299,6 +1299,15 @@ abs_path_or_fail() {
   echo "$p"
 }
 
+check_python_yaml_or_warn() {
+  if python3 -c 'import yaml' >/dev/null 2>&1; then
+    return 0
+  fi
+  log_warn "PyYAML is not installed for python3; skill frontmatter and document gates cannot run."
+  log_warn "  install: python3 -m pip install --user PyYAML"
+  return 0
+}
+
 parse_ai_spec() {
   local spec="$1"
   local tool="" model="" mode="auto"
@@ -2509,7 +2518,7 @@ resolve_tool_adapter_for_project_or_global() {
 
 resolve_project_or_fail() {
   local project="${1:-}" allow_uninitialized="${2:-0}"
-  local candidate git_root registered
+  local candidate="" git_root="" registered=""
   if [[ -n "$project" ]]; then
     candidate="$(abs_path_or_fail "$project")"
   elif [[ -n "${FREELY_PROJECT:-}" ]]; then
@@ -4504,7 +4513,7 @@ load_config() {
     log_error "Add: PROJECT_ROOT=\"<absolute-path-to-this-project>\""
     exit 1
   fi
-  if [[ "${PROJECT_ROOT:0:1}" != "/" ]]; then
+  if [[ "${PROJECT_ROOT:0:1}" != "/" && ! "${PROJECT_ROOT}" =~ ^[A-Za-z]:[\\/] ]]; then
     log_error "PROJECT_ROOT must be an absolute path in config"
     log_error "Current value: PROJECT_ROOT=\"${PROJECT_ROOT}\""
     exit 1
@@ -8084,7 +8093,10 @@ sync_tooling_before_workcell_launch() {
   [[ "$source_project" != "$project" ]] || return 0
   source_bin="$(freely_bin_for_project "$source_project")"
   [[ -x "$source_bin" ]] || return 0
-  bash "$source_bin" sync-tooling --source-project "$source_project" --project "$project" >/dev/null 2>&1 || true
+  local _sync_output
+  if ! _sync_output="$(bash "$source_bin" sync-tooling --source-project "$source_project" --project "$project" 2>&1)"; then
+    log_warn "sync-tooling failed for $project (source: $source_project): ${_sync_output:-unknown error}"
+  fi
 }
 
 start_workcell_supervisor_async() {
@@ -21222,6 +21234,7 @@ REASON_GATE
     exit 1
   }
   project="$(resolve_project_or_fail "$project" 1)"
+  check_python_yaml_or_warn
   [[ -d "$project" ]] || { log_error "project not found: $project"; exit 1; }
   [[ -f "$intent" ]] || { log_error "intent file not found: $intent"; exit 1; }
   [[ -f "$constitution" ]] || { log_error "constitution file not found: $constitution"; exit 1; }
@@ -21231,6 +21244,7 @@ REASON_GATE
   # Creates config.toml from example if missing.  Handles --reset.
   local _cfg="$project/.freely/config.toml"
   local _example_src="$SELF_ROOT/templates/config.toml.example"
+  mkdir -p "$project/.freely" "$project/.freely/run" "$project/.freely/state"
 
   if [[ "$reset_mode" == "true" && -f "$_cfg" ]]; then
     # --reset: confirm, backup, overwrite from example
@@ -21307,8 +21321,31 @@ CFG_EXISTS
   local _platforms _platforms_config
   _platforms="$(grep -E "^\s*FREELY_REPO_PLATFORMS\s*=" "$project/.freely/config.toml" 2>/dev/null | sed 's/^[^=]*=\s*"\?//;s/"\s*$//' | head -1 || true)"
   if [[ -z "$_platforms" ]]; then
+    local _remote_urls="" _remote_name _remote_url _detected=""
+    while IFS= read -r _remote_name; do
+      [[ -n "$_remote_name" ]] || continue
+      _remote_url="$(git -C "$project" remote get-url "$_remote_name" 2>/dev/null || true)"
+      [[ -n "$_remote_url" ]] && _remote_urls="${_remote_urls}"$'\n'"${_remote_url}"
+    done < <(git -C "$project" remote 2>/dev/null || true)
+    if grep -qiE 'github\.com' <<<"$_remote_urls"; then
+      _detected="github"
+    fi
+    if grep -qiE 'gitee\.com' <<<"$_remote_urls"; then
+      if [[ -n "$_detected" ]]; then
+        _detected="${_detected},gitee"
+      else
+        _detected="gitee"
+      fi
+    fi
+    if [[ -n "$_detected" ]]; then
+      _platforms="$_detected"
+      upsert_config_key "$project" "FREELY_REPO_PLATFORMS" "$_detected"
+      log_info "detected FREELY_REPO_PLATFORMS=$_detected from git remotes"
+    fi
+  fi
+  if [[ -z "$_platforms" ]]; then
     cat >&2 <<'PLATFORM_GATE'
-[BLOCKED] 未配置仓库平台 (FREELY_REPO_PLATFORMS)。
+[BLOCKED] 未配置仓库平台 (FREELY_REPO_PLATFORMS)，且无法从 git remote 自动检测。
 
   Freely 支持 GitHub 和 Gitee，至少需要配置一个。
   请在项目的 config.toml 中设置:
@@ -24771,6 +24808,7 @@ cmd_doctor() {
     esac
   done
   project="$(resolve_project_or_fail "$project" 1)"
+  check_python_yaml_or_warn
 
   # ── Config schema diagnosis (raw-20261104T075810Z / #4159) ─────────────
   # Diagnostic-only: doctor is a report command, so a broken config is

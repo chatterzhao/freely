@@ -77,6 +77,9 @@ behavior_checks() {
   printf 'role = test\n' > "$SOURCE/.freely/agent-table.toml"
   printf '# bootstrap fixture\n' > "$SOURCE/.freely/tool-boundary-bootstrap.md"
   cp "$ROOT_DIR/docs/system/workspace/scripts/worktree/worktree_seed.py" "$TMP/worktree_seed.py"
+  # worktree_seed imports the shared bootstrap contract; keep the fixture
+  # standalone by shipping the real module beside it (single truth, no copy).
+  cp "$ROOT_DIR/docs/system/workspace/scripts/runtime/bootstrap_contract.py" "$TMP/bootstrap_contract.py"
 
   python3 "$TMP/worktree_seed.py" apply --project "$SOURCE" --target "$TARGET" > "$TMP/seed.log" 2>&1
   if [[ -f "$TARGET/$BOOTSTRAP" ]]; then
@@ -121,6 +124,11 @@ behavior_checks() {
   mkdir -p "$MINI/bin" "$MINI/docs/system/workspace" "$MINI/docs/system/workspace/scripts/quality" "$MINI/.freely"
   cp "$ROOT_DIR/bin/freely-package" "$MINI/bin/freely-package"
   chmod +x "$MINI/bin/freely-package"
+  # The packaged guard consults the shared bootstrap contract at startup; the
+  # allowlist ships it, so the minimal project must carry it too.
+  mkdir -p "$MINI/docs/system/workspace/scripts/runtime"
+  cp "$ROOT_DIR/docs/system/workspace/scripts/runtime/bootstrap_contract.py" \
+    "$MINI/docs/system/workspace/scripts/runtime/bootstrap_contract.py"
   cp "$ROOT_DIR/docs/system/workspace/package-allowlist.txt" "$MINI/docs/system/workspace/package-allowlist.txt"
   cp "$ROOT_DIR/docs/system/workspace/worktree-seed.toml" "$MINI/docs/system/workspace/worktree-seed.toml"
   printf '.freely/\n' > "$MINI/.gitignore"
