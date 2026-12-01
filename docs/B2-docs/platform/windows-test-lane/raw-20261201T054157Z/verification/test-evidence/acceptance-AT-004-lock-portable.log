@@ -1,0 +1,7 @@
+
+### AT-004 portable lock @ 2026-12-01T09:59:12Z
+ok    Windows backend: fcntl absent, msvcrt present
+ok    fcntl.flock text anchor retained in freely_db_manager.py
+ok    both backends missing -> RuntimeError (fail-closed)
+ok    runtime/freely embedded locks delegate to freely_lock (2 sites)
+RC=0

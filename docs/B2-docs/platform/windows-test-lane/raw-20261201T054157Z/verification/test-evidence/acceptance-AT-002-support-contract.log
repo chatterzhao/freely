@@ -1,0 +1,10 @@
+### AT-002 self-check @ 2ca861033 (2026-12-01T09:59:01Z)
+self-check ok: posix_path/bash_args/decode/run
+RC=0
+
+--- migration grep anchors (direct .sh exec sites):
+docs/system/workspace/scripts/tests/test-a2a-report-cli.py:10:            r=subprocess.run([str(CLI),'record','--project',str(p),'--task-id','T','--role','worker','--report-state','ready','--summary','s','--attention-json',att],capture_output=True,text=True); self.assertEqual(r.returncode,0,r.stderr)
+docs/system/workspace/scripts/tests/test-a2a-report-cli.py:11:            r=subprocess.run([str(CLI),'list','--project',str(p),'--task-id','T','--json'],capture_output=True,text=True); self.assertEqual(r.returncode,0,r.stderr)
+docs/system/workspace/scripts/tests/test-harness-e2e.py:12:            r=subprocess.run([str(CLI),'show','--project',str(p),'--json'],capture_output=True,text=True); self.assertEqual(r.returncode,0,r.stderr)
+docs/system/workspace/scripts/tests/test-harness-e2e.py:13:            r=subprocess.run([str(CLI),'apply','--project',str(p),'--role','reviewer','--slot','cline-account-y'],capture_output=True,text=True); self.assertEqual(r.returncode,0,r.stderr)
+(empty = migrated)
