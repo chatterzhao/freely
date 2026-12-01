@@ -9,13 +9,18 @@ platform_ids:
     issue_id: IKZ9BN
     url: https://gitee.com/zhaoquan/freely/issues/IKZ9BN
     synced_at: ''
+  github:
+    issue_id: '4787'
+    url: https://github.com/chatterzhao/freely/issues/4787
+    synced_at: '2026-12-01T06:16:33Z'
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/platform/wt-close-msys-path/raw-20261201T042749Z/issues/I-20261201T042749Z-A.md
 last_synced_comment_at:
   gitee: '2026-12-01T05:32:08Z'
+  github: '2026-12-01T06:18:44Z'
 hash: ''
 created_at: '2026-12-01T04:27:50Z'
-updated_at: '2026-12-01T05:33:55Z'
+updated_at: '2026-12-01T06:27:18Z'
 intake_id: ''
 author: platform
 channel: gitee

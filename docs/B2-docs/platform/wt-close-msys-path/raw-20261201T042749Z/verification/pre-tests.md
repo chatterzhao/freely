@@ -103,15 +103,41 @@
 - task_refs: B3,B4,B7
 - case_design: 测试直接抽取发布脚本中的函数运行，与 acceptance-1/2 的抽取对照等价但可重复执行
 
+### acceptance-5
+- id: AT-005
+- requirement: `bin/issue-sync` 的派生路径在 Windows 下可被原生 python3 打开（comment/create/close 不再静默空转）
+- acceptance_target: `issue-sync comment/create/close` 真实作用于 GitHub 副本；`ISSUES_DIR` 为原生形式；回归测试 9 项全绿
+- testing_layer: integration
+- target_environment: Windows Git Bash + 原生 python3 + 真实 Gitee/GitHub
+- required_evidence: 真实命令 RED/GREEN 输出与回归测试（acceptance-5.log）
+- evidence_level: real_env
+- artifact_ref: docs/B2-docs/platform/wt-close-msys-path/raw-20261201T042749Z/verification/test-evidence/acceptance-5.log
+- test_command: `bin/issue-sync comment/create/close raw-20261201T042749Z`；`run.sh native-path`
+- expected_output: comment 输出 `GitHub: adding comment to #4787`，GitHub 评论计数 1；create 回填 platform_ids；close 两平台 closed、platform_state closed
+- expected_RED_output: `[issue-sync] no unsynced comments`；GitHub 评论计数 0；open('/d/...') FileNotFoundError
+- actual_RED_output: acceptance-5.log RED 段
+- actual_output: acceptance-5.log GREEN 段
+- evidence_file: docs/B2-docs/platform/wt-close-msys-path/raw-20261201T042749Z/verification/test-evidence/acceptance-5.log
+- red-green-status: green
+- status: passed
+- blocker: none
+- red_how: 收口时双平台对账发现 GitHub 缺收尾评论，命令真实空转即 RED
+- surface_kind: integration
+- target_lane: feature-local
+- promotion_gate: completion
+- task_refs: B8
+- case_design: 同一 raw 在真实双平台副本上执行同一命令，仅路径规范化不同
+
 ## Unit
 - acceptance_target: `_fm_get` 与 containment 函数的输入输出在 MSYS/原生两种表示下正确
 - testing_layer: unit
 - target_environment: Windows Git Bash + 原生 python3
-- required_evidence: 修复前/后抽取函数对照日志（acceptance-1/2.log）；持久回归测试 t-native-path-01.sh（acceptance-4.log）
+- required_evidence: 修复前/后抽取函数对照日志（acceptance-1/2.log）；持久回归测试 t-native-path-01.sh（acceptance-4/5.log）
 - blocker_taxonomy: execution_pending_or_failed
 1. 抽取基线 `_fm_get` 与 containment 逻辑执行 RED
 2. 落地修复后原样复跑得到 GREEN
 3. 新增 `tests/unit/t-native-path-01.sh` 固化契约，`run.sh native-path` 全绿
+4. 扩展同一测试覆盖 `bin/issue-sync` 派生路径规范化（9 项断言）
 
 ## Integration
 - acceptance_target: 真实 wt-close 的 phase_state 读取与 install-state 刷新
@@ -128,7 +154,7 @@
 - required_evidence: 本 raw 的 pr-create/review/merge/wt-close 执行记录
 - blocker_taxonomy: execution_pending_or_failed
 1. test-pre-merge 工位 `bin/test-gate run --command "bash docs/system/workspace/scripts/tests/unit/run.sh native-path"`（全量套件在 Windows 基线已知失败，develop 3147c0f2a 上同样 35 failed，与本改动无关；以本次契约的回归测试作为 GREEN 证据）
-2. pr-create → pr-review → pr-merge → wt-close
+2. pr-create → pr-review → pr-merge → wt-close（双平台：Gitee + GitHub，工位配置落后时以 `FREELY_REPO_PLATFORMS` 显式覆盖）
 
 ## Real-Environment
 - real_environment_status: pass

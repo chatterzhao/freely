@@ -94,4 +94,25 @@ got="$(
 )"
 assert_eq "1" "$got" "filesystem root stays refused"
 
+# ── issue-sync: derived paths must be openable by the native interpreter ──
+# bin/issue-sync embeds $file into `python3 -c ... open('$file')` throughout
+# issue-sync.d. An MSYS-absolute path throws FileNotFoundError there, which the
+# helpers swallow — so the sync silently does nothing. Sourcing must hand out a
+# native path on Windows while never regressing POSIX passthrough.
+got="$(
+  ROOT_DIR="$UT_PROJECT_ROOT" bash -c 'source "$1/bin/issue-sync"; printf "%s" "$ISSUES_DIR"' _ "$UT_PROJECT_ROOT"
+)"
+if command -v cygpath >/dev/null 2>&1; then
+  case "$got" in
+    [A-Za-z]:/*) ut_ok "issue-sync ISSUES_DIR canonicalized to native ($got)" ;;
+    *) ut_bad "issue-sync ISSUES_DIR is not native: $got" ;;
+  esac
+else
+  assert_eq "$UT_PROJECT_ROOT/docs/B1-docs" "$got" "issue-sync ISSUES_DIR passes through on POSIX"
+fi
+got="$(
+  ROOT_DIR="$UT_PROJECT_ROOT" bash -c 'source "$1/bin/issue-sync"; python3 -c "import os,sys; print(os.path.isdir(sys.argv[1]))" "$ISSUES_DIR"' _ "$UT_PROJECT_ROOT"
+)"
+assert_eq "True" "$got" "issue-sync derived ISSUES_DIR is readable by native python3"
+
 ut_report
