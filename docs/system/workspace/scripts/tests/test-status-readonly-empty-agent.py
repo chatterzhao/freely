@@ -11,6 +11,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import windows_test_support as wbs
+
 SRC = Path(__file__).resolve().parents[5]
 if "--source-dir" in sys.argv:
     SRC = Path(sys.argv[sys.argv.index("--source-dir") + 1]).resolve()
@@ -50,8 +52,12 @@ def main() -> None:
           "S4 scan uses platform truth for raw CREATE judgment (#4699)")
 
     print("=== behaviour ===")
-    r = subprocess.run([str(SRC / "bin/freely"), "status", "--view", "live",
-                        "--project", str(SRC)], capture_output=True, text=True, timeout=120)
+    # `status --view live` scans the whole document corpus; on Windows a single
+    # native-python startup per helper makes that ~2 min on a large tree, so the
+    # budget must scale with the corpus, not assume a fast machine (the
+    # assertion is rc=0 + sections, never speed).
+    r = subprocess.run([wbs.bash(), wbs.posix_path(str(SRC / "bin/freely")), "status", "--view", "live",
+                        "--project", str(SRC)], capture_output=True, text=True, errors="replace", timeout=300)
     check(r.returncode == 0, "B1 status --view live returns 0 on empty agent_working",
           f"rc={r.returncode} stderr={r.stderr.strip()[:200]}")
     check("project:" in r.stdout and "branch:" in r.stdout,

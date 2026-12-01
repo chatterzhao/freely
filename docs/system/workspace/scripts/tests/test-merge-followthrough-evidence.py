@@ -75,7 +75,10 @@ def main() -> int:
         check("rc=0 propagates", ok.returncode == 0, ok.stderr[:200])
         args_text = ((fixture / "capture.txt").read_text(encoding="utf-8")
                      if (fixture / "capture.txt").exists() else "")
-        check("attest-meta called with gate", "--gate" in args_text and str(gate) in args_text)
+        # The helper composes "$wt/.freely/run/test-gate.env" from the fixture
+        # path it is handed; normalize separators before the literal compare.
+        check("attest-meta called with gate",
+              "--gate" in args_text and gate.as_posix() in args_text.replace("\\", "/"))
         check("stored sensitive paths reused", "bin/,tests/" in args_text, args_text[:300])
         check("success receipt printed", "carried forward" in ok.stdout)
 

@@ -154,14 +154,15 @@ def main() -> int:
             path = src / rel
             if not path.is_file():
                 continue
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            # Checkout format is not content: Windows autocrlf trees are CRLF
+            # while the lock is recorded from LF. Hash the normalized bytes.
+            digest = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
             if digest != entry.get("sha256"):
                 bad.append(rel)
         return not bad, f"stale hashes for {bad[:3]}"
 
     def c11():
-        v = src / VERIFIER
-        return v.is_file() and bool(v.stat().st_mode & 0o111), f"missing {VERIFIER}"
+        return wbs.is_executable(str(src / VERIFIER)), f"missing {VERIFIER}"
 
     def c12():
         """`freely projections` must reach the verifier through bin/projections.
@@ -188,9 +189,15 @@ def main() -> int:
         return not ghosts, f"non-existent skill names still quoted: {ghosts}"
 
     def c14():
-        """Every skill name quoted by the template must exist on disk."""
+        """Every skill name quoted by the template must exist on disk.
+
+        Only `skill:<name>` references and backticked bare names count; the
+        template also mentions bin commands (`bin/freely-package`) and example
+        worktree paths, which are not skills (product verifier contract).
+        """
         text = (src / "docs/system/workspace/AGENTS.md.example").read_text(encoding="utf-8")
-        quoted = set(re.findall(r"freely-[A-Za-z0-9_-]+", text))
+        quoted = set(re.findall(r"skill:(freely-[A-Za-z0-9][A-Za-z0-9_-]*[A-Za-z0-9])", text))
+        quoted |= set(re.findall(r"`(freely-[A-Za-z0-9][A-Za-z0-9_-]*[A-Za-z0-9])`", text))
         missing = sorted(quoted - skill_names(src))
         return not missing, f"template quotes unknown skills: {missing}"
 

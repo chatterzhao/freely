@@ -98,7 +98,7 @@ _as_native_path() {
 }
 
 refuse_dangerous_output() {
-  local raw="$1" abs home_abs
+  local raw="$1" abs
   case "$raw" in
     "/"|"."|".."|"$HOME"|"$HOME/")
       echo "[ERROR] refusing dangerous output: $raw" >&2

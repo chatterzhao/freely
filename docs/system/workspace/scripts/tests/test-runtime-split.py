@@ -103,8 +103,7 @@ def main() -> int:
     # ---- static ----
     def c01():
         missing = [p for p in EXTRACTED if not (src / p).is_file()]
-        noexec = [p for p in EXTRACTED
-                  if (src / p).is_file() and not (src / p).stat().st_mode & 0o111]
+        noexec = [p for p in EXTRACTED if not wbs.is_executable(str(src / p))]
         return not missing and not noexec, f"missing={missing} not-executable={noexec}"
 
     def c02():
@@ -139,7 +138,7 @@ def main() -> int:
 
     def c07():
         watcher = src / "bin/check-runtime-size"
-        return (watcher.is_file() and bool(watcher.stat().st_mode & 0o111)
+        return (wbs.is_executable(str(watcher))
                 and (src / BUDGET).is_file()), "check-runtime-size or budget file missing"
 
     def c08():
