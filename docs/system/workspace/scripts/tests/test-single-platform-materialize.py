@@ -12,6 +12,8 @@ from __future__ import annotations
 import argparse
 import os
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 from pathlib import Path
@@ -71,8 +73,8 @@ exit 0
 '''
             if not (tmp / "bin").is_dir():
                 (tmp / "bin").mkdir()
-            stub.rename(tmp / "bin/issue-sync")
-            result = subprocess.run(["bash", "-c", script], capture_output=True, text=True, env=env)
+            stub.replace(tmp / "bin/issue-sync")
+            result = subprocess.run([wbs.bash(), "-c", script], capture_output=True, text=True, errors="replace", env=env)
             check(f"issue-sync rc={rc} propagated", result.returncode == expected,
                   f"got {result.returncode}")
             if rc:

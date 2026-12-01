@@ -38,6 +38,8 @@ from __future__ import annotations
 import os
 import re
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 from pathlib import Path
@@ -137,7 +139,7 @@ def read(path: Path) -> str:
 
 def rel(path: Path) -> str:
     try:
-        return str(path.relative_to(SRC))
+        return path.relative_to(SRC).as_posix()
     except ValueError:
         return str(path)
 
@@ -311,7 +313,7 @@ def _protected_root() -> Path | None:
         if not (cand / ".git").exists():
             continue
         br = subprocess.run(["git", "-C", str(cand), "rev-parse", "--abbrev-ref", "HEAD"],
-                            capture_output=True, text=True, timeout=60)
+                            capture_output=True, text=True, errors="replace", timeout=60)
         if br.returncode == 0 and br.stdout.strip() in ("develop", "main"):
             return cand
     return None
@@ -333,8 +335,8 @@ def _run_guard(root: Path, script: Path) -> subprocess.CompletedProcess:
     # location (the dev worktree, a fix/* branch) and the guard correctly does not
     # fire. Pointing it at the protected root is what exercises the guard.
     return subprocess.run(
-        ["bash", str(script), "--project", str(root), "create", raw],
-        capture_output=True, text=True, timeout=120, cwd=str(root))
+        [wbs.bash(), wbs.posix_path(str(script)), "--project", str(root), "create", raw],
+        capture_output=True, text=True, errors="replace", timeout=120, cwd=str(root))
 
 
 def b1_real_guard_output() -> None:
@@ -404,7 +406,7 @@ def b3_real_raw_pull() -> None:
              "nested run: would re-sync platform issues")
         return
     br = subprocess.run(["git", "-C", str(SRC), "rev-parse", "--abbrev-ref", "HEAD"],
-                        capture_output=True, text=True, timeout=60)
+                        capture_output=True, text=True, errors="replace", timeout=60)
     branch = br.stdout.strip()
     if br.returncode != 0 or not branch.startswith(("fix/", "feature/")):
         skip("B3 fixed raw-issue-pull runs clean in a fix worktree",
@@ -424,7 +426,7 @@ def b3_real_raw_pull() -> None:
              f"raw-{key} not materialized in this worktree")
         return
     proc = subprocess.run([str(RAW_PULL), "--raw-key", key],
-                          capture_output=True, text=True, timeout=300,
+                          capture_output=True, text=True, errors="replace", timeout=300,
                           cwd=str(SRC))
     out = proc.stdout + proc.stderr
     noisy = ("refuses to run on protected branch" in out

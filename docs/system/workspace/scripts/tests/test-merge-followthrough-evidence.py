@@ -13,6 +13,8 @@ import argparse
 import os
 import re
 import subprocess
+
+import windows_test_support as wbs
 import tempfile
 from pathlib import Path
 
@@ -42,7 +44,7 @@ python3() {{ printf '%s\\n' "$*" > "{capture}"; printf '%s\\n' '{{"ok": true, "v
 {helper_src}
 _attest_test_evidence_equivalent "{fixture}"
 """
-    return subprocess.run(["bash", "-c", script], capture_output=True, text=True)
+    return subprocess.run([wbs.bash(), "-c", script], capture_output=True, text=True, errors="replace")
 
 
 def main() -> int:

@@ -118,7 +118,7 @@ def behavior_checks(tmp: Path) -> None:
     proc = subprocess.run(
         [sys.executable, str(ADAPTER), "issue-write-one", "github", "create", "",
          "T", "B", "kind/raw,phase/proposed"],
-        cwd=str(repo), env=env, capture_output=True, text=True, timeout=60,
+        cwd=str(repo), env=env, capture_output=True, text=True, errors="replace", timeout=60,
     )
     log_text = log.read_text() if log.is_file() else ""
     expect(proc.returncode == 0 and "issue create" in log_text

@@ -12,7 +12,6 @@ Lifecycle:
 """
 
 import argparse
-import fcntl
 import hashlib
 import json
 import os
@@ -24,6 +23,28 @@ import sys
 import time
 import uuid
 from datetime import datetime, timezone
+
+try:
+    import fcntl
+except ImportError:  # Windows: no fcntl; msvcrt is the only backend
+    fcntl = None
+try:
+    import msvcrt
+except ImportError:
+    msvcrt = None
+
+
+def _acquire_singleton_lock(handle):
+    """Take the daemon singleton lock; raise when no backend exists."""
+    if fcntl is not None:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return
+    if msvcrt is not None:
+        handle.seek(0)
+        msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        return
+    raise RuntimeError("no file-lock backend available (fcntl/msvcrt)")
+
 
 # Import a2a_task parser for parse/extract (lazy-loaded at first use)
 _task_parser = None
@@ -1751,7 +1772,7 @@ def cmd_start(args) -> int:
     os.makedirs(os.path.dirname(pid_file), exist_ok=True)
     lock_handle = open(pid_file, "a+")
     try:
-        fcntl.flock(lock_handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        _acquire_singleton_lock(lock_handle)
     except OSError:
         lock_handle.close()
         print("freely-db daemon already running (singleton lock held)")

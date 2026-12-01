@@ -61,7 +61,7 @@ def run(src: Path, *args: str, timeout: float = 30.0) -> subprocess.CompletedPro
     """Run the boundary runner from `src` with the given CLI arguments."""
     return subprocess.run(
         [sys.executable, str(src / RUNNER_REL), *args],
-        capture_output=True, text=True, timeout=timeout,
+        capture_output=True, text=True, errors="replace", timeout=timeout,
     )
 
 

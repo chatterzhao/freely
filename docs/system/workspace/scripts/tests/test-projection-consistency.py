@@ -26,6 +26,8 @@ import hashlib
 import json
 import re
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 from pathlib import Path
@@ -71,7 +73,7 @@ def skill_names(src: Path) -> set[str]:
 
 def run_verifier(src: Path, project: Path | None = None) -> subprocess.CompletedProcess:
     args = [sys.executable, str(src / VERIFIER), "verify", "--project", str(project or src)]
-    return subprocess.run(args, capture_output=True, text=True, timeout=180)
+    return subprocess.run(args, capture_output=True, text=True, errors="replace", timeout=180)
 
 
 def main() -> int:
@@ -274,9 +276,9 @@ def main() -> int:
         entrypoint = src / "bin/freely"
         if not entrypoint.is_file():
             return False, "missing bin/freely"
-        proc = subprocess.run(["bash", str(entrypoint), "projections", "verify",
+        proc = subprocess.run([wbs.bash(), wbs.posix_path(str(entrypoint)), "projections", "verify",
                                "--project", str(src)],
-                              capture_output=True, text=True, timeout=240)
+                              capture_output=True, text=True, errors="replace", timeout=240)
         text = proc.stdout + proc.stderr
         return proc.returncode == 0 and ("projection" in text.lower()), \
             f"rc={proc.returncode} out={text.strip()[:200]}"

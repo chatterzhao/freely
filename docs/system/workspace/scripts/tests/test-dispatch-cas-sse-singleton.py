@@ -36,6 +36,8 @@ import json
 import os
 import sqlite3
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 import threading
@@ -263,7 +265,7 @@ def cli_checks(tmp: Path) -> None:
         _Stub.records = []
         _Stub.conflict = False
         first = subprocess.run(cmd, env=env, cwd=str(project),
-                               capture_output=True, text=True, timeout=30)
+                               capture_output=True, text=True, errors="replace", timeout=30)
         body = _Stub.records[-1] if _Stub.records else {}
         expect(body.get("state") == "working",
                "legacy --status launched still maps to working")
@@ -272,7 +274,7 @@ def cli_checks(tmp: Path) -> None:
 
         _Stub.conflict = True
         second = subprocess.run(cmd, env=env, cwd=str(project),
-                                capture_output=True, text=True, timeout=30)
+                                capture_output=True, text=True, errors="replace", timeout=30)
         expect(second.returncode != 0 and "conflict" in second.stdout,
                "409 conflict makes the CLI fail closed")
     except Exception as e:
@@ -293,6 +295,7 @@ set +u +e
 source "$FREELY_PATH"
 set +u +e
 sse_watchdog_claim_pid "$PIDFILE" "$$" ""
+echo "PID=$$"
 echo "RC=$?"
 sleep 2
 """
@@ -307,11 +310,11 @@ def pid_checks(tmp: Path) -> None:
         bad("pid file records the winning owner only")
         return
     env = dict(os.environ)
-    env.update(FREELY_PATH=str(free), PIDFILE=str(pid_file))
+    env.update(FREELY_PATH=wbs.posix_path(str(free)), PIDFILE=wbs.posix_path(str(pid_file)))
     try:
-        procs = [subprocess.Popen(["bash", "-c", CLAIM_SCRIPT], env=env,
+        procs = [subprocess.Popen([wbs.bash(), "-c", CLAIM_SCRIPT], env=env,
                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                  text=True) for _ in range(2)]
+                                  text=True, errors="replace") for _ in range(2)]
         outs = []
         for p in procs:
             out, _err = p.communicate(timeout=20)
@@ -322,7 +325,11 @@ def pid_checks(tmp: Path) -> None:
         winners = [rc for rc in rcs if rc == 0]
         expect(len(rcs) == 2 and len(winners) == 1,
                "exactly one concurrent claim succeeds")
-        winner_pid = next((pid for (pid, out), rc in zip(outs, rcs) if rc == 0), None)
+        # Git Bash reports MSYS pids in $$, not Windows pids, so compare the
+        # recorded owner against the winner's own claim, not Popen's pid.
+        winner_pid = next((line.split("=", 1)[1] for (_pid, out), rc in zip(outs, rcs)
+                           if rc == 0 for line in out.splitlines()
+                           if line.startswith("PID=")), None)
         content = pid_file.read_text().strip() if pid_file.is_file() else ""
         expect(winner_pid is not None and content == str(winner_pid),
                "pid file records the winning owner only")

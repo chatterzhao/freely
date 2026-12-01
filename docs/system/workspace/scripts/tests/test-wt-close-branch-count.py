@@ -20,6 +20,8 @@ under test and runs it in a sandbox git repo with stub branches. Baseline
 from __future__ import annotations
 
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 from pathlib import Path
@@ -89,7 +91,7 @@ def run_resolver(source: Path, branches: list[str]) -> subprocess.CompletedProce
             encoding="utf-8",
         )
         return subprocess.run(
-            ["bash", str(script)], cwd=str(root), capture_output=True, text=True, timeout=60
+            [wbs.bash(), wbs.posix_path(str(script))], cwd=str(root), capture_output=True, text=True, errors="replace", timeout=60
         )
 
 

@@ -13,6 +13,8 @@ from __future__ import annotations
 import argparse
 import os
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 from pathlib import Path
@@ -40,7 +42,7 @@ STUB_RC={stub_rc}
 cmd_close_orphans I-20261124T054201Z-A linked
 """
     env = dict(os.environ, STUB_RC=str(stub_rc))
-    return subprocess.run(["bash", "-c", script], capture_output=True, text=True, env=env)
+    return subprocess.run([wbs.bash(), "-c", script], capture_output=True, text=True, errors="replace", env=env)
 
 
 def main() -> int:

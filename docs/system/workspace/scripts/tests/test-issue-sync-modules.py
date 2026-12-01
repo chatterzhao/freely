@@ -24,6 +24,8 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 from pathlib import Path
@@ -196,7 +198,7 @@ def source_call(fix: Path, expr: str) -> subprocess.CompletedProcess:
         f'ROOT_DIR="{fix}"; source "$ROOT_DIR/bin/issue-sync"; '
         f'set +e; {expr}'
     )
-    return subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=90)
+    return subprocess.run([wbs.bash(), "-c", script], capture_output=True, text=True, errors="replace", timeout=90)
 
 
 # ── BEHAVIOR: modules are sourceable, projection is single-owner ─────────
@@ -219,7 +221,7 @@ def behavior_checks() -> None:
         labels = source_call(fix, f'_labels "{doc}"').stdout.strip()
         contract_labels = subprocess.run(
             [sys.executable, str(CONTRACT), "labels", "--file", str(doc)],
-            capture_output=True, text=True, timeout=60,
+            capture_output=True, text=True, errors="replace", timeout=60,
         ).stdout.strip()
         expect(labels == contract_labels == "kind/raw,phase/proposed,severity/P0",
                f"issue-sync and the contract agree on labels ({labels!r})")
@@ -246,7 +248,7 @@ def behavior_checks() -> None:
         direct = subprocess.run(
             [sys.executable, str(CONTRACT), "body", "--file", str(doc),
              "--local-id", "raw-20260101T000000Z", "--title", "探针标题"],
-            capture_output=True, text=True, timeout=60,
+            capture_output=True, text=True, errors="replace", timeout=60,
         ).stdout
         expect(body == direct, "issue-sync and the contract render identical bodies")
     finally:
@@ -293,9 +295,9 @@ def behavior_bootstrap() -> None:
         env["PATH"] = f"{bindir}:" + env.get("PATH", "")
         env.pop("FREELY_PLATFORM_REPO", None)
         proc = subprocess.run(
-            ["bash", str(truth_dir / "issue-sync-bootstrap"), "--delete",
+            [wbs.bash(), wbs.posix_path(str(truth_dir / "issue-sync-bootstrap")), "--delete",
              "https://github.com/acme/demo/issues/42"],
-            cwd=str(repo), env=env, capture_output=True, text=True, timeout=120,
+            cwd=str(repo), env=env, capture_output=True, text=True, errors="replace", timeout=120,
         )
         log = gh_log.read_text() if gh_log.is_file() else ""
         expect("issue delete" in log and "--repo acme/demo" in log,

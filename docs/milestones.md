@@ -3227,3 +3227,18 @@
 - milestone: M-20261201T042749Z-A
 - completed_at: 2026-12-01T12:40:00Z
 - issue_path: docs/B2-docs/platform/wt-close-msys-path/raw-20261201T042749Z/issues/I-20261201T042749Z-A.md
+
+## M-20261201T054157Z-A
+- title: fix — Windows 测试车道路径/编码/执行契约与 fcntl 可移植
+- status: active
+### candidate_issues
+1. `C-20261201T054157Z-A`
+- milestone: M-20261201T054157Z-A
+- status: promoted
+- promoted_issue_id: `I-20261201T054157Z-A`
+- promoted_issue_path: docs/B2-docs/platform/windows-test-lane/raw-20261201T054157Z/issues/I-20261201T054157Z-A.md
+### committed_issues
+1. `I-20261201T054157Z-A`
+- milestone: M-20261201T054157Z-A
+- phase_state: done_b2_ibm
+- issue_path: docs/B2-docs/platform/windows-test-lane/raw-20261201T054157Z/issues/I-20261201T054157Z-A.md

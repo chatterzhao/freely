@@ -27,6 +27,8 @@ import json
 import os
 import shutil
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 import threading
@@ -124,8 +126,8 @@ append_runtime_event "$PROJ" supervisor_stopping "reason=no_recovery"
 cat "$(runtime_events_log_file "$PROJ")"
 """
     env = dict(os.environ, FREELY_PATH=str(FREELY), PROJ=str(project))
-    proc = subprocess.run(["bash", "-c", script], env=env, capture_output=True,
-                          text=True, timeout=60)
+    proc = subprocess.run([wbs.bash(), "-c", script], env=env, capture_output=True,
+                          text=True, errors="replace", timeout=60)
     out = proc.stdout.strip()
     ok_line = ("severity=" in out and "trace_id=" in out
                and "event=supervisor_stopping" in out)
@@ -158,8 +160,8 @@ _prune_logs_by_count "$LOGS" 'cycle-*.log' 50
 ls -1 "$LOGS"/cycle-*.log | wc -l
 """
     env = dict(os.environ, FREELY_PATH=str(FREELY), LOGS=str(logs))
-    proc = subprocess.run(["bash", "-c", script], env=env, capture_output=True,
-                          text=True, timeout=60)
+    proc = subprocess.run([wbs.bash(), "-c", script], env=env, capture_output=True,
+                          text=True, errors="replace", timeout=60)
     expect(proc.stdout.strip() == "50",
            "_prune_logs_by_count keeps exactly the newest N logs")
 
@@ -184,9 +186,9 @@ def package_checks(tmp: Path) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ)
     env.update(FREELY_PACKAGE_ROOT=str(fake), FREELY_HOME=str(home))
-    proc = subprocess.run(["bash", str(pkg), "--version", "20260101T0000Z-nightly",
+    proc = subprocess.run([wbs.bash(), wbs.posix_path(str(pkg)), "--version", "20260101T0000Z-nightly",
                            "--output", str(out)], env=env, capture_output=True,
-                          text=True, timeout=120)
+                          text=True, errors="replace", timeout=120)
     if proc.returncode != 0:
         bad(f"package output contains no __pycache__ or *.bak.py (rc={proc.returncode}: {proc.stderr[-160:]})")
         return
@@ -205,7 +207,7 @@ def watchdog_checks(tmp: Path) -> None:
     log = tmp / "missing.log"
     pid_file = tmp / "watchdog.pid"
     env = dict(os.environ, FREELY_WATCHDOG_LOG=str(log), FREELY_WATCHDOG_PID=str(pid_file))
-    proc = subprocess.Popen(["bash", str(dog)], env=env,
+    proc = subprocess.Popen([wbs.bash(), wbs.posix_path(str(dog))], env=env,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         time.sleep(1.2)

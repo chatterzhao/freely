@@ -60,7 +60,7 @@ def read(path: Path) -> str:
 
 
 def run(args: list[str], cwd: Path) -> subprocess.CompletedProcess:
-    return subprocess.run(args, cwd=str(cwd), capture_output=True, text=True)
+    return subprocess.run(args, cwd=str(cwd), capture_output=True, text=True, errors="replace")
 
 
 def static_checks() -> None:

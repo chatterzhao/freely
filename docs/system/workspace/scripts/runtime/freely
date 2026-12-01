@@ -1755,12 +1755,12 @@ append_lifecycle_trace_record() {
   esac
   record_pairs+=("checkpoint=$checkpoint" "stage=$stage")
   record_pairs+=("${extra_pairs[@]}")
-  python3 - "$log_file" "$seq_file" "$lock_file" "${record_pairs[@]}" <<'PY'
+  PYTHONPATH="$(command -v cygpath >/dev/null && cygpath -w "$SELF_ROOT/docs/system/workspace/scripts/runtime" || echo "$SELF_ROOT/docs/system/workspace/scripts/runtime")${PYTHONPATH:+:$PYTHONPATH}" python3 - "$(cygpath -w -a "$log_file" 2>/dev/null || echo "$log_file")" "$(cygpath -w -a "$seq_file" 2>/dev/null || echo "$seq_file")" "$(cygpath -w -a "$lock_file" 2>/dev/null || echo "$lock_file")" "${record_pairs[@]}" <<'PY'
 from datetime import datetime, timezone
-import fcntl
 import pathlib
 import shlex
 import sys
+import freely_lock
 
 log_path = pathlib.Path(sys.argv[1])
 seq_path = pathlib.Path(sys.argv[2])
@@ -1768,7 +1768,7 @@ lock_path = pathlib.Path(sys.argv[3])
 kv_pairs = sys.argv[4:]
 
 with lock_path.open("r+") as lock_handle:
-    fcntl.flock(lock_handle.fileno(), fcntl.LOCK_EX)
+    freely_lock.acquire(lock_handle)
     try:
         current = seq_path.read_text().strip() if seq_path.exists() else "0"
         if not current.isdigit():
@@ -1783,7 +1783,7 @@ with lock_path.open("r+") as lock_handle:
             handle.write(" ".join(parts) + "\n")
         seq_path.write_text(f"{seq}\n")
     finally:
-        fcntl.flock(lock_handle.fileno(), fcntl.LOCK_UN)
+        freely_lock.release(lock_handle)
 PY
 }
 
@@ -2732,39 +2732,34 @@ sse_watchdog_claim_pid() {
   # $3 is an optional cmdline marker; when omitted only liveness is checked.
   local pid_file="$1" pid="$2" marker="${3:-}"
   mkdir -p "$(dirname "$pid_file")" 2>/dev/null || return 1
-  python3 - "$pid_file" "$pid" "$marker" <<'PY'
-import fcntl, os, pathlib, subprocess, sys
-
+  PYTHONPATH="$(command -v cygpath >/dev/null && cygpath -w "$SELF_ROOT/docs/system/workspace/scripts/runtime" || echo "$SELF_ROOT/docs/system/workspace/scripts/runtime")${PYTHONPATH:+:$PYTHONPATH}" python3 - "$(cygpath -w -a "$pid_file" 2>/dev/null || echo "$pid_file")" "$pid" "$marker" <<'PY'
+import os, pathlib, subprocess, sys
+import freely_lock
 pid_file = pathlib.Path(sys.argv[1])
 pid = int(sys.argv[2])
 marker = sys.argv[3]
 lock_path = pathlib.Path(str(pid_file) + ".lock")
 with lock_path.open("a+") as lock:
-    fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+    freely_lock.acquire(lock)
     try:
         existing = pid_file.read_text().strip() if pid_file.exists() else ""
-        if existing.isdigit() and int(existing) != pid:
-            try:
-                os.kill(int(existing), 0)
-            except OSError:
-                pass  # stale pid: safe to take over
-            else:
-                if marker:
-                    try:
-                        cmd = subprocess.run(["ps", "-p", existing, "-o", "command="],
-                                             capture_output=True, text=True,
-                                             timeout=3).stdout
-                    except Exception:
-                        # Owner cannot be verified -> fail closed, do not
-                        # silently start a second consumer.
-                        cmd = marker
-                    if marker not in cmd:
-                        pid_file.write_text(f"{pid}\n")
-                        sys.exit(0)  # recycled pid, not our watchdog
-                sys.exit(1)
+        if existing.isdigit() and int(existing) != pid and freely_lock.process_alive(int(existing)):
+            if marker:
+                try:
+                    cmd = subprocess.run(["ps", "-p", existing, "-o", "command="],
+                                         capture_output=True, text=True,
+                                         timeout=3).stdout
+                except Exception:
+                    # Owner cannot be verified -> fail closed, do not
+                    # silently start a second consumer.
+                    cmd = marker
+                if marker not in cmd:
+                    pid_file.write_text(f"{pid}\n")
+                    sys.exit(0)  # recycled pid, not our watchdog
+            sys.exit(1)
         pid_file.write_text(f"{pid}\n")
     finally:
-        fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+        freely_lock.release(lock)
 PY
 }
 
