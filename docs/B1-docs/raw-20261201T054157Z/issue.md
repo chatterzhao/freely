@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261201T054157Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261201T054157Z-A
 platform_ids:
   github:
     issue_id: '4785'
@@ -14,19 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IKZ9QB
     synced_at: ''
 primary_platform: github
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/platform/windows-test-lane/raw-20261201T054157Z/issues/I-20261201T054157Z-A.md
+last_synced_comment_at:
+  github: '2026-12-01T12:46:17Z'
+  gitee: '2026-12-01T12:46:17Z'
 hash: ''
 created_at: '2026-12-01T05:41:59Z'
-updated_at: '2026-12-01T06:33:32Z'
+updated_at: '2026-12-01T12:46:48Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261201T054157Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-01T12:46:00Z'
 closeout_note: ''
 severity: P1
 ---
@@ -128,3 +131,11 @@ Windows 是本项目当前主力开发环境。test-gate 永远 failed 意味着
 - `freely test-gate run` 记录 TEST_STATUS=completed / TEST_EXIT_CODE=0，证据 sha256 绑定 test station HEAD。
 
 - 修复前同一方法为 32 failed（证据留档）；WSL/Linux 同一套件 rc=0，产品行为不变。
+
+### comment-20261201T124605Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261201T054157Z-A"]
+
+拆解为以下任务:
+1. [I-20261201T054157Z-A](will-be-updated)
