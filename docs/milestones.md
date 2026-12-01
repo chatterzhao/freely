@@ -56,6 +56,12 @@
 - phase_state: completed
 - issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261130T073134Z/issues/I-20261130T073134Z-A.md
 
+### completed_issues
+1. `I-20261130T073134Z-A`
+- milestone: M-20261130T073134Z-A
+- completed_at: 2026-12-01T09:05:00Z
+- issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261130T073134Z/issues/I-20261130T073134Z-A.md
+
 ## M-20261129T083916Z-A
 - title: fix — close dropped raw replicas left open on GitHub and Gitee
 - status: active
