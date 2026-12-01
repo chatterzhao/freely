@@ -23,6 +23,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+import windows_test_support as wbs
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 AT_NAME = "test-cross-process-contract.py"
@@ -143,8 +145,7 @@ def main() -> int:
         return not missing, f"README does not document {missing}"
 
     def c10():
-        lint = src / LINT_REL
-        return lint.is_file() and bool(lint.stat().st_mode & 0o111), f"missing/executable: {LINT_REL}"
+        return wbs.is_executable(str(src / LINT_REL)), f"missing/executable: {LINT_REL}"
 
     def c11():
         runner = src / RUNNER_REL

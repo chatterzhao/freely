@@ -216,7 +216,7 @@ def behavior_checks() -> None:
                f"sourcing bin/issue-sync defines every entry point (got {proc.stdout.strip()})")
 
         doc = fix / "docs" / "B1-docs" / "raw-20260101T000000Z" / "issue.md"
-        doc.write_text(RAW_DOC)
+        doc.write_text(RAW_DOC, encoding="utf-8")
 
         labels = source_call(fix, f'_labels "{doc}"').stdout.strip()
         contract_labels = subprocess.run(
@@ -226,11 +226,11 @@ def behavior_checks() -> None:
         expect(labels == contract_labels == "kind/raw,phase/proposed,severity/P0",
                f"issue-sync and the contract agree on labels ({labels!r})")
 
-        doc.write_text(RAW_DOC.replace("severity: P0\n", ""))
+        doc.write_text(RAW_DOC.replace("severity: P0\n", ""), encoding="utf-8")
         legacy = source_call(fix, f'_labels "{doc}"').stdout.strip()
         expect(legacy.endswith("severity/P2"),
                f"legacy document without severity still yields P2 ({legacy!r})")
-        doc.write_text(RAW_DOC)
+        doc.write_text(RAW_DOC, encoding="utf-8")
 
         body = source_call(fix, f'_issue_body "{doc}" "raw-20260101T000000Z"').stdout
         expect(body.startswith("---\n") and body.count("schema_version") == 1,
@@ -281,18 +281,14 @@ def behavior_bootstrap() -> None:
 
         gh_log = tmp / "gh.log"
         bindir = tmp / "stub"
-        bindir.mkdir()
-        stub = bindir / "gh"
-        stub.write_text(
-            "#!/usr/bin/env bash\n"
-            f'printf \'%s\\n\' "$*" >> "{gh_log}"\n'
-            'if [[ "$*" == *"repo view"* ]]; then echo "acme/demo"; exit 0; fi\n'
-            "exit 0\n"
-        )
-        stub.chmod(0o755)
 
         env = dict(os.environ)
-        env["PATH"] = f"{bindir}:" + env.get("PATH", "")
+        env.update(wbs.stub_cli(bindir, "gh", (
+            f'printf \'%s\\n\' "$*" >> "{wbs.posix_path(str(gh_log))}"\n'
+            'if [[ "$*" == *"repo view"* ]]; then echo "acme/demo"; exit 0; fi\n'
+            "exit 0\n"
+        )))
+        env["PATH"] = str(bindir) + os.pathsep + env.get("PATH", "")
         env.pop("FREELY_PLATFORM_REPO", None)
         proc = subprocess.run(
             [wbs.bash(), wbs.posix_path(str(truth_dir / "issue-sync-bootstrap")), "--delete",

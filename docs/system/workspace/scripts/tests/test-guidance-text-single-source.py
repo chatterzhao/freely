@@ -425,7 +425,7 @@ def b3_real_raw_pull() -> None:
         skip("B3 fixed raw-issue-pull runs clean in a fix worktree",
              f"raw-{key} not materialized in this worktree")
         return
-    proc = subprocess.run([str(RAW_PULL), "--raw-key", key],
+    proc = subprocess.run([wbs.bash(), wbs.posix_path(str(RAW_PULL)), "--raw-key", key],
                           capture_output=True, text=True, errors="replace", timeout=300,
                           cwd=str(SRC))
     out = proc.stdout + proc.stderr

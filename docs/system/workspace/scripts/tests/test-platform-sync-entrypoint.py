@@ -28,6 +28,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+import windows_test_support as wbs
+
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[4]
 SRC = Path(os.environ.get("PLATFORM_SYNC_SOURCE_ROOT", str(PROJECT))).resolve()
@@ -87,19 +89,14 @@ def static_checks() -> None:
 
 # ── BEHAVIOR: adapter single-platform create reaches the platform CLI ──
 
-def _stub_gh(tmp: Path) -> tuple[Path, Path]:
+def _stub_gh(tmp: Path) -> tuple[Path, Path, dict]:
     bindir = tmp / "bin"
-    bindir.mkdir(parents=True, exist_ok=True)
     log = tmp / "gh.log"
-    stub = bindir / "gh"
-    stub.write_text(
-        "#!/usr/bin/env bash\n"
-        f'printf \'%s\\n\' "$*" >> "{log}"\n'
-        'if [[ "$*" == *"issue create"* ]]; then echo "https://github.com/acme/demo/issues/7"; exit 0; fi\n'
-        "exit 0\n"
-    )
-    stub.chmod(0o755)
-    return bindir, log
+    env = wbs.stub_cli(bindir, "gh",
+                       f'printf \'%s\\n\' "$*" >> "{wbs.posix_path(str(log))}"\n'
+                       'if [[ "$*" == *"issue create"* ]]; then echo "https://github.com/acme/demo/issues/7"; exit 0; fi\n'
+                       "exit 0\n")
+    return bindir, log, env
 
 
 def behavior_checks(tmp: Path) -> None:
@@ -112,9 +109,10 @@ def behavior_checks(tmp: Path) -> None:
     subprocess.run(["git", "init", "-q", str(repo)], check=False)
     subprocess.run(["git", "-C", str(repo), "remote", "add", "origin",
                     "https://github.com/acme/demo.git"], check=False)
-    bindir, log = _stub_gh(tmp)
+    bindir, log, stub_env = _stub_gh(tmp)
     env = dict(os.environ)
-    env["PATH"] = f"{bindir}:" + env.get("PATH", "")
+    env.update(stub_env)
+    env["PATH"] = str(bindir) + os.pathsep + env.get("PATH", "")
     proc = subprocess.run(
         [sys.executable, str(ADAPTER), "issue-write-one", "github", "create", "",
          "T", "B", "kind/raw,phase/proposed"],

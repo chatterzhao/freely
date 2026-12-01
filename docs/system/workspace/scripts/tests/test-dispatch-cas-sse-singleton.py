@@ -295,8 +295,9 @@ set +u +e
 source "$FREELY_PATH"
 set +u +e
 sse_watchdog_claim_pid "$PIDFILE" "$$" ""
+claim_rc=$?
 echo "PID=$$"
-echo "RC=$?"
+echo "RC=$claim_rc"
 sleep 2
 """
 

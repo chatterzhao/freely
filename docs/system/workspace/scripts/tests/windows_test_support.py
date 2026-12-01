@@ -75,6 +75,38 @@ def decode(data):
     return data
 
 
+def stub_cli(bindir, name, body):
+    """Install a test double for an external CLI; returns env overrides.
+
+    POSIX: a shebang script on PATH. Windows: native command resolution
+    (CreateProcess) appends only `.exe` and ignores extensionless scripts and
+    `.cmd` shims, so the double is a copy of bash.exe. It runs `body` through
+    BASH_ENV, which exits the shell before bash opens the script file it was
+    handed; the prepended argv[0] then recreates the real script's "$*".
+    """
+    bindir = os.fspath(bindir)
+    os.makedirs(bindir, exist_ok=True)
+    if os.name != "nt":
+        path = os.path.join(bindir, name)
+        with open(path, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write("#!/usr/bin/env bash\n" + body)
+        os.chmod(path, 0o755)
+        return {}
+    import shutil
+
+    shutil.copy2(bash(), os.path.join(bindir, name + ".exe"))
+    env_file = os.path.join(bindir, name + "-stub.sh")
+    with open(env_file, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(
+            'case "$(basename "$BASH" 2>/dev/null)" in\n'
+            "  %s.exe|%s) ;;\n"
+            "  *) return 0 2>/dev/null || true ;;\n"
+            "esac\n"
+            'set -- "$0" "$@"\n' % (name, name) + body
+        )
+    return {"BASH_ENV": posix_path(env_file)}
+
+
 def run(cmd, **kwargs):
     if isinstance(cmd, (str, os.PathLike)):
         cmd = [os.fspath(cmd)]
