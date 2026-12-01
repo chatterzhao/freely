@@ -1,32 +1,47 @@
-=== package containment negatives (all refused) ===
-TMP=/tmp/freely-e2e-pkg.RvQArT
---- NEG1: output outside home/versions ---
-refusing output outside versions root: C:/Users/chatterzhao/AppData/Local/Temp/freely-e2e-pkg.RvQArT/out
-        set FREELY_PACKAGE_ALLOW_OUTSIDE=1 to override
-NEG1_RC=1
---- NEG2: output is filesystem root ---
-refusing output outside versions root: C:/Users/chatterzhao/.qoder/bin/git
-        set FREELY_PACKAGE_ALLOW_OUTSIDE=1 to override
-NEG2_RC=1
---- NEG3: .. traversal ---
-refusing output outside versions root: C:/Users/chatterzhao/AppData/Local/Temp/freely-e2e-pkg.RvQArT/escape
-        set FREELY_PACKAGE_ALLOW_OUTSIDE=1 to override
-NEG3_RC=1
-TMP_SAVED=/tmp/freely-e2e-pkg.RvQArT
---- NEG4: drive root C:/ ---
-refusing output outside versions root: C:/
-        set FREELY_PACKAGE_ALLOW_OUTSIDE=1 to override
-NEG4_RC=1
---- POS: legitimate package + activate ---
-[package] version: 20261130T1400Z-nightly
-[package] output: C:/Users/chatterzhao/AppData/Local/Temp/freely-e2e-pkg.RvQArT/home/versions/20261130T1400Z-nightly
-[seed-parity] ERROR: 'gbk' codec can't decode byte 0x94 in position 19: illegal multibyte sequence
-[ERROR] packaging aborted: allowlist/seed parity check failed
-POS_RC=1
---- installed tree ---
-ls: cannot access '/tmp/freely-e2e-pkg.RvQArT/home': No such file or directory
-ls: cannot access '/tmp/freely-e2e-pkg.RvQArT/home/versions': No such file or directory
-ls: cannot access '/tmp/freely-e2e-pkg.RvQArT/bin': No such file or directory
+### AT-005 legal package activate (2026-12-01T08:43:10Z)
+HOME=/c/Users/chatterzhao/AppData/Local/Temp/freely-pkg-at005-109388
+[package] version: 20261201T0843Z-nightly
+[package] output: C:/Users/chatterzhao/AppData/Local/Temp/freely-pkg-at005-109388/versions/20261201T0843Z-nightly
+[seed-parity] OK: 1 gitignored allowlist path(s) all seeded
+[runtime-file-parity] OK: 0 runtime-referenced top-level file(s) all packaged
+  dir  docs/system/workspace/agents/ (4 files)
+  dir  docs/system/workspace/skills/ (85 files)
+  dir  docs/system/workspace/hooks/ (10 files)
+  dir  docs/system/workspace/scripts/ (844 files)
+  dir  bin/ (116 files)
+  dir  .githooks/ (11 files)
+  dir  templates/ (10 files)
+  dir  contracts/ (5 files)
+[package] done: 1100 files → C:/Users/chatterzhao/AppData/Local/Temp/freely-pkg-at005-109388/versions/20261201T0843Z-nightly
+[package] version: 20261201T0843Z-nightly
+[package] integrity: verified
+[package] hash manifest: written
+[package] activated: C:/Users/chatterzhao/AppData/Local/Temp/freely-pkg-at005-109388/versions/20261201T0843Z-nightly
+PKG_RC=0
 
-NOTE: legitimate activate is blocked by the GBK manifest decode defect owned by raw-20261130T095609Z.
-Evidence of that dependency: docs/B1-docs/raw-20261130T095609Z/evidence/package-seed-parity-gbk-failure.log (UTF-8 worktree)
+--- install-state-check
+install_state: ok {"project_head": "e65f4130f", "active_version": "20261201T0843Z-nightly", "packaged_from": "e65f4130f", "command_path": "C:\\Users\\chatterzhao\\AppData\\Local\\Temp\\freely-pkg-at005-109388\\versions\\20261201T0843Z-nightly\\bin\\freely"}
+CHECK_RC=0
+
+--- launchers in bin (2026-12-01T08:43:48Z)
+total 1
+drwxr-xr-x 1 chatterzhao 197121   0 Dec  1 16:43 .
+drwxr-xr-x 1 chatterzhao 197121   0 Dec  1 16:43 ..
+lrwxrwxrwx 1 chatterzhao 197121 106 Dec  1 16:43 freely -> /c/Users/chatterzhao/AppData/Local/Temp/freely-pkg-at005-109388/versions/20261201T0843Z-nightly/bin/freely
+-rw-r--r-- 1 chatterzhao 197121 181 Dec  1 16:43 freely.cmd
+
+--- negative: output=/
+[ERROR] refusing dangerous output: /
+RC=1
+
+--- negative: output=..
+refusing output outside versions root: C:/Users/chatterzhao/AppData/Local/Temp/escape
+[ERROR] output outside /c/Users/chatterzhao/AppData/Local/Temp/freely-pkg-at005-109388/versions: C:/Users/chatterzhao/AppData/Local/Temp/escape
+        set FREELY_PACKAGE_ALLOW_OUTSIDE=1 to override
+RC=1
+
+--- negative: output=C:/ root
+refusing output outside versions root: C:
+[ERROR] output outside /c/Users/chatterzhao/AppData/Local/Temp/freely-pkg-at005-109388/versions: C:
+        set FREELY_PACKAGE_ALLOW_OUTSIDE=1 to override
+RC=1

@@ -14,3 +14,56 @@ Ran 10 tests in 0.882s
 
 OK
 RC=0
+
+### AT-006 regression at HEAD e65f4130f (2026-12-01T08:45:31Z)
+test_abs_path_or_fail_accepts_drive_letter (__main__.WindowsBootstrapTests.test_abs_path_or_fail_accepts_drive_letter) ... ok
+test_bootstrap_contract_helpers_exist (__main__.WindowsBootstrapTests.test_bootstrap_contract_helpers_exist) ... ok
+test_doctor_uninitialized_does_not_read_unset_candidate (__main__.WindowsBootstrapTests.test_doctor_uninitialized_does_not_read_unset_candidate) ... ok
+test_init_creates_state_directory_and_config (__main__.WindowsBootstrapTests.test_init_creates_state_directory_and_config) ... ok
+test_toml_writer_preserves_list_type (__main__.WindowsBootstrapTests.test_toml_writer_preserves_list_type) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 15.167s
+
+OK
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.159s
+
+OK
+REGRESSION_RC=0
+
+--- POSIX lane availability
+WSL: 错误代码： Wsl/Service/CreateInstance/CreateVm/HCS/HCS_E_HYPERV_NOT_INSTALLED 如果此错误是意外错误，请考虑搜索现有问题或在 https://github.com/microsoft/WSL/issues 提交新问题。 
+Repo CI workflow runs run-bootstrap-regression.sh: 0 file(s)
+
+--- POSIX gating audit: new platform-conditional code paths only (2026-12-01T08:46:32Z)
+12:+from bootstrap_contract import symlink_failure_guidance, windows_bash_executable
+25:+        raise ValueError(symlink_failure_guidance(error)) from error
+37:+                raise ValueError(symlink_failure_guidance(error)) from error
+39:+    if os.name == "nt" and exe.is_file():
+43:+                f'@echo off\r\n"{windows_bash_executable()}" "{exe}" %*\r\n',
+73:+    if os.name == "nt":
+89:+def symlink_failure_guidance(exc: OSError) -> str:
+92:+    if os.name == "nt" and (winerror == 1314 or "winerror 1314" in message or "privilege" in message):
+102:+def windows_bash_executable() -> str:
+167:+  if [[ "${PROJECT_ROOT:0:1}" != "/" && ! "${PROJECT_ROOT}" =~ ^[A-Za-z]:[\\/] ]]; then
+378:+                "--intent",
+401:+        self.assertIn("Developer Mode", module.symlink_failure_guidance(OSError("WinError 1314")))
+422:+    @unittest.skipUnless(os.name == "nt", "Windows symlink privilege guidance")
+434:+            raise OSError(22, "WinError 1314: A required privilege is not held by the client")
+452:+from bootstrap_contract import symlink_failure_guidance
+464:+                raise SeedError(symlink_failure_guidance(error)) from error
+grep_rc=0
+
+--- non-gated production changes (should be platform-neutral):
+ .../workspace/scripts/quality/install_state.py     |  22 +++-
+ .../scripts/runtime/bootstrap_contract.py          |  78 ++++++++++++++
+ docs/system/workspace/scripts/runtime/freely       |  46 +++++++-
+ .../workspace/scripts/runtime/freely_config.py     |   2 +
+ .../scripts/tests/run-bootstrap-regression.sh      |   9 ++
+ .../scripts/tests/run-windows-bootstrap-e2e.sh     |   8 ++
+ .../scripts/tests/test-windows-bootstrap.py        | 117 +++++++++++++++++++++
+ .../workspace/scripts/tests/test-worktree-seed.py  |  20 ++++
+ .../workspace/scripts/worktree/worktree_seed.py    |   6 +-
+ 9 files changed, 301 insertions(+), 7 deletions(-)
