@@ -11,18 +11,20 @@ platform_ids:
     synced_at: ''
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/platform/wt-close-msys-path/raw-20261201T042749Z/issues/I-20261201T042749Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  gitee: '2026-12-01T05:32:08Z'
 hash: ''
 created_at: '2026-12-01T04:27:50Z'
-updated_at: '2026-12-01T12:27:53+08:00'
+updated_at: '2026-12-01T05:33:55Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261201T042749Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-01T05:31:25Z'
 closeout_note: ''
 severity: P1
 ---
@@ -56,3 +58,11 @@ docs/system/workspace/scripts/worktree/wt-close 的 _fm_get 把 PROJECT_WORKTREE
 
 ## 修复方案
 所有 python3 入口统一接收可打开的路径（或先 cygpath -m 规范化），frontmatter 读取显式 UTF-8；路径比较前统一 canonical 表示。作为 Windows 路径契约（raw-20261130T073134Z 同族）修复并补函数级测试。
+
+### comment-20261201T053201Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261201T042749Z-A"]
+
+拆解为以下任务:
+1. [I-20261201T042749Z-A](will-be-updated)
