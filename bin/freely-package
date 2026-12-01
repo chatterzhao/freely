@@ -85,6 +85,17 @@ validate_version "$VERSION"
 
 # ── 输出路径安全守卫 ──────────────────────────────────────
 # 必须在任何 rm -rf 之前执行：拒绝 /、$HOME、.. 等会删除仓库外内容的目标。
+# Git Bash 下 `pwd -P` 给 MSYS 路径 (/c/...) 而 HOME_DIR 是原生盘符
+# (C:\...)：两者直接比较会把合法输出判成"越界"。比较前统一成原生
+# 可打开表示（cygpath -m），同时把 OUTPUT 固定为该表示，下游 python 才能打开。
+_as_native_path() {
+  if command -v cygpath >/dev/null 2>&1; then
+    cygpath -m "$1"
+  else
+    printf '%s\n' "$1"
+  fi
+}
+
 refuse_dangerous_output() {
   local raw="$1" abs
   case "$raw" in
@@ -104,18 +115,22 @@ refuse_dangerous_output() {
     return 1
   }
   abs="${abs%/}"
-  case "$abs" in
-    ""|"/"|"$HOME")
+  local abs_native home_native
+  abs_native="$(_as_native_path "$abs")"
+  home_native="$(_as_native_path "$HOME_DIR")"
+  home_native="${home_native%/}"
+  case "$abs_native" in
+    ""|"/"|"$home_native")
       echo "[ERROR] refusing dangerous output: $abs" >&2
       return 1
       ;;
   esac
-  if [[ "$abs" != "$HOME_DIR/versions/"* && "${FREELY_PACKAGE_ALLOW_OUTSIDE:-0}" != "1" ]]; then
+  if [[ "$abs_native" != "$home_native/versions/"* && "${FREELY_PACKAGE_ALLOW_OUTSIDE:-0}" != "1" ]]; then
     echo "[ERROR] output outside $HOME_DIR/versions: $abs" >&2
     echo "        set FREELY_PACKAGE_ALLOW_OUTSIDE=1 to override" >&2
     return 1
   fi
-  OUTPUT="$abs"
+  OUTPUT="$abs_native"
 }
 refuse_dangerous_output "$OUTPUT" || exit 1
 

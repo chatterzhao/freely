@@ -82,9 +82,12 @@ USAGE
 
 _fm_get() {
   local file="$1" key="$2"
+  [[ -f "$file" ]] || return 0
+  # Read via stdin: Git Bash hands MSYS paths (/d/...) that native Windows
+  # python3 cannot open. Decode bytes explicitly so host cp936 never decides.
   python3 -c "
 import yaml, sys
-with open('$file') as f: content = f.read()
+content = sys.stdin.buffer.read().decode('utf-8')
 if not content.startswith('---'): sys.exit(0)
 parts = content.split('---', 2)
 if len(parts) < 3: sys.exit(0)
@@ -96,7 +99,7 @@ elif isinstance(val, list):
   import json; print(json.dumps(val))
 elif val is not None:
   print(val)
-" 2>/dev/null || true
+" < "$file" 2>/dev/null || true
 }
 
 _close_issue_platforms_readonly() {
