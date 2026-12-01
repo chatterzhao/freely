@@ -67,3 +67,18 @@ grep_rc=0
  .../workspace/scripts/tests/test-worktree-seed.py  |  20 ++++
  .../workspace/scripts/worktree/worktree_seed.py    |   6 +-
  9 files changed, 301 insertions(+), 7 deletions(-)
+
+### Existing regression suites on Windows @ b87908fd4 (2026-12-01T09:02:45Z)
+-- test-freely-package-output-guard
+OK: guard found at line 100
+OK: guard precedes rm (100 < 197)
+OK: safe target packaged to /tmp/tmp.u97rjE9gfy/out
+PASS: output guard holds
+RC=0
+-- test-worktree-seed-package-parity (branch)
+  [FAIL] packaging a fresh seeded project (rc=1)   dir  contracts/ (1 files)   [ERROR] missing file: docs/system/workspace/AGENTS.md.example   [ERROR] missing file: docs/system/workspace/install-lifecycle-allowlist.txt   [ERROR] missing file: docs/system/workspace/release-build-allowlist.txt [ERROR] 12 allowlist path(s) not found — packaging aborted 
+
+FAIL: 4 of 13 checks failed
+-- same suite on develop baseline:
+
+FAIL: 4 of 13 checks failed
