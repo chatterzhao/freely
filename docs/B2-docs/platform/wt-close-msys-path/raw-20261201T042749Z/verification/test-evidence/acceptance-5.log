@@ -1,0 +1,72 @@
+# Acceptance 5 — issue-sync derived paths (AT-005, same Windows path contract)
+# raw-20261201T042749Z
+#
+# Discovered while closing this raw on both platforms: the same MSYS->native
+# python3 fault lives in bin/issue-sync.d helpers. They embed `$file` into
+# `python3 -c "... open('$file')"`; an MSYS-absolute path raises
+# FileNotFoundError, which `2>/dev/null || true` turns into a silent no-op.
+#
+# Environment: Windows 10 19045, Git Bash, default env (no path overrides),
+# credentials from the configured Freely credentials.env (values never printed).
+
+## RED — before canonicalizing ROOT_DIR in bin/issue-sync
+$ python3 -c "open('/d/code/my-freely/.../docs/B1-docs/raw-20261201T042749Z/issue.md').read()"
+FileNotFoundError: [Errno 2] No such file or directory:
+  '/d/code/my-freely/freely-worktrees/fix-raw-20261201T042749Z-wt-close-msys-path/docs/B1-docs/raw-20261201T042749Z/issue.md'
+
+$ bin/issue-sync comment raw-20261201T042749Z
+[issue-sync] no unsynced comments for raw-20261201T042749Z     # pending comment silently dropped
+
+$ gh issue view 4787 --repo chatterzhao/freely --json comments --jq '.comments | length'
+0                                                               # replica closed without the closing comment
+# platform_ids in the raw doc also stayed gitee-only even though GitHub #4787
+# had been created: the backfill write was swallowed by the same fault.
+
+## GREEN — after bin/issue-sync canonicalizes ROOT_DIR (cygpath -m)
+$ bin/issue-sync create raw-20261201T042749Z
+[issue-sync] GitHub: replica 4787 already exists on platform; backfilling platform_ids (no create)
+[issue-sync] skip create: raw-20261201T042749Z already on Gitee
+[issue-sync] create complete: raw-20261201T042749Z
+
+$ bin/issue-sync comment raw-20261201T042749Z
+[issue-sync] GitHub: adding comment to #4787
+ok
+[issue-sync] Gitee: skip comment on IKZ9BN — issue is CLOSED and repo setting issue_comment=false rejects closed-issue comments
+[issue-sync] comment complete: raw-20261201T042749Z
+
+$ gh issue view 4787 --repo chatterzhao/freely --json comments --jq '.comments | length'
+1
+
+$ bin/issue-sync close raw-20261201T042749Z
+{
+  "github": {"status": "closed", "issue_ids": ["4787"]},
+  "gitee":  {"status": "closed", "issue_ids": ["IKZ9BN"]}
+}
+[issue-sync] close complete: raw-20261201T042749Z
+# raw frontmatter: platform_state: closed; platform_ids carries github + gitee
+
+## GREEN — regression suite (test-gate command)
+$ bash docs/system/workspace/scripts/tests/unit/run.sh native-path
+=== t-native-path-01.sh
+  [ok] frontmatter read through MSYS path (native python3 cannot open it)
+  [ok] second key read from the same file
+  [ok] empty file yields empty value without error
+  [ok] MSYS path under HOME/versions is accepted and canonicalized to native
+  [ok] path outside HOME/versions is refused (no override)
+  [ok] explicit override still allows outside output
+  [ok] filesystem root stays refused
+  [ok] issue-sync ISSUES_DIR canonicalized to native (D:/code/my-freely/.../docs/B1-docs)
+  [ok] issue-sync derived ISSUES_DIR is readable by native python3
+SUMMARY: 9 ok, 0 failed
+=== unit: 1 file(s), 9 ok, 0 failed
+rc=0
+
+## Notes
+- Gitee's replica already carried the closing comment from the earlier
+  promote-finalize, so the comment sync correctly skips a CLOSED Gitee issue
+  (repo setting issue_comment=false); GitHub received the missing comment.
+- One retry was needed because the first `gh` probe in a cold process hit the
+  adapter's 10s timeout and marked GitHub "handler unavailable"; the second
+  probe returned in ~4s. That probe-timeout behavior is tracked separately and
+  is unrelated to path representation.
+- POSIX hosts pass through unchanged: no cygpath, no rewriting.

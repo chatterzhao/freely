@@ -33,7 +33,22 @@
 set -euo pipefail
 
 # ROOT_DIR is overridable so tests can load this file against an isolated tree.
-ROOT_DIR="${ROOT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)}"
+#
+# Native Windows interpreters cannot open MSYS paths (/d/...): the helpers below
+# embed paths into `python3 -c ... open('$file')`, which throws FileNotFoundError
+# on a drive-letter-less path. Canonicalize ROOT_DIR once (raw-20261201T042749Z)
+# so every derived path — ISSUES_DIR, SCAN_STATE, per-issue files — is native.
+_issue_sync_native_path() {
+  local p="$1"
+  [[ -n "$p" ]] || return 0
+  if command -v cygpath >/dev/null 2>&1; then
+    cygpath -m "$p"
+  else
+    printf '%s\n' "$p"
+  fi
+}
+
+ROOT_DIR="$(_issue_sync_native_path "${ROOT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)}")"
 ISSUES_DIR="$ROOT_DIR/docs/B1-docs"
 
 # Machine data is UTF-8 regardless of host code page (Windows cp936).
@@ -85,6 +100,7 @@ _issue_sync_load_modules() {
 # swaps the tree afterwards, so a stale binding would write the caller's
 # scan-state into the wrong repo.
 _issue_sync_rebind_paths() {
+  ROOT_DIR="$(_issue_sync_native_path "$ROOT_DIR")"
   ISSUES_DIR="$ROOT_DIR/docs/B1-docs"
   _FM_CLI="$ROOT_DIR/docs/system/workspace/scripts/lifecycle/frontmatter_contract_cli.py"
   SCAN_STATE="$ISSUES_DIR/.scan-state"

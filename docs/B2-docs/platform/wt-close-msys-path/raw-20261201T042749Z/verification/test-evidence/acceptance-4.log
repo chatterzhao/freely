@@ -1,0 +1,56 @@
+# Acceptance 4 — function-level regression test t-native-path-01.sh
+# raw-20261201T042749Z / AT-001 + AT-002 (unit surface)
+#
+# Environment (default, no path overrides):
+#   Windows 10 19045, Git Bash (MINGW64_NT-10.0-19045), native python3 3.x,
+#   cygpath available. Sandbox paths live under /tmp (MSYS) as the bug requires.
+
+## RED (pre-fix, extracted from develop 3147c0f2a)
+$ tmp=$(mktemp -d /tmp/native-red.XXXXXX)
+$ printf -- '---\nphase_state: absorbed\n---\nbody\n' > "$tmp/issue.md"
+$ git show 3147c0f2a:docs/system/workspace/scripts/worktree/wt-close \
+    | sed -n '/^_fm_get() {/,/^}/p' > "$tmp/pre-fm.sh"
+$ bash -c 'eval "$(cat "$1")"; v=$(_fm_get "$2" phase_state 2>/dev/null); printf "phase_state=[%s]\n" "$v"' \
+    _ "$tmp/pre-fm.sh" "$tmp/issue.md"
+phase_state=[]            # native python3 cannot open the MSYS path; error swallowed
+
+$ git show 3147c0f2a:bin/freely-package \
+    | sed -n '/^refuse_dangerous_output() {/,/^}/p' > "$tmp/pre-guard.sh"
+$ HOME_DIR="C:/Users/chatterzhao/.freely" bash -c 'eval "$(cat "$1")"; OUTPUT=""; refuse_dangerous_output "$2"; printf "rc=%s\n" "$?"' \
+    _ "$tmp/pre-guard.sh" "/c/Users/chatterzhao/.freely/versions/__probe"
+[ERROR] output outside C:/Users/chatterzhao/.freely/versions: /c/Users/chatterzhao/.freely/versions/__probe
+        set FREELY_PACKAGE_ALLOW_OUTSIDE=1 to override
+rc=1                      # MSYS vs native comparison rejected a legitimate target
+
+## GREEN (fixed worktree)
+$ bash -c 'eval "$(cat "$1")"; v=$(_fm_get "$2" phase_state 2>/dev/null); printf "phase_state=[%s]\n" "$v"' \
+    _ <(sed -n '/^_fm_get() {/,/^}/p' docs/system/workspace/scripts/worktree/wt-close) "$tmp/issue.md"
+phase_state=[absorbed]
+
+$ HOME_DIR="C:/Users/chatterzhao/.freely" bash -c 'eval "$(cat "$1")"; OUTPUT=""; refuse_dangerous_output "$2"; rc=$?; printf "rc=%s OUTPUT=%s\n" "$rc" "$OUTPUT"' \
+    _ <(sed -n '/^_as_native_path() {/,/^}/p; /^refuse_dangerous_output() {/,/^}/p' bin/freely-package) \
+    "/c/Users/chatterzhao/.freely/versions/__probe"
+rc=0 OUTPUT=C:/Users/chatterzhao/.freely/versions/__probe
+
+## GREEN — regression suite (this is the test-gate command)
+$ bash docs/system/workspace/scripts/tests/unit/run.sh native-path
+=== t-native-path-01.sh
+  [ok] frontmatter read through MSYS path (native python3 cannot open it)
+  [ok] second key read from the same file
+  [ok] empty file yields empty value without error
+  [ok] MSYS path under HOME/versions is accepted and canonicalized to native
+  [ok] path outside HOME/versions is refused (no override)
+  [ok] explicit override still allows outside output
+  [ok] filesystem root stays refused
+SUMMARY: 7 ok, 0 failed
+=== unit: 1 file(s), 7 ok, 0 failed
+rc=0
+
+## Notes
+- The assertions extract the shipped functions, so this test is the durable
+  form of the RED/GREEN extraction in acceptance-1/2.log.
+- /tmp maps to an 8.3 short form in `cygpath -m` while `pwd -P` yields the long
+  form; the test seeds HOME_DIR from the physical path the function resolves so
+  the assertion is stable on both representations.
+- POSIX hosts (no cygpath) pass the same assertions through the passthrough
+  branch; only the MSYS-specific input changes shape.

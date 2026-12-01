@@ -1,0 +1,23 @@
+# AT-001 wt-close _fm_get accepts MSYS paths and decodes UTF-8
+
+## GREEN (fixed)
+absorbed
+{"gitee": {"issue_id": "IKZ2BK", "url": "https://gitee.com/zhaoquan/freely/issues/IKZ2BK", "synced_at": ""}}
+rc=0
+
+## RED (pre-fix HEAD)
+rc=0 (empty output = phase_state lost)
+
+## Reproduction (re-runnable, default env)
+
+target=/d/code/my-freely/freely-worktrees/fix-raw-20261201T042749Z-wt-close-msys-path/docs/B1-docs/raw-20261130T095609Z/issue.md
+git show HEAD:docs/system/workspace/scripts/worktree/wt-close > /tmp/wt-close.pre
+sed -n '/^_fm_get()/,/^}/p' /tmp/wt-close.pre > /tmp/fm.pre          # pre-fix body
+sed -n '/^_fm_get()/,/^}/p' docs/system/workspace/scripts/worktree/wt-close > /tmp/fm.post
+
+PRE:  bash -c 'source /tmp/fm.pre;  _fm_get "$1" phase_state; echo rc=$?' _ "$target"
+  rc=0
+  (no output: native python3 cannot open the MSYS path; error swallowed)
+POST: bash -c 'source /tmp/fm.post; _fm_get "$1" phase_state; echo rc=$?' _ "$target"
+  absorbed
+  rc=0

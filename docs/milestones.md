@@ -3180,3 +3180,26 @@
 - milestone: M-20261114T111702Z-A
 - completed_at: 2026-11-25T05:50:00Z
 - issue_path: docs/B2-docs/acp/cross-tool-session/raw-20261114T111702Z/issues/I-20261114T111702Z-A.md
+
+## M-20261201T042749Z-A
+- title: fix — wt-close / freely-package 的 Windows 原生路径契约
+- status: active
+### candidate_issues
+1. `C-20261201T042749Z-A`
+- milestone: M-20261201T042749Z-A
+- status: promoted
+- promoted_issue_id: `I-20261201T042749Z-A`
+- promoted_issue_path: docs/B2-docs/platform/wt-close-msys-path/raw-20261201T042749Z/issues/I-20261201T042749Z-A.md
+- next_action: 进入 B2 物化 → RED 对照 → dev-loop 修复 → GREEN 现场 → guarded PR
+- revisit_trigger: 其他入口再次把 MSYS 路径传给原生 python3
+### committed_issues
+1. `I-20261201T042749Z-A`
+- milestone: M-20261201T042749Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/wt-close-msys-path/raw-20261201T042749Z/issues/I-20261201T042749Z-A.md
+
+### completed_issues
+1. `I-20261201T042749Z-A`
+- milestone: M-20261201T042749Z-A
+- completed_at: 2026-12-01T12:40:00Z
+- issue_path: docs/B2-docs/platform/wt-close-msys-path/raw-20261201T042749Z/issues/I-20261201T042749Z-A.md
