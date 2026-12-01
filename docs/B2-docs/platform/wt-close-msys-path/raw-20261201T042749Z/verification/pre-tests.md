@@ -78,14 +78,40 @@
 - task_refs: B5
 - case_design: 真机真命令、default env；GREEN 明确区分本修复与既有 allowlist 缺陷
 
+### acceptance-4
+- id: AT-004
+- requirement: 本契约有持久回归测试，抽取真实脚本函数后在 MSYS 表示下断言读取与 containment
+- acceptance_target: `docs/system/workspace/scripts/tests/unit/t-native-path-01.sh` 7 项断言全绿；对 pre-fix 函数同一输入为 RED
+- testing_layer: unit
+- target_environment: Windows Git Bash + 原生 python3 + cygpath
+- required_evidence: 单元测试 GREEN 输出与 pre-fix RED 对照（acceptance-4.log）
+- evidence_level: integration
+- artifact_ref: docs/B2-docs/platform/wt-close-msys-path/raw-20261201T042749Z/verification/test-evidence/acceptance-4.log
+- test_command: `bash docs/system/workspace/scripts/tests/unit/run.sh native-path`
+- expected_output: `SUMMARY: 7 ok, 0 failed`，rc=0
+- expected_RED_output: pre-fix 抽取函数：`_fm_get` 输出空、containment 报 `output outside` rc=1
+- actual_RED_output: acceptance-4.log RED 段（`phase_state=[]`；`[ERROR] output outside …`）
+- actual_output: acceptance-4.log GREEN 段（`phase_state=[absorbed]`、`rc=0 OUTPUT=C:/…`、SUMMARY 7 ok）
+- evidence_file: docs/B2-docs/platform/wt-close-msys-path/raw-20261201T042749Z/verification/test-evidence/acceptance-4.log
+- red-green-status: green
+- status: passed
+- blocker: none
+- red_how: 从 develop 3147c0f2a 抽取 pre-fix 函数体跑同一输入，记录空值/拒绝
+- surface_kind: unit
+- target_lane: feature-local
+- promotion_gate: completion
+- task_refs: B3,B4,B7
+- case_design: 测试直接抽取发布脚本中的函数运行，与 acceptance-1/2 的抽取对照等价但可重复执行
+
 ## Unit
 - acceptance_target: `_fm_get` 与 containment 函数的输入输出在 MSYS/原生两种表示下正确
 - testing_layer: unit
 - target_environment: Windows Git Bash + 原生 python3
-- required_evidence: 修复前/后抽取函数对照日志（acceptance-1/2.log）
+- required_evidence: 修复前/后抽取函数对照日志（acceptance-1/2.log）；持久回归测试 t-native-path-01.sh（acceptance-4.log）
 - blocker_taxonomy: execution_pending_or_failed
 1. 抽取基线 `_fm_get` 与 containment 逻辑执行 RED
 2. 落地修复后原样复跑得到 GREEN
+3. 新增 `tests/unit/t-native-path-01.sh` 固化契约，`run.sh native-path` 全绿
 
 ## Integration
 - acceptance_target: 真实 wt-close 的 phase_state 读取与 install-state 刷新
@@ -101,9 +127,9 @@
 - target_environment: Windows Git Bash + Gitee/GitHub
 - required_evidence: 本 raw 的 pr-create/review/merge/wt-close 执行记录
 - blocker_taxonomy: execution_pending_or_failed
-1. test-pre-merge 工位 test-gate
+1. test-pre-merge 工位 `bin/test-gate run --command "bash docs/system/workspace/scripts/tests/unit/run.sh native-path"`（全量套件在 Windows 基线已知失败，develop 3147c0f2a 上同样 35 failed，与本改动无关；以本次契约的回归测试作为 GREEN 证据）
 2. pr-create → pr-review → pr-merge → wt-close
 
 ## Real-Environment
 - real_environment_status: pass
-- real_environment_reason: Windows 10 19045 真机、default env（无路径覆盖）：AT-001/002 抽取真实脚本函数得到 RED→GREEN；AT-003 真实 `freely-package` 接受 MSYS `--output` 并继续打包（剩余 abort 属既有 allowlist 缺陷 raw-20261130T150738Z，与路径表示无关）；`wt-close` 的读取修复在 AT-001 同环境证明，post-merge 收尾以 default env 复跑同一命令。POSIX 路径本为 POSIX 形式、无 cygpath 时透传，逻辑不变；macOS 未真机，按同构透传记录容忍。
+- real_environment_reason: Windows 10 19045 真机、default env（无路径覆盖）：AT-001/002 抽取真实脚本函数得到 RED→GREEN；AT-004 将同一契约固化为 `t-native-path-01.sh` 真实运行 7/7 绿；AT-003 真实 `freely-package` 接受 MSYS `--output` 并继续打包（剩余 abort 属既有 allowlist 缺陷 raw-20261130T150738Z，与路径表示无关）；`wt-close` 的读取修复在 AT-001 同环境证明，post-merge 收尾以 default env 复跑同一命令。全量单测在本机 Windows 基线存在既有失败（develop 3147c0f2a 同样 35 failed），故 test-gate 以本契约回归测试为 GREEN 证据。POSIX 路径本为 POSIX 形式、无 cygpath 时透传，逻辑不变；macOS 未真机，按同构透传记录容忍。
