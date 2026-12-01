@@ -44,10 +44,10 @@ workflow_kind: fix
 |-------|-------|
 | local_id | `raw-20261201T042749Z` |
 | kind | `raw` |
-| phase_state | `proposed` |
-| canonical | `none` |
+| phase_state | `absorbed` |
+| canonical | `docs/B2-docs/platform/wt-close-msys-path/raw-20261201T042749Z/issues/I-20261201T042749Z-A.md` |
 | created | 2026-12-01T04:27:50Z |
-| updated | 2026-12-01T04:27:50Z |
+| updated | 2026-12-01T06:27:18Z |
 
 ---
 
