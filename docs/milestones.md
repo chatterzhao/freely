@@ -3241,5 +3241,5 @@
 ### committed_issues
 1. `I-20261202T095732Z-A`
 - milestone: M-20261202T095732Z-A
-- phase_state: in_b2_ibm
+- phase_state: completed
 - issue_path: docs/B2-docs/gate/cross-platform-compat/raw-20261202T095732Z/issues/I-20261202T095732Z-A.md
