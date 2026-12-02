@@ -12,8 +12,8 @@
 - expected_output: "SUMMARY: 69 ok, 0 failed"
 - expected_RED_output: "修复前嵌套全量运行导致多个用例 timeout/failed，rc=1"
 - actual_RED_output: "054157Z 工位 2026-12-02 05:01Z：64 ok / 5 failed，含嵌套负载导致的 prune 60s timeout、t-projection-01、t-exit-04、t-lock-04"
-- actual_output: "待 GREEN 填充"
-- red-green-status: red
-- status: in_progress
+- actual_output: "test-pre-merge HEAD 570da5842：SUMMARY: 69 ok, 0 failed, known-broken=599；test-gate TEST_STATUS=completed / TEST_EXIT_CODE=0（2026-12-02T09:46:22Z）"
+- red-green-status: green
+- status: pass
 - evidence_file: docs/B2-docs/gate/ci-machine-nested/raw-20261202T060341Z/verification/test-evidence/AT-001-test-all.log
 - promotion_gate: develop_merge

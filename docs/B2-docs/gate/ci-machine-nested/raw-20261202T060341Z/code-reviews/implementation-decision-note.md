@@ -5,4 +5,4 @@
 - why_this: 顶层 `test-all --ci` 本身就是对该 AT 所断言的“whole verified subset green”的验证；再嵌套一次不增加判据，只在 Windows 上把 CI_CORE 跑两遍并放大超时/竞态。
 - alternatives_considered: 删除或移出 CI_CORE（违反 S8）；独立慢 lane（增加维护面且无新判据）。
 - boundary_non_goals: 不改测试脚本断言、不改 CI_CORE 名单、不改其他用例超时。
-- verification: 待 test-pre-merge 工位 `bin/test-all --ci` GREEN 后填入。
+- verification: test-pre-merge HEAD `570da5842`，`bin/test-all --ci` = 69 ok / 0 failed / known-broken=599，test-gate completed rc=0；合并了 054157Z 的 Windows 路径/锁修复，并追加 harness /tmp 沙箱与 `_prune_logs_by_count` native-Python 实现（全量环境下 bash ls/rm 管道静默 no-op）。
