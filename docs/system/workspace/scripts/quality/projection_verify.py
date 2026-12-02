@@ -132,7 +132,17 @@ def collect(root: Path, skills_roots: list[Path]) -> list[dict]:
             if not shim.is_file():
                 continue
             text = shim.read_text(encoding="utf-8", errors="replace")
-            match = re.search(r"docs/system/workspace/scripts/[A-Za-z0-9_./-]+", text)
+            # Wrappers source runtime/utf8-env.sh before exec'ing the real
+            # truth script. Pin the exec target, not the first path seen.
+            match = None
+            for line in text.splitlines():
+                if "exec " in line:
+                    candidate = re.search(r"docs/system/workspace/scripts/[A-Za-z0-9_./-]+", line)
+                    if candidate:
+                        match = candidate
+            if match is None and len(text.splitlines()) <= 8:
+                matches = re.findall(r"docs/system/workspace/scripts/[A-Za-z0-9_./-]+", text)
+                match = matches[-1] if matches else None
             if match and len(text.splitlines()) <= 8:
                 truth = root / match.group(0)
                 if truth.is_file():
