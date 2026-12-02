@@ -181,7 +181,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/runtime/freely",
       "target": "bin/install-state-check",
-      "sha256": "edecee8b3b1f19e70342c7dc7344c1b746097ceb0c577baa1b49b4bf5f34a83a",
+      "sha256": "cf60c1fb57a73f3cbdb5ace304784ce8993673dbcd81ec89e644c28ff0ada18c",
       "mode": "delegate",
       "note": "exec projection"
     },
