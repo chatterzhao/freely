@@ -371,6 +371,23 @@ MSG
       exit "$pretests_rc"
     fi
   fi
+
+  # ── Cross-platform compatibility gate (raw-20261202T095732Z) ──
+  # Must run BEFORE the worktree early-exit above; otherwise it is dead code
+  # on every real worktree commit. Scans staged blobs, not the working tree,
+  # so a dirty-but-unstaged fix cannot bypass it.
+  _cross_gate="$PWD/docs/system/workspace/scripts/quality/cross-platform-gate.py"
+  if [[ -f "$_cross_gate" ]]; then
+    set +e
+    cross_output="$(python3 "$_cross_gate" --project "$PWD" --staged 2>&1)"
+    cross_rc=$?
+    set -e
+    if [[ "$cross_rc" -ne 0 ]]; then
+      echo "[HOOK] BLOCKED: cross-platform anti-pattern found in staged changes." >&2
+      echo "$cross_output" >&2
+      exit "$cross_rc"
+    fi
+  fi
   exit 0
 fi
 
@@ -444,16 +461,5 @@ yaml.safe_load(m.group(1))
       echo "$_bad_skills" >&2
       exit 1
     fi
-  fi
-fi
-
-# ── Cross-platform compatibility gate (raw-20261202T095732Z) ──
-# Scans only paths changed in this commit (plus staged paths), so historical
-# anti-patterns do not block unrelated work. New violations are hard errors.
-_cross_gate="$ROOT_DIR/docs/system/workspace/scripts/quality/cross-platform-gate.py"
-if [[ -f "$_cross_gate" ]]; then
-  if ! python3 "$_cross_gate" --project "$ROOT_DIR" --changed-only --base develop; then
-    echo "[HOOK] BLOCKED: cross-platform anti-pattern found in changed paths (see above)." >&2
-    exit 1
   fi
 fi

@@ -23,7 +23,6 @@ EXCLUDED_PARTS = {
 }
 # The gate's own rule descriptions contain the anti-patterns as literals.
 EXCLUDED_NAMES = {"cross-platform-gate.py"}
-ALLOW_MARKER = "# cpgate-allow"
 
 RULE_HELP = {
     "CP-001": "shell temp files must use a literal /tmp template, not mktemp -t or ${TMPDIR:-/tmp}",
@@ -82,46 +81,66 @@ def check_temp(lines: list[str]) -> list[int]:
     return hits
 
 
+def _context(lines: list[str], idx: int, radius: int = 12) -> str:
+    return "\n".join(lines[max(0, idx - radius - 1):idx + radius])
+
+
 def check_pythonpath(lines: list[str]) -> list[int]:
-    text = "\n".join(lines)
-    # A colon-only PYTHONPATH is valid on POSIX; it is only a defect when the
-    # same file also acknowledges Windows (cygpath / os.name == "nt" / ';').
-    windows_aware = "cygpath" in text or 'os.name == "nt"' in text or "os.name=='nt'" in text
-    if not windows_aware:
-        return []
+    # A literal ":" separator is a defect when the same source acknowledges
+    # Windows (cygpath / os.name == "nt" / a drive-letter path). The check is
+    # contextual: file-level `windows_aware` used to let a Windows path in the
+    # same file mask violations on a different line.
     hits = []
     for i, line in enumerate(lines, 1):
-        if line.strip().startswith("#"):
+        if line.strip().startswith("#") or not re.search(r"\bPYTHONPATH\s*=", line):
             continue
-        if re.search(r"\bPYTHONPATH\s*=", line):
-            segment = line.split("=", 1)[1]
-            # A literal ":" separator is a defect on Windows; the POSIX
-            # default-expansion form (":+") and any explicit ";" branch are
-            # the compliant OS-aware forms.
-            if re.search(r"['\"]:", segment) and ";" not in segment and ":+" not in segment:
-                hits.append(i)
+        context = _context(lines, i)
+        windows_aware = (
+            "cygpath" in context
+            or 'os.name == "nt"' in context
+            or "os.name=='nt'" in context
+            or re.search(r"[A-Za-z]:[\\/]", context)
+        )
+        if not windows_aware:
+            continue
+        segment = line.split("=", 1)[1]
+        # POSIX default expansion ":+" and an explicit ";" branch on the same
+        # line are the compliant OS-aware forms.
+        if re.search(r"['\"]:", segment) and ";" not in segment and ":+" not in segment:
+            hits.append(i)
     return hits
 
 
 def check_fcntl(lines: list[str]) -> list[int]:
-    text = "\n".join(lines)
-    if "msvcrt" in text or "import fcntl" not in text:
-        return []
-    protected = re.search(r"try:\s*\n(?:\s+.*\n){0,4}\s*import fcntl", text)
-    if protected:
-        return []
-    return [i for i, line in enumerate(lines, 1)
-            if re.match(r"^\s*import fcntl\b", line) and not line.strip().startswith("#")]
+    # Per-import-context check: a try/except in the SAME context protects that
+    # import; unrelated `msvcrt` elsewhere in the file must not mask it.
+    hits = []
+    for i, line in enumerate(lines, 1):
+        if not re.match(r"^\s*import fcntl\b", line) or line.strip().startswith("#"):
+            continue
+        context = _context(lines, i, radius=4)
+        if "msvcrt" in context or "freely_lock" in context:
+            continue
+        if re.search(r"try:\s*(?:\n|\s).{0,120}?import fcntl", context, re.DOTALL):
+            continue
+        hits.append(i)
+    return hits
 
 
 def check_kill(lines: list[str]) -> list[int]:
-    text = "\n".join(lines)
-    if "process_alive" in text or "ps -p" in text:
-        return []
-    if "MSYS" not in text and "msys" not in text:
-        return []
-    return [i for i, line in enumerate(lines, 1)
-            if re.search(r"os\.kill\([^)]*,\s*0\s*\)", line) and not line.strip().startswith("#")]
+    # Per-call-context check: an MSYS-aware helper elsewhere in the file does
+    # not make a bare os.kill(pid, 0) on this line safe.
+    hits = []
+    for i, line in enumerate(lines, 1):
+        if line.strip().startswith("#") or not re.search(r"os\.kill\([^)]*,\s*0\s*\)", line):
+            continue
+        context = _context(lines, i, radius=8)
+        if "process_alive" in context or "ps -p" in context:
+            continue
+        if "MSYS" not in context and "msys" not in context:
+            continue
+        hits.append(i)
+    return hits
 
 
 def check_shell_exec(lines: list[str]) -> list[int]:
@@ -159,11 +178,14 @@ CHECKS = (
 )
 
 
-def changed_paths(project: Path, base: str) -> set[str]:
+def changed_paths(project: Path, base: str, staged_only: bool = False) -> set[str]:
     import subprocess
     result: set[str] = set()
-    for args in (["diff", "--name-only", f"{base}...HEAD"],
-                 ["diff", "--cached", "--name-only"]):
+    arg_sets = ([["diff", "--cached", "--name-only", "--diff-filter=ACM"]]
+                if staged_only else
+                [["diff", "--name-only", f"{base}...HEAD"],
+                 ["diff", "--cached", "--name-only"]])
+    for args in arg_sets:
         proc = subprocess.run(["git", "-C", str(project), *args],
                               capture_output=True, text=True, errors="replace")
         if proc.returncode == 0:
@@ -171,18 +193,67 @@ def changed_paths(project: Path, base: str) -> set[str]:
     return result
 
 
-def scan(project: Path, only: set[str] | None = None) -> list[Finding]:
+def _allowed(line: str, rule: str) -> bool:
+    """Rule-scoped opt-out: `# cpgate-allow CP-006` hides only that rule.
+
+    A blanket bare `# cpgate-allow` is rejected so it cannot silently suppress
+    every check on a line (the previous implementation blanked the whole line,
+    which hid real violations such as CP-006 on an otherwise annotated line).
+    """
+    match = re.search(r"#\s*cpgate-allow(?:\s+([A-Z0-9-]+(?:\s+[A-Z0-9-]+)*))?", line)
+    if not match:
+        return False
+    names = match.group(1)
+    if not names:
+        return False
+    return rule in names.split()
+
+
+def staged_lines(project: Path, rel: str) -> list[str] | None:
+    """Read the staged blob (index), not the working tree."""
+    import subprocess
+    proc = subprocess.run(["git", "-C", str(project), "show", f":{rel}"],
+                          capture_output=True)
+    if proc.returncode != 0:
+        return None
+    return proc.stdout.decode("utf-8", errors="replace").splitlines()
+
+
+def _scannable_rel(rel: str) -> bool:
+    if any(part in EXCLUDED_PARTS for part in Path(rel).parts):
+        return False
+    name = Path(rel).name
+    if name in EXCLUDED_NAMES:
+        return False
+    return Path(rel).suffix in {".py", ".sh"} or (
+        rel.startswith("bin/") and "." not in name
+    )
+
+
+def scan(project: Path, only: set[str] | None = None,
+         staged: bool = False) -> list[Finding]:
     findings: list[Finding] = []
-    for path in iter_files(project):
-        # Blank out deliberately allowed lines while preserving line numbers.
-        lines = ["" if ALLOW_MARKER in line else line for line in read_lines(path)]
-        rel = path.relative_to(project).as_posix()
-        if only is not None and rel not in only:
-            continue
+    targets: list[tuple[str, list[str]]] = []
+    if staged:
+        for rel in sorted(changed_paths(project, "", staged_only=True)):
+            if not _scannable_rel(rel):
+                continue
+            lines = staged_lines(project, rel)
+            if lines is not None:
+                targets.append((rel, lines))
+    else:
+        for path in iter_files(project):
+            rel = path.relative_to(project).as_posix()
+            if only is not None and rel not in only:
+                continue
+            targets.append((rel, read_lines(path)))
+    for rel, lines in targets:
         for rule, check in CHECKS:
             for line_no in check(lines):
-                findings.append(Finding(rule, rel, line_no,
-                                        lines[line_no - 1] if line_no <= len(lines) else ""))
+                source = lines[line_no - 1] if line_no <= len(lines) else ""
+                if _allowed(source, rule):
+                    continue
+                findings.append(Finding(rule, rel, line_no, source))
     return sorted(findings, key=lambda item: (item.path, item.line, item.rule))
 
 
@@ -192,14 +263,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--changed-only", action="store_true",
                         help="scan only paths changed vs --base (plus staged paths)")
+    parser.add_argument("--staged", action="store_true",
+                        help="scan staged index blobs only (pre-commit truth source)")
     parser.add_argument("--base", default="develop")
     args = parser.parse_args(argv)
     project = Path(args.project).resolve()
     if not project.is_dir():
         print(f"ERROR: project not found: {project}", file=sys.stderr)
         return 2
+    if args.staged and args.changed_only:
+        print("ERROR: --staged and --changed-only are mutually exclusive", file=sys.stderr)
+        return 2
     only = changed_paths(project, args.base) if args.changed_only else None
-    findings = scan(project, only)
+    findings = scan(project, only, staged=args.staged)
     payload = {"ok": not findings, "count": len(findings),
                "findings": [item.as_dict() for item in findings]}
     if args.json:

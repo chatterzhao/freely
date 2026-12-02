@@ -10,28 +10,50 @@ OK=0 BAD=0
 ok() { OK=$((OK+1)); echo "  [ok] $1"; }
 bad() { BAD=$((BAD+1)); echo "  [FAIL] $1"; }
 
-# Six confirmed anti-patterns. Split literals so this test file itself is clean.
-cat > "$SB/bin/bad-temp" <<'SH'
-tmp="$(mktemp -t sample.XXXXXX)"
+# Six confirmed anti-patterns. Each fixture line carries a rule-scoped
+# `# cpgate-allow CP-00X` so the pre-commit gate (which scans staged blobs)
+# does not flag the test's own deliberate negatives. The marker is stripped
+# when the fixture is materialized into the sandbox, so the detector still
+# sees the raw anti-pattern and must report it.
+mkdir -p "$SB/strip"
+cat > "$SB/strip/temp" <<'SH'
+tmp="$(mktemp -t sample.XXXXXX)"  # cpgate-allow CP-001
 SH
-cat > "$SB/docs/system/workspace/scripts/bad-path.py" <<'PY'
-import os
-if os.name == "nt":
-    base = os.popen("cygpath -w -a /d/x").read().strip()
-PYTHONPATH = base + ":" + os.environ.get("PYTHONPATH", "")
+cat > "$SB/strip/path.py" <<'PY'
+PYTHONPATH = "C:\\tools" + ":" + os.environ.get("PYTHONPATH", "")  # cpgate-allow CP-002
 PY
-cat > "$SB/docs/system/workspace/scripts/bad-lock.py" <<'PY'
-import fcntl
+cat > "$SB/strip/lock.py" <<'PY'
+import fcntl  # cpgate-allow CP-003
 PY
-cat > "$SB/docs/system/workspace/scripts/bad-pid.py" <<'PY'
+cat > "$SB/strip/pid.py" <<'PY'
 # MSYS pid namespace
-os.kill(pid, 0)
+os.kill(pid, 0)  # cpgate-allow CP-004
 PY
-cat > "$SB/docs/system/workspace/scripts/bad-exec.py" <<'PY'
-subprocess.run([str("sample.sh")])
+cat > "$SB/strip/exec.py" <<'PY'
+subprocess.run([str("sample.sh")])  # cpgate-allow CP-005
 PY
-cat > "$SB/docs/system/workspace/scripts/bad-decode.py" <<'PY'
-data.decode("gbk")
+cat > "$SB/strip/decode.py" <<'PY'
+data.decode("gbk")  # cpgate-allow CP-006
+PY
+python3 - "$SB" <<'PY'
+import re, sys
+from pathlib import Path
+sb = Path(sys.argv[1])
+strip = sb / "strip"
+mapping = {
+    "temp": "bin/bad-temp",
+    "path.py": "docs/system/workspace/scripts/bad-path.py",
+    "lock.py": "docs/system/workspace/scripts/bad-lock.py",
+    "pid.py": "docs/system/workspace/scripts/bad-pid.py",
+    "exec.py": "docs/system/workspace/scripts/bad-exec.py",
+    "decode.py": "docs/system/workspace/scripts/bad-decode.py",
+}
+for src_name, dst in mapping.items():
+    raw = (strip / src_name).read_text(encoding="utf-8")
+    clean = re.sub(r"\s*#\s*cpgate-allow\s+CP-[0-9]+", "", raw)
+    dest = sb / dst
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(clean, encoding="utf-8")
 PY
 
 python3 "$GATE" --project "$SB" --json > "$SB/report.json" 2>&1
@@ -56,7 +78,6 @@ if fcntl is not None:
     sep = ":" if os.name != "nt" else ";"
 subprocess.run(["bash", "sample.sh"])
 text = data.decode("gbk", errors="replace")
-process_alive(pid)  # cpgate-allow
 PY
 python3 "$GATE" --project "$SB" --json > "$SB/clean.json" 2>&1
 rc=$?
