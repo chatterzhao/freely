@@ -1746,7 +1746,7 @@ append_lifecycle_trace_record() {
   esac
   record_pairs+=("checkpoint=$checkpoint" "stage=$stage")
   record_pairs+=("${extra_pairs[@]}")
-  PYTHONPATH="$(command -v cygpath >/dev/null && cygpath -w "$SELF_ROOT/docs/system/workspace/scripts/runtime" || echo "$SELF_ROOT/docs/system/workspace/scripts/runtime")${PYTHONPATH:+:$PYTHONPATH}" python3 - "$(cygpath -w -a "$log_file" 2>/dev/null || echo "$log_file")" "$(cygpath -w -a "$seq_file" 2>/dev/null || echo "$seq_file")" "$(cygpath -w -a "$lock_file" 2>/dev/null || echo "$lock_file")" "${record_pairs[@]}" <<'PY'
+  PYTHONPATH="$(_rt="$(cygpath -w -a "$SELF_ROOT/docs/system/workspace/scripts/runtime" 2>/dev/null || echo "$SELF_ROOT/docs/system/workspace/scripts/runtime")"; if command -v cygpath >/dev/null 2>&1; then printf '%s%s' "$_rt" "${PYTHONPATH:+;$PYTHONPATH}"; else printf '%s%s' "$_rt" "${PYTHONPATH:+:$PYTHONPATH}"; fi)" python3 - "$(cygpath -w -a "$log_file" 2>/dev/null || echo "$log_file")" "$(cygpath -w -a "$seq_file" 2>/dev/null || echo "$seq_file")" "$(cygpath -w -a "$lock_file" 2>/dev/null || echo "$lock_file")" "${record_pairs[@]}" <<'PY'
 from datetime import datetime, timezone
 import pathlib
 import shlex
@@ -2723,7 +2723,7 @@ sse_watchdog_claim_pid() {
   # $3 is an optional cmdline marker; when omitted only liveness is checked.
   local pid_file="$1" pid="$2" marker="${3:-}"
   mkdir -p "$(dirname "$pid_file")" 2>/dev/null || return 1
-  PYTHONPATH="$(command -v cygpath >/dev/null && cygpath -w "$SELF_ROOT/docs/system/workspace/scripts/runtime" || echo "$SELF_ROOT/docs/system/workspace/scripts/runtime")${PYTHONPATH:+:$PYTHONPATH}" python3 - "$(cygpath -w -a "$pid_file" 2>/dev/null || echo "$pid_file")" "$pid" "$marker" <<'PY'
+  PYTHONPATH="$(_rt="$(cygpath -w -a "$SELF_ROOT/docs/system/workspace/scripts/runtime" 2>/dev/null || echo "$SELF_ROOT/docs/system/workspace/scripts/runtime")"; if command -v cygpath >/dev/null 2>&1; then printf '%s%s' "$_rt" "${PYTHONPATH:+;$PYTHONPATH}"; else printf '%s%s' "$_rt" "${PYTHONPATH:+:$PYTHONPATH}"; fi)" python3 - "$(cygpath -w -a "$pid_file" 2>/dev/null || echo "$pid_file")" "$pid" "$marker" <<'PY'
 import os, pathlib, subprocess, sys
 import freely_lock
 pid_file = pathlib.Path(sys.argv[1])

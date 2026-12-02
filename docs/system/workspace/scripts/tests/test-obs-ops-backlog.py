@@ -125,7 +125,7 @@ source "$FREELY_PATH"
 append_runtime_event "$PROJ" supervisor_stopping "reason=no_recovery"
 cat "$(runtime_events_log_file "$PROJ")"
 """
-    env = dict(os.environ, FREELY_PATH=str(FREELY), PROJ=str(project))
+    env = dict(os.environ, FREELY_PATH=wbs.posix_path(str(FREELY)), PROJ=wbs.posix_path(str(project)))
     proc = subprocess.run([wbs.bash(), "-c", script], env=env, capture_output=True,
                           text=True, errors="replace", timeout=60)
     out = proc.stdout.strip()
@@ -159,7 +159,7 @@ source "$FREELY_PATH"
 _prune_logs_by_count "$LOGS" 'cycle-*.log' 50
 ls -1 "$LOGS"/cycle-*.log | wc -l
 """
-    env = dict(os.environ, FREELY_PATH=str(FREELY), LOGS=str(logs))
+    env = dict(os.environ, FREELY_PATH=wbs.posix_path(str(FREELY)), LOGS=wbs.posix_path(str(logs)))
     proc = subprocess.run([wbs.bash(), "-c", script], env=env, capture_output=True,
                           text=True, errors="replace", timeout=60)
     expect(proc.stdout.strip() == "50",
@@ -211,13 +211,19 @@ def watchdog_checks(tmp: Path) -> None:
         return
     log = tmp / "missing.log"
     pid_file = tmp / "watchdog.pid"
-    env = dict(os.environ, FREELY_WATCHDOG_LOG=str(log), FREELY_WATCHDOG_PID=str(pid_file))
+    env = dict(os.environ, FREELY_WATCHDOG_LOG=wbs.posix_path(str(log)), FREELY_WATCHDOG_PID=wbs.posix_path(str(pid_file)))
     proc = subprocess.Popen([wbs.bash(), wbs.posix_path(str(dog))], env=env,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
-        time.sleep(1.2)
-        alive = proc.poll() is None
-        has_pid = pid_file.is_file() and pid_file.read_text().strip() != ""
+        # Git Bash shell shim can take >1s to boot on Windows; poll for the pid
+        # instead of asserting on a fixed nap (false RED on a healthy watchdog).
+        deadline = time.monotonic() + 5.0
+        while time.monotonic() < deadline:
+            alive = proc.poll() is None
+            has_pid = pid_file.is_file() and pid_file.read_text().strip() != ""
+            if not alive or has_pid:
+                break
+            time.sleep(0.1)
         expect(alive and has_pid,
                "watchdog starts with a missing log and writes its pid")
     finally:
