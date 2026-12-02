@@ -50,9 +50,9 @@ workflow_kind: fix
 
 | kind | `raw` |
 
-| phase_state | `proposed` |
+| phase_state | `absorbed` |
 
-| canonical | `none` |
+| canonical | `docs/B2-docs/gate/ci-machine-nested/raw-20261202T060341Z/issues/I-20261202T060341Z-A.md` |
 
 | created | 2026-12-02T06:03:43Z |
 
