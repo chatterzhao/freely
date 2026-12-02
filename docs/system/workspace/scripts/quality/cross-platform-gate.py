@@ -178,18 +178,44 @@ CHECKS = (
 )
 
 
+class DiffUnavailable(RuntimeError):
+    """Raised when git diff fails — never degrade to 'nothing changed'."""
+
+
 def changed_paths(project: Path, base: str, staged_only: bool = False) -> set[str]:
+    """Changed paths from git. Fail-closed: a failed diff is an error, not ok.
+
+    Rename detection uses -z + --name-status so the NEW path of R-status
+    entries is used (old path no longer exists and would mask the violation).
+    """
     import subprocess
     result: set[str] = set()
-    arg_sets = ([["diff", "--cached", "--name-only", "--diff-filter=ACM"]]
-                if staged_only else
-                [["diff", "--name-only", f"{base}...HEAD"],
-                 ["diff", "--cached", "--name-only"]])
+    if staged_only:
+        arg_sets = [["diff", "--cached", "--name-status", "-z", "--diff-filter=ACMR"]]
+    else:
+        arg_sets = [["diff", "--name-status", "-z", f"{base}...HEAD"],
+                    ["diff", "--cached", "--name-status", "-z", "--diff-filter=ACMR"]]
     for args in arg_sets:
         proc = subprocess.run(["git", "-C", str(project), *args],
-                              capture_output=True, text=True, errors="replace")
-        if proc.returncode == 0:
-            result.update(line.strip() for line in proc.stdout.splitlines() if line.strip())
+                              capture_output=True)
+        if proc.returncode != 0:
+            detail = (proc.stderr or b"").decode("utf-8", errors="replace").strip()
+            raise DiffUnavailable(f"git {' '.join(args[:3])} failed: {detail}")
+        fields = [item for item in proc.stdout.split(b"\0") if item]
+        idx = 0
+        while idx < len(fields):
+            status = fields[idx].decode("utf-8", errors="replace")
+            if status.startswith("R"):
+                # R-status records carry TWO paths: old then new.
+                if idx + 2 >= len(fields):
+                    raise DiffUnavailable("malformed rename record from git diff")
+                result.add(fields[idx + 2].decode("utf-8", errors="replace"))
+                idx += 3
+            else:
+                if idx + 1 >= len(fields):
+                    raise DiffUnavailable("malformed diff record from git diff")
+                result.add(fields[idx + 1].decode("utf-8", errors="replace"))
+                idx += 2
     return result
 
 
@@ -274,8 +300,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.staged and args.changed_only:
         print("ERROR: --staged and --changed-only are mutually exclusive", file=sys.stderr)
         return 2
-    only = changed_paths(project, args.base) if args.changed_only else None
-    findings = scan(project, only, staged=args.staged)
+    try:
+        only = changed_paths(project, args.base) if args.changed_only else None
+        findings = scan(project, only, staged=args.staged)
+    except DiffUnavailable as exc:
+        # Fail closed: an unreadable diff must never become "no violations".
+        print(f"ERROR: cannot establish changed paths: {exc}", file=sys.stderr)
+        return 2
     payload = {"ok": not findings, "count": len(findings),
                "findings": [item.as_dict() for item in findings]}
     if args.json:
