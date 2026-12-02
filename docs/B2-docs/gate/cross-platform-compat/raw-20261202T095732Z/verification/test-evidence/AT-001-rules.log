@@ -1,0 +1,14 @@
+### AT-001 cross-platform gate rules @ 2026-12-02T20:45:00+08:00
+command: bash tests/test-cross-platform-gate.sh
+  [ok] violations exit rc=1
+  [ok] CP-001 detected
+  [ok] CP-002 detected
+  [ok] CP-003 detected
+  [ok] CP-004 detected
+  [ok] CP-005 detected
+  [ok] CP-006 detected
+  [ok] report carries file:line
+  [ok] bad sample still reported after adding good files
+  [ok] compliant forms zero false positives
+SUMMARY: 10 ok, 0 failed
+RC=0

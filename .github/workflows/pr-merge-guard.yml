@@ -84,6 +84,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Cross-platform compatibility gate (standalone lane)
+        run: bash tests/test-cross-platform-gate.sh
       - name: Run verifiable test subset
         run: bash bin/test-all --ci
 

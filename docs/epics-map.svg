@@ -117,6 +117,8 @@
   <text x="65" y="1225" fill="#333">test-pre-merge-family-promotion-gate-enforcement-governance</text>
   <rect id="story-test-evidence-equivalence" x="55" y="1194" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1207" fill="#333">test-evidence-equivalence</text>
+  <rect id="story-cross-platform-compat" x="55" y="1210" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1223" fill="#333">cross-platform-compat</text>
   <rect id="epic-git-worktree" x="35" y="1220" width="730" height="170" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" rx="4"/>
   <text x="50" y="1236" font-size="14" font-weight="bold" fill="#1565c0">git-worktree</text>
   <rect id="story-branch-pr" x="55" y="1246" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>

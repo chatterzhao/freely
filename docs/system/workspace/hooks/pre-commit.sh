@@ -446,3 +446,14 @@ yaml.safe_load(m.group(1))
     fi
   fi
 fi
+
+# ── Cross-platform compatibility gate (raw-20261202T095732Z) ──
+# Scans only paths changed in this commit (plus staged paths), so historical
+# anti-patterns do not block unrelated work. New violations are hard errors.
+_cross_gate="$ROOT_DIR/docs/system/workspace/scripts/quality/cross-platform-gate.py"
+if [[ -f "$_cross_gate" ]]; then
+  if ! python3 "$_cross_gate" --project "$ROOT_DIR" --changed-only --base develop; then
+    echo "[HOOK] BLOCKED: cross-platform anti-pattern found in changed paths (see above)." >&2
+    exit 1
+  fi
+fi
