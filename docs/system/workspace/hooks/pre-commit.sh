@@ -377,16 +377,18 @@ MSG
   # on every real worktree commit. Scans staged blobs, not the working tree,
   # so a dirty-but-unstaged fix cannot bypass it.
   _cross_gate="$PWD/docs/system/workspace/scripts/quality/cross-platform-gate.py"
-  if [[ -f "$_cross_gate" ]]; then
-    set +e
-    cross_output="$(python3 "$_cross_gate" --project "$PWD" --staged 2>&1)"
-    cross_rc=$?
-    set -e
-    if [[ "$cross_rc" -ne 0 ]]; then
-      echo "[HOOK] BLOCKED: cross-platform anti-pattern found in staged changes." >&2
-      echo "$cross_output" >&2
-      exit "$cross_rc"
-    fi
+  if [[ ! -f "$_cross_gate" ]]; then
+    echo "[HOOK] BLOCKED: cross-platform gate truth script missing; environment unusable." >&2
+    exit 2
+  fi
+  set +e
+  cross_output="$(python3 "$_cross_gate" --project "$PWD" --staged 2>&1)"
+  cross_rc=$?
+  set -e
+  if [[ "$cross_rc" -ne 0 ]]; then
+    echo "[HOOK] BLOCKED: cross-platform gate rejected staged changes (rc=$cross_rc)." >&2
+    echo "$cross_output" >&2
+    exit "$cross_rc"
   fi
   exit 0
 fi

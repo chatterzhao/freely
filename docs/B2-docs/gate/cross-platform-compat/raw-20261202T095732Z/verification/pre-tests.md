@@ -8,10 +8,10 @@
 - testing_layer: end-to-end
 - target_environment: test-pre-merge-20261202T095732Z-cross-platform-gate
 - test_command: bash tests/test-cross-platform-gate.sh
-- expected_output: "SUMMARY: 10 ok, 0 failed" 且每个规则给出 file:line
+- expected_output: "SUMMARY: 12 ok, 0 failed" 且每个规则给出 file:line，并含 fail-closed 与 rename 防绕过回归
 - expected_RED_output: 门禁脚本不存在，命令 rc=127
 - actual_RED_output: RED 阶段：脚本未实现，`python3 docs/system/workspace/scripts/quality/cross-platform-gate.py` 返回 No such file
-- actual_output: "SUMMARY: 10 ok, 0 failed"（六类规则全部命中、行号存在、合规样例零误报）
+- actual_output: "SUMMARY: 12 ok, 0 failed"（六类规则命中、行号存在、合规零误报、diff 失败 fail-closed rc=2、staged rename+modify 被抓）
 - red-green-status: green
 - status: pass
 - evidence_file: docs/B2-docs/gate/cross-platform-compat/raw-20261202T095732Z/verification/test-evidence/AT-001-rules.log
