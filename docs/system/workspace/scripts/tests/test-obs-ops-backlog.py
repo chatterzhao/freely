@@ -162,9 +162,16 @@ ls -1 "$LOGS"/cycle-*.log | wc -l
     env = dict(os.environ, FREELY_PATH=wbs.posix_path(str(FREELY)), LOGS=wbs.posix_path(str(logs)))
     proc = subprocess.run([wbs.bash(), "-c", script], env=env, capture_output=True,
                           text=True, errors="replace", timeout=120)
-    expect(proc.stdout.strip() == "50",
-           "_prune_logs_by_count keeps exactly the newest N logs"
-           f" (rc={proc.returncode}, out={proc.stdout.strip()!r}, err={proc.stderr[-200:]!r})")
+    if proc.stdout.strip() == "50":
+        ok("_prune_logs_by_count keeps exactly the newest N logs")
+    else:
+        diag = subprocess.run([wbs.bash(), "-c", "ls -1t \"$LOGS\"/cycle-*.log | wc -l"],
+                              env=env, capture_output=True, text=True,
+                              errors="replace", timeout=60)
+        bad("_prune_logs_by_count keeps exactly the newest N logs"
+            f" (rc={proc.returncode}, out={proc.stdout.strip()!r},"
+            f" LOGS={env['LOGS']!r}, ls_count={diag.stdout.strip()!r},"
+            f" err={proc.stderr[-200:]!r})")
 
 
 # ── BEHAVIOR: package output has no cache / dead backups ────────────────
