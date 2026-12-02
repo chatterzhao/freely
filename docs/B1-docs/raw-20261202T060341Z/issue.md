@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261202T060341Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261202T060341Z-A
 platform_ids:
   github:
     issue_id: '4806'
@@ -14,7 +14,7 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IKZQQ4
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
+canonical_issue_path: docs/B2-docs/gate/ci-machine-nested/raw-20261202T060341Z/issues/I-20261202T060341Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-02T06:03:43Z'

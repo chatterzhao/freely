@@ -1,0 +1,13 @@
+### AT-001 test-all --ci @ 2026-12-02T11:03:21Z
+- worktree: test-pre-merge-20261202T060341Z-ci-machine-nested-test
+- station_HEAD: f17294fb43698be5aaad6a5cf1e3d8df78c08bb7
+- command: TMPDIR=/tmp ./bin/freely test-gate run --worktree . --command "bin/test-all --ci"
+- gate_result: [test-gate] run: rc=0 status=completed
+- SUMMARY: 69 ok, 0 failed, known-broken=599
+- TEST_STATUS="completed"
+- TEST_EXIT_CODE="0"
+- LAST_TESTED_COMMIT="f17294fb43698be5aaad6a5cf1e3d8df78c08bb7"
+- EVIDENCE_HEAD="f17294fb43698be5aaad6a5cf1e3d8df78c08bb7"
+- EVIDENCE_SHA256="8a9b08c1133a292582f483ff7a35ba668c332c746b0533274e6315027623fbb7"
+- dev_wt_HEAD: f17294fb43698be5aaad6a5cf1e3d8df78c08bb7 (dev↔test consistent)
+- note: 该证据在独立评审修复 F1（projection_verify pin exec 目标、重录 projection.lock）后重跑，替代 570da5842 的旧证据。
