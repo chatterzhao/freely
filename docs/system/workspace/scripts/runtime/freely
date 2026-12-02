@@ -8930,11 +8930,11 @@ _prune_logs_by_count() {
   # #4281: cycle-* / crash-* are one file per run, so _rotate_log (which bounds
   # a single growing file) never applies. Keep the newest N by mtime.
   local _dir="$1" _pattern="$2" _keep="${3:-20}"
-  [[ -d "$_dir" ]] || return 0
-  [[ "$_keep" =~ ^[0-9]+$ ]] || _keep=20
-  ls -1t "$_dir"/$_pattern 2>/dev/null | tail -n +$((_keep + 1)) | while IFS= read -r _f; do
-    rm -f "$_f" 2>/dev/null || true
-  done
+  [[ -d "$_dir" ]] || return 0; [[ "$_keep" =~ ^[0-9]+$ ]] || _keep=20
+  python3 - "$(cygpath -w -a "$_dir" 2>/dev/null || echo "$_dir")" "$_pattern" "$_keep" <<'PY'
+import glob, os, sys; d, pattern, keep = sys.argv[1], sys.argv[2], int(sys.argv[3])
+[os.remove(p) for p in sorted(glob.glob(os.path.join(d, pattern)), key=os.path.getmtime, reverse=True)[keep:] if os.path.isfile(p)]
+PY
 }
 
 _rotate_log() {
