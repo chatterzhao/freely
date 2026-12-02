@@ -30,6 +30,8 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 from pathlib import Path
@@ -156,8 +158,8 @@ def registry_checks(tmp: Path) -> None:
         bad("explicit --tools still works")
         return
 
-    present = subprocess.run(["bash", str(script), "--dry-run"], capture_output=True,
-                             text=True, timeout=60, env=env)
+    present = subprocess.run([wbs.bash(), wbs.posix_path(str(script)), "--dry-run"], capture_output=True,
+                             text=True, errors="replace", timeout=60, env=env)
     combined_present = (present.stdout + present.stderr).lower()
     # `cline` appears only because deploy-skills read it from the registry;
     # the old fallback path never looked at the file and printed only claude.
@@ -167,8 +169,8 @@ def registry_checks(tmp: Path) -> None:
     if reg.is_file():
         reg.rename(reg.with_suffix(".toml.away"))
     try:
-        missing = subprocess.run(["bash", str(script), "--dry-run"], capture_output=True,
-                                 text=True, timeout=60, env=env)
+        missing = subprocess.run([wbs.bash(), wbs.posix_path(str(script)), "--dry-run"], capture_output=True,
+                                 text=True, errors="replace", timeout=60, env=env)
     finally:
         if reg.with_suffix(".toml.away").is_file():
             reg.with_suffix(".toml.away").rename(reg)
@@ -177,8 +179,8 @@ def registry_checks(tmp: Path) -> None:
     expect(missing.returncode != 0 and "tool-registry" in combined,
            "registry missing: deploy-skills fails closed")
 
-    explicit = subprocess.run(["bash", str(script), "--dry-run", "--tools", "claude"],
-                              capture_output=True, text=True, timeout=60, env=env)
+    explicit = subprocess.run([wbs.bash(), wbs.posix_path(str(script)), "--dry-run", "--tools", "claude"],
+                              capture_output=True, text=True, errors="replace", timeout=60, env=env)
     expect(explicit.returncode == 0, "explicit --tools still works")
 
 
@@ -199,7 +201,7 @@ def raw_key_checks() -> None:
         return
     for value, expected, label in cases:
         proc = subprocess.run([sys.executable, str(canon), value],
-                              capture_output=True, text=True, timeout=30)
+                              capture_output=True, text=True, errors="replace", timeout=30)
         expect(proc.stdout.strip() == expected, label)
 
 

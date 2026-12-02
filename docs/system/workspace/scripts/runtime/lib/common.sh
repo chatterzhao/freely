@@ -32,3 +32,22 @@ run_dir_for_project() {
   local project="$1"
   echo "$(state_dir "$project")/run"
 }
+
+# Windows fresh-clone probes (raw-20261130T073134Z): declared dependency and
+# platform auto-detection live beside the other runtime helpers so the
+# monolith's line budget is not exceeded by onboarding glue.
+check_python_yaml_or_warn() {
+  python3 -c 'import yaml' >/dev/null 2>&1 || log_warn "PyYAML missing for python3; install: python3 -m pip install --user PyYAML"
+}
+
+detect_repo_platforms() {
+  local project="$1" name url urls="" detected=""
+  while IFS= read -r name; do
+    [[ -n "$name" ]] || continue
+    url="$(git -C "$project" remote get-url "$name" 2>/dev/null || true)"
+    [[ -n "$url" ]] && urls+=$'\n'"$url"
+  done < <(git -C "$project" remote 2>/dev/null || true)
+  grep -qiE 'github\.com' <<<"$urls" && detected="github"
+  grep -qiE 'gitee\.com' <<<"$urls" && detected="${detected:+$detected,}gitee"
+  printf '%s\n' "$detected"
+}

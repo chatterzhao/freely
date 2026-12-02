@@ -24,6 +24,8 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 from pathlib import Path
@@ -196,7 +198,7 @@ def source_call(fix: Path, expr: str) -> subprocess.CompletedProcess:
         f'ROOT_DIR="{fix}"; source "$ROOT_DIR/bin/issue-sync"; '
         f'set +e; {expr}'
     )
-    return subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=90)
+    return subprocess.run([wbs.bash(), "-c", script], capture_output=True, text=True, errors="replace", timeout=90)
 
 
 # ── BEHAVIOR: modules are sourceable, projection is single-owner ─────────
@@ -214,21 +216,21 @@ def behavior_checks() -> None:
                f"sourcing bin/issue-sync defines every entry point (got {proc.stdout.strip()})")
 
         doc = fix / "docs" / "B1-docs" / "raw-20260101T000000Z" / "issue.md"
-        doc.write_text(RAW_DOC)
+        doc.write_text(RAW_DOC, encoding="utf-8")
 
         labels = source_call(fix, f'_labels "{doc}"').stdout.strip()
         contract_labels = subprocess.run(
             [sys.executable, str(CONTRACT), "labels", "--file", str(doc)],
-            capture_output=True, text=True, timeout=60,
+            capture_output=True, text=True, errors="replace", timeout=60,
         ).stdout.strip()
         expect(labels == contract_labels == "kind/raw,phase/proposed,severity/P0",
                f"issue-sync and the contract agree on labels ({labels!r})")
 
-        doc.write_text(RAW_DOC.replace("severity: P0\n", ""))
+        doc.write_text(RAW_DOC.replace("severity: P0\n", ""), encoding="utf-8")
         legacy = source_call(fix, f'_labels "{doc}"').stdout.strip()
         expect(legacy.endswith("severity/P2"),
                f"legacy document without severity still yields P2 ({legacy!r})")
-        doc.write_text(RAW_DOC)
+        doc.write_text(RAW_DOC, encoding="utf-8")
 
         body = source_call(fix, f'_issue_body "{doc}" "raw-20260101T000000Z"').stdout
         expect(body.startswith("---\n") and body.count("schema_version") == 1,
@@ -246,7 +248,7 @@ def behavior_checks() -> None:
         direct = subprocess.run(
             [sys.executable, str(CONTRACT), "body", "--file", str(doc),
              "--local-id", "raw-20260101T000000Z", "--title", "探针标题"],
-            capture_output=True, text=True, timeout=60,
+            capture_output=True, text=True, errors="replace", timeout=60,
         ).stdout
         expect(body == direct, "issue-sync and the contract render identical bodies")
     finally:
@@ -279,23 +281,19 @@ def behavior_bootstrap() -> None:
 
         gh_log = tmp / "gh.log"
         bindir = tmp / "stub"
-        bindir.mkdir()
-        stub = bindir / "gh"
-        stub.write_text(
-            "#!/usr/bin/env bash\n"
-            f'printf \'%s\\n\' "$*" >> "{gh_log}"\n'
-            'if [[ "$*" == *"repo view"* ]]; then echo "acme/demo"; exit 0; fi\n'
-            "exit 0\n"
-        )
-        stub.chmod(0o755)
 
         env = dict(os.environ)
-        env["PATH"] = f"{bindir}:" + env.get("PATH", "")
+        env.update(wbs.stub_cli(bindir, "gh", (
+            f'printf \'%s\\n\' "$*" >> "{wbs.posix_path(str(gh_log))}"\n'
+            'if [[ "$*" == *"repo view"* ]]; then echo "acme/demo"; exit 0; fi\n'
+            "exit 0\n"
+        )))
+        env["PATH"] = str(bindir) + os.pathsep + env.get("PATH", "")
         env.pop("FREELY_PLATFORM_REPO", None)
         proc = subprocess.run(
-            ["bash", str(truth_dir / "issue-sync-bootstrap"), "--delete",
+            [wbs.bash(), wbs.posix_path(str(truth_dir / "issue-sync-bootstrap")), "--delete",
              "https://github.com/acme/demo/issues/42"],
-            cwd=str(repo), env=env, capture_output=True, text=True, timeout=120,
+            cwd=str(repo), env=env, capture_output=True, text=True, errors="replace", timeout=120,
         )
         log = gh_log.read_text() if gh_log.is_file() else ""
         expect("issue delete" in log and "--repo acme/demo" in log,

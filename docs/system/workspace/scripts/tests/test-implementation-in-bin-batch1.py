@@ -7,6 +7,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import windows_test_support as wbs
+
 SRC = Path(__file__).resolve().parents[5]
 if "--source-dir" in sys.argv:
     SRC = Path(sys.argv[sys.argv.index("--source-dir") + 1]).resolve()
@@ -43,15 +45,15 @@ def main() -> None:
         check(rel in text and "exec " in text, f"S-{name}-2 projection execs new truth")
         check(truth.is_file(), f"S-{name}-3 truth exists at {rel}")
         if truth.is_file():
-            check(truth.stat().st_mode & 0o111 != 0, f"S-{name}-4 truth executable")
+            check(wbs.is_executable(str(truth)), f"S-{name}-4 truth executable")
 
     reg = json.loads(REGISTRY.read_text(encoding="utf-8")) if REGISTRY.is_file() else {}
     paths = {e.get("path") for e in reg.get("entries", [])}
     for name in TARGETS:
         check(f"bin/{name}" not in paths, f"S-{name}-5 registry entry removed")
 
-    r = subprocess.run([str(SRC / "bin/check-bin-projection"), "--project", str(SRC)],
-                       capture_output=True, text=True, timeout=60)
+    r = subprocess.run([sys.executable, str(SRC / "bin/check-bin-projection"), "--project", str(SRC)],
+                       capture_output=True, text=True, errors="replace", timeout=60)
     check(r.returncode == 0, "S6 check-bin-projection green", r.stderr.strip()[:200])
 
     parity = SRC / "docs/system/workspace/scripts/tests/test-raw-issue-pull-parity.py"

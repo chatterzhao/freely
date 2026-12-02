@@ -25,6 +25,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+import windows_test_support as wbs
+
 SRC = Path(__file__).resolve().parents[5]
 if "--source-dir" in sys.argv:
     SRC = Path(sys.argv[sys.argv.index("--source-dir") + 1]).resolve()
@@ -60,7 +62,9 @@ def read(path: Path) -> str:
 
 
 def run(args: list[str], cwd: Path) -> subprocess.CompletedProcess:
-    return subprocess.run(args, cwd=str(cwd), capture_output=True, text=True)
+    if args and str(args[0]) == str(CLI):
+        args = [wbs.bash(), wbs.posix_path(str(CLI)), *args[1:]]
+    return subprocess.run(args, cwd=str(cwd), capture_output=True, text=True, errors="replace")
 
 
 def static_checks() -> None:

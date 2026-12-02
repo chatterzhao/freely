@@ -67,6 +67,10 @@ def _get(obj, path: str):
 
 
 def main():
+    # Windows text-mode stdout would emit CRLF; bash callers `read` these lines
+    # verbatim and treat the trailing \r as part of the tool name.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(newline="\n")
     if len(sys.argv) < 2:
         print("Usage: tool-registry-query.py <registry> <tool> [field] | --list | <tool> --keys", file=sys.stderr)
         sys.exit(1)

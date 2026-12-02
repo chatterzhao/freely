@@ -20,6 +20,8 @@ from __future__ import annotations
 import os
 import re
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 from pathlib import Path
@@ -96,10 +98,10 @@ def run(source: Path, filter_key: str, worktree_name: str) -> tuple:
         probe = root / "probe.sh"
         probe.write_text(
             "set -uo pipefail\n"
-            + f"ROOT_DIR='{root}'\n"
+            + f"ROOT_DIR='{wbs.posix_path(str(root))}'\n"
             + f"ISSUES_DIR='{root}/docs/B1-docs'\n"
             + f"SCAN_STATE='{root}/.scan-state'\n"
-            + f"CALL_LOG='{log}'\n"
+            + f"CALL_LOG='{wbs.posix_path(str(log))}'\n"
             + "_fm_get() { grep -m1 \"^$2:\" \"$1\" 2>/dev/null | sed 's/^[^:]*: *//'; }\n"
             + "_scan_state_get() { echo ''; }\n"
             + "_scan_state_set() { :; }\n"
@@ -114,7 +116,7 @@ def run(source: Path, filter_key: str, worktree_name: str) -> tuple:
             + f"\ncmd_batch '{filter_key}'\n",
             encoding="utf-8",
         )
-        proc = subprocess.run(["bash", str(probe)], capture_output=True, text=True,
+        proc = subprocess.run([wbs.bash(), wbs.posix_path(str(probe))], capture_output=True, text=True, errors="replace",
                               timeout=120, env=dict(os.environ))
         calls = [x for x in read(log).splitlines() if x.strip()]
         return proc, calls

@@ -53,8 +53,18 @@ def quoted_skills(text: str, backticks_are_skills: bool = False) -> set[str]:
     return names
 
 
+def _normalized(data: bytes) -> bytes:
+    """Hash text identity, not checkout format: CRLF and LF trees must agree.
+
+    Windows checkouts (core.autocrlf=true) rewrite every tracked text file to
+    CRLF, so hashing raw bytes would report all 60+ projections as drift on a
+    perfectly consistent tree.
+    """
+    return data.replace(b"\r\n", b"\n")
+
+
 def digest(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return hashlib.sha256(_normalized(path.read_bytes())).hexdigest()
 
 
 def dir_digest(path: Path) -> str:
@@ -63,7 +73,7 @@ def dir_digest(path: Path) -> str:
     for file in sorted(p for p in path.rglob("*") if p.is_file()):
         h.update(str(file.relative_to(path)).encode("utf-8"))
         h.update(b"\0")
-        h.update(file.read_bytes())
+        h.update(_normalized(file.read_bytes()))
         h.update(b"\0")
     return h.hexdigest()
 

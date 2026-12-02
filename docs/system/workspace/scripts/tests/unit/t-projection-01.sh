@@ -50,7 +50,8 @@ bad=[]
 for e in d['entries']:
     if e.get('mode')!='delegate': continue
     p=root/e['source']
-    if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest()!=e['sha256']:
+    # Checkout format is not content: autocrlf trees are CRLF, the lock is LF.
+    if p.is_file() and hashlib.sha256(p.read_bytes().replace(b'\r\n', b'\n')).hexdigest()!=e['sha256']:
         bad.append(e['source'])
 print(len(bad))" "$LOCK" "$ROOT")"
 assert_eq "0" "$bad" "every delegate entry pins the current truth hash"

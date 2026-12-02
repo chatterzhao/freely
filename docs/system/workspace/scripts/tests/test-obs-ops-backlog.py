@@ -27,6 +27,8 @@ import json
 import os
 import shutil
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 import threading
@@ -123,9 +125,9 @@ source "$FREELY_PATH"
 append_runtime_event "$PROJ" supervisor_stopping "reason=no_recovery"
 cat "$(runtime_events_log_file "$PROJ")"
 """
-    env = dict(os.environ, FREELY_PATH=str(FREELY), PROJ=str(project))
-    proc = subprocess.run(["bash", "-c", script], env=env, capture_output=True,
-                          text=True, timeout=60)
+    env = dict(os.environ, FREELY_PATH=wbs.posix_path(str(FREELY)), PROJ=wbs.posix_path(str(project)))
+    proc = subprocess.run([wbs.bash(), "-c", script], env=env, capture_output=True,
+                          text=True, errors="replace", timeout=60)
     out = proc.stdout.strip()
     ok_line = ("severity=" in out and "trace_id=" in out
                and "event=supervisor_stopping" in out)
@@ -157,9 +159,9 @@ source "$FREELY_PATH"
 _prune_logs_by_count "$LOGS" 'cycle-*.log' 50
 ls -1 "$LOGS"/cycle-*.log | wc -l
 """
-    env = dict(os.environ, FREELY_PATH=str(FREELY), LOGS=str(logs))
-    proc = subprocess.run(["bash", "-c", script], env=env, capture_output=True,
-                          text=True, timeout=60)
+    env = dict(os.environ, FREELY_PATH=wbs.posix_path(str(FREELY)), LOGS=wbs.posix_path(str(logs)))
+    proc = subprocess.run([wbs.bash(), "-c", script], env=env, capture_output=True,
+                          text=True, errors="replace", timeout=60)
     expect(proc.stdout.strip() == "50",
            "_prune_logs_by_count keeps exactly the newest N logs")
 
@@ -174,6 +176,11 @@ def package_checks(tmp: Path) -> None:
         return
     fake = tmp / "fake-root"
     (fake / "docs/system/workspace").mkdir(parents=True)
+    (fake / "docs/system/workspace/scripts/runtime").mkdir(parents=True)
+    # freely-package consults the shared bootstrap contract at startup; the
+    # allowlist ships it, so the minimal fixture must carry it too.
+    shutil.copy2(SRC / "docs/system/workspace/scripts/runtime/bootstrap_contract.py",
+                 fake / "docs/system/workspace/scripts/runtime/bootstrap_contract.py")
     (fake / "docs/__pycache__").mkdir()
     (fake / "docs/__pycache__/x.pyc").write_text("x")
     (fake / "docs/dead.bak.py").write_text("x")
@@ -184,9 +191,9 @@ def package_checks(tmp: Path) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ)
     env.update(FREELY_PACKAGE_ROOT=str(fake), FREELY_HOME=str(home))
-    proc = subprocess.run(["bash", str(pkg), "--version", "20260101T0000Z-nightly",
+    proc = subprocess.run([wbs.bash(), wbs.posix_path(str(pkg)), "--version", "20260101T0000Z-nightly",
                            "--output", str(out)], env=env, capture_output=True,
-                          text=True, timeout=120)
+                          text=True, errors="replace", timeout=120)
     if proc.returncode != 0:
         bad(f"package output contains no __pycache__ or *.bak.py (rc={proc.returncode}: {proc.stderr[-160:]})")
         return
@@ -204,13 +211,19 @@ def watchdog_checks(tmp: Path) -> None:
         return
     log = tmp / "missing.log"
     pid_file = tmp / "watchdog.pid"
-    env = dict(os.environ, FREELY_WATCHDOG_LOG=str(log), FREELY_WATCHDOG_PID=str(pid_file))
-    proc = subprocess.Popen(["bash", str(dog)], env=env,
+    env = dict(os.environ, FREELY_WATCHDOG_LOG=wbs.posix_path(str(log)), FREELY_WATCHDOG_PID=wbs.posix_path(str(pid_file)))
+    proc = subprocess.Popen([wbs.bash(), wbs.posix_path(str(dog))], env=env,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
-        time.sleep(1.2)
-        alive = proc.poll() is None
-        has_pid = pid_file.is_file() and pid_file.read_text().strip() != ""
+        # Git Bash shell shim can take >1s to boot on Windows; poll for the pid
+        # instead of asserting on a fixed nap (false RED on a healthy watchdog).
+        deadline = time.monotonic() + 5.0
+        while time.monotonic() < deadline:
+            alive = proc.poll() is None
+            has_pid = pid_file.is_file() and pid_file.read_text().strip() != ""
+            if not alive or has_pid:
+                break
+            time.sleep(0.1)
         expect(alive and has_pid,
                "watchdog starts with a missing log and writes its pid")
     finally:

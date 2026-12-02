@@ -37,7 +37,7 @@
       "kind": "hooks",
       "source": "docs/system/workspace/hooks/pre-commit.sh",
       "target": ".githooks/pre-commit",
-      "sha256": "121fe13962e70e8f6053a73b25443b9a9cc37250043eba28050621d847fc6f8a",
+      "sha256": "2cf805d963741b51ac53eb70b1c66c96cf9a4a7d0b06255ca24cf0660a2499a4",
       "mode": "delegate",
       "note": "wrapper must exec this truth script"
     },
@@ -109,7 +109,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/checkpoint-guard",
       "target": "bin/checkpoint-guard",
-      "sha256": "84739dbafca6fa37837d5d60177022539fb58f6624de953674d083a58f3f2bf0",
+      "sha256": "74c0ba33fa3794373737122011fce5642c204e356674b5cb1a8439d8f5fd000f",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -123,9 +123,9 @@
     },
     {
       "kind": "bin",
-      "source": "docs/system/workspace/scripts/runtime/gitee-issue.py",
+      "source": "docs/system/workspace/scripts/runtime/utf8-env.sh",
       "target": "bin/gitee-issue",
-      "sha256": "d762cf6fe472555a7490ae9f8ec7d3d4ac29319636ea96f40ac9e2c90f797847",
+      "sha256": "39aaae75a2317cbb0d8c45a551370d87f5c1dfb3d011255b88a77e61292b3d85",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -149,7 +149,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/governance-merge-gate",
       "target": "bin/governance-merge-gate",
-      "sha256": "13051bbd6059c82be726f8935187b63c862bcd5296d77023a0027929dd7c6edc",
+      "sha256": "76c634b8ffa92cc7173a56b30fecc901dc001d97e2f900614c5309be20f6980d",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -181,7 +181,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/runtime/freely",
       "target": "bin/install-state-check",
-      "sha256": "1b320d10e897a3b2415020c1888a3e8f73f31bf9c0570263b4cc702057889062",
+      "sha256": "edecee8b3b1f19e70342c7dc7344c1b746097ceb0c577baa1b49b4bf5f34a83a",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -205,7 +205,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-create-guarded",
       "target": "bin/pr-create-guarded",
-      "sha256": "3868fbb6be29ef46fa264a54016725e9615572b66e46f78007bbd7f0528b7bc7",
+      "sha256": "d13158f82946086481f6555ae19bb4c1bb290312e75a9140d1d4e417cf7bbf45",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -213,7 +213,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-merge-guarded",
       "target": "bin/pr-merge-guarded",
-      "sha256": "40b3049fe4d2d61e76b6ab8d331fb685c93a78d3e7223f4c204ab5921af60361",
+      "sha256": "d183226dbf833750df8fc07d0c740c22a90bf81e204ecbe73c8d41d4ed159a8d",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -221,15 +221,15 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-review-guarded",
       "target": "bin/pr-review-guarded",
-      "sha256": "65d0fc568fc01414fe7e3d620ab15b5347b53776a5271eae4603d15dfe612e2c",
+      "sha256": "6d21b63922629cb075332818c99655a7c60485a2ea6d8f7b2fa2293cc97eaf6a",
       "mode": "delegate",
       "note": "exec projection"
     },
     {
       "kind": "bin",
-      "source": "docs/system/workspace/scripts/quality/pretests-gate",
+      "source": "docs/system/workspace/scripts/runtime/utf8-env.sh",
       "target": "bin/pretests-gate",
-      "sha256": "f2ae805104c969c2dde4474a2955c0f7d7457153d3620afa3d82eb7ea9ac3aea",
+      "sha256": "39aaae75a2317cbb0d8c45a551370d87f5c1dfb3d011255b88a77e61292b3d85",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -245,15 +245,15 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/projection_verify.py",
       "target": "bin/projections",
-      "sha256": "db18a2c7f532e02074e4bb13108f79c17ffed4137072aaaf1c4c8eeeeb0c06b0",
+      "sha256": "257f3a2ccde6c8c3daea31f170d007ae6872ba4563d9676534c4ded1dd82089b",
       "mode": "delegate",
       "note": "exec projection"
     },
     {
       "kind": "bin",
-      "source": "docs/system/workspace/scripts/sync/raw-issue-pull",
+      "source": "docs/system/workspace/scripts/runtime/utf8-env.sh",
       "target": "bin/raw-issue-pull",
-      "sha256": "44f5baba6878ce8c357dd1495a15b404d22097a926ac3702b4459a7fafc4cdbc",
+      "sha256": "39aaae75a2317cbb0d8c45a551370d87f5c1dfb3d011255b88a77e61292b3d85",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -501,7 +501,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-close",
       "target": "bin/wt-close",
-      "sha256": "7860ab32751e310fed1a464b944f518a404e1431804c0426edbca2b0ef63c7c5",
+      "sha256": "f39468e94bf99a22b9654af9407235f87e1954340b6423e1c460a0e27316eae0",
       "mode": "delegate",
       "note": "exec projection"
     },

@@ -26,6 +26,8 @@ must demonstrate the widened gate.
 from __future__ import annotations
 
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 from pathlib import Path
@@ -101,7 +103,7 @@ def run_guard(source: Path, branch: str, force: bool, discard: bool) -> subproce
             + block + "\necho GUARD_PASSED\n",
             encoding="utf-8",
         )
-        return subprocess.run(["bash", str(script)], capture_output=True, text=True, timeout=60)
+        return subprocess.run([wbs.bash(), wbs.posix_path(str(script))], capture_output=True, text=True, errors="replace", timeout=60)
 
 
 def run_companion(source: Path, force: bool = True, discard: bool = True,
@@ -131,15 +133,15 @@ def run_companion(source: Path, force: bool = True, discard: bool = True,
         )
         env = dict(__import__("os").environ)
         env["GIT_CONFIG_GLOBAL"] = "/dev/null"
-        proc = subprocess.run(["bash", str(script)], cwd=str(root),
-                              capture_output=True, text=True, timeout=60, env=env)
+        proc = subprocess.run([wbs.bash(), wbs.posix_path(str(script))], cwd=str(root),
+                              capture_output=True, text=True, errors="replace", timeout=60, env=env)
         # Snapshot INSIDE the sandbox's lifetime: the temp dir is removed on
         # return, and querying a deleted repo would silently produce empty
         # branch/worktree lists (a false-green).
         branches = subprocess.run(["git", "-C", str(root), "branch", "--list"],
-                                  capture_output=True, text=True).stdout
+                                  capture_output=True, text=True, errors="replace").stdout
         worktrees = subprocess.run(["git", "-C", str(root), "worktree", "list"],
-                                   capture_output=True, text=True).stdout
+                                   capture_output=True, text=True, errors="replace").stdout
         return proc, branches, worktrees
 
 

@@ -20,6 +20,8 @@ import os
 import re
 import shutil
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 from pathlib import Path
@@ -86,7 +88,7 @@ def run(cmd: list[str], cwd: Path, env: dict[str, str]) -> subprocess.CompletedP
     # run past it and surfaced as a timeout instead of a test failure. The
     # assertion is about "all green", never about speed.
     return subprocess.run(cmd, cwd=str(cwd), env=env, capture_output=True,
-                          text=True, timeout=1200)
+                          text=True, errors="replace", timeout=1200)
 
 
 def static_checks() -> None:
@@ -119,7 +121,7 @@ def static_checks() -> None:
 
     baseline = subprocess.run(
         ["git", "show", "e003532b5:bin/deploy-skills"], cwd=str(SRC),
-        capture_output=True, text=True,
+        capture_output=True, text=True, errors="replace",
     ).stdout if DEPLOY.is_file() else ""
     expect(bool(baseline) and _normalize_root(read(DEPLOY)) == _normalize_root(baseline),
            "S7 deploy-skills truth unchanged except ROOT_DIR derivation")
@@ -174,7 +176,7 @@ def behavior_checks(tmp: Path) -> None:
     else:
         nested = dict(env)
         nested["FREELY_AT_NESTED"] = "1"
-        r2 = run(["bash", str(TEST_ALL), "--ci"], SRC, nested)
+        r2 = run([wbs.bash(), wbs.posix_path(str(TEST_ALL)), "--ci"], SRC, nested)
         out2 = r2.stdout + r2.stderr
         # Assert the STABLE property ("the whole verified subset is green"),
         # not the exact member count: hard-coding "22 ok" made this AT red the
