@@ -90,5 +90,37 @@ python3 "$GATE" --project "$SB" --json > "$SB/onlygood.json" 2>&1
 rc=$?
 [[ $rc -eq 0 ]] && grep -q '"ok": true' "$SB/onlygood.json" && ok "compliant forms zero false positives" || bad "false positive on compliant forms"
 
+# F3/F4 regression: fail-closed diff + staged rename must not bypass the gate.
+python3 "$GATE" --project "$ROOT" --changed-only --base no-such-ref-for-cpgate --json > "$SB/badref.json" 2>&1
+rc=$?
+[[ $rc -eq 2 ]] && grep -q "cannot establish changed paths" "$SB/badref.json" \
+  && ok "unreadable diff fails closed (rc=2)" || bad "diff failure degraded to ok (rc=$rc)"
+
+python3 - "$SB" "$GATE" <<'PY'
+import subprocess, sys
+from pathlib import Path
+sb, gate = Path(sys.argv[1]), sys.argv[2]
+repo = sb / "rename-repo"
+repo.mkdir()
+def git(*args):
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True)
+git("init", "-q")
+git("config", "user.email", "t@t")
+git("config", "user.name", "t")
+(repo / "clean.py").write_text("X = 1\n", encoding="utf-8")
+git("add", ".")
+git("commit", "-qm", "init")
+git("mv", "clean.py", "renamed.py")
+(repo / "renamed.py").write_text("X = 1\nimport fcntl\n", encoding="utf-8")
+git("add", "-A")
+r = subprocess.run([sys.executable, str(gate), "--project", str(repo), "--staged", "--json"],
+                   capture_output=True, text=True)
+out = r.stdout
+assert r.returncode == 1, f"rename bypass: rc={r.returncode} out={out}"
+assert "renamed.py" in out and "CP-003" in out, f"rename not scanned: {out}"
+print("  [ok] staged rename+modify cannot bypass (CP-003 caught at new path)")
+PY
+[[ $? -eq 0 ]] && OK=$((OK+1)) || bad "staged rename bypass regression"
+
 echo "SUMMARY: $OK ok, $BAD failed"
 [[ $BAD -eq 0 ]]
