@@ -32,7 +32,7 @@ ut_cleanup() {
 
 ut_sandbox() {
   local dir
-  dir="$(mktemp -d "${TMPDIR:-/tmp}/freely-unit.XXXXXX")"
+  dir="$(mktemp -d /tmp/freely-unit.XXXXXX)"
   UT_TMPDIRS="$UT_TMPDIRS $dir"
   printf '%s\n' "$dir"
 }

@@ -2,6 +2,8 @@
 import importlib.util
 import os
 import subprocess
+
+import windows_test_support as wbs
 import tempfile
 import unittest
 from pathlib import Path
@@ -201,7 +203,7 @@ cmd_promote_finalize "$RAW_ID"
                 RAW_FILE=str(raw_file),
             )
             result = subprocess.run(
-                ["bash", "-c", script], env=env, capture_output=True, text=True
+                [wbs.bash(), "-c", script], env=env, capture_output=True, text=True, errors="replace"
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             metadata, body = self.contract.read_issue(raw_file)
@@ -265,7 +267,7 @@ cmd_close "$RAW_ID"
                 FAKE_CLOSE_RC="1",
             )
             failed = subprocess.run(
-                ["bash", "-c", script], env=env, capture_output=True, text=True
+                [wbs.bash(), "-c", script], env=env, capture_output=True, text=True, errors="replace"
             )
             after_failure, _ = self.contract.read_issue(raw_file)
             self.assertNotEqual(failed.returncode, 0)
@@ -273,7 +275,7 @@ cmd_close "$RAW_ID"
 
             env["FAKE_CLOSE_RC"] = "0"
             succeeded = subprocess.run(
-                ["bash", "-c", script], env=env, capture_output=True, text=True
+                [wbs.bash(), "-c", script], env=env, capture_output=True, text=True, errors="replace"
             )
             after_success, _ = self.contract.read_issue(raw_file)
         self.assertEqual(succeeded.returncode, 0, succeeded.stdout + succeeded.stderr)

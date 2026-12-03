@@ -14,6 +14,8 @@ from __future__ import annotations
 
 import os
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 from pathlib import Path
@@ -113,10 +115,10 @@ def run(source: Path, phase="completed", pstate="", changed=False) -> tuple:
         probe.write_text(
             "set -uo pipefail\n"
             + fmg + "\n"
-            + f"ROOT_DIR='{root}'\n"
-            + f"ISSUES_DIR='{root / 'docs/B1-docs'}'\n"
-            + f"SCAN_STATE='{root / '.scan-state'}'\n"
-            + f"CALL_LOG='{log}'\n"
+            + f"ROOT_DIR='{wbs.posix_path(str(root))}'\n"
+            + f"ISSUES_DIR='{wbs.posix_path(str(root / 'docs/B1-docs'))}'\n"
+            + f"SCAN_STATE='{wbs.posix_path(str(root / '.scan-state'))}'\n"
+            + f"CALL_LOG='{wbs.posix_path(str(log))}'\n"
             + "_scan_state_get(){ echo ''; }\n"
             + "_scan_state_set(){ :; }\n"
             + "_already_on_platform(){ return 0; }\n"
@@ -129,7 +131,7 @@ def run(source: Path, phase="completed", pstate="", changed=False) -> tuple:
             + body + "\ncmd_batch\n",
             encoding="utf-8",
         )
-        proc = subprocess.run(["bash", str(probe)], capture_output=True, text=True,
+        proc = subprocess.run([wbs.bash(), wbs.posix_path(str(probe))], capture_output=True, text=True, errors="replace",
                               timeout=120, env=dict(os.environ), cwd=str(root))
         calls = [x for x in read(log).splitlines() if x.strip()]
         return proc, calls

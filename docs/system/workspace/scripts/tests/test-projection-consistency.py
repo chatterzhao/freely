@@ -26,6 +26,8 @@ import hashlib
 import json
 import re
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 from pathlib import Path
@@ -71,7 +73,7 @@ def skill_names(src: Path) -> set[str]:
 
 def run_verifier(src: Path, project: Path | None = None) -> subprocess.CompletedProcess:
     args = [sys.executable, str(src / VERIFIER), "verify", "--project", str(project or src)]
-    return subprocess.run(args, capture_output=True, text=True, timeout=180)
+    return subprocess.run(args, capture_output=True, text=True, errors="replace", timeout=180)
 
 
 def main() -> int:
@@ -152,14 +154,15 @@ def main() -> int:
             path = src / rel
             if not path.is_file():
                 continue
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            # Checkout format is not content: Windows autocrlf trees are CRLF
+            # while the lock is recorded from LF. Hash the normalized bytes.
+            digest = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
             if digest != entry.get("sha256"):
                 bad.append(rel)
         return not bad, f"stale hashes for {bad[:3]}"
 
     def c11():
-        v = src / VERIFIER
-        return v.is_file() and bool(v.stat().st_mode & 0o111), f"missing {VERIFIER}"
+        return wbs.is_executable(str(src / VERIFIER)), f"missing {VERIFIER}"
 
     def c12():
         """`freely projections` must reach the verifier through bin/projections.
@@ -186,9 +189,15 @@ def main() -> int:
         return not ghosts, f"non-existent skill names still quoted: {ghosts}"
 
     def c14():
-        """Every skill name quoted by the template must exist on disk."""
+        """Every skill name quoted by the template must exist on disk.
+
+        Only `skill:<name>` references and backticked bare names count; the
+        template also mentions bin commands (`bin/freely-package`) and example
+        worktree paths, which are not skills (product verifier contract).
+        """
         text = (src / "docs/system/workspace/AGENTS.md.example").read_text(encoding="utf-8")
-        quoted = set(re.findall(r"freely-[A-Za-z0-9_-]+", text))
+        quoted = set(re.findall(r"skill:(freely-[A-Za-z0-9][A-Za-z0-9_-]*[A-Za-z0-9])", text))
+        quoted |= set(re.findall(r"`(freely-[A-Za-z0-9][A-Za-z0-9_-]*[A-Za-z0-9])`", text))
         missing = sorted(quoted - skill_names(src))
         return not missing, f"template quotes unknown skills: {missing}"
 
@@ -274,9 +283,9 @@ def main() -> int:
         entrypoint = src / "bin/freely"
         if not entrypoint.is_file():
             return False, "missing bin/freely"
-        proc = subprocess.run(["bash", str(entrypoint), "projections", "verify",
+        proc = subprocess.run([wbs.bash(), wbs.posix_path(str(entrypoint)), "projections", "verify",
                                "--project", str(src)],
-                              capture_output=True, text=True, timeout=240)
+                              capture_output=True, text=True, errors="replace", timeout=240)
         text = proc.stdout + proc.stderr
         return proc.returncode == 0 and ("projection" in text.lower()), \
             f"rc={proc.returncode} out={text.strip()[:200]}"

@@ -25,6 +25,8 @@ from __future__ import annotations
 import os
 import re
 import subprocess
+
+import windows_test_support as wbs
 import sys
 from pathlib import Path
 
@@ -81,7 +83,7 @@ def main() -> int:
     check(bool(re.search(r'"\$?_?adapter"\s+comment|_adapter\s+comment|\bcomment\b.*adapter', body)),
           "platform-adapter comment write preserved")
     if src:
-        proc = subprocess.run(["bash", "-n", str(RUNTIME)], capture_output=True, text=True)
+        proc = subprocess.run([wbs.bash(), "-n", str(RUNTIME)], capture_output=True, text=True, errors="replace")
         check(proc.returncode == 0, f"bash -n runtime/freely rc={proc.returncode}")
     else:
         check(False, "bash -n runtime/freely (source missing)")

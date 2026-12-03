@@ -3227,3 +3227,18 @@
 - milestone: M-20261201T042749Z-A
 - completed_at: 2026-12-01T12:40:00Z
 - issue_path: docs/B2-docs/platform/wt-close-msys-path/raw-20261201T042749Z/issues/I-20261201T042749Z-A.md
+
+## M-20261202T060341Z-A
+- title: fix — 消除 test-ci-machine-independence 顶层嵌套全量 test-all
+- status: completed
+### candidate_issues
+1. `C-20261202T060341Z-A`
+- milestone: M-20261202T060341Z-A
+- status: promoted
+- promoted_issue_id: `I-20261202T060341Z-A`
+- promoted_issue_path: docs/B2-docs/gate/ci-machine-nested/raw-20261202T060341Z/issues/I-20261202T060341Z-A.md
+### completed_issues
+1. `I-20261202T060341Z-A`
+- milestone: M-20261202T060341Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/gate/ci-machine-nested/raw-20261202T060341Z/issues/I-20261202T060341Z-A.md

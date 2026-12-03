@@ -12,6 +12,8 @@ import argparse
 import json
 import os
 import subprocess
+
+import windows_test_support as wbs
 import tempfile
 from pathlib import Path
 
@@ -38,7 +40,7 @@ STUB_RC={stub_rc}
 cmd_close_orphans_all linked
 """
     env = dict(os.environ, STUB_RC=str(stub_rc))
-    return subprocess.run(["bash", "-c", script], capture_output=True, text=True, env=env)
+    return subprocess.run([wbs.bash(), "-c", script], capture_output=True, text=True, errors="replace", env=env)
 
 
 def write_fixture(fixture: Path, source: Path) -> None:

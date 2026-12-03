@@ -21,6 +21,8 @@ import argparse
 import json
 import re
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 from pathlib import Path
@@ -72,8 +74,7 @@ def main() -> int:
 
     # ---- static ----
     def c01():
-        return (bin_path.is_file() and bin_path.stat().st_mode & 0o111
-                and real_path.is_file() and real_path.stat().st_mode & 0o111), \
+        return (wbs.is_executable(bin_path) and wbs.is_executable(real_path)), \
             "bin shim or the real implementation is missing / not executable"
 
     def c02():
@@ -94,7 +95,7 @@ def main() -> int:
 
     def c04():
         lint = src / LINT
-        return lint.is_file() and bool(lint.stat().st_mode & 0o111), f"missing {LINT}"
+        return wbs.is_executable(lint), f"missing {LINT}"
 
     def c05():
         doc = load_doc(src)
@@ -164,7 +165,7 @@ def main() -> int:
         if not (src / LINT).is_file():
             return False, f"missing {LINT}"
         proc = subprocess.run([sys.executable, str(src / LINT), "--json"],
-                              capture_output=True, text=True, timeout=120)
+                              capture_output=True, text=True, errors="replace", timeout=120)
         try:
             data = json.loads(proc.stdout)
         except Exception:  # noqa: BLE001
@@ -184,7 +185,7 @@ def main() -> int:
                 {"schema_version": 1, "threshold_lines": 5, "entries": []}), encoding="utf-8")
             (root / "bin/big").write_text("\n".join(["echo x"] * 12) + "\n", encoding="utf-8")
             proc = subprocess.run([sys.executable, str(src / LINT), "--project", str(root)],
-                                  capture_output=True, text=True, timeout=120)
+                                  capture_output=True, text=True, errors="replace", timeout=120)
             return proc.returncode == 1 and "not registered" in proc.stderr, \
                 f"rc={proc.returncode} stderr={proc.stderr.strip()[:140]}"
 
@@ -202,7 +203,7 @@ def main() -> int:
             }), encoding="utf-8")
             (root / "bin/small").write_text("echo x\n", encoding="utf-8")
             proc = subprocess.run([sys.executable, str(src / LINT), "--project", str(root)],
-                                  capture_output=True, text=True, timeout=120)
+                                  capture_output=True, text=True, errors="replace", timeout=120)
             return proc.returncode == 1 and "delete its registry entry" in proc.stderr, \
                 f"rc={proc.returncode} stderr={proc.stderr.strip()[:140]}"
 
@@ -210,7 +211,7 @@ def main() -> int:
         """The projection must still run: no args fails fast, and it reaches the real file."""
         if not bin_path.is_file():
             return False, f"missing {BIN_CMD}"
-        proc = subprocess.run(["bash", str(bin_path)], capture_output=True, text=True, timeout=120)
+        proc = subprocess.run([wbs.bash(), wbs.posix_path(str(bin_path))], capture_output=True, text=True, errors="replace", timeout=120)
         text = (proc.stdout or "") + (proc.stderr or "")
         reached = "pr-review-guarded" in text or "Usage" in text or "unknown" in text.lower()
         return proc.returncode != 0 and reached, \

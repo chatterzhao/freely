@@ -13,6 +13,8 @@ import argparse
 import os
 import re
 import subprocess
+
+import windows_test_support as wbs
 import tempfile
 from pathlib import Path
 
@@ -61,7 +63,7 @@ if ! "$ROOT_DIR/bin/issue-sync" --project "$ROOT" create "raw-$raw_key"; then
 fi
 '''
         env = dict(os.environ, ROOT=str(tmp))
-        result = subprocess.run(["bash", "-c", script], capture_output=True, text=True, env=env)
+        result = subprocess.run([wbs.bash(), "-c", script], capture_output=True, text=True, errors="replace", env=env)
         check("nonzero wrapper fails closed", result.returncode == 1)
         check("no unbound variable in stderr", "unbound variable" not in result.stderr, result.stderr[:200])
         check("actionable refusal printed",

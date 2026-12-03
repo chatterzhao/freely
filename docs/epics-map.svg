@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 4561" width="800">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 4579" width="800">
   <style>text { font-family: monospace; font-size: 11px; }</style>
   <rect id="epic-a2a" x="35" y="50" width="730" height="170" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2" rx="4"/>
   <text x="50" y="66" font-size="14" font-weight="bold" fill="#2e7d32">a2a</text>
@@ -117,6 +117,8 @@
   <text x="65" y="1225" fill="#333">test-pre-merge-family-promotion-gate-enforcement-governance</text>
   <rect id="story-test-evidence-equivalence" x="55" y="1194" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1207" fill="#333">test-evidence-equivalence</text>
+  <rect id="story-ci-machine-nested" x="55" y="1210" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1223" fill="#333">ci-machine-nested</text>
   <rect id="epic-git-worktree" x="35" y="1220" width="730" height="170" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" rx="4"/>
   <text x="50" y="1236" font-size="14" font-weight="bold" fill="#1565c0">git-worktree</text>
   <rect id="story-branch-pr" x="55" y="1246" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
@@ -378,119 +380,119 @@
   <rect id="story-issue-sync-modules" x="55" y="3580" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3593" fill="#333">issue-sync-modules</text>
   <rect id="story-utf8-text-io" x="55" y="3598" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
-  <text x="65" y="3629" fill="#333">utf8-text-io</text>
-  <rect id="story-wt-close-msys-path" x="55" y="3610" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
-  <text x="65" y="3623" fill="#333">wt-close-msys-path</text>
-  <rect id="epic-platform-sync" x="35" y="3624" width="730" height="44" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2" rx="4"/>
-  <text x="50" y="3640" font-size="14" font-weight="bold" fill="#7b1fa2">platform-sync</text>
-  <rect id="story-close-merged" x="55" y="3650" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
-  <text x="65" y="3663" fill="#333">close-merged</text>
-  <rect id="epic-runtime" x="35" y="3676" width="730" height="746" fill="#e0f2f1" stroke="#00695c" stroke-width="2" rx="4"/>
-  <text x="50" y="3692" font-size="14" font-weight="bold" fill="#00695c">runtime</text>
-  <rect id="story-agent-identity-single-truth" x="55" y="3702" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="3715" fill="#333">agent-identity-single-truth</text>
-  <rect id="story-application-native-runtime-observation-contract-and-observability-planes" x="55" y="3720" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="3733" fill="#333">application-native-runtime-observation-contract-and-observability-planes</text>
-  <rect id="story-bash32-daemon-compat-fix" x="55" y="3738" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="3751" fill="#333">bash32-daemon-compat-fix</text>
-  <rect id="story-business-block-vs-system-crash-recovery" x="55" y="3756" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="3769" fill="#333">business-block-vs-system-crash-recovery</text>
-  <rect id="story-command-lifecycle-state-contract" x="55" y="3774" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="3787" fill="#333">command-lifecycle-state-contract</text>
-  <rect id="story-control-surface" x="55" y="3792" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="3805" fill="#333">control-surface</text>
-  <rect id="story-daemon" x="55" y="3810" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="3823" fill="#333">daemon</text>
-  <rect id="story-monitor" x="55" y="3828" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="3841" fill="#333">monitor</text>
-  <rect id="story-package-output-guard" x="55" y="3846" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="3859" fill="#333">package-output-guard</text>
-  <rect id="story-runtime-adapter-axis-and-per-tool-adapter-selection" x="55" y="3864" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="3877" fill="#333">runtime-adapter-axis-and-per-tool-adapter-selection</text>
-  <rect id="story-runtime-audio-notifier-and-sound-semantics-governance" x="55" y="3882" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="3895" fill="#333">runtime-audio-notifier-and-sound-semantics-governance</text>
-  <rect id="story-runtime-blocked-intake-and-continuity-truth-governance" x="55" y="3900" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="3913" fill="#333">runtime-blocked-intake-and-continuity-truth-governance</text>
-  <rect id="story-runtime-claude-launch-and-session-evidence-governance" x="55" y="3918" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="3931" fill="#333">runtime-claude-launch-and-session-evidence-governance</text>
-  <rect id="story-runtime-closeout-selfhost-validation-followthrough-governance" x="55" y="3936" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="3949" fill="#333">runtime-closeout-selfhost-validation-followthrough-governance</text>
-  <rect id="story-runtime-concurrent-start-stop-followthrough-governance" x="55" y="3954" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="3967" fill="#333">runtime-concurrent-start-stop-followthrough-governance</text>
-  <rect id="story-runtime-daemon-self-loop-followthrough-governance" x="55" y="3972" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="3985" fill="#333">runtime-daemon-self-loop-followthrough-governance</text>
-  <rect id="story-runtime-evidence-provenance-research-retirement-followthrough-governance" x="55" y="3990" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4003" fill="#333">runtime-evidence-provenance-research-retirement-followthrough-governance</text>
-  <rect id="story-runtime-forensic-time-alignment-and-stall-recovery-observability-governance" x="55" y="4008" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4021" fill="#333">runtime-forensic-time-alignment-and-stall-recovery-observability-governance</text>
-  <rect id="story-runtime-human-readable-time-display-governance" x="55" y="4026" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4039" fill="#333">runtime-human-readable-time-display-governance</text>
-  <rect id="story-runtime-lifecycle-receipt-followthrough-governance" x="55" y="4044" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4057" fill="#333">runtime-lifecycle-receipt-followthrough-governance</text>
-  <rect id="story-runtime-loop-log-timezone-label-followthrough-governance" x="55" y="4062" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4075" fill="#333">runtime-loop-log-timezone-label-followthrough-governance</text>
-  <rect id="story-runtime-network-failure-taxonomy-and-bounded-recovery-governance" x="55" y="4080" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4093" fill="#333">runtime-network-failure-taxonomy-and-bounded-recovery-governance</text>
-  <rect id="story-runtime-selfhost-continuity-gap-and-status-truth-governance" x="55" y="4098" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4111" fill="#333">runtime-selfhost-continuity-gap-and-status-truth-governance</text>
-  <rect id="story-runtime-split" x="55" y="4116" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4129" fill="#333">runtime-split</text>
-  <rect id="story-runtime-start-stop-lifecycle-and-process-leak-governance" x="55" y="4134" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4147" fill="#333">runtime-start-stop-lifecycle-and-process-leak-governance</text>
-  <rect id="story-runtime-startup-authority-and-readiness-governance" x="55" y="4152" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4165" fill="#333">runtime-startup-authority-and-readiness-governance</text>
-  <rect id="story-runtime-startup-root-cause-packet-governance" x="55" y="4170" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4183" fill="#333">runtime-startup-root-cause-packet-governance</text>
-  <rect id="story-runtime-startup-self-healing-governance" x="55" y="4188" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4201" fill="#333">runtime-startup-self-healing-governance</text>
-  <rect id="story-runtime-supervisor-attach-reuse-followthrough-governance" x="55" y="4206" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4219" fill="#333">runtime-supervisor-attach-reuse-followthrough-governance</text>
-  <rect id="story-runtime-worker-launch-linkage-and-stall-recovery-governance" x="55" y="4224" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4237" fill="#333">runtime-worker-launch-linkage-and-stall-recovery-governance</text>
-  <rect id="story-scan" x="55" y="4242" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4255" fill="#333">scan</text>
-  <rect id="story-scan-lifecycle-migration" x="55" y="4260" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4273" fill="#333">scan-lifecycle-migration</text>
-  <rect id="story-scan-pr-platform-config" x="55" y="4278" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4291" fill="#333">scan-pr-platform-config</text>
-  <rect id="story-sse-watchdog" x="55" y="4296" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4309" fill="#333">sse-watchdog</text>
-  <rect id="story-stale-prebrainstorm-truth-reconcile-governance" x="55" y="4314" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4327" fill="#333">stale-prebrainstorm-truth-reconcile-governance</text>
-  <rect id="story-stale-start-lock-cleanup" x="55" y="4332" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4345" fill="#333">stale-start-lock-cleanup</text>
-  <rect id="story-tdd-evidence" x="55" y="4350" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4363" fill="#333">tdd-evidence</text>
-  <rect id="story-timeout" x="55" y="4368" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4381" fill="#333">timeout</text>
-  <rect id="story-watchdog-live-status-surface-and-manager-supervision" x="55" y="4386" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4399" fill="#333">watchdog-live-status-surface-and-manager-supervision</text>
-  <rect id="story-watchdog-restart-storm-and-process-churn-governance" x="55" y="4422" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
-  <text x="65" y="4435" fill="#333">watchdog-restart-storm-and-process-churn-governance</text>
-  <rect id="epic-skills" x="35" y="4430" width="730" height="80" fill="#fff8e1" stroke="#f57f17" stroke-width="2" rx="4"/>
-  <text x="50" y="4446" font-size="14" font-weight="bold" fill="#f57f17">skills</text>
-  <rect id="story-skill-merge-compat" x="55" y="4456" width="690" height="18" fill="#fff" stroke="#f57f17" stroke-width="1" rx="2"/>
-  <text x="65" y="4469" fill="#333">skill-merge-compat</text>
-  <rect id="story-skill-overlap-matrix" x="55" y="4474" width="690" height="18" fill="#fff" stroke="#f57f17" stroke-width="1" rx="2"/>
-  <text x="65" y="4487" fill="#333">skill-overlap-matrix</text>
-  <rect id="story-skill-yaml-frontmatter" x="55" y="4492" width="690" height="18" fill="#fff" stroke="#f57f17" stroke-width="1" rx="2"/>
-  <text x="65" y="4505" fill="#333">skill-yaml-frontmatter</text>
-  <rect id="epic-worktree-lifecycle" x="35" y="4518" width="730" height="152" fill="#ede7f6" stroke="#4527a0" stroke-width="2" rx="4"/>
-  <text x="50" y="4534" font-size="14" font-weight="bold" fill="#4527a0">worktree-lifecycle</text>
-  <rect id="story-pr-merge-push-receipt" x="55" y="4544" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
-  <text x="65" y="4557" fill="#333">pr-merge-push-receipt</text>
-  <rect id="story-merge-guard-issue-sync-scope" x="55" y="4562" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
-  <text x="65" y="4557" fill="#333">merge-guard-issue-sync-scope</text>
-  <rect id="story-owner-lane" x="55" y="4562" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
-  <text x="65" y="4575" fill="#333">owner-lane</text>
-  <rect id="story-owner-lane-claim" x="55" y="4580" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
-  <text x="65" y="4593" fill="#333">owner-lane-claim</text>
-  <rect id="story-worktree-seed" x="55" y="4598" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
-  <text x="65" y="4611" fill="#333">worktree-seed</text>
-  <rect id="story-wt-create-resume-test-worktree" x="55" y="4616" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
-  <text x="65" y="4629" fill="#333">wt-create-resume-test-worktree</text>
-  <rect id="story-wt-close" x="55" y="4634" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
-  <text x="65" y="4647" fill="#333">wt-close</text>
-  <rect id="story-wt-close-boundary" x="55" y="4652" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
-  <text x="65" y="4665" fill="#333">wt-close-boundary</text>
+  <text x="65" y="3611" fill="#333">utf8-text-io</text>
+  <rect id="story-wt-close-msys-path" x="55" y="3616" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3629" fill="#333">wt-close-msys-path</text>
+  <rect id="epic-platform-sync" x="35" y="3660" width="730" height="44" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2" rx="4"/>
+  <text x="50" y="3676" font-size="14" font-weight="bold" fill="#7b1fa2">platform-sync</text>
+  <rect id="story-close-merged" x="55" y="3686" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
+  <text x="65" y="3699" fill="#333">close-merged</text>
+  <rect id="epic-runtime" x="35" y="3712" width="730" height="746" fill="#e0f2f1" stroke="#00695c" stroke-width="2" rx="4"/>
+  <text x="50" y="3728" font-size="14" font-weight="bold" fill="#00695c">runtime</text>
+  <rect id="story-agent-identity-single-truth" x="55" y="3738" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="3751" fill="#333">agent-identity-single-truth</text>
+  <rect id="story-application-native-runtime-observation-contract-and-observability-planes" x="55" y="3756" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="3769" fill="#333">application-native-runtime-observation-contract-and-observability-planes</text>
+  <rect id="story-bash32-daemon-compat-fix" x="55" y="3774" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="3787" fill="#333">bash32-daemon-compat-fix</text>
+  <rect id="story-business-block-vs-system-crash-recovery" x="55" y="3792" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="3805" fill="#333">business-block-vs-system-crash-recovery</text>
+  <rect id="story-command-lifecycle-state-contract" x="55" y="3810" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="3823" fill="#333">command-lifecycle-state-contract</text>
+  <rect id="story-control-surface" x="55" y="3828" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="3841" fill="#333">control-surface</text>
+  <rect id="story-daemon" x="55" y="3846" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="3859" fill="#333">daemon</text>
+  <rect id="story-monitor" x="55" y="3864" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="3877" fill="#333">monitor</text>
+  <rect id="story-package-output-guard" x="55" y="3882" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="3895" fill="#333">package-output-guard</text>
+  <rect id="story-runtime-adapter-axis-and-per-tool-adapter-selection" x="55" y="3900" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="3913" fill="#333">runtime-adapter-axis-and-per-tool-adapter-selection</text>
+  <rect id="story-runtime-audio-notifier-and-sound-semantics-governance" x="55" y="3918" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="3931" fill="#333">runtime-audio-notifier-and-sound-semantics-governance</text>
+  <rect id="story-runtime-blocked-intake-and-continuity-truth-governance" x="55" y="3936" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="3949" fill="#333">runtime-blocked-intake-and-continuity-truth-governance</text>
+  <rect id="story-runtime-claude-launch-and-session-evidence-governance" x="55" y="3954" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="3967" fill="#333">runtime-claude-launch-and-session-evidence-governance</text>
+  <rect id="story-runtime-closeout-selfhost-validation-followthrough-governance" x="55" y="3972" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="3985" fill="#333">runtime-closeout-selfhost-validation-followthrough-governance</text>
+  <rect id="story-runtime-concurrent-start-stop-followthrough-governance" x="55" y="3990" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4003" fill="#333">runtime-concurrent-start-stop-followthrough-governance</text>
+  <rect id="story-runtime-daemon-self-loop-followthrough-governance" x="55" y="4008" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4021" fill="#333">runtime-daemon-self-loop-followthrough-governance</text>
+  <rect id="story-runtime-evidence-provenance-research-retirement-followthrough-governance" x="55" y="4026" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4039" fill="#333">runtime-evidence-provenance-research-retirement-followthrough-governance</text>
+  <rect id="story-runtime-forensic-time-alignment-and-stall-recovery-observability-governance" x="55" y="4044" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4057" fill="#333">runtime-forensic-time-alignment-and-stall-recovery-observability-governance</text>
+  <rect id="story-runtime-human-readable-time-display-governance" x="55" y="4062" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4075" fill="#333">runtime-human-readable-time-display-governance</text>
+  <rect id="story-runtime-lifecycle-receipt-followthrough-governance" x="55" y="4080" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4093" fill="#333">runtime-lifecycle-receipt-followthrough-governance</text>
+  <rect id="story-runtime-loop-log-timezone-label-followthrough-governance" x="55" y="4098" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4111" fill="#333">runtime-loop-log-timezone-label-followthrough-governance</text>
+  <rect id="story-runtime-network-failure-taxonomy-and-bounded-recovery-governance" x="55" y="4116" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4129" fill="#333">runtime-network-failure-taxonomy-and-bounded-recovery-governance</text>
+  <rect id="story-runtime-selfhost-continuity-gap-and-status-truth-governance" x="55" y="4134" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4147" fill="#333">runtime-selfhost-continuity-gap-and-status-truth-governance</text>
+  <rect id="story-runtime-split" x="55" y="4152" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4165" fill="#333">runtime-split</text>
+  <rect id="story-runtime-start-stop-lifecycle-and-process-leak-governance" x="55" y="4170" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4183" fill="#333">runtime-start-stop-lifecycle-and-process-leak-governance</text>
+  <rect id="story-runtime-startup-authority-and-readiness-governance" x="55" y="4188" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4201" fill="#333">runtime-startup-authority-and-readiness-governance</text>
+  <rect id="story-runtime-startup-root-cause-packet-governance" x="55" y="4206" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4219" fill="#333">runtime-startup-root-cause-packet-governance</text>
+  <rect id="story-runtime-startup-self-healing-governance" x="55" y="4224" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4237" fill="#333">runtime-startup-self-healing-governance</text>
+  <rect id="story-runtime-supervisor-attach-reuse-followthrough-governance" x="55" y="4242" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4255" fill="#333">runtime-supervisor-attach-reuse-followthrough-governance</text>
+  <rect id="story-runtime-worker-launch-linkage-and-stall-recovery-governance" x="55" y="4260" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4273" fill="#333">runtime-worker-launch-linkage-and-stall-recovery-governance</text>
+  <rect id="story-scan" x="55" y="4278" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4291" fill="#333">scan</text>
+  <rect id="story-scan-lifecycle-migration" x="55" y="4296" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4309" fill="#333">scan-lifecycle-migration</text>
+  <rect id="story-scan-pr-platform-config" x="55" y="4314" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4327" fill="#333">scan-pr-platform-config</text>
+  <rect id="story-sse-watchdog" x="55" y="4332" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4345" fill="#333">sse-watchdog</text>
+  <rect id="story-stale-prebrainstorm-truth-reconcile-governance" x="55" y="4350" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4363" fill="#333">stale-prebrainstorm-truth-reconcile-governance</text>
+  <rect id="story-stale-start-lock-cleanup" x="55" y="4368" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4381" fill="#333">stale-start-lock-cleanup</text>
+  <rect id="story-tdd-evidence" x="55" y="4386" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4399" fill="#333">tdd-evidence</text>
+  <rect id="story-timeout" x="55" y="4404" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4417" fill="#333">timeout</text>
+  <rect id="story-watchdog-live-status-surface-and-manager-supervision" x="55" y="4422" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4435" fill="#333">watchdog-live-status-surface-and-manager-supervision</text>
+  <rect id="story-watchdog-restart-storm-and-process-churn-governance" x="55" y="4458" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4471" fill="#333">watchdog-restart-storm-and-process-churn-governance</text>
+  <rect id="epic-skills" x="35" y="4466" width="730" height="80" fill="#fff8e1" stroke="#f57f17" stroke-width="2" rx="4"/>
+  <text x="50" y="4482" font-size="14" font-weight="bold" fill="#f57f17">skills</text>
+  <rect id="story-skill-merge-compat" x="55" y="4492" width="690" height="18" fill="#fff" stroke="#f57f17" stroke-width="1" rx="2"/>
+  <text x="65" y="4505" fill="#333">skill-merge-compat</text>
+  <rect id="story-skill-overlap-matrix" x="55" y="4510" width="690" height="18" fill="#fff" stroke="#f57f17" stroke-width="1" rx="2"/>
+  <text x="65" y="4523" fill="#333">skill-overlap-matrix</text>
+  <rect id="story-skill-yaml-frontmatter" x="55" y="4528" width="690" height="18" fill="#fff" stroke="#f57f17" stroke-width="1" rx="2"/>
+  <text x="65" y="4541" fill="#333">skill-yaml-frontmatter</text>
+  <rect id="epic-worktree-lifecycle" x="35" y="4554" width="730" height="152" fill="#ede7f6" stroke="#4527a0" stroke-width="2" rx="4"/>
+  <text x="50" y="4570" font-size="14" font-weight="bold" fill="#4527a0">worktree-lifecycle</text>
+  <rect id="story-pr-merge-push-receipt" x="55" y="4580" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
+  <text x="65" y="4593" fill="#333">pr-merge-push-receipt</text>
+  <rect id="story-merge-guard-issue-sync-scope" x="55" y="4598" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
+  <text x="65" y="4593" fill="#333">merge-guard-issue-sync-scope</text>
+  <rect id="story-owner-lane" x="55" y="4598" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
+  <text x="65" y="4611" fill="#333">owner-lane</text>
+  <rect id="story-owner-lane-claim" x="55" y="4616" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
+  <text x="65" y="4629" fill="#333">owner-lane-claim</text>
+  <rect id="story-worktree-seed" x="55" y="4634" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
+  <text x="65" y="4647" fill="#333">worktree-seed</text>
+  <rect id="story-wt-create-resume-test-worktree" x="55" y="4652" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
+  <text x="65" y="4665" fill="#333">wt-create-resume-test-worktree</text>
+  <rect id="story-wt-close" x="55" y="4670" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
+  <text x="65" y="4683" fill="#333">wt-close</text>
+  <rect id="story-wt-close-boundary" x="55" y="4688" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
+  <text x="65" y="4701" fill="#333">wt-close-boundary</text>
 </svg>
