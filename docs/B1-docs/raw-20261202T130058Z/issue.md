@@ -18,7 +18,7 @@ canonical_issue_path: docs/B2-docs/platform/github-credential/raw-20261202T13005
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-02T13:01:04Z'
-updated_at: '2026-12-03T07:34:06Z'
+updated_at: '2026-12-03T07:51:40Z'
 intake_id: ''
 author: platform
 channel: github
