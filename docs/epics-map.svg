@@ -119,6 +119,8 @@
   <text x="65" y="1207" fill="#333">test-evidence-equivalence</text>
   <rect id="story-ci-machine-nested" x="55" y="1210" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1223" fill="#333">ci-machine-nested</text>
+  <rect id="story-metadata-skeleton" x="55" y="1214" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1227" fill="#333">metadata-skeleton</text>
   <rect id="story-test-performance" x="55" y="1228" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1241" fill="#333">test-performance</text>
   <rect id="epic-git-worktree" x="35" y="1220" width="730" height="170" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" rx="4"/>

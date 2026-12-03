@@ -3276,3 +3276,20 @@
 - phase_state: completed
 - completed_at: 2026-12-03T08:35:00Z
 - issue_path: docs/B2-docs/gate/test-performance/raw-20261202T125040Z/issues/I-20261202T125040Z-A.md
+
+## M-20261202T125255Z-A
+- title: feat — 元数据骨架生成与漂移检查
+- status: active
+### candidate_issues
+1. `C-20261202T125255Z-A`
+- milestone: M-20261202T125255Z-A
+- status: promoted
+- promoted_issue_id: `I-20261202T125255Z-A`
+- promoted_issue_path: docs/B2-docs/gate/metadata-skeleton/raw-20261202T125255Z/issues/I-20261202T125255Z-A.md
+- source_candidate: docs/B1-docs/raw-20261202T125255Z/candidates.md#C-20261202T125255Z-A
+### completed_issues
+1. `I-20261202T125255Z-A`
+- milestone: M-20261202T125255Z-A
+- phase_state: completed
+- completed_at: 2026-12-03T10:15:00Z
+- issue_path: docs/B2-docs/gate/metadata-skeleton/raw-20261202T125255Z/issues/I-20261202T125255Z-A.md
