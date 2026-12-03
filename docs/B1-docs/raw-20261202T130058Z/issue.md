@@ -94,6 +94,11 @@ develop 的 platform-adapter.py 只在读路径保留 REST fallback（grep 仅 4
 - source: platform
 - event: mirrored
 
+#### resolution-20261203T073800Z
+- status: adopted
+- reason: 用户指出的「凭据发现机制才是根因」已作为实现主方案：github_credential 按 env→credentials.env→keyring 探测候选并在 GraphQL 失败时降级 REST；回执标注真实来源与通道。
+- resolved_by: manually-reviewed-worker
+
 ## 补充根因（用户指正，2026-12-02）
 
 我原先的根因写成"写路径 fallback 停留在 093053Z 分支未合并"，这太窄了。真正的根因是**凭据发现机制**：
