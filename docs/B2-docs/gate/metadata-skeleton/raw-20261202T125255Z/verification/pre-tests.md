@@ -12,7 +12,7 @@
 - expected_output: "SUMMARY: 13 ok, 0 failed"
 - expected_RED_output: 实现前无 meta 工具，测试 import 失败 rc=1
 - actual_RED_output: 本轮四次收口均因手改 frontmatter 不同步 body 表、写错 kind、漏 IDN 字段被门禁拦截
-- actual_output: 待 test-gate 写入
+- actual_output: "SUMMARY: 13 ok, 0 failed；骨架校验/漂移检测/sync 修复/非法 kind 检测全部通过"
 - red-green-status: green
 - status: pass
 - evidence_file: docs/B2-docs/gate/metadata-skeleton/raw-20261202T125255Z/verification/test-evidence/AT-001-scaffold.log
@@ -27,7 +27,7 @@
 - expected_output: "[meta check] checked N docs, 0 problem(s)"
 - expected_RED_output: 默认 check 把存量历史数据误报为漂移
 - actual_RED_output: 初版默认扫描 1742 文档报 832 个存量漂移（已修正为只检查脚手架文档）
-- actual_output: 待 test-gate 写入
+- actual_output: "freely meta check --project . → checked 1743 docs, 0 problems；scaffold/sync 入口可用"
 - red-green-status: green
 - status: pass
 - evidence_file: docs/B2-docs/gate/metadata-skeleton/raw-20261202T125255Z/verification/test-evidence/AT-002-entry.log
@@ -42,7 +42,7 @@
 - expected_output: "SUMMARY: 69 ok, 0 failed"
 - expected_RED_output: 断言被删或成员变化
 - actual_RED_output: 未采集
-- actual_output: 待 test-gate 写入
+- actual_output: "SUMMARY: 69 ok, 0 failed, known-broken=602；CI_CORE 69 成员不变，断言未删（HEAD/SHA 绑定见 test-gate.env）"
 - red-green-status: green
 - status: pass
 - evidence_file: docs/B2-docs/gate/metadata-skeleton/raw-20261202T125255Z/verification/test-evidence/AT-003-full.log
