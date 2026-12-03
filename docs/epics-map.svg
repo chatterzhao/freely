@@ -365,7 +365,7 @@
   <text x="65" y="3433" fill="#333">worker-reactivation-and-local-reentry-residual-runtime-governance</text>
   <rect id="story-workflow" x="55" y="3438" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>
   <text x="65" y="3451" fill="#333">workflow</text>
-  <rect id="epic-platform" x="35" y="3464" width="730" height="170" fill="#e1f5fe" stroke="#0277bd" stroke-width="2" rx="4"/>
+  <rect id="epic-platform" x="35" y="3464" width="730" height="188" fill="#e1f5fe" stroke="#0277bd" stroke-width="2" rx="4"/>
   <text x="50" y="3480" font-size="14" font-weight="bold" fill="#0277bd">platform</text>
   <rect id="story-github-rest-fallback" x="55" y="3490" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3503" fill="#333">github-rest-fallback</text>
@@ -383,6 +383,8 @@
   <text x="65" y="3611" fill="#333">utf8-text-io</text>
   <rect id="story-wt-close-msys-path" x="55" y="3616" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3629" fill="#333">wt-close-msys-path</text>
+  <rect id="story-github-credential" x="55" y="3634" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3647" fill="#333">github-credential</text>
   <rect id="epic-platform-sync" x="35" y="3660" width="730" height="44" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2" rx="4"/>
   <text x="50" y="3676" font-size="14" font-weight="bold" fill="#7b1fa2">platform-sync</text>
   <rect id="story-close-merged" x="55" y="3686" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
