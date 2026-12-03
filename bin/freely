@@ -39,6 +39,13 @@ if $_is_dev; then
   echo "  ▸ freely [dev]" >&2
 fi
 
+# raw-20261202T125255Z: thin commands are dispatched here so the runtime
+# monolith stays within its line budget (bin/check-runtime-size).
+if [[ "${1:-}" == "meta" ]]; then
+  shift
+  exec python3 "$ROOT_DIR/bin/meta" "$@"
+fi
+
 # ── PATH setup for development ──
 # When working from a checkout, put this repository's bin first in PATH:
 #   export PATH="/path/to/freely/bin:$PATH"
