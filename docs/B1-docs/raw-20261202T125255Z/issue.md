@@ -18,7 +18,7 @@ canonical_issue_path: docs/B2-docs/gate/metadata-skeleton/raw-20261202T125255Z/i
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-02T12:52:59Z'
-updated_at: '2026-12-03T11:49:34Z'
+updated_at: '2026-12-03T12:34:45Z'
 intake_id: ''
 author: platform
 channel: github
