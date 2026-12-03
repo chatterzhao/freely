@@ -38,7 +38,7 @@ workflow_kind: feature
 
 
 
-## perf: 全量 test-gate 与 PR 门禁耗时过长（37min/2min/12min），需分层与缓存
+## perf: 全量 test-gate 与 pr 门禁耗时过长（37min/2min/12min），需分层与缓存
 
 
 
