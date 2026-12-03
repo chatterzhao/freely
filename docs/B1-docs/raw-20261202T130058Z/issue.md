@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261202T130058Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261202T130058Z-A
 platform_ids:
   github:
     issue_id: '4812'
@@ -14,7 +14,7 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IKZW6E
     synced_at: ''
 primary_platform: github
-canonical_issue_path: ''
+canonical_issue_path: docs/B2-docs/platform/github-credential/raw-20261202T130058Z/issues/I-20261202T130058Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-02T13:01:04Z'
@@ -24,8 +24,9 @@ author: platform
 channel: github
 session_refs: []
 platform_state: open
-promoted_children: []
-source_candidate: ''
+promoted_children:
+- I-20261202T130058Z-A
+source_candidate: docs/B1-docs/raw-20261202T130058Z/candidates.md#C-20261202T130058Z-A
 completed_at: ''
 closeout_note: ''
 severity: P1
