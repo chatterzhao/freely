@@ -7,6 +7,8 @@ set -uo pipefail
 cd "$(dirname "$0")" || exit 1
 export TMPDIR=/tmp PYTHONUTF8=1 PYTHONIOENCODING=utf-8
 CACHE="$PWD/.freely/run/unit-cache"
+# Also clear the historic wrong-location cache from the earlier buggy revision.
+rm -rf "$PWD/docs/.freely/run/unit-cache"
 
 echo "=== COLD (no cache, real corpus run) ==="
 rm -rf "$CACHE"

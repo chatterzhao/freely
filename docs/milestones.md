@@ -3270,8 +3270,9 @@
 - promoted_issue_id: `I-20261202T125040Z-A`
 - promoted_issue_path: docs/B2-docs/gate/test-performance/raw-20261202T125040Z/issues/I-20261202T125040Z-A.md
 - source_candidate: docs/B1-docs/raw-20261202T125040Z/candidates.md#C-20261202T125040Z-A
-### committed_issues
+### completed_issues
 1. `I-20261202T125040Z-A`
 - milestone: M-20261202T125040Z-A
-- phase_state: done_b2_ibm
+- phase_state: completed
+- completed_at: 2026-12-03T08:35:00Z
 - issue_path: docs/B2-docs/gate/test-performance/raw-20261202T125040Z/issues/I-20261202T125040Z-A.md

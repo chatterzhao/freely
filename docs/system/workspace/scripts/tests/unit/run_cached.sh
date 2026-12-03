@@ -19,7 +19,8 @@
 set -uo pipefail
 
 UNIT_DIR="$(cd "${FREELY_UNIT_DIR:-$(dirname "${BASH_SOURCE[0]}")}" && pwd -P)"
-ROOT_DIR="$(cd "${FREELY_ROOT_DIR:-$UNIT_DIR/../../../../..}" && pwd -P)"
+# unit/ -> tests -> scripts -> workspace -> system -> docs -> repo root (6 up)
+ROOT_DIR="$(cd "${FREELY_ROOT_DIR:-$UNIT_DIR/../../../../../..}" && pwd -P)"
 CACHE_ROOT="${FREELY_UNIT_CACHE_DIR:-$ROOT_DIR/.freely/run/unit-cache}"
 NO_CACHE="${FREELY_UNIT_NO_CACHE:-0}"
 CACHE_VERSION="v1"
