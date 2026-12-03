@@ -3259,3 +3259,20 @@
 - phase_state: completed
 - completed_at: 2026-12-03T07:08:00Z
 - issue_path: docs/B2-docs/platform/github-credential/raw-20261202T130058Z/issues/I-20261202T130058Z-A.md
+
+## M-20261202T125040Z-A
+- title: feat — 测试与门禁耗时优化（unit 语料去重缓存）
+- status: active
+### candidate_issues
+1. `C-20261202T125040Z-A`
+- milestone: M-20261202T125040Z-A
+- status: promoted
+- promoted_issue_id: `I-20261202T125040Z-A`
+- promoted_issue_path: docs/B2-docs/gate/test-performance/raw-20261202T125040Z/issues/I-20261202T125040Z-A.md
+- source_candidate: docs/B1-docs/raw-20261202T125040Z/candidates.md#C-20261202T125040Z-A
+### completed_issues
+1. `I-20261202T125040Z-A`
+- milestone: M-20261202T125040Z-A
+- phase_state: completed
+- completed_at: 2026-12-03T08:35:00Z
+- issue_path: docs/B2-docs/gate/test-performance/raw-20261202T125040Z/issues/I-20261202T125040Z-A.md
