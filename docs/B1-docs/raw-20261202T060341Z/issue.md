@@ -18,7 +18,7 @@ canonical_issue_path: docs/B2-docs/gate/ci-machine-nested/raw-20261202T060341Z/i
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-02T06:03:43Z'
-updated_at: '2026-12-02T11:16:05Z'
+updated_at: '2026-12-03T05:50:21Z'
 intake_id: ''
 author: platform
 channel: github
