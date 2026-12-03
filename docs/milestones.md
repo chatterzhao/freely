@@ -3256,5 +3256,5 @@
 ### committed_issues
 1. `I-20261202T130058Z-A`
 - milestone: M-20261202T130058Z-A
-- phase_state: done_b2_ibm
+- phase_state: completed
 - issue_path: docs/B2-docs/platform/github-credential/raw-20261202T130058Z/issues/I-20261202T130058Z-A.md
