@@ -3253,8 +3253,9 @@
 - promoted_issue_id: `I-20261202T130058Z-A`
 - promoted_issue_path: docs/B2-docs/platform/github-credential/raw-20261202T130058Z/issues/I-20261202T130058Z-A.md
 - source_candidate: docs/B1-docs/raw-20261202T130058Z/candidates.md#C-20261202T130058Z-A
-### committed_issues
+### completed_issues
 1. `I-20261202T130058Z-A`
 - milestone: M-20261202T130058Z-A
 - phase_state: completed
+- completed_at: 2026-12-03T07:08:00Z
 - issue_path: docs/B2-docs/platform/github-credential/raw-20261202T130058Z/issues/I-20261202T130058Z-A.md
