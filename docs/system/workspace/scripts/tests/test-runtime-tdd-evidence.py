@@ -41,7 +41,12 @@ for _i, _arg in enumerate(sys.argv):
         SRC = Path(sys.argv[_i + 1]).resolve()
 
 UNIT_DIR = SRC / "docs/system/workspace/scripts/tests/unit"
-RUNNER = UNIT_DIR / "run.sh"
+# raw-20261202T125040Z: the GREEN corpus run is shared with test-runtime-unit
+# through a content-keyed cache (same corpus, same rc/SUMMARY contract). The
+# RED probe below still uses run.sh directly on a mutated copy, so it is never
+# served from cache.
+RUNNER = UNIT_DIR / "run_cached.sh"
+RAW_RUNNER = UNIT_DIR / "run.sh"
 HARNESS = UNIT_DIR / "harness.sh"
 PR_BODY = SRC / "docs/system/workspace/scripts/worktree/pr_body.py"
 RED_GATE = SRC / "docs/system/workspace/scripts/quality/runtime_red_gate.py"
