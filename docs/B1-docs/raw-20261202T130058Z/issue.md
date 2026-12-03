@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/platform/github-credential/raw-20261202T13005
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-02T13:01:04Z'
-updated_at: '2026-12-03T06:51:53Z'
+updated_at: '2026-12-03T07:34:06Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261202T130058Z-A
 source_candidate: docs/B1-docs/raw-20261202T130058Z/candidates.md#C-20261202T130058Z-A
