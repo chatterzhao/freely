@@ -50,9 +50,9 @@ workflow_kind: fix
 
 | kind | `raw` |
 
-| phase_state | `proposed` |
+| phase_state | `absorbed` |
 
-| canonical | `none` |
+| canonical | `docs/B2-docs/platform/github-credential/raw-20261202T130058Z/issues/I-20261202T130058Z-A.md` |
 
 | created | 2026-12-02T13:01:04Z |
 
