@@ -27153,8 +27153,6 @@ main() {
       esac
       ;;
     projections) exec bash "$SELF_ROOT/bin/projections" "$@" ;;
-    # raw-20261202T125255Z: metadata skeleton + drift check (thin projection).
-    meta) exec python3 "$SELF_ROOT/bin/meta" "$@" ;;
     pretests-gate) cmd_pretests_gate "$@" ;;
     pretests-retirement-gate) cmd_pretests_retirement_gate "$@" ;;
     stop) cmd_stop "$@" ;;
