@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/gate/metadata-skeleton/raw-20261202T125255Z/i
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-02T12:52:59Z'
-updated_at: '2026-12-03T10:01:24Z'
+updated_at: '2026-12-03T11:49:34Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261202T125255Z-A
 source_candidate: docs/B1-docs/raw-20261202T125255Z/candidates.md#C-20261202T125255Z-A
