@@ -503,4 +503,6 @@
   <text x="65" y="4703" fill="#333">wt-close</text>
   <rect id="story-wt-close-boundary" x="55" y="4708" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
   <text x="65" y="4721" fill="#333">wt-close-boundary</text>
+  <rect id="story-cross-platform-compat" x="55" y="1210" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1223" fill="#333">cross-platform-compat</text>
 </svg>

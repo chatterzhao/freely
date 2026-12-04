@@ -1,3 +1,25 @@
+## M-20261202T095732Z-A
+- title: feat — 跨平台兼容静态门禁
+- status: active
+### candidate_issues
+1. `C-20261202T095732Z-A`
+- milestone: M-20261202T095732Z-A
+- status: promoted
+- promoted_issue_id: `I-20261202T095732Z-A`
+- promoted_issue_path: docs/B2-docs/gate/cross-platform-compat/raw-20261202T095732Z/issues/I-20261202T095732Z-A.md
+- source_candidate: docs/B1-docs/raw-20261202T095732Z/candidates.md#C-20261202T095732Z-A
+### committed_issues
+1. `I-20261202T095732Z-A`
+- milestone: M-20261202T095732Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/gate/cross-platform-compat/raw-20261202T095732Z/issues/I-20261202T095732Z-A.md
+
+### completed_issues
+1. `I-20261202T095732Z-A`
+- milestone: M-20261202T095732Z-A
+- completed_at: 2026-12-04T08:00:00Z
+- issue_path: docs/B2-docs/gate/cross-platform-compat/raw-20261202T095732Z/issues/I-20261202T095732Z-A.md
+
 ## M-20261201T054157Z-A
 - title: fix — Windows 测试车道路径/编码/执行契约与 fcntl 可移植
 - status: active

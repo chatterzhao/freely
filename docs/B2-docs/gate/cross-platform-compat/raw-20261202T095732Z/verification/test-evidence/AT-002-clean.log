@@ -1,0 +1,8 @@
+### AT-002 changed-path zero false positives @ 2026-12-02T20:45:00+08:00
+command: python3 docs/system/workspace/scripts/quality/cross-platform-gate.py --project . --changed-only --base develop --json
+{
+  "ok": true,
+  "count": 0,
+  "findings": []
+}
+RC=0

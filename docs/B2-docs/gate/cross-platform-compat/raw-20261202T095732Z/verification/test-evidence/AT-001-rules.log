@@ -1,0 +1,13 @@
+  [ok] violations exit rc=1
+  [ok] CP-001 detected
+  [ok] CP-002 detected
+  [ok] CP-003 detected
+  [ok] CP-004 detected
+  [ok] CP-005 detected
+  [ok] CP-006 detected
+  [ok] report carries file:line
+  [ok] bad sample still reported after adding good files
+  [ok] compliant forms zero false positives
+  [ok] unreadable diff fails closed (rc=2)
+  [ok] staged rename+modify cannot bypass (CP-003 caught at new path)
+SUMMARY: 12 ok, 0 failed

@@ -84,6 +84,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Three-dot diff needs a merge base; a depth-1 fetch has none and
+          # would make the gate fail open. Never shallow this job.
+          fetch-depth: 0
+      - name: Cross-platform gate — rule self-test
+        run: bash tests/test-cross-platform-gate.sh
+      - name: Cross-platform gate — scan PR diff
+        run: |
+          git fetch origin "${{ github.base_ref }}"
+          python3 docs/system/workspace/scripts/quality/cross-platform-gate.py \
+            --project . --changed-only --base "origin/${{ github.base_ref }}"
       - name: Run verifiable test subset
         run: bash bin/test-all --ci
 

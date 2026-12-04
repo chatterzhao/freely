@@ -37,7 +37,7 @@
       "kind": "hooks",
       "source": "docs/system/workspace/hooks/pre-commit.sh",
       "target": ".githooks/pre-commit",
-      "sha256": "2cf805d963741b51ac53eb70b1c66c96cf9a4a7d0b06255ca24cf0660a2499a4",
+      "sha256": "ae55c9bc9ee5048a5a29d5314f405ebce88e05dfc6501ec095e210763cb7ff30",
       "mode": "delegate",
       "note": "wrapper must exec this truth script"
     },
