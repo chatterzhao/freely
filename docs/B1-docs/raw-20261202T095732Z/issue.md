@@ -52,7 +52,7 @@ workflow_kind: feature
 
 | phase_state | `absorbed` |
 
-| canonical | `I-20261202T095732Z-A` |
+| canonical | `docs/B2-docs/gate/cross-platform-compat/raw-20261202T095732Z/issues/I-20261202T095732Z-A.md` |
 
 | created | 2026-12-02T09:57:33Z |
 
