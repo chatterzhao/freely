@@ -1,3 +1,24 @@
+## M-20261201T093053Z-A
+- title: fix — adapter 写路径统一候选链与自动回退
+- status: active
+### candidate_issues
+1. `C-20261201T093053Z-A`
+- milestone: M-20261201T093053Z-A
+- status: promoted
+- promoted_issue_id: `I-20261201T093053Z-A`
+- promoted_issue_path: docs/B2-docs/platform/adapter-rest-fallback/raw-20261201T093053Z/issues/I-20261201T093053Z-A.md
+### committed_issues
+1. `I-20261201T093053Z-A`
+- milestone: M-20261201T093053Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/adapter-rest-fallback/raw-20261201T093053Z/issues/I-20261201T093053Z-A.md
+
+### completed_issues
+1. `I-20261201T093053Z-A`
+- milestone: M-20261201T093053Z-A
+- completed_at: 2026-12-04T09:30:00Z
+- issue_path: docs/B2-docs/platform/adapter-rest-fallback/raw-20261201T093053Z/issues/I-20261201T093053Z-A.md
+
 ## M-20261202T095732Z-A
 - title: feat — 跨平台兼容静态门禁
 - status: active
