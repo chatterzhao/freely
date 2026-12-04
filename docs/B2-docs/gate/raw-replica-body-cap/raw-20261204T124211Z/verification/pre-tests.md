@@ -16,11 +16,11 @@
 - test_command: python3 docs/system/workspace/scripts/tests/test-raw-replica-body-cap.py
 - expected_output: 长正文用例判定一致，且 SUMMARY 无 failed
 - expected_RED_output: 本地未投影正文比平台投影长，content_diverged + decision=block
-- actual_RED_output: 待采集
-- actual_output: 待采集
+- actual_RED_output: A2/A3 FAIL — 本地未投影正文比平台投影长，reconcile 报 content_diverged（基线 SUMMARY: 8 ok, 5 failed）
+- actual_output: A1/A2/A3 全 ok，长正文 raw decision=allow 且 diagnostics 为空（SUMMARY: 13 ok, 0 failed）
 - evidence_file: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/verification/test-evidence/AT-101.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: pass
 - red_how: 先写「长正文必须一致」断言，在实现前运行，_local_record 仍用原文时必然失败
 - task_refs: T1,T2,T5
 - case_design: 构造人类正文 > BODY_MAX_LINES 的 raw 文档，平台副本取 platform_body() 投影，断言 reconcile 结果 allow
@@ -37,11 +37,11 @@
 - test_command: python3 docs/system/workspace/scripts/tests/test-raw-replica-body-cap.py
 - expected_output: 真实漂移用例仍然 block
 - expected_RED_output: 不适用（本用例是防退化护栏，实现前后都必须 block）
-- actual_RED_output: 待采集
-- actual_output: 待采集
+- actual_RED_output: B1/B2 在基线已 ok（防退化护栏，实现前后都必须 block）
+- actual_output: B1/B2 ok，真实漂移仍 decision=block 且 diagnostics 含 content_diverged
 - evidence_file: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/verification/test-evidence/AT-102.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: pass
 - red_how: 该断言在实现前已成立，作为防退化护栏保留；实现后必须仍然成立
 - task_refs: T1,T5
 - case_design: 平台正文取与本地投影不同的内容，断言 block
@@ -58,11 +58,11 @@
 - test_command: python3 docs/system/workspace/scripts/tests/test-raw-replica-body-cap.py
 - expected_output: 注释维度一致，decision=allow
 - expected_RED_output: 若只把 body 换成投影而不显式传 comments，注释维度为空并报 content_diverged
-- actual_RED_output: 待采集
-- actual_output: 待采集
+- actual_RED_output: C1 FAIL — 基线不投影正文，内联 ### comment-* 块留在正文维度里，与平台副本漂移
+- actual_output: C1/C2 ok，注释维度非空且两侧集合相等
 - evidence_file: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/verification/test-evidence/AT-103.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: pass
 - red_how: 先写注释维度断言，在只换 body 不传 comments 的中间态运行必然失败
 - task_refs: T2,T3,T5
 - case_design: raw 文档含 ### comment-* 内联块，平台副本带对应 comments，断言两侧注释集合相等
@@ -79,11 +79,11 @@
 - test_command: python3 docs/system/workspace/scripts/tests/test-raw-replica-body-cap.py
 - expected_output: 无 H1 文档仍报 missing_local_title
 - expected_RED_output: 不适用（防退化护栏）
-- actual_RED_output: 待采集
-- actual_output: 待采集
+- actual_RED_output: D1/D2 在基线已 ok（防退化护栏）
+- actual_output: D1/D2 ok，仍报 scope=local 且 code=missing_local_title
 - evidence_file: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/verification/test-evidence/AT-104.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: pass
 - red_how: 该断言在实现前已成立，作为防退化护栏保留
 - task_refs: T1,T5
 - case_design: 物化一份无 H1 的本地文档，断言 gate 仍给出 missing_local_title
@@ -100,11 +100,11 @@
 - test_command: python3 docs/system/workspace/scripts/tests/test-raw-replica-body-cap.py
 - expected_output: CRLF 输入物化后行数不翻倍
 - expected_RED_output: write_text 把 \r\n 翻译成 \r\r\n，一次往返后行数翻倍
-- actual_RED_output: 待采集
-- actual_output: 待采集
+- actual_RED_output: E1/E2 FAIL — 物化产物含 \r\r\n，人类正文 157 行 vs 平台 79 行
+- actual_output: E1/E2 ok，物化产物无 \r\r\n，人类正文 79 行 = 平台 79 行
 - evidence_file: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/verification/test-evidence/AT-201.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: pass
 - red_how: 先写行数断言，在实现前运行，CRLF 输入必然翻倍失败
 - task_refs: T4,T5
 - case_design: 平台正文使用纯 CRLF，物化到临时目录后统计人类正文行数与 \r\r\n 出现次数
@@ -121,11 +121,11 @@
 - test_command: python3 docs/system/workspace/scripts/tests/test-raw-replica-body-cap.py
 - expected_output: LF 输入行为不变
 - expected_RED_output: 不适用（防退化护栏）
-- actual_RED_output: 待采集
-- actual_output: 待采集
+- actual_RED_output: F1/F2 在基线已 ok（防退化护栏）
+- actual_output: F1/F2 ok，LF 输入行为不变（79 vs 79）
 - evidence_file: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/verification/test-evidence/AT-202.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: pass
 - red_how: 该断言在实现前已成立，作为防退化护栏保留
 - task_refs: T4,T5
 - case_design: 平台正文使用纯 LF，物化后断言行数与内容不变

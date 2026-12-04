@@ -1,0 +1,6 @@
+command: python3 docs/system/workspace/scripts/tests/test-raw-replica-body-cap.py
+worktree: test-pre-merge-20261204T124211Z-raw-replica-body-cap
+head: acb35c24d
+
+  [ok] B1 a platform body that differs from the projection blocks
+  [ok] B2 the diagnostic is content_diverged
