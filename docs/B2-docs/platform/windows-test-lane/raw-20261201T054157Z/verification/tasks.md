@@ -1,0 +1,11 @@
+# Tasks: I-20261201T054157Z-A
+- T1: 采集基线 RED（develop 3147c0f2a：37 ok / 32 failed，逐用例指纹 + CI_CORE 名单快照）
+- T2: UTF-8 单一 owner——`bin/test-all`、`tests/run-utf8-regression.sh` source `runtime/utf8-env.sh`，删除手写 export
+- T3: 新增 `docs/system/workspace/scripts/tests/windows_test_support.py`（posix_path/bash_args/run/decode，带 --self-check，不带 test- 前缀）
+- T4: 迁移失败用例到共享契约：路径表示、`bash <posix>` 执行、UTF-8+replace 解码、183/32 清理、shlex quoting、TOML 转义、`relative_to().as_posix()`、嵌套 test-all 调用
+- T5: 锁可移植——`freely_db_manager.py` 与 `runtime/freely`：POSIX `fcntl.flock` / Windows `msvcrt.locking` / 双缺失 fail-closed；保留 `fcntl.flock` 文本锚点
+- T6: fix 工位自测收敛至 `bin/test-all --ci` rc=0（69 ok / 0 failed / known-broken=598）
+- T7: 同步 test-pre-merge 工位并 `freely test-gate run --command "bin/test-all --ci"`（AT-005）
+- T8: WSL u-2204-m-1 复跑同一套件 rc=0（AT-006），证明 POSIX 无回退
+- T9: `pr-create-guarded` → `pr-review-guarded` → `pr-merge-guarded` 合并 develop，双平台同步
+- T10: `freely wt-close` 收口；两个平台 issue 状态/评论一致
