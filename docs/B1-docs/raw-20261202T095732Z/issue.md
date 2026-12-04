@@ -18,7 +18,7 @@ canonical_issue_path: docs/B2-docs/gate/cross-platform-compat/raw-20261202T09573
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-02T09:57:33Z'
-updated_at: '2026-12-02T12:04:15Z'
+updated_at: '2026-12-04T09:09:09Z'
 intake_id: ''
 author: platform
 channel: github
