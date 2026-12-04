@@ -15,21 +15,23 @@ platform_ids:
     synced_at: ''
 primary_platform: github
 canonical_issue_path: docs/B2-docs/gate/selfhost-closeout/raw-20261204T105048Z/issues/I-20261204T105048Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-04T12:19:18Z'
+  gitee: '2026-12-04T12:19:18Z'
 hash: ''
 created_at: '2026-12-04T10:50:49Z'
-updated_at: '2026-12-04T10:50:57Z'
+updated_at: '2026-12-04T12:19:32Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261204T105048Z-A
 - I-20261204T105048Z-B
 - I-20261204T105048Z-C
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-04T12:19:13Z'
 closeout_note: ''
 severity: P1
 ---
@@ -58,7 +60,7 @@ workflow_kind: fix
 
 | created | 2026-12-04T10:50:49Z |
 
-| updated | 2026-12-04T10:50:57Z |
+| updated | 2026-12-04T12:19:32Z |
 
 
 
@@ -200,3 +202,13 @@ workflow_kind: fix
 4. 残留工位清理有 dry-run 证据、能清理 `fix-raw-20261130T073134Z-windows-git-bash-bootstrap`，且回归测试覆盖误删保护。
 
 5. 相关测试全绿，PR 经 `pr-create-guarded` / `pr-review-guarded` / `pr-merge-guarded` 合并，`wt-close` 收口。
+
+### comment-20261204T121916Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261204T105048Z-A", "I-20261204T105048Z-B", "I-20261204T105048Z-C"]
+
+拆解为以下任务:
+1. [I-20261204T105048Z-A](will-be-updated)
+2. [I-20261204T105048Z-B](will-be-updated)
+3. [I-20261204T105048Z-C](will-be-updated)

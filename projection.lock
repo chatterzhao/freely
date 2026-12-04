@@ -149,7 +149,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/governance-merge-gate",
       "target": "bin/governance-merge-gate",
-      "sha256": "76c634b8ffa92cc7173a56b30fecc901dc001d97e2f900614c5309be20f6980d",
+      "sha256": "175fb3ea4bc7662e6e5e9cc24f1d55e609d035c5476e77154f19a3b257891516",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -229,7 +229,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/pretests-gate",
       "target": "bin/pretests-gate",
-      "sha256": "c181f4e9181971fc0ba61e6db2ed3b882f3d98d5bd9a8fc702839df0d8515134",
+      "sha256": "0158bdc28a9dae5a1ee154798ff51cd197a81b5398bc95d3253ba0f90e82a839",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -501,7 +501,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-close",
       "target": "bin/wt-close",
-      "sha256": "f39468e94bf99a22b9654af9407235f87e1954340b6423e1c460a0e27316eae0",
+      "sha256": "69a4d5bf5ecf52ba8c1c0a448959f5f2c7df21a849d75fa62a4a8a2d1311686b",
       "mode": "delegate",
       "note": "exec projection"
     },
