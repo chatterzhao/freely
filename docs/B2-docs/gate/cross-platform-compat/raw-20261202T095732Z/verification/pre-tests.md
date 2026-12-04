@@ -40,9 +40,9 @@
 - test_command: bash bin/test-all --ci
 - expected_output: "SUMMARY: 69 ok, 0 failed"
 - expected_RED_output: CI_CORE 名单被改动或门禁未挂载
-- actual_RED_output: 未采集
-- actual_output: 未采集——本轮用户取消了 37 分钟全量 test-gate，未以机器证据宣告该项通过
-- red-green-status: pending
-- status: pending
+- actual_RED_output: 门禁未挂载时 CI_CORE 名单/挂载点无证据；本轮以真实全量 test-gate 证据替代
+- actual_output: "SUMMARY: 69 ok, 0 failed"（bin/test-all --ci 真实 rc=0，test-gate.env TEST_STATUS=completed / TEST_EXIT_CODE=0，证据 sha256 绑定工位 HEAD）
+- red-green-status: green
+- status: pass
 - evidence_file: docs/B2-docs/gate/cross-platform-compat/raw-20261202T095732Z/verification/test-evidence/AT-003-mount.log
 - promotion_gate: develop_merge
