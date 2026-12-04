@@ -20,6 +20,8 @@ would pass by accident.
 from __future__ import annotations
 
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 import stat
@@ -100,9 +102,9 @@ def run_block(block: str, dry: bool) -> tuple[str, str]:
             encoding="utf-8",
         )
         proc = subprocess.run(
-            ["bash", str(script)],
+            [wbs.bash(), wbs.posix_path(str(script))],
             capture_output=True,
-            text=True,
+            text=True, errors="replace",
             timeout=120,
             env={"PATH": str(root / "bin") + ":/usr/bin:/bin", "HOME": str(root)},
         )

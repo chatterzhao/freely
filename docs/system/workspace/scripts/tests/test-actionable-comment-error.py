@@ -14,6 +14,8 @@ import http.server
 import json
 import os
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 import threading
@@ -77,7 +79,7 @@ def main() -> int:
         proc = subprocess.run(
             [sys.executable, str(root / "docs/system/workspace/scripts/runtime/gitee-issue.py"),
              "--repo", "zhaoquan/freely", "comment", "IKYK8N", "--body", "probe"],
-            capture_output=True, text=True, env=env, timeout=20,
+            capture_output=True, text=True, errors="replace", env=env, timeout=20,
         )
         combined = proc.stdout + proc.stderr
         check("closed-issue POST is refused", proc.returncode != 0)
@@ -122,7 +124,7 @@ source "{root / 'bin/issue-sync.d/cmd-promote-finalize.sh'}"
 cmd_promote_finalize raw-20261127T110239Z
 cmd_promote_finalize raw-20261127T110239Z
 '''
-        result = subprocess.run(["bash", "-c", script], capture_output=True, text=True)
+        result = subprocess.run([wbs.bash(), "-c", script], capture_output=True, text=True, errors="replace")
         count = calls.read_text().count("called") if calls.exists() else 0
         check("promote-finalize comment pushed once on retry", count == 1,
               f"count={count}; stderr={result.stderr[:200]}")

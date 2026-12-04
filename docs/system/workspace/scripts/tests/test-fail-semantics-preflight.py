@@ -28,6 +28,8 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 from pathlib import Path
@@ -114,20 +116,20 @@ def preflight_checks(tmp: Path) -> None:
 
     old = dict(base_env)
     old["STUB_PY_OK"] = "0"
-    old_run = subprocess.run(["bash", str(entry), "--help"], env=old,
-                             capture_output=True, text=True, timeout=90)
+    old_run = subprocess.run([wbs.bash(), wbs.posix_path(str(entry)), "--help"], env=old,
+                             capture_output=True, text=True, errors="replace", timeout=90)
     expect(old_run.returncode != 0 and "Python >= 3.11" in (old_run.stdout + old_run.stderr),
            "old Python is rejected with a precise message")
 
     new = dict(base_env)
     new["STUB_PY_OK"] = "1"
-    new_run = subprocess.run(["bash", str(entry), "--help"], env=new,
-                             capture_output=True, text=True, timeout=90)
+    new_run = subprocess.run([wbs.bash(), wbs.posix_path(str(entry)), "--help"], env=new,
+                             capture_output=True, text=True, errors="replace", timeout=90)
     expect(new_run.returncode == 0 and "Usage" in new_run.stdout,
            "supported Python still reaches the runtime")
 
-    real_run = subprocess.run(["bash", str(entry), "--help"], env=dict(os.environ),
-                              capture_output=True, text=True, timeout=90)
+    real_run = subprocess.run([wbs.bash(), wbs.posix_path(str(entry)), "--help"], env=dict(os.environ),
+                              capture_output=True, text=True, errors="replace", timeout=90)
     expect(real_run.returncode == 0 and "Usage" in real_run.stdout,
            "real environment still starts normally")
 

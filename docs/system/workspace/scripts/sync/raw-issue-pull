@@ -87,8 +87,8 @@ fi
 # STDOUT must remain exactly ONE JSON document: wt-create parses it to verify
 # the materialized identity. Keep the adapter output in a temp file so we can
 # both forward it and inspect degraded platforms; all diagnostics go to STDERR.
-_pull_json="$(mktemp -t freely-pull-json.XXXXXX)"
-_pull_err="$(mktemp -t freely-pull-err.XXXXXX)"
+_pull_json="$(mktemp /tmp/freely-pull-json.XXXXXX)"
+_pull_err="$(mktemp /tmp/freely-pull-err.XXXXXX)"
 _pull_rc=0
 python3 "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" \
   pull "$raw_key" "$target" "$platform" > "$_pull_json" 2> "$_pull_err" || _pull_rc=$?

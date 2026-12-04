@@ -12,6 +12,8 @@ from __future__ import annotations
 import argparse
 import shutil
 import subprocess
+
+import windows_test_support as wbs
 import tempfile
 from pathlib import Path
 
@@ -30,7 +32,7 @@ def check(name: str, cond: bool, detail: str = "") -> None:
 
 def git(fixture: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "-C", str(fixture), *args],
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, errors="replace")
 
 
 def commit(fixture: Path, rel: str, text: str) -> str:
@@ -68,16 +70,16 @@ def make_fixture(root: Path, with_gate: bool = True) -> tuple[Path, object]:
              "--gate", str(fixture / ".freely/run/test-gate.env"),
              "--status", "completed", "--command", "fixture",
              "--exit-code", "0", "--evidence", str(evidence), "--head", head],
-            capture_output=True, text=True, check=True,
+            capture_output=True, text=True, errors="replace", check=True,
         )
     return fixture, td
 
 
 def run_gate(fixture: Path):
     gate = fixture / "docs/system/workspace/scripts/quality/pretests-retirement-gate"
-    return subprocess.run(["bash", str(gate), "--project", str(fixture),
+    return subprocess.run([wbs.bash(), wbs.posix_path(str(gate)), "--project", str(fixture),
                            "--worktree-path", str(fixture)],
-                          cwd=fixture, capture_output=True, text=True)
+                          cwd=fixture, capture_output=True, text=True, errors="replace")
 
 
 def attest(fixture: Path, sensitive: str) -> subprocess.CompletedProcess:
@@ -86,7 +88,7 @@ def attest(fixture: Path, sensitive: str) -> subprocess.CompletedProcess:
         ["python3", str(qdir / "test-evidence.py"), "attest-meta",
          "--gate", str(fixture / ".freely/run/test-gate.env"),
          "--worktree", str(fixture), "--sensitive-paths", sensitive],
-        capture_output=True, text=True,
+        capture_output=True, text=True, errors="replace",
     )
 
 

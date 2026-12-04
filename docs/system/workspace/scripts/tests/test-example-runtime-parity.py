@@ -232,15 +232,15 @@ def check_e2e_config() -> None:
         # Do this with placeholder values only — no real credentials are read.
         content = cfg.read_text(encoding="utf-8")
         content = (content
-                   .replace('PROJECT_ROOT = ""', f'PROJECT_ROOT = "{project}"')
+                   .replace('PROJECT_ROOT = ""', f'PROJECT_ROOT = "{project.as_posix()}"')
                    .replace('INTENT_FILE = ""', 'INTENT_FILE = "docs/PROJECT_INTENT.md"')
                    .replace('CONSTITUTION_FILE = ""', 'CONSTITUTION_FILE = "docs/CONSTITUTION.md"')
-                   .replace('FREELY_HOME = ""', f'FREELY_HOME = "{project}"'))
+                   .replace('FREELY_HOME = ""', f'FREELY_HOME = "{project.as_posix()}"'))
         cfg.write_text(content, encoding="utf-8")
 
         proc = subprocess.run(
             [sys.executable, str(validator), "--project", str(project)],
-            capture_output=True, text=True,
+            capture_output=True, text=True, errors="replace",
         )
         out = proc.stdout.strip()
 

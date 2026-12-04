@@ -18,6 +18,8 @@ from __future__ import annotations
 
 import os
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 from pathlib import Path
@@ -159,9 +161,9 @@ def run(source: Path, child_a_phase="completed", child_b_phase="completed",
             "set -uo pipefail\n"
             + fmg + "\n" + closeh + "\n" + openrep + "\n"
             + "_dry() { printf '[DRY-RUN] %s\\n' \"$*\"; }\n"
-            + f"PROJECT_ROOT='{root}'\n"
-            + f"issue_file='{raw_dir / 'issue.md'}'\n"
-            + f"wt_path='{root / 'fake-wt'}'\n"
+            + f"PROJECT_ROOT='{wbs.posix_path(str(root))}'\n"
+            + f"issue_file='{wbs.posix_path(str(raw_dir / 'issue.md'))}'\n"
+            + f"wt_path='{wbs.posix_path(str(root / 'fake-wt'))}'\n"
             + "FORCE=false\n"
             + f"_raw_key='{KEY}'\n"
             + f"DRY_RUN={'true' if dry else 'false'}\n"
@@ -172,7 +174,7 @@ def run(source: Path, child_a_phase="completed", child_b_phase="completed",
         env = dict(os.environ, ADAPTER_LOG=str(log), ADAPTER_READ_LOG=str(read_log))
         if open_replica:
             env["ADAPTER_OPEN"] = "1"
-        proc = subprocess.run(["bash", str(probe)], capture_output=True, text=True,
+        proc = subprocess.run([wbs.bash(), wbs.posix_path(str(probe))], capture_output=True, text=True, errors="replace",
                               timeout=120, env=env, cwd=str(root))
         calls = len([x for x in read(log).splitlines() if x.strip()])
         return proc, calls

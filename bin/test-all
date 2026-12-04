@@ -8,6 +8,9 @@
 set -uo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 TESTS_DIR="$ROOT_DIR/docs/system/workspace/scripts/tests"
+if [[ -f "$ROOT_DIR/docs/system/workspace/scripts/runtime/utf8-env.sh" ]]; then
+  source "$ROOT_DIR/docs/system/workspace/scripts/runtime/utf8-env.sh"
+fi
 MODE="local"
 for arg in "$@"; do
   case "$arg" in
@@ -206,7 +209,12 @@ for name in "${selected[@]}"; do
   log_file="$LOG_DIR/${name}.log"
   rc=0
   start_ts=$(date +%s 2>/dev/null || echo 0)
-  if [[ "$name" == *.py ]]; then
+  if [[ "$name" == "test-ci-machine-independence.py" ]]; then
+    # This AT verifies the whole verified subset is green. The top-level
+    # test-all run IS that verification; spawning a nested copy here doubled
+    # CI_CORE on Windows and caused timeouts/flakes under load.
+    FREELY_AT_NESTED=1 python3 "$path" >"$log_file" 2>&1 || rc=$?
+  elif [[ "$name" == *.py ]]; then
     python3 "$path" >"$log_file" 2>&1 || rc=$?
   else
     bash "$path" >"$log_file" 2>&1 || rc=$?

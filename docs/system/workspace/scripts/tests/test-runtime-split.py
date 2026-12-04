@@ -21,6 +21,8 @@ import argparse
 import json
 import re
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 from pathlib import Path
@@ -101,8 +103,7 @@ def main() -> int:
     # ---- static ----
     def c01():
         missing = [p for p in EXTRACTED if not (src / p).is_file()]
-        noexec = [p for p in EXTRACTED
-                  if (src / p).is_file() and not (src / p).stat().st_mode & 0o111]
+        noexec = [p for p in EXTRACTED if not wbs.is_executable(str(src / p))]
         return not missing and not noexec, f"missing={missing} not-executable={noexec}"
 
     def c02():
@@ -137,7 +138,7 @@ def main() -> int:
 
     def c07():
         watcher = src / "bin/check-runtime-size"
-        return (watcher.is_file() and bool(watcher.stat().st_mode & 0o111)
+        return (wbs.is_executable(str(watcher))
                 and (src / BUDGET).is_file()), "check-runtime-size or budget file missing"
 
     def c08():
@@ -196,8 +197,8 @@ def main() -> int:
         """check-runtime-size reports the real count and passes within budget."""
         if not (src / "bin/check-runtime-size").is_file():
             return False, "check-runtime-size missing"
-        proc = subprocess.run(["bash", str(src / "bin/check-runtime-size"), "--json"],
-                              capture_output=True, text=True, timeout=60)
+        proc = subprocess.run([wbs.bash(), wbs.posix_path(str(src / "bin/check-runtime-size")), "--json"],
+                              capture_output=True, text=True, errors="replace", timeout=60)
         try:
             data = json.loads(proc.stdout)
         except Exception:  # noqa: BLE001
@@ -214,14 +215,14 @@ def main() -> int:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             dev = probe_repo(root / "dev", "feature/probe")
-            refused = subprocess.run(["bash", str(gate), "record", "--worktree", str(dev),
-                                      "--status", "started"], capture_output=True, text=True,
+            refused = subprocess.run([wbs.bash(), wbs.posix_path(str(gate)), "record", "--worktree", str(dev),
+                                      "--status", "started"], capture_output=True, text=True, errors="replace",
                                      timeout=60)
             if refused.returncode != 2:
                 return False, f"non-test worktree rc={refused.returncode}, expected 2"
             test = probe_repo(root / "test", "test-pre-merge-probe")
-            accepted = subprocess.run(["bash", str(gate), "record", "--worktree", str(test),
-                                       "--status", "started"], capture_output=True, text=True,
+            accepted = subprocess.run([wbs.bash(), wbs.posix_path(str(gate)), "record", "--worktree", str(test),
+                                       "--status", "started"], capture_output=True, text=True, errors="replace",
                                       timeout=60)
             env_file = test / ".freely/run/test-gate.env"
             if accepted.returncode != 0 or not env_file.is_file():
@@ -234,8 +235,8 @@ def main() -> int:
         ev = src / "bin/evidence"
         if not ev.is_file():
             return False, "bin/evidence missing"
-        proc = subprocess.run(["bash", str(ev), "add", "--file", "/no/such/file.log"],
-                              capture_output=True, text=True, timeout=60)
+        proc = subprocess.run([wbs.bash(), wbs.posix_path(str(ev)), "add", "--file", "/no/such/file.log"],
+                              capture_output=True, text=True, errors="replace", timeout=60)
         return proc.returncode == 2 and "no such file" in proc.stderr, \
             f"rc={proc.returncode} stderr={proc.stderr.strip()[:120]}"
 
@@ -245,7 +246,7 @@ def main() -> int:
             path = src / rel
             if not path.is_file():
                 return False, f"{rel} missing"
-            proc = subprocess.run(["bash", str(path), sub], capture_output=True, text=True,
+            proc = subprocess.run([wbs.bash(), wbs.posix_path(str(path)), sub], capture_output=True, text=True, errors="replace",
                                   timeout=60)
             if proc.returncode == 0:
                 return False, f"{rel} {sub} exited 0"

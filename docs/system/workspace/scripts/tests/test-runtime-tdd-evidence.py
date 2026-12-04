@@ -27,6 +27,8 @@ import os
 import re
 import shutil
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 from pathlib import Path
@@ -39,7 +41,12 @@ for _i, _arg in enumerate(sys.argv):
         SRC = Path(sys.argv[_i + 1]).resolve()
 
 UNIT_DIR = SRC / "docs/system/workspace/scripts/tests/unit"
-RUNNER = UNIT_DIR / "run.sh"
+# raw-20261202T125040Z: the GREEN corpus run is shared with test-runtime-unit
+# through a content-keyed cache (same corpus, same rc/SUMMARY contract). The
+# RED probe below still uses run.sh directly on a mutated copy, so it is never
+# served from cache.
+RUNNER = UNIT_DIR / "run_cached.sh"
+RAW_RUNNER = UNIT_DIR / "run.sh"
 HARNESS = UNIT_DIR / "harness.sh"
 PR_BODY = SRC / "docs/system/workspace/scripts/worktree/pr_body.py"
 RED_GATE = SRC / "docs/system/workspace/scripts/quality/runtime_red_gate.py"
@@ -123,7 +130,7 @@ def runner_checks(tmp: Path) -> None:
         bad("unit runner fails when a test fails")
         return
 
-    proc = subprocess.run(["bash", str(RUNNER)], capture_output=True, text=True, timeout=600)
+    proc = subprocess.run([wbs.bash(), wbs.posix_path(str(RUNNER))], capture_output=True, text=True, errors="replace", timeout=600)
     tail = (proc.stdout or "").strip().splitlines()[-1] if proc.stdout.strip() else ""
     match = re.search(r"(\d+) file\(s\), (\d+) ok, (\d+) failed", tail)
     files, passed, failed = (int(match.group(1)), int(match.group(2)), int(match.group(3))) if match else (0, 0, 0)
@@ -140,8 +147,8 @@ def runner_checks(tmp: Path) -> None:
         'ut_bad "probe fails on purpose"\n'
         "ut_report\n"
     )
-    probe = subprocess.run(["bash", str(probe_dir / "run.sh")], capture_output=True,
-                           text=True, timeout=600)
+    probe = subprocess.run([wbs.bash(), wbs.posix_path(str(probe_dir / "run.sh"))], capture_output=True,
+                           text=True, errors="replace", timeout=600)
     expect(probe.returncode != 0 and "probe fails on purpose" in probe.stdout,
            "unit runner fails when a test fails")
 
@@ -197,7 +204,7 @@ def pr_body_checks(tmp: Path) -> None:
         return subprocess.run(
             [sys.executable, str(PR_BODY), "render", "--project", str(project),
              "--raw-key", "20260101T000000Z", "--touches-runtime", touches],
-            capture_output=True, text=True, timeout=120,
+            capture_output=True, text=True, errors="replace", timeout=120,
         )
 
     skip = render(without_evidence, "0")
@@ -234,7 +241,7 @@ def gate_checks(tmp: Path) -> None:
         return subprocess.run(
             [sys.executable, str(RED_GATE), "--project", str(project),
              "--raw-key", "20260101T000000Z", "--changed-files", str(listing), "--json"],
-            capture_output=True, text=True, timeout=120,
+            capture_output=True, text=True, errors="replace", timeout=120,
         )
 
     skip = run(["docs/system/workspace/scripts/sync/platform-adapter.py"])

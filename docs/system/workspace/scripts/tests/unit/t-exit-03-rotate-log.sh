@@ -19,7 +19,7 @@ python3 -c 'print("x" * 400)' >"$log"
 _rotate_log "$log" 100 2
 assert_eq "" "$(cat "$log")" "active log is truncated after rotation"
 assert_file "$log.0" "rotated file .0 exists"
-assert_eq "400" "$(tr -d '\n' <"$log.0" | wc -c | tr -d ' ')" "rotated file keeps the previous bytes"
+assert_eq "400" "$(tr -d '\r\n' <"$log.0" | wc -c | tr -d ' ')" "rotated file keeps the previous bytes"
 
 python3 -c 'print("y" * 400)' >"$log"
 _rotate_log "$log" 100 2

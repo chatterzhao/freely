@@ -148,7 +148,12 @@ def check_shell_exec(lines: list[str]) -> list[int]:
     for i, line in enumerate(lines, 1):
         if line.strip().startswith("#"):
             continue
-        if re.search(r"subprocess\.(?:run|Popen)\(\s*\[[^\]]*\.sh", line) and '"bash"' not in line and "'bash'" not in line:
+        # `wbs.bash()` + `wbs.posix_path()` is the repo's canonical cross-platform
+        # bash invocation (windows_test_support); it resolves to the same
+        # `bash <posix-path>` contract and must not be a CP-005 finding.
+        if (re.search(r"subprocess\.(?:run|Popen)\(\s*\[[^\]]*\.sh", line)
+                and '"bash"' not in line and "'bash'" not in line
+                and "wbs.bash()" not in line):
             hits.append(i)
     return hits
 

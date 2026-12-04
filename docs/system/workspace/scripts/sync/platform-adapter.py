@@ -67,6 +67,7 @@ from freely_config import read_config
 from raw_title_contract import (canonical_raw_title, find_local_heading,
                                is_canonical_raw_title, local_heading_title)
 from utf8_text_io import configure_stdio, run_text
+import github_credential
 
 # ══════════════════════════════════════════════
 # Abstract PlatformHandler — new platform? subclass this.
@@ -323,43 +324,84 @@ class GitHubHandler(PlatformHandler):
                 capture_output=True, text=True,
             )
 
+    # ── credential discovery + channel downgrade (raw-20261202T130058Z) ──
+    # Every write goes through github_credential.write: it probes every token
+    # candidate (env -> credentials.env -> keyring) and falls back GraphQL ->
+    # REST on permission/ambiguous failures. Receipts carry the actual source
+    # and channel so callers never mistake a weak-token 403 for "no access".
+    def _write(self, graphql_args, rest_method, rest_endpoint, rest_payload=None, before_rest=None):
+        return github_credential.write(
+            graphql_args, rest_method, rest_endpoint, rest_payload, before_rest,
+        )
+
+    def _rest_labels(self, labels: str, env: dict):
+        """REST-only label bootstrap for the downgrade path."""
+        repo = self._repo()
+        for name in self._label_names(labels):
+            run_text(
+                ["gh", "api", "--method", "POST", f"repos/{repo}/labels",
+                 "--input", "-"],
+                input=json.dumps({"name": name, "color": "0E8A16",
+                                  "description": "Freely issue label"}),
+                capture_output=True, text=True, env=env,
+            )
+
     def create_issue(self, title, body, labels=""):
-        args = ["gh", "issue", "create", "--repo", self._repo(), "--title", title, "--body", body]
+        repo = self._repo()
+        args = ["issue", "create", "--repo", repo, "--title", title, "--body", body]
         if labels:
             args += ["--label", labels]
-        r = run_text(args, capture_output=True, text=True)
-        if r.returncode != 0 and labels:
-            detail = ((r.stderr or "") + (r.stdout or "")).lower()
-            # Only a missing-label failure is recoverable. Auth / permission /
-            # network errors must stay visible instead of being masked by a retry.
-            if "not found" in detail and "label" in detail:
-                self.ensure_github_labels(labels)
-                # Retry exactly once after bootstrapping the labels.
-                r = run_text(args, capture_output=True, text=True)
-        if r.returncode != 0:
-            return {"status": "error", "error": r.stderr[:200]}
-        url = r.stdout.strip()
-        return {"issue_id": url.split("/")[-1], "url": url, "status": "created"}
+        payload = {"title": title, "body": body}
+        if labels:
+            payload["labels"] = self._label_names(labels)
+        before_rest = (lambda env: self._rest_labels(labels, env)) if labels else None
+        out = self._write(args, "POST", f"repos/{repo}/issues", payload, before_rest)
+        receipt = out.receipt
+        if not out.ok:
+            return {"status": "error", "error": github_credential.first_line(out.result), **receipt}
+        if out.strategy == "rest":
+            try:
+                data = json.loads(out.result.stdout or "{}")
+                return {"issue_id": str(data.get("number", "")), "url": data.get("html_url", ""),
+                        "status": "created", **receipt}
+            except json.JSONDecodeError:
+                pass
+        url = out.result.stdout.strip()
+        return {"issue_id": url.split("/")[-1], "url": url, "status": "created", **receipt}
 
     def close_issue(self, issue_number, close_reason="", comment_body=""):
-        args = ["gh", "issue", "close", "--repo", self._repo(), issue_number]
+        repo = self._repo()
+        args = ["issue", "close", "--repo", repo, issue_number]
         if close_reason:
             args += ["--reason", close_reason]
-        r = run_text(args, capture_output=True, text=True)
-        return {"status": "closed" if r.returncode == 0 else "error",
-                "error": r.stderr[:200] if r.returncode != 0 else ""}
+        out = self._write(args, "PATCH", f"repos/{repo}/issues/{issue_number}", {"state": "closed"})
+        if not out.ok:
+            return {"status": "error", "error": github_credential.first_line(out.result), **out.receipt}
+        return {"status": "closed", **out.receipt}
 
     def add_comment(self, issue_number, comment_body):
-        r = run_text(["gh", "issue", "comment", "--repo", self._repo(), issue_number, "--body", comment_body],
-                          capture_output=True, text=True)
-        return {"status": "created" if r.returncode == 0 else "error"}
+        repo = self._repo()
+        args = ["issue", "comment", "--repo", repo, issue_number, "--body", comment_body]
+        out = self._write(args, "POST", f"repos/{repo}/issues/{issue_number}/comments",
+                          {"body": comment_body})
+        if not out.ok:
+            return {"status": "error", "error": github_credential.first_line(out.result), **out.receipt}
+        return {"status": "created", **out.receipt}
 
     def update_issue(self, issue_number, title="", body=""):
-        args = ["gh", "issue", "edit", "--repo", self._repo(), issue_number]
-        if title: args += ["--title", title]
-        if body: args += ["--body", body]
-        r = run_text(args, capture_output=True, text=True)
-        return {"status": "updated" if r.returncode == 0 else "error"}
+        repo = self._repo()
+        args = ["issue", "edit", "--repo", repo, issue_number]
+        payload = {}
+        if title:
+            args += ["--title", title]
+            payload["title"] = title
+        if body:
+            args += ["--body", body]
+            payload["body"] = body
+        out = self._write(args, "PATCH", f"repos/{repo}/issues/{issue_number}", payload)
+        if not out.ok:
+            return {"status": "error", "error": github_credential.first_line(out.result), **out.receipt}
+        return {"status": "updated", **out.receipt}
 
     def delete_issue(self, issue_number):
         # #4166: issue-sync-bootstrap used to call `gh issue delete` itself,
@@ -435,21 +477,30 @@ class GitHubHandler(PlatformHandler):
         return {}
 
     def create_pr(self, branch, base, title, body):
-        cmd = ["gh", "pr", "create", "--repo", self._repo(), "--head", branch, "--base", base]
+        repo = self._repo()
+        cmd = ["pr", "create", "--repo", repo, "--head", branch, "--base", base]
         if title: cmd.extend(["--title", title])
         if body: cmd.extend(["--body", body])
-        r = run_text(cmd, capture_output=True, text=True)
-        if r.returncode == 0:
-            url = r.stdout.strip()
-            return {"url": url, "number": url.split("/")[-1] if url else "", "status": "created"}
-        return {"status": "error", "error": r.stderr[:200]}
+        out = self._write(cmd, "POST", f"repos/{repo}/pulls",
+                          {"head": branch, "base": base, "title": title, "body": body})
+        if not out.ok:
+            return {"status": "error", "error": github_credential.first_line(out.result), **out.receipt}
+        if out.strategy == "rest":
+            try:
+                data = json.loads(out.result.stdout or "{}")
+                return {"url": data.get("html_url", ""), "number": str(data.get("number", "")),
+                        "status": "created", **out.receipt}
+            except json.JSONDecodeError:
+                pass
+        url = out.result.stdout.strip()
+        return {"url": url, "number": url.split("/")[-1] if url else "",
+                "status": "created", **out.receipt}
 
     def ensure_pr(self, branch, base, title, body):
         listed = run_text(
             ["gh", "pr", "list", "--repo", self._repo(), "--head", branch,
              "--base", base, "--state", "open", "--json", "number,url,title,body"],
-            capture_output=True,
-            text=True,
+            capture_output=True, text=True,
         )
         if listed.returncode != 0:
             return {"status": "error", "error": listed.stderr.strip()[:200]}
@@ -463,14 +514,14 @@ class GitHubHandler(PlatformHandler):
         number = str(existing.get("number", ""))
         changed = existing.get("title", "") != title or existing.get("body", "") != body
         if changed:
-            edited = run_text(
-                ["gh", "pr", "edit", number, "--repo", self._repo(),
-                 "--title", title, "--body", body],
-                capture_output=True,
-                text=True,
+            edited = self._write(
+                ["pr", "edit", number, "--repo", self._repo(), "--title", title, "--body", body],
+                "PATCH", f"repos/{self._repo()}/pulls/{number}",
+                {"title": title, "body": body},
             )
-            if edited.returncode != 0:
-                return {"status": "error", "error": edited.stderr.strip()[:200]}
+            if not edited.ok:
+                return {"status": "error", "error": github_credential.first_line(edited.result),
+                        **edited.receipt}
         return {
             "status": "updated" if changed else "reused",
             "number": number,
@@ -478,14 +529,24 @@ class GitHubHandler(PlatformHandler):
         }
 
     def merge_pr(self, pr_number):
-        r = run_text(["gh", "pr", "merge", pr_number, "--repo", self._repo(),
-                           "--squash", "--delete-branch"], capture_output=True, text=True)
-        return {"status": "merged", "platform": self.name, "number": pr_number} if r.returncode == 0 else {"status": "error", "error": r.stderr[:200]}
+        repo = self._repo()
+        out = self._write(
+            ["pr", "merge", pr_number, "--repo", repo, "--squash", "--delete-branch"],
+            "PUT", f"repos/{repo}/pulls/{pr_number}/merge", {"merge_method": "squash"},
+        )
+        if not out.ok:
+            return {"status": "error", "error": github_credential.first_line(out.result), **out.receipt}
+        return {"status": "merged", "platform": self.name, "number": pr_number, **out.receipt}
 
     def close_pr(self, pr_number):
-        r = run_text(["gh", "pr", "close", pr_number, "--repo", self._repo()],
-                          capture_output=True, text=True)
-        return {"status": "closed", "platform": self.name, "number": pr_number} if r.returncode == 0 else {"status": "error", "error": r.stderr[:200]}
+        repo = self._repo()
+        out = self._write(
+            ["pr", "close", pr_number, "--repo", repo],
+            "PATCH", f"repos/{repo}/pulls/{pr_number}", {"state": "closed"},
+        )
+        if not out.ok:
+            return {"status": "error", "error": github_credential.first_line(out.result), **out.receipt}
+        return {"status": "closed", "platform": self.name, "number": pr_number, **out.receipt}
 
     def get_assignees(self, issue_number):
         try:

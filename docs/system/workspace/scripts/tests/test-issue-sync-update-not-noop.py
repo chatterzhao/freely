@@ -39,6 +39,8 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+
+import windows_test_support as wbs
 import sys
 import tempfile
 from pathlib import Path
@@ -66,7 +68,7 @@ def check(condition: bool, message: str) -> None:
 
 def _bash(script: str, env_extra: dict[str, str]) -> subprocess.CompletedProcess:
     env = {**os.environ, **env_extra}
-    return subprocess.run(["bash", "-c", script], capture_output=True, text=True, env=env)
+    return subprocess.run([wbs.bash(), "-c", script], capture_output=True, text=True, errors="replace", env=env)
 
 
 def test_record_sync_stores_the_hash() -> None:
@@ -93,11 +95,11 @@ cat "{issues}/.scan-state"
         check(bool(entry.get("hash")), "synced_issues entry carries a `hash` field")
         check(
             entry.get("hash") == subprocess.run(
-                ["bash", "-c", f'''
+                [wbs.bash(), "-c", f'''
 ISSUES_DIR="{issues}"
 source "{LIB_STATE}"
 _content_hash "{doc}"
-'''], capture_output=True, text=True).stdout.strip(),
+'''], capture_output=True, text=True, errors="replace").stdout.strip(),
             "recorded hash equals _content_hash() of the same file",
         )
 
@@ -179,7 +181,7 @@ def test_body_projection_does_not_re_emit_the_local_h1() -> None:
         proc = subprocess.run(
             [sys.executable, str(contract), "body", "--file", str(doc),
              "--local-id", "raw-20260101T000000Z", "--title", "feat: demo title"],
-            capture_output=True, text=True,
+            capture_output=True, text=True, errors="replace",
         )
         out = proc.stdout
         check(proc.returncode == 0, "contract body renders")
@@ -231,7 +233,7 @@ def test_body_projection_is_idempotent() -> None:
             proc = subprocess.run(
                 [sys.executable, str(contract), "body", "--file", str(doc),
                  "--local-id", "raw-20260101T000000Z", "--title", "feat: demo title"],
-                capture_output=True, text=True,
+                capture_output=True, text=True, errors="replace",
             )
             return proc.stdout
 
@@ -269,7 +271,7 @@ def test_mirrored_comment_does_not_leak_into_the_body() -> None:
         proc = subprocess.run(
             [sys.executable, str(contract), "body", "--file", str(doc),
              "--local-id", "raw-20260101T000000Z", "--title", "feat: demo title"],
-            capture_output=True, text=True,
+            capture_output=True, text=True, errors="replace",
         )
         out = proc.stdout
         check("## 现象" in out, "human body is kept")
