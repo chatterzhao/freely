@@ -2227,7 +2227,7 @@
 ### committed_issues
 1. `I-20261102T103216Z-A`
 - milestone: M-20261102T103216Z-A
-- phase_state: in_b2_ibm
+- phase_state: done_b2_ibm
 - issue_path: docs/B2-docs/git-worktree/wt-close/raw-20261102T103216Z/issues/I-20261102T103216Z-A.md
 
 ## M-20261101T140415Z-A
@@ -3357,3 +3357,29 @@
 - phase_state: completed
 - completed_at: 2026-12-03T10:15:00Z
 - issue_path: docs/B2-docs/gate/metadata-skeleton/raw-20261202T125255Z/issues/I-20261202T125255Z-A.md
+
+## M-20261204T124211Z-A
+- title: fix — raw 副本对账比较基准同源与物化换行保真
+- status: active
+### candidate_issues
+1. `C-20261204T124211Z-A`
+- milestone: M-20261204T124211Z-A
+- status: promoted
+- promoted_issue_id: `I-20261204T124211Z-A`
+- promoted_issue_path: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/issues/I-20261204T124211Z-A.md
+- source_candidate: docs/B1-docs/raw-20261204T124211Z/candidates.md#C-20261204T124211Z-A
+2. `C-20261204T124211Z-B`
+- milestone: M-20261204T124211Z-A
+- status: promoted
+- promoted_issue_id: `I-20261204T124211Z-B`
+- promoted_issue_path: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/issues/I-20261204T124211Z-B.md
+- source_candidate: docs/B1-docs/raw-20261204T124211Z/candidates.md#C-20261204T124211Z-B
+### committed_issues
+1. `I-20261204T124211Z-A`
+- milestone: M-20261204T124211Z-A
+- phase_state: done_b2_ibm
+- issue_path: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/issues/I-20261204T124211Z-A.md
+2. `I-20261204T124211Z-B`
+- milestone: M-20261204T124211Z-A
+- phase_state: done_b2_ibm
+- issue_path: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/issues/I-20261204T124211Z-B.md
