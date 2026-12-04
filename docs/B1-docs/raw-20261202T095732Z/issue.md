@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261202T095732Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261202T095732Z-A
 platform_ids:
   github:
     issue_id: '4808'
@@ -14,7 +14,7 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IKZUX6
     synced_at: ''
 primary_platform: github
-canonical_issue_path: ''
+canonical_issue_path: docs/B2-docs/gate/cross-platform-compat/raw-20261202T095732Z/issues/I-20261202T095732Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-02T09:57:33Z'
@@ -23,10 +23,11 @@ intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261202T095732Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-04T08:46:08Z'
 closeout_note: ''
 severity: P2
 ---
@@ -49,9 +50,9 @@ workflow_kind: feature
 
 | kind | `raw` |
 
-| phase_state | `proposed` |
+| phase_state | `absorbed` |
 
-| canonical | `none` |
+| canonical | `I-20261202T095732Z-A` |
 
 | created | 2026-12-02T09:57:33Z |
 
