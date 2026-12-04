@@ -1103,8 +1103,7 @@ def _validate_raw_issue(issue: IssueRecord, changed_paths: list = None, issues_i
         branch_key = _branch_raw_key()
         # Only a positively identified *different* raw exempts a historical
         # dropped doc. No identifiable branch key keeps the strict check.
-        if branch_key and issue.issue_id != branch_key:
-            return errors
+        exempt_historical = bool(branch_key) and issue.issue_id != branch_key
         code_files_in_merge = [
             p for p in changed_paths
             if not p.startswith(("docs/B1-docs/", "docs/B2-docs/"))
@@ -1112,7 +1111,7 @@ def _validate_raw_issue(issue: IssueRecord, changed_paths: list = None, issues_i
             and not p.startswith("AGENTS.md")
             and not p.startswith("docs/system/workspace/agents/")
         ]
-        if code_files_in_merge:
+        if code_files_in_merge and not exempt_historical:
             errors.append(
                 f"{iid} in {issue.path}: phase_state is 'dropped' but the merge contains "
                 f"{len(code_files_in_merge)} code file(s) beyond docs/B1-docs/ or agent docs. "
