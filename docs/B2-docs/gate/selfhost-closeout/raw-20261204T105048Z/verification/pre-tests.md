@@ -125,7 +125,7 @@
 - expected_output: gate exit 0；无 "phase_state is 'dropped' but the merge contains" 错误
 - expected_RED_output: 任一 dropped 历史文档在含代码 diff 中触发 dropped-code 错误
 - actual_RED_output: 未单独留存：scoping 前 gate 会扫描所有 dropped changed_paths
-- actual_output: staged 视图 gate exit 0，仅 3 条 completed-carries-implementation 警告；无 dropped-code 误报
+- actual_output: staged 与 develop..HEAD range 两次 gate 均 exit 0，仅 3 条 completed-carries-implementation 警告；无 dropped-code 误报
 - evidence_file: docs/B2-docs/gate/selfhost-closeout/raw-20261204T105048Z/verification/test-evidence/AT-203.log
 - red-green-status: green
 - status: passed

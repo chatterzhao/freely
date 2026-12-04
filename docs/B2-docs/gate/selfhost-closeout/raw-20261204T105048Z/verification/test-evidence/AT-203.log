@@ -15,3 +15,20 @@ $ grep -c "phase_state is 'dropped' but the merge contains" <gate output>
 跨 raw 修复场景的正面验证归属 raw-20261204T120324Z。
 
 --- range 复核（提交后追加） ---
+$ PYTHONUTF8=1 bash bin/governance-merge-gate --range develop..HEAD --target-branch develop --source-branch fix/raw-20261204T105048Z-selfhost-closeout-meta
+Develop merge governance gate passed with warnings:
+- I-20261204T105048Z-A in docs/B2-docs/gate/selfhost-closeout/raw-20261204T105048Z/issues/I-20261204T105048Z-A.md has phase_state 'completed' but carries capability/implementation changes. Verify commit history shows B1→B2→RED→dev→GREEN order (governance commits before implementation). If governance preceded implementation in separate commits, this is valid — ignore this warning.
+- I-20261204T105048Z-B in docs/B2-docs/gate/selfhost-closeout/raw-20261204T105048Z/issues/I-20261204T105048Z-B.md has phase_state 'completed' but carries capability/implementation changes. Verify commit history shows B1→B2→RED→dev→GREEN order (governance commits before implementation). If governance preceded implementation in separate commits, this is valid — ignore this warning.
+- I-20261204T105048Z-C in docs/B2-docs/gate/selfhost-closeout/raw-20261204T105048Z/issues/I-20261204T105048Z-C.md has phase_state 'completed' but carries capability/implementation changes. Verify commit history shows B1→B2→RED→dev→GREEN order (governance commits before implementation). If governance preceded implementation in separate commits, this is valid — ignore this warning.
+exit code: 0
+$ grep -c "phase_state is 'dropped' but the merge contains" <gate output>
+0
+
+结论：range 视图下 gate exit 0，无 dropped-code 误报。
+
+--- 过程中被 range 门禁拦下的真实缺陷 ---
+首次 range 运行 exit 1：raw-20261204T105048Z 手工标 absorbed，绕过 issue-sync promote-finalize，
+strict raw metadata 缺 completed_at（'absorbed requires completed_at'）。
+修复：raw 回退 proposed → `freely issue-sync promote-finalize raw-20261204T105048Z` 脚本化收口
+（写入 completed_at/absorbed_into/canonical_issue_path，追加 promote_finalized 事件，
+GitHub #4830 与 Gitee IL0GG5 同步评论并关闭）。重跑 range gate → exit 0。
