@@ -13,7 +13,7 @@
 - required_evidence: 对账收据 decision=allow，且 local 观测的正文等于 platform_body() 输出
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/verification/test-evidence/AT-101.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-raw-issue-pull-parity.py
+- test_command: python3 docs/system/workspace/scripts/tests/test-raw-replica-body-cap.py
 - expected_output: 长正文用例判定一致，且 SUMMARY 无 failed
 - expected_RED_output: 本地未投影正文比平台投影长，content_diverged + decision=block
 - actual_RED_output: 待采集
@@ -34,7 +34,7 @@
 - required_evidence: 真实漂移用例 decision=block 且 diagnostics 含 content_diverged
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/verification/test-evidence/AT-102.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-raw-issue-pull-parity.py
+- test_command: python3 docs/system/workspace/scripts/tests/test-raw-replica-body-cap.py
 - expected_output: 真实漂移用例仍然 block
 - expected_RED_output: 不适用（本用例是防退化护栏，实现前后都必须 block）
 - actual_RED_output: 待采集
@@ -55,7 +55,7 @@
 - required_evidence: local 观测的 comments 维度非空且与平台评论集合相等
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/verification/test-evidence/AT-103.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-raw-issue-pull-parity.py
+- test_command: python3 docs/system/workspace/scripts/tests/test-raw-replica-body-cap.py
 - expected_output: 注释维度一致，decision=allow
 - expected_RED_output: 若只把 body 换成投影而不显式传 comments，注释维度为空并报 content_diverged
 - actual_RED_output: 待采集
@@ -76,7 +76,7 @@
 - required_evidence: diagnostics 含 scope=local 且 code=missing_local_title
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/verification/test-evidence/AT-104.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-raw-issue-pull-parity.py
+- test_command: python3 docs/system/workspace/scripts/tests/test-raw-replica-body-cap.py
 - expected_output: 无 H1 文档仍报 missing_local_title
 - expected_RED_output: 不适用（防退化护栏）
 - actual_RED_output: 待采集
@@ -97,7 +97,7 @@
 - required_evidence: 物化文档无 \r\r\n，且人类正文行数等于平台正文行数
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/verification/test-evidence/AT-201.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-raw-issue-pull-parity.py
+- test_command: python3 docs/system/workspace/scripts/tests/test-raw-replica-body-cap.py
 - expected_output: CRLF 输入物化后行数不翻倍
 - expected_RED_output: write_text 把 \r\n 翻译成 \r\r\n，一次往返后行数翻倍
 - actual_RED_output: 待采集
@@ -118,7 +118,7 @@
 - required_evidence: LF 输入物化结果与实现前一致
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/verification/test-evidence/AT-202.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-raw-issue-pull-parity.py
+- test_command: python3 docs/system/workspace/scripts/tests/test-raw-replica-body-cap.py
 - expected_output: LF 输入行为不变
 - expected_RED_output: 不适用（防退化护栏）
 - actual_RED_output: 待采集
