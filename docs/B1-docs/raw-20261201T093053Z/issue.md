@@ -18,7 +18,7 @@ canonical_issue_path: docs/B2-docs/platform/adapter-rest-fallback/raw-20261201T0
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-01T09:30:54Z'
-updated_at: '2026-12-01T10:37:44Z'
+updated_at: '2026-12-04T09:55:20Z'
 intake_id: ''
 author: platform
 channel: github
