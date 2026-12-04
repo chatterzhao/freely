@@ -178,13 +178,41 @@ def _field_line_value(text: str, key: str) -> tuple[bool, str]:
     return True, value
 
 
+def _yaml_frontmatter(text: str) -> dict:
+    """Parse a leading YAML ``---`` block; legacy bullet docs return {}."""
+    parts = text.split("---", 2)
+    if len(parts) < 3 or parts[0].strip():
+        return {}
+    try:
+        import yaml
+        data = yaml.safe_load(parts[1]) or {}
+    except Exception:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _metadata_value(text: str, key: str) -> tuple[bool, str]:
+    """Read issue metadata from YAML first, then legacy bullet lines.
+
+    The merge gate requires YAML ``schema_version: '1'``; this gate used to
+    read only bullets, so a doc that passed one gate failed the other
+    (raw-20261204T105048Z). YAML wins when both exist.
+    """
+    frontmatter = _yaml_frontmatter(text)
+    if key in frontmatter and frontmatter[key] is not None:
+        value = str(frontmatter[key]).strip()
+        if value:
+            return True, value
+    return _field_line_value(text, key)
+
+
 def phase_state(text: str) -> str:
-    return _field_line_value(text, "phase_state")[1]
+    return _metadata_value(text, "phase_state")[1]
 
 
 def parse_issue_binding(issue_path: str, text: str) -> tuple[str, str]:
     def extract(field: str) -> str:
-        return _field_line_value(text, field)[1]
+        return _metadata_value(text, field)[1]
 
     pre_tests_path = extract("pre_tests_path")
     verification_dir = extract("verification_artifact_dir")
@@ -222,7 +250,7 @@ def parse_issue_binding(issue_path: str, text: str) -> tuple[str, str]:
 
 
 def derive_tasks_path(issue_text: str, pre_tests_path: str) -> str:
-    present, value = _field_line_value(issue_text, "tasks_path")
+    present, value = _metadata_value(issue_text, "tasks_path")
     if present and value:
         return value
     return str(Path(pre_tests_path).with_name("tasks.md"))
@@ -388,7 +416,7 @@ def issue_is_follow_on(issue_text: str) -> bool:
     # Preserve the original contract: a blank `follow_on_to:` is not a
     # follow-on owner; only a non-empty binding triggers the stronger
     # live-surface requirement.
-    present, value = _field_line_value(issue_text, "follow_on_to")
+    present, value = _metadata_value(issue_text, "follow_on_to")
     return bool(present and value)
 
 

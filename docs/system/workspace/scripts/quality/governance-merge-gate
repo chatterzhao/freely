@@ -16,7 +16,9 @@ import yaml
 
 _LIFECYCLE_DIR = Path(__file__).resolve().parents[1] / "lifecycle"
 sys.path.insert(0, str(_LIFECYCLE_DIR))
-from raw_metadata_contract import MetadataValidationError, validate as validate_raw_metadata
+from raw_metadata_contract import (  # noqa: E402
+    LINKED_PHASES, MetadataValidationError, validate as validate_raw_metadata,
+)
 
 _QUALITY_DIR = Path(__file__).resolve().parent
 if str(_QUALITY_DIR) not in sys.path:
@@ -62,6 +64,7 @@ ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../../
 USE_STAGED_VIEW = False
 USE_RANGE_VIEW = False
 RANGE_SOURCE_REF = ""
+SOURCE_BRANCH = ""
 IMPLEMENTATION_DECISION_NOTE_FIELDS = (
     "decision",
     "why_this",
@@ -805,7 +808,7 @@ def parse_milestones() -> List[MilestoneEntry]:
             current_milestone_status = normalize_scalar(milestone_status.group(1))
             continue
 
-        queue = re.match(r"^###\s+(candidate_issues|committed_issues|completed_issues)\s*$", line.strip())
+        queue = re.match(r"^###\s+(candidate_issues|committed_issues|completed_issues|dropped_issues)\s*$", line.strip())
         if queue:
             current_queue = queue.group(1)
             current_item = None
@@ -977,6 +980,24 @@ def candidate_has_canonical_owner_line(
 VALID_RAW_PHASES = {"proposed", "absorbed", "dropped"}
 
 
+def _branch_raw_key() -> str:
+    """Raw key the guarded merge is working on, when it has one.
+
+    The dropped-code guard only applies to the branch's own raw. A governance
+    repair may legitimately touch a historical dropped raw while the branch
+    ships code for a different raw; that must not be reported as "dropped used
+    as a completion shortcut" (raw-20261204T105048Z).
+
+    Returns "" when no raw key can be identified. Callers MUST keep the strict
+    check in that case — an unidentifiable branch is not a licence to drop the
+    guard.
+    """
+    branch = SOURCE_BRANCH or current_git_branch() or ""
+    match = (re.search(r"raw-[0-9]{8}T[0-9]{4,6}Z", branch)
+             or re.search(r"raw-[0-9]{8}-[0-9]{4}", branch))
+    return match.group(0) if match else ""
+
+
 def _validate_linked_strict_frontmatter(issue: IssueRecord, changed_paths: list) -> list[str]:
     """Touched linked I-* documents must carry a parseable YAML `---` block.
 
@@ -995,6 +1016,8 @@ def _validate_linked_strict_frontmatter(issue: IssueRecord, changed_paths: list)
         return [f"{issue.issue_id} in {issue.path}: invalid YAML frontmatter: {error}"]
     if not isinstance(metadata, dict) or str(metadata.get("schema_version", "")) != "1":
         return [f"{issue.issue_id} in {issue.path}: touched linked issue must declare schema_version: '1' with a real YAML frontmatter block"]
+    if str(metadata.get("phase_state", "")).strip() == "dropped" and not str(metadata.get("closeout_note", "")).strip():
+        return [f"{issue.issue_id} in {issue.path}: dropped linked issue must carry closeout_note evidence"]
     return []
 
 
@@ -1077,6 +1100,11 @@ def _validate_raw_issue(issue: IssueRecord, changed_paths: list = None, issues_i
     # 4. Dropped validation: prevent using "dropped" as a shortcut for completed code merges.
     # dropped means the issue was abandoned — not "I finished the code and merged it."
     if phase == "dropped" and changed_paths:
+        branch_key = _branch_raw_key()
+        # Only a positively identified *different* raw exempts a historical
+        # dropped doc. No identifiable branch key keeps the strict check.
+        if branch_key and issue.issue_id != branch_key:
+            return errors
         code_files_in_merge = [
             p for p in changed_paths
             if not p.startswith(("docs/B1-docs/", "docs/B2-docs/"))
@@ -1099,7 +1127,7 @@ def _validate_raw_issue(issue: IssueRecord, changed_paths: list = None, issues_i
 
 
 def main() -> int:
-    global USE_STAGED_VIEW, USE_RANGE_VIEW, RANGE_SOURCE_REF
+    global USE_STAGED_VIEW, USE_RANGE_VIEW, RANGE_SOURCE_REF, SOURCE_BRANCH
     if configure_stdio is not None:
         configure_stdio()
     parser = argparse.ArgumentParser(description="Develop-merge governance gate for raw/C/M/I lifecycle materialization.")
@@ -1232,6 +1260,7 @@ def main() -> int:
     # In --range mode without explicit --source-branch, derive from current branch
     if USE_RANGE_VIEW and not source_branch:
         source_branch = current_git_branch() or ""
+    SOURCE_BRANCH = source_branch
     if (
         args.target_branch == "develop"
         and source_branch
@@ -1870,6 +1899,11 @@ def main() -> int:
             if owner_issue.path.startswith("docs/B1-docs/raw-"):
                 continue
             phase = normalized_phase(owner_issue.phase_state)
+            # A dropped linked issue is a retirement/history record, not an
+            # active capability owner. Touching its metadata in a governance
+            # repair must not force it back into an implementation phase.
+            if phase == "dropped":
+                continue
             if phase not in capability_owner_phases:
                 errors.append(
                     f"{owner_issue.issue_id or owner_issue.path} in {owner_issue.path} has phase_state '{owner_issue.phase_state}', which cannot own capability/implementation changes in a develop-bound merge. "
@@ -1917,6 +1951,8 @@ def main() -> int:
             # verification_artifact_dir bookkeeping many legacy issues never
             # recorded — the review artifact and its verdict are still required.
             phase = normalized_phase(owner_issue.phase_state)
+            if phase == "dropped":
+                continue
             if phase == "completed":
                 completed_reviews = issue_bound_reviews(
                     owner_issue, verification_dir, review_records
@@ -2081,7 +2117,7 @@ def main() -> int:
 
     # GATE 7: platform_state vs phase_state consistency + schema validation
     LEGAL_RAW_PHASE = {"proposed", "absorbed", "dropped"}
-    LEGAL_LINKED_PHASE = {"in_b2_ibm", "done_b2_ibm", "in_dev", "blocked_dev", "in_verification", "completed"}
+    LEGAL_LINKED_PHASE = LINKED_PHASES
 
     for issue_path in sorted(issue_bound_issue_paths):
         matched = re.match(r".*/(I-\d{8}[-T]\d{4}Z?[A-Za-z0-9-]*)\.md$", issue_path)

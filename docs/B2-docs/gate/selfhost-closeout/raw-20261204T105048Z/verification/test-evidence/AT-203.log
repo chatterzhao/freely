@@ -1,0 +1,17 @@
+$ PYTHONUTF8=1 bash bin/governance-merge-gate --staged --target-branch develop --source-branch fix/raw-20261204T105048Z-selfhost-closeout-meta
+Develop merge governance gate passed with warnings:
+- I-20261204T105048Z-A in docs/B2-docs/gate/selfhost-closeout/raw-20261204T105048Z/issues/I-20261204T105048Z-A.md has phase_state 'completed' but carries capability/implementation changes. Verify commit history shows B1→B2→RED→dev→GREEN order (governance commits before implementation). If governance preceded implementation in separate commits, this is valid — ignore this warning.
+- I-20261204T105048Z-B in docs/B2-docs/gate/selfhost-closeout/raw-20261204T105048Z/issues/I-20261204T105048Z-B.md has phase_state 'completed' but carries capability/implementation changes. Verify commit history shows B1→B2→RED→dev→GREEN order (governance commits before implementation). If governance preceded implementation in separate commits, this is valid — ignore this warning.
+- I-20261204T105048Z-C in docs/B2-docs/gate/selfhost-closeout/raw-20261204T105048Z/issues/I-20261204T105048Z-C.md has phase_state 'completed' but carries capability/implementation changes. Verify commit history shows B1→B2→RED→dev→GREEN order (governance commits before implementation). If governance preceded implementation in separate commits, this is valid — ignore this warning.
+exit code: 0
+
+--- 断言 ---
+$ grep -c "phase_state is 'dropped' but the merge contains" <gate output>
+0
+
+结论：staged 视图下 gate exit 0，无 dropped-code 误报。
+本 lane 的 diff 不含任何 dropped raw（093053Z 实物已 restore，移交 raw-20261204T120324Z），
+因此「历史 dropped 文档不误报」在本工位以「零误报 + 作用域逻辑已收敛」证明，
+跨 raw 修复场景的正面验证归属 raw-20261204T120324Z。
+
+--- range 复核（提交后追加） ---

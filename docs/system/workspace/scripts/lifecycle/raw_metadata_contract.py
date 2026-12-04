@@ -60,6 +60,13 @@ def resolve_severity(metadata: Mapping) -> str:
 
 
 PHASE_STATES = {"proposed", "absorbed", "dropped"}
+# Single source of truth for linked I-* lifecycle phases. Both the merge gate
+# and meta_scaffold import this constant; a second copy is exactly the drift
+# raw-20261204T105048Z fixes. `dropped` is the terminal superseded closeout.
+LINKED_PHASES = {
+    "in_b2_ibm", "done_b2_ibm", "in_dev", "blocked_dev",
+    "in_verification", "completed", "dropped",
+}
 PLATFORM_STATES = {"open", "closed"}
 
 
@@ -256,11 +263,20 @@ def transition(
         current["completed_at"] = at
         current["closeout_note"] = _string(payload.get("note"))
     elif event == "dropped":
-        if current["phase_state"] != "proposed":
-            raise MetadataValidationError("only proposed raw can be dropped")
+        # A promoted raw can later be superseded before its implementation
+        # lands. `absorbed` here means "promoted then abandoned", not "code
+        # merged": the branch-level dropped lane still rejects code changes
+        # for the current raw key.
+        if current["phase_state"] not in {"proposed", "absorbed"}:
+            raise MetadataValidationError("only proposed or absorbed raw can be dropped")
         reason = _string(payload.get("reason"))
         if not reason:
             raise MetadataValidationError("dropped requires reason")
+        if current["phase_state"] == "absorbed":
+            # Dropped raw documents may not carry an absorption target
+            # (validate() enforces it); keep promoted_children as history.
+            current["absorbed_into"] = ""
+            current["canonical_issue_path"] = ""
         current["phase_state"] = "dropped"
         current["completed_at"] = at
         current["closeout_note"] = reason

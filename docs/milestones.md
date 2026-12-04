@@ -1,3 +1,39 @@
+## M-20261204T105048Z-A
+- title: fix — Freely 自举收口一致性（linked 元数据、superseded 收口、残留工位）
+- status: active
+### candidate_issues
+1. `C-20261204T105048Z-A`
+- milestone: M-20261204T105048Z-A
+- status: promoted
+- promoted_issue_id: `I-20261204T105048Z-A`
+- promoted_issue_path: docs/B2-docs/gate/selfhost-closeout/raw-20261204T105048Z/issues/I-20261204T105048Z-A.md
+- source_candidate: docs/B1-docs/raw-20261204T105048Z/candidates.md#C-20261204T105048Z-A
+2. `C-20261204T105048Z-B`
+- milestone: M-20261204T105048Z-A
+- status: promoted
+- promoted_issue_id: `I-20261204T105048Z-B`
+- promoted_issue_path: docs/B2-docs/gate/selfhost-closeout/raw-20261204T105048Z/issues/I-20261204T105048Z-B.md
+- source_candidate: docs/B1-docs/raw-20261204T105048Z/candidates.md#C-20261204T105048Z-B
+3. `C-20261204T105048Z-C`
+- milestone: M-20261204T105048Z-A
+- status: promoted
+- promoted_issue_id: `I-20261204T105048Z-C`
+- promoted_issue_path: docs/B2-docs/gate/selfhost-closeout/raw-20261204T105048Z/issues/I-20261204T105048Z-C.md
+- source_candidate: docs/B1-docs/raw-20261204T105048Z/candidates.md#C-20261204T105048Z-C
+### completed_issues
+1. `I-20261204T105048Z-A`
+- milestone: M-20261204T105048Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/gate/selfhost-closeout/raw-20261204T105048Z/issues/I-20261204T105048Z-A.md
+2. `I-20261204T105048Z-B`
+- milestone: M-20261204T105048Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/gate/selfhost-closeout/raw-20261204T105048Z/issues/I-20261204T105048Z-B.md
+3. `I-20261204T105048Z-C`
+- milestone: M-20261204T105048Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/gate/selfhost-closeout/raw-20261204T105048Z/issues/I-20261204T105048Z-C.md
+
 ## M-20261201T093053Z-A
 - title: fix — adapter 写路径统一候选链与自动回退
 - status: active

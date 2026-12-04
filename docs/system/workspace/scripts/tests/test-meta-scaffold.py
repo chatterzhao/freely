@@ -18,6 +18,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "lifecycle"))
 sys.path.insert(0, str(HERE.parent / "sync"))
 import meta_scaffold as ms  # noqa: E402
+import raw_metadata_contract as rmc  # noqa: E402
 import yaml  # noqa: E402
 
 OK = 0
@@ -45,6 +46,27 @@ def main() -> int:
            "raw skeleton has all required sections")
     expect("| phase_state | `proposed` |" in skel and "| canonical | `none` |" in skel,
            "raw skeleton body projection matches frontmatter")
+
+    # 1b. linked skeleton is the only supported I-* metadata generator.
+    linked = ms.scaffold_linked(
+        issue_id="I-20270101T000000Z-B",
+        title="linked example",
+        milestone="M-20270101T000000Z-A",
+        raw_key="20270101T000000Z",
+        pre_tests_path="docs/B2-docs/example/raw-20270101T000000Z/verification/pre-tests.md",
+        verification_dir="docs/B2-docs/example/raw-20270101T000000Z/code-reviews",
+    )
+    lfm = yaml.safe_load(linked.split("---", 2)[1])
+    expect(lfm["schema_version"] == "1" and lfm["kind"] == "linked",
+           "linked skeleton has schema_version '1' and kind linked")
+    expect(lfm["phase_state"] == "in_b2_ibm", "linked skeleton defaults to in_b2_ibm")
+    expect(lfm["source_candidate"].endswith("#C-20270101T000000Z-B"),
+           "linked skeleton derives the candidate anchor")
+    expect(lfm["tasks_path"] == "docs/B2-docs/example/raw-20270101T000000Z/verification/tasks.md",
+           "linked skeleton emits a forward-slash tasks_path")
+    expect(ms.LEGAL_PHASE["linked"] == rmc.LINKED_PHASES,
+           "meta and contract share one linked phase set")
+    expect("dropped" in ms.LEGAL_PHASE["linked"], "linked phase set includes dropped")
 
     # 2. IDN skeleton has all gate-checked fields under the required section.
     idn = ms.scaffold_idn("I-20270101T000000Z-A")
@@ -83,6 +105,20 @@ def main() -> int:
         doc.write_text(bad, encoding="utf-8")
         expect(any("illegal kind" in p for p in ms.check_doc(doc, root)),
                "illegal kind detected")
+
+        # 7. linked skeleton is accepted; dropped without closeout_note is not.
+        linked_doc = root / "linked.md"
+        linked_doc.write_text(linked, encoding="utf-8")
+        expect(ms.check_doc(linked_doc, root) == [], "fresh linked skeleton has zero drift")
+        dropped = linked.replace("phase_state: in_b2_ibm", "phase_state: dropped", 1)
+        linked_doc.write_text(dropped, encoding="utf-8")
+        expect(any("closeout_note" in p for p in ms.check_doc(linked_doc, root)),
+               "dropped linked issue without closeout_note is rejected")
+        with_note = dropped.replace(
+            "platform_state: open", "platform_state: open\ncloseout_note: superseded by canonical", 1)
+        linked_doc.write_text(with_note, encoding="utf-8")
+        expect(ms.check_doc(linked_doc, root) == [],
+               "dropped linked issue with closeout_note passes")
 
     print(f"SUMMARY: {OK} ok, {BAD} failed")
     return 0 if BAD == 0 else 1
