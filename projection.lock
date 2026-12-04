@@ -123,9 +123,9 @@
     },
     {
       "kind": "bin",
-      "source": "docs/system/workspace/scripts/runtime/utf8-env.sh",
+      "source": "docs/system/workspace/scripts/runtime/gitee-issue.py",
       "target": "bin/gitee-issue",
-      "sha256": "39aaae75a2317cbb0d8c45a551370d87f5c1dfb3d011255b88a77e61292b3d85",
+      "sha256": "1dbdb6b89ab7555588f099260e9eb5f6ee086aac0ea8c4bbcd0bce11c710c213",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -179,9 +179,9 @@
     },
     {
       "kind": "bin",
-      "source": "docs/system/workspace/scripts/runtime/freely",
+      "source": "docs/system/workspace/scripts/quality/install-state-check.py",
       "target": "bin/install-state-check",
-      "sha256": "edecee8b3b1f19e70342c7dc7344c1b746097ceb0c577baa1b49b4bf5f34a83a",
+      "sha256": "6b60424a36115848f4898f930d05b2d2ebd8b156c6cc241842a3287c38c57db7",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -227,9 +227,9 @@
     },
     {
       "kind": "bin",
-      "source": "docs/system/workspace/scripts/runtime/utf8-env.sh",
+      "source": "docs/system/workspace/scripts/quality/pretests-gate",
       "target": "bin/pretests-gate",
-      "sha256": "39aaae75a2317cbb0d8c45a551370d87f5c1dfb3d011255b88a77e61292b3d85",
+      "sha256": "c181f4e9181971fc0ba61e6db2ed3b882f3d98d5bd9a8fc702839df0d8515134",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -245,15 +245,15 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/projection_verify.py",
       "target": "bin/projections",
-      "sha256": "257f3a2ccde6c8c3daea31f170d007ae6872ba4563d9676534c4ded1dd82089b",
+      "sha256": "9485212f81e39cb859848df1dddc5732148a4c61c56447cd9316d7fdb2f37b0c",
       "mode": "delegate",
       "note": "exec projection"
     },
     {
       "kind": "bin",
-      "source": "docs/system/workspace/scripts/runtime/utf8-env.sh",
+      "source": "docs/system/workspace/scripts/sync/raw-issue-pull",
       "target": "bin/raw-issue-pull",
-      "sha256": "39aaae75a2317cbb0d8c45a551370d87f5c1dfb3d011255b88a77e61292b3d85",
+      "sha256": "5e901726a1a60d19bbcbbc43413340ff9021f7e92c390fe308e869e559d7c0b2",
       "mode": "delegate",
       "note": "exec projection"
     },

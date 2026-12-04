@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""freely meta — skeleton generation + drift check for B1/B2 metadata."""
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "docs/system/workspace/scripts/lifecycle"))
+sys.path.insert(0, str(ROOT / "docs/system/workspace/scripts/sync"))
+os.environ.setdefault("FREELY_PROJECT_ROOT", str(ROOT))
+
+import meta_scaffold  # noqa: E402
+
+raise SystemExit(meta_scaffold.main(sys.argv[1:]))

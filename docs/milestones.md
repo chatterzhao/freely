@@ -3228,17 +3228,68 @@
 - completed_at: 2026-12-01T12:40:00Z
 - issue_path: docs/B2-docs/platform/wt-close-msys-path/raw-20261201T042749Z/issues/I-20261201T042749Z-A.md
 
-## M-20261201T054157Z-A
-- title: fix — Windows 测试车道路径/编码/执行契约与 fcntl 可移植
+## M-20261202T060341Z-A
+- title: fix — 消除 test-ci-machine-independence 顶层嵌套全量 test-all
+- status: completed
+### candidate_issues
+1. `C-20261202T060341Z-A`
+- milestone: M-20261202T060341Z-A
+- status: promoted
+- promoted_issue_id: `I-20261202T060341Z-A`
+- promoted_issue_path: docs/B2-docs/gate/ci-machine-nested/raw-20261202T060341Z/issues/I-20261202T060341Z-A.md
+### completed_issues
+1. `I-20261202T060341Z-A`
+- milestone: M-20261202T060341Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/gate/ci-machine-nested/raw-20261202T060341Z/issues/I-20261202T060341Z-A.md
+
+## M-20261202T130058Z-A
+- title: fix — GitHub 写路径凭据发现与 GraphQL→REST 无感降级
 - status: active
 ### candidate_issues
-1. `C-20261201T054157Z-A`
-- milestone: M-20261201T054157Z-A
+1. `C-20261202T130058Z-A`
+- milestone: M-20261202T130058Z-A
 - status: promoted
-- promoted_issue_id: `I-20261201T054157Z-A`
-- promoted_issue_path: docs/B2-docs/platform/windows-test-lane/raw-20261201T054157Z/issues/I-20261201T054157Z-A.md
-### committed_issues
-1. `I-20261201T054157Z-A`
-- milestone: M-20261201T054157Z-A
-- phase_state: done_b2_ibm
-- issue_path: docs/B2-docs/platform/windows-test-lane/raw-20261201T054157Z/issues/I-20261201T054157Z-A.md
+- promoted_issue_id: `I-20261202T130058Z-A`
+- promoted_issue_path: docs/B2-docs/platform/github-credential/raw-20261202T130058Z/issues/I-20261202T130058Z-A.md
+- source_candidate: docs/B1-docs/raw-20261202T130058Z/candidates.md#C-20261202T130058Z-A
+### completed_issues
+1. `I-20261202T130058Z-A`
+- milestone: M-20261202T130058Z-A
+- phase_state: completed
+- completed_at: 2026-12-03T07:08:00Z
+- issue_path: docs/B2-docs/platform/github-credential/raw-20261202T130058Z/issues/I-20261202T130058Z-A.md
+
+## M-20261202T125040Z-A
+- title: feat — 测试与门禁耗时优化（unit 语料去重缓存）
+- status: active
+### candidate_issues
+1. `C-20261202T125040Z-A`
+- milestone: M-20261202T125040Z-A
+- status: promoted
+- promoted_issue_id: `I-20261202T125040Z-A`
+- promoted_issue_path: docs/B2-docs/gate/test-performance/raw-20261202T125040Z/issues/I-20261202T125040Z-A.md
+- source_candidate: docs/B1-docs/raw-20261202T125040Z/candidates.md#C-20261202T125040Z-A
+### completed_issues
+1. `I-20261202T125040Z-A`
+- milestone: M-20261202T125040Z-A
+- phase_state: completed
+- completed_at: 2026-12-03T08:35:00Z
+- issue_path: docs/B2-docs/gate/test-performance/raw-20261202T125040Z/issues/I-20261202T125040Z-A.md
+
+## M-20261202T125255Z-A
+- title: feat — 元数据骨架生成与漂移检查
+- status: active
+### candidate_issues
+1. `C-20261202T125255Z-A`
+- milestone: M-20261202T125255Z-A
+- status: promoted
+- promoted_issue_id: `I-20261202T125255Z-A`
+- promoted_issue_path: docs/B2-docs/gate/metadata-skeleton/raw-20261202T125255Z/issues/I-20261202T125255Z-A.md
+- source_candidate: docs/B1-docs/raw-20261202T125255Z/candidates.md#C-20261202T125255Z-A
+### completed_issues
+1. `I-20261202T125255Z-A`
+- milestone: M-20261202T125255Z-A
+- phase_state: completed
+- completed_at: 2026-12-03T10:15:00Z
+- issue_path: docs/B2-docs/gate/metadata-skeleton/raw-20261202T125255Z/issues/I-20261202T125255Z-A.md
