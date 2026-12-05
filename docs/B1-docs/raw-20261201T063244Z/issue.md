@@ -9,17 +9,21 @@ platform_ids:
     issue_id: IKZAKW
     url: https://gitee.com/zhaoquan/freely/issues/IKZAKW
     synced_at: ''
+  github:
+    issue_id: '4790'
+    url: https://github.com/chatterzhao/freely/issues/4790
+    synced_at: '2026-12-05T07:07:30Z'
 primary_platform: gitee
 canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-01T06:32:46Z'
-updated_at: '2026-12-05T00:00:00Z'
+updated_at: '2026-12-05T07:07:31Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children: []
 source_candidate: ''
 completed_at: '2026-12-05T00:00:00Z'
