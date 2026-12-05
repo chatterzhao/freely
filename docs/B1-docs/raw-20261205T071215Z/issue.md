@@ -3,7 +3,7 @@ schema_version: '1'
 local_id: raw-20261205T071215Z
 kind: raw
 phase_state: absorbed
-absorbed_into: 'I-20261205T071215Z-A'
+absorbed_into: I-20261205T071215Z-A
 platform_ids:
   gitee:
     issue_id: IL0MPD
@@ -18,15 +18,15 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-05T07:12:15Z'
-updated_at: '2026-12-05T15:18:14+08:00'
+updated_at: '2026-12-05T08:14:12Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children: []
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-05T00:00:00+00:00'
 closeout_note: ''
 severity: P2
 ---
