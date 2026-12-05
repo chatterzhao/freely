@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261205T071215Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: 'I-20261205T071215Z-A'
 platform_ids:
   gitee:
     issue_id: IL0MPD
