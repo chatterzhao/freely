@@ -845,13 +845,17 @@ _update_issue_phase_state() {
   local _raw_key="$1"
   [[ -n "$_raw_key" ]] || return 0
   local _i_file
-  _i_file=$(find "$ROOT_DIR/docs/B2-docs" -name "I-${_raw_key}*.md" 2>/dev/null | head -1)
-  if [[ -n "$_i_file" && -f "$_i_file" ]]; then
+  # A lane may own several I-* issues (I-{key}-A/-B/-C). `head -1` flipped only
+  # the first one, so the rest stayed at done_b2_ibm — and governance-merge-gate
+  # refuses to let a done_b2_ibm owner carry implementation changes, which made
+  # pr-create-guarded unreachable for every multi-issue lane.
+  while IFS= read -r _i_file; do
+    [[ -n "$_i_file" && -f "$_i_file" ]] || continue
     if grep -q "phase_state: done_b2_ibm" "$_i_file" 2>/dev/null; then
       sed -i.bak 's/phase_state: done_b2_ibm/phase_state: completed/' "$_i_file"; rm -f "$_i_file.bak"
       git -C "$ROOT_DIR" add "${_i_file#$ROOT_DIR/}" 2>/dev/null || true
       echo "Updated phase_state → completed in ${_i_file#$ROOT_DIR/}"
     fi
-  fi
+  done < <(find "$ROOT_DIR/docs/B2-docs" -name "I-${_raw_key}*.md" 2>/dev/null)
 }
 

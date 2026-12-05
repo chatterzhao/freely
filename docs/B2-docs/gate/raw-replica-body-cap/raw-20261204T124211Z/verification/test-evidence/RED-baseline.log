@@ -1,0 +1,23 @@
+[assignee] github: ok
+[assignee] github: ok
+raw-20261204T124211Z source: D:\Temp\red-baseline-0UCILT
+=== AT-101: a long human body must not be reported as drift ===
+  [ok] A1 fixture human body really exceeds BODY_MAX_LINES
+  [FAIL] A2 local projection and capped platform copy reconcile
+  [FAIL] A3 no diagnostic remains for a healthy long raw
+=== AT-102: real drift must still block ===
+  [ok] B1 a platform body that differs from the projection blocks
+  [ok] B2 the diagnostic is content_diverged
+=== AT-103: the comment dimension must not collapse ===
+  [FAIL] C1 an inline comment block still reconciles
+  [ok] C2 the local comment dimension is not empty after projection
+=== AT-104: a document without an H1 keeps its actionable diagnostic ===
+  [ok] D1 a document without an H1 yields no local title
+  [ok] D2 the gate still refuses a title-less local document
+=== AT-201: a CRLF platform body must materialize without line doubling ===
+  [FAIL] E1 materialization does not emit \r\r\n
+  [FAIL] E2 local human body keeps the platform line count (157 vs 79)
+=== AT-202: an LF platform body must keep its current behaviour ===
+  [ok] F1 LF materialization does not emit \r\r\n
+  [ok] F2 LF local human body matches the platform line count (79 vs 79)
+SUMMARY: 8 ok, 5 failed

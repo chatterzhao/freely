@@ -1,0 +1,7 @@
+command: python3 docs/system/workspace/scripts/tests/test-raw-replica-body-cap.py
+worktree: test-pre-merge-20261204T124211Z-raw-replica-body-cap
+head: acb35c24d
+
+  [ok] F1 LF materialization does not emit \r\r\n
+  [ok] F2 LF local human body matches the platform line count (79 vs 79)
+SUMMARY: 13 ok, 0 failed

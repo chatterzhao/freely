@@ -97,7 +97,24 @@ def fixture_frontmatter(src: Path) -> str:
 
 
 def make_replica(src: Path, title: str) -> dict:
-    body = f"---\n{fixture_frontmatter(src)}\n---\n\nparity fixture body\n"
+    """A platform copy shaped exactly like a push would write it.
+
+    Every writer renders the body through `issue_create_contract.platform_body()`,
+    and the replica gate compares the local document against that same
+    projection (raw-20261204T124211Z), so a hand-rolled body can never reconcile.
+    """
+    lifecycle_on_path(src)
+    sync_dir = str(src / "docs/system/workspace/scripts/sync")
+    if sync_dir not in sys.path:
+        sys.path.insert(0, sync_dir)
+    from issue_create_contract import platform_body
+    from raw_title_contract import local_heading_title
+    import yaml
+
+    metadata = yaml.safe_load(fixture_frontmatter(src))
+    body = platform_body(
+        f"raw-{KEY}", local_heading_title(KEY, title), metadata, "parity fixture body\n"
+    )
     return {
         "status": "ok", "raw_key": f"raw-{KEY}", "issue_id": "9001",
         "url": "https://example.invalid/issues/9001",

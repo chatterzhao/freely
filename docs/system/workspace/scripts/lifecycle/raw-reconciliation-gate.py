@@ -14,8 +14,9 @@ HERE = Path(__file__).resolve().parent
 SCRIPTS = HERE.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(SCRIPTS / "sync"))
+from issue_create_contract import platform_body
 from raw_metadata_contract import read_issue
-from raw_reconciliation import non_canonical_title_diagnostic, reconcile
+from raw_reconciliation import inline_comment_texts, non_canonical_title_diagnostic, reconcile
 from raw_title_contract import find_local_heading
 
 
@@ -35,23 +36,33 @@ def _local_record(path: Path, raw_key: str) -> dict:
     # this gate borrow a code comment as the LOCAL title and drop every line
     # before it — a healthy raw was then reported as content_diverged.
     heading = find_local_heading(body)
-    title = ""
-    if heading:
-        title, end_offset = heading
-        body = body[end_offset:].lstrip()
+    heading_title = heading[0] if heading else ""
+    # `bin/issue-sync`'s `_issue_title` prefers a declared `issue_title` over
+    # the H1, so the projection below must too or those documents would report
+    # a divergence the push path can never produce.
+    declared_title = metadata.get("issue_title")
+    title = str(declared_title) if declared_title and str(declared_title) != "None" else heading_title
     declared = metadata.get("labels")
     # Labels are platform-side presentation state. A raw document only asserts
     # them when it explicitly declares a `labels` frontmatter field; deriving
     # kind/* for legacy unlabelled raws would invent a fact and diverge from
     # platform copies that predate the label pipeline (#4151 has no labels).
     labels = [str(item) for item in declared] if isinstance(declared, list) else []
+    local_id = metadata.get("local_id", raw_key)
     return {
-        "raw_key": metadata.get("local_id", raw_key),
+        "raw_key": local_id,
         "title": title,
-        "body": body,
+        # Every writer pushes `issue_create_contract.platform_body()`, which caps
+        # the human body at BODY_MAX_LINES. Observing the unprojected markdown
+        # instead made any raw longer than that cap permanently content_diverged
+        # (raw-20261204T124211Z), so the gate compares what a push would write.
+        "body": platform_body(local_id, title, metadata, body),
         "state": metadata.get("phase_state", ""),
         "labels": labels,
-        "comments": [],
+        # platform_body() drops the comment channel from the body projection, so
+        # the inline blocks must be handed over explicitly or the comment
+        # dimension collapses to empty.
+        "comments": inline_comment_texts(body),
     }
 
 
