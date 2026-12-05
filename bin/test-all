@@ -92,6 +92,8 @@ CORE=(
   test-command-name-contract.py
   test-comment-root-variable.py
   test-raw-replica-degraded.py
+  test-meta-scaffold.py
+  test-wt-orphan-prune.py
   test-command-lifecycle-raw-metadata.py
   test-command-lifecycle-materialization.py
   test-scan-frontmatter-nested.py
@@ -170,6 +172,8 @@ CI_CORE=(
   test-command-name-contract.py
   test-comment-root-variable.py
   test-raw-replica-degraded.py
+  test-meta-scaffold.py
+  test-wt-orphan-prune.py
   test-command-lifecycle-raw-metadata.py
   test-command-lifecycle-materialization.py
   test-scan-frontmatter-nested.py
