@@ -411,6 +411,35 @@ elif [[ "$using_new" -eq 1 && "$resume_mode" -eq 0 && -n "$source_platform" ]]; 
   echo "wt-create: --source-platform $source_platform 已显式指定；跳过全副本一致性前置校验，物化后由 issue-sync create 补齐缺失副本" >&2
 fi
 
+# ── Doing-label claim (raw-20261205T084654Z) ──────────────
+# 最先的平台动作之一：开工前先抢任务，避免多设备/多会话重复做同一 issue。
+#   任一平台已有 doing → 认领失败，提示换任务（并提醒别抢有依赖/紧密关系的任务）
+#   全无 doing         → 给各平台打 doing，继续建工位
+#   读失败(degraded)   → 是债不是事实：记警告、不阻塞建工位
+if [[ "$using_new" -eq 1 && "$resume_mode" -eq 0 ]]; then
+  echo "wt-create: 认领检查（平台 doing 标签）..." >&2
+  _claim_out="$(FREELY_PROJECT_ROOT="$ROOT_DIR" python3 \
+    "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" \
+    claim-doing "$raw_key" 2>&1)"; _claim_rc=$?
+  if [[ "$_claim_rc" -eq 3 ]]; then
+    cat >&2 <<CLAIM_BLOCK
+拒绝创建工位: raw-${raw_key} 已被其他会话/设备认领（doing 标签）
+
+${_claim_out}
+
+  这个任务已经有人在做了。请去找其他任务做，不要在这个任务上建工位或改代码。
+  注意：与这个被占任务有依赖关系或紧密联系的任务，也建议先不要认领（避免和对方冲突或返工）。
+  待持有者收口（wt-close / dropped）摘掉 doing 标签后，该任务才可再次认领。
+CLAIM_BLOCK
+    exit 1
+  elif [[ "$_claim_rc" -eq 0 ]]; then
+    echo "wt-create: 已认领（doing 标签已打上）✓" >&2
+  else
+    echo "wt-create: 认领检查未完（平台不可读/部分失败），记 sync-debt、不阻塞建工位：" >&2
+    echo "$_claim_out" >&2
+  fi
+fi
+
 # ── Validate base exists ─────────────────────────────────
 
 if ! git show-ref --verify --quiet "refs/heads/$base" && ! git rev-parse --verify --quiet "$base" >/dev/null; then

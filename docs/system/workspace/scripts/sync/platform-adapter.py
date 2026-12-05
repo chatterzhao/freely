@@ -94,6 +94,12 @@ class PlatformHandler(ABC):
         return {"status": "error", "error": "not implemented"}
     def update_issue(self, issue_number: str, title: str = "", body: str = "") -> dict:
         return {"status": "error", "error": "not implemented"}
+    def add_label(self, issue_number: str, label: str) -> dict:
+        """Optional: add a label to an EXISTING issue (raw-20261205T084654Z)."""
+        return {"status": "error", "error": "not implemented"}
+    def remove_label(self, issue_number: str, label: str) -> dict:
+        """Optional: remove a label from an EXISTING issue."""
+        return {"status": "error", "error": "not implemented"}
     def delete_issue(self, issue_number: str) -> dict:
         """Optional: not every platform can delete an issue (#4166)."""
         return {"status": "error", "error": "not implemented"}
@@ -402,6 +408,31 @@ class GitHubHandler(PlatformHandler):
         if not out.ok:
             return {"status": "error", "error": github_credential.first_line(out.result), **out.receipt}
         return {"status": "updated", **out.receipt}
+
+    def add_label(self, issue_number, label):
+        repo = self._repo()
+        # Ensure the label exists (GitHub refuses --add-label on unknown labels).
+        try:
+            self.ensure_github_labels(label)
+        except Exception:
+            pass
+        out = self._write(
+            ["issue", "edit", "--repo", repo, issue_number, "--add-label", label],
+            "POST", f"repos/{repo}/issues/{issue_number}/labels", {"labels": [label]},
+        )
+        if not out.ok:
+            return {"status": "error", "error": github_credential.first_line(out.result), **out.receipt}
+        return {"status": "labelled", **out.receipt}
+
+    def remove_label(self, issue_number, label):
+        repo = self._repo()
+        out = self._write(
+            ["issue", "edit", "--repo", repo, issue_number, "--remove-label", label],
+            "DELETE", f"repos/{repo}/issues/{issue_number}/labels/{label}",
+        )
+        if not out.ok:
+            return {"status": "error", "error": github_credential.first_line(out.result), **out.receipt}
+        return {"status": "unlabelled", **out.receipt}
 
     def delete_issue(self, issue_number):
         # #4166: issue-sync-bootstrap used to call `gh issue delete` itself,
@@ -774,6 +805,39 @@ class GiteeHandler(PlatformHandler):
         r = self._run(*args)
         return {"status": "updated" if r.returncode == 0 else "error"}
 
+    def _current_labels(self, issue_number):
+        """Read current label names via the tested get path, or None if unreadable."""
+        r = self._run("get", issue_number)
+        if r.returncode != 0 or not r.stdout.strip():
+            return None
+        try:
+            data = json.loads(r.stdout)
+        except Exception:
+            return None
+        return [str(l.get("name", "")) for l in (data.get("labels") or []) if l.get("name")]
+
+    def add_label(self, issue_number, label):
+        labels = self._current_labels(issue_number)
+        if labels is None:
+            return {"status": "error", "error": "could not read issue labels"}
+        if label in labels:
+            return {"status": "labelled", "already": True}
+        r = self._run("update", issue_number, "--labels", ",".join(labels + [label]))
+        if r.returncode != 0:
+            return {"status": "error", "error": r.stderr.strip()[:200]}
+        return {"status": "labelled"}
+
+    def remove_label(self, issue_number, label):
+        labels = self._current_labels(issue_number)
+        if labels is None:
+            return {"status": "error", "error": "could not read issue labels"}
+        if label not in labels:
+            return {"status": "unlabelled", "already": True}
+        r = self._run("update", issue_number, "--labels", ",".join([x for x in labels if x != label]))
+        if r.returncode != 0:
+            return {"status": "error", "error": r.stderr.strip()[:200]}
+        return {"status": "unlabelled"}
+
     def get_issue_state(self, issue_number):
         try:
             r = self._run("get", issue_number)
@@ -1003,6 +1067,83 @@ def create_issue(local_id: str, title: str, body: str, labels: str = "") -> dict
             if labels else _safe(handler.create_issue, title, body)
         )
     return results
+
+DOING_LABEL = "doing"
+
+
+def claim_doing(raw_key: str) -> dict:
+    """Cross-device/session claim via the platform `doing` label.
+
+    Design (raw-20261205T084654Z): wt-create's very first platform step. If ANY
+    configured platform already carries `doing` on this raw issue, the task is
+    already taken -> claim fails and writes NOTHING. Otherwise label `doing` on
+    every readable platform and report acquired.
+
+    An unreadable platform is debt, not a fact: it is reported under `degraded`
+    and never fabricates a claim. `holders` lists the platforms that already own
+    the label (they may be one, several, or all).
+    """
+    platforms = configured_platforms()
+    resolved: dict[str, str] = {}
+    degraded: list[str] = []
+    labels_by_platform: dict[str, list[str]] = {}
+    for platform in platforms:
+        handler = _handler_for(platform)
+        if not handler:
+            degraded.append(platform)
+            continue
+        issue_id, error = _unique_raw_issue(handler, raw_key)
+        if error or not issue_id:
+            degraded.append(platform)
+            continue
+        resolved[platform] = issue_id
+        info = _safe(handler.fetch_issue, issue_id)
+        labels = [str(x) for x in (info.get("labels") or [])] if isinstance(info, dict) else []
+        labels_by_platform[platform] = labels
+    holders = [p for p, labels in labels_by_platform.items()
+               if DOING_LABEL in [x.lower() for x in labels]]
+    if holders:
+        return {"claimed": True, "acquired": False, "holders": holders,
+                "resolved": resolved, "degraded": degraded}
+    registered: list[str] = []
+    failures: dict[str, object] = {}
+    for platform, issue_id in resolved.items():
+        handler = _handler_for(platform)
+        if not handler:
+            failures[platform] = {"status": "error", "error": "handler unavailable"}
+            continue
+        result = _safe(handler.add_label, issue_id, DOING_LABEL)
+        if isinstance(result, dict) and result.get("status") in ("labelled", "updated"):
+            registered.append(platform)
+        else:
+            failures[platform] = result
+    acquired = bool(registered) and not failures
+    return {"claimed": False, "acquired": acquired, "registered": registered,
+            "failures": failures, "resolved": resolved, "degraded": degraded}
+
+
+def release_doing(raw_key: str) -> dict:
+    """Remove the `doing` label from every readable replica (wt-close / dropped)."""
+    platforms = configured_platforms()
+    released: list[str] = []
+    degraded: list[str] = []
+    failures: dict[str, object] = {}
+    for platform in platforms:
+        handler = _handler_for(platform)
+        if not handler:
+            degraded.append(platform)
+            continue
+        issue_id, error = _unique_raw_issue(handler, raw_key)
+        if error or not issue_id:
+            degraded.append(platform)
+            continue
+        result = _safe(handler.remove_label, issue_id, DOING_LABEL)
+        if isinstance(result, dict) and result.get("status") in ("unlabelled", "updated"):
+            released.append(platform)
+        else:
+            failures[platform] = result
+    return {"released": released, "failures": failures, "degraded": degraded}
+
 
 def close_issue(local_id: str, platform_ids: dict = None, close_reason: str = "", comment_body: str = "") -> dict[str, dict]:
     results = {}
@@ -2115,6 +2256,14 @@ if __name__ == "__main__":
         if result and len(created) == len(result):
             raise SystemExit(0)
         raise SystemExit(3 if created else 1)
+    elif len(a) > 1 and a[1] == "claim-doing":
+        result = claim_doing(a[2] if len(a) > 2 else "")
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        raise SystemExit(0 if result.get("acquired") else (3 if result.get("claimed") else 1))
+    elif len(a) > 1 and a[1] == "release-doing":
+        result = release_doing(a[2] if len(a) > 2 else "")
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        raise SystemExit(0 if not result.get("failures") else 1)
     elif len(a) > 1 and a[1] == "issue-write-one":
         # #4166: single-platform write used by bin/issue-sync and
         # bin/issue-sync-bootstrap so no shell script calls `gh`/`gitee-issue.py`
