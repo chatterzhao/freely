@@ -2,7 +2,7 @@
 """AT-001: ACP tool-config overlay (raw-20261205T071215Z).
 
 Effective registry for `tool-registry-query.py` is layered, later wins,
-whole-`[tool]`-block merge:
+**whole-`[tool]`-block** overwrite (NOT a deep merge):
 
     system tool-registry.toml
       <- ~/.freely/tool-registry.toml         (legacy, compat)
@@ -52,23 +52,27 @@ def write(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
-def run(project: Path, home: Path, args):
+def run(project: Path, home: Path, args, *, cwd=None, project_env=True):
     env = dict(os.environ)
-    env["FREELY_PROJECT"] = str(project)
+    if project_env:
+        env["FREELY_PROJECT"] = str(project)
+    else:
+        env.pop("FREELY_PROJECT", None)
     env["HOME"] = str(home)
     return subprocess.run(
         [sys.executable, str(QUERY), str(REGISTRY), *args],
         capture_output=True, text=True, env=env,
+        cwd=str(cwd) if cwd else None,
     )
 
 
-def list_tools(project: Path, home: Path):
-    r = run(project, home, ["--list"])
+def list_tools(project: Path, home: Path, **kw):
+    r = run(project, home, ["--list"], **kw)
     return r.returncode, set(r.stdout.split())
 
 
-def field(project: Path, home: Path, tool: str, key: str):
-    r = run(project, home, [tool, key])
+def field(project: Path, home: Path, tool: str, key: str, **kw):
+    r = run(project, home, [tool, key], **kw)
     return r.returncode, r.stdout.strip()
 
 
@@ -85,6 +89,14 @@ def main() -> int:
         rc2, val = field(proj, home, "demo-acp", "display_name")
         check("TC1b project tool field readable", rc2 == 0 and val == "Demo", f"val={val!r}")
 
+        # TC10: nested sub-table from project overlay is readable
+        proj, home = base / "p10", base / "h10"
+        write(proj / ".freely" / "acp-tool-config.toml",
+              '[demo-acp]\ndisplay_name = "Demo"\n[demo-acp.acp]\nbinary = "demo-bin"\n')
+        rc, val = field(proj, home, "demo-acp", "acp.binary")
+        check("TC10 nested [demo-acp.acp].binary readable", rc == 0 and val == "demo-bin",
+              f"val={val!r}")
+
         # TC2: whole-`[tool]`-block override of a system tool
         proj, home = base / "p2", base / "h2"
         write(proj / ".freely" / "acp-tool-config.toml",
@@ -92,6 +104,10 @@ def main() -> int:
         rc, val = field(proj, home, "opencode", "display_name")
         check("TC2 project whole-block overrides system [opencode]",
               rc == 0 and val == "PROJECT-opencode", f"val={val!r}")
+        # TC2b: whole-block means system-only fields are GONE, not deep-merged
+        rc, val = field(proj, home, "opencode", "binary_resolution")
+        check("TC2b whole-block drops system-only field (not deep merge)",
+              rc != 0 and val == "", f"rc={rc} val={val!r}")
 
         # TC3: home ~/.freely/acp-tool-config.toml adds a tool
         proj, home = base / "p3", base / "h3"
@@ -137,6 +153,34 @@ def main() -> int:
               rc == 0 and SYSTEM_TOOLS <= tools
               and not ({"demo-acp", "home-acp", "legacy-acp"} & tools),
               f"tools={sorted(tools)}")
+
+        # TC11: --keys works through the overlay (nested subtable surfaces)
+        proj, home = base / "p11", base / "h11"
+        write(proj / ".freely" / "acp-tool-config.toml",
+              '[demo-acp]\ndisplay_name = "Demo"\n[demo-acp.acp]\nbinary = "b"\n')
+        r = run(proj, home, ["demo-acp", "--keys"])
+        keys = set(r.stdout.split())
+        check("TC11 --keys lists overlay tool's keys",
+              r.returncode == 0 and {"acp", "display_name"} <= keys, f"keys={sorted(keys)}")
+
+        # TC12: top-level `_`-prefixed key is skipped, other tools still merge, no crash
+        proj, home = base / "p12", base / "h12"
+        write(proj / ".freely" / "acp-tool-config.toml",
+              '_meta = "internal"\n[extra-acp]\ndisplay_name = "Extra"\n')
+        rc, tools = list_tools(proj, home)
+        check("TC12 `_`-prefixed key skipped, [extra-acp] still merged",
+              rc == 0 and "extra-acp" in tools and "_meta" not in tools,
+              f"rc={rc} tools={sorted(tools)}")
+
+        # TC13: cwd-ancestor .freely discovery (no FREELY_PROJECT env)
+        proj, home = base / "p13", base / "h13"
+        write(proj / ".freely" / "acp-tool-config.toml",
+              '[cwd-acp]\ndisplay_name = "Cwd"\n')
+        nested = proj / "sub" / "deep"
+        nested.mkdir(parents=True)
+        rc, tools = list_tools(proj, home, cwd=nested, project_env=False)
+        check("TC13 cwd-ancestor .freely discovery (no FREELY_PROJECT)",
+              rc == 0 and "cwd-acp" in tools, f"rc={rc} tools={sorted(tools)}")
 
         # TC8: shipped reference template present + documents every builtin
         ex = EXAMPLE.read_text(encoding="utf-8") if EXAMPLE.is_file() else ""
