@@ -81,3 +81,4 @@ __pycache__/
 # Freely runtime artifacts (local only, not committed)
 /freely.db
 /projects.tsv
+custom-tool-registry.toml

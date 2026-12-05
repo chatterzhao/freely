@@ -20,11 +20,11 @@
 - test_command: python3 docs/system/workspace/scripts/tests/test-custom-tool-registry.py
 - expected_output: SUMMARY: all ok
 - expected_RED_output: 基线：custom 合并缺失 / example 缺失 / init 不生成 → 多例 failed
-- actual_RED_output: 待 RED 阶段填
-- actual_output: 待 dev 阶段填
+- actual_RED_output: SUMMARY: 0 ok, 4 failed（基线红：无 custom 合并/无 example/无 gitignore）
+- actual_output: SUMMARY: 4 ok, 0 failed（GREEN：custom 合并/整块覆盖/example/gitignore 全通过）
 - evidence_file: docs/B2-docs/tooling/custom-tool-registry/raw-20261205T071215Z/verification/test-evidence/AT-001-RED.log,AT-001-GREEN.log
-- red-green-status: pending
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker: ''
 - task_refs: T1,T2,T3,T4
 - case_design: 造一个临时项目根放 custom-tool-registry.toml（定义 [demo-acp]）；断言 tool-registry-query.py --list 含 demo-acp、字段可取；断言 system 同名块被 custom 整块覆盖；断言 freely init 在空目录生成 custom（git-untracked）；静态断言 tool-registry.toml.example 存在且含 claude/codex/opencode/cline。

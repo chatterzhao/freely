@@ -52,6 +52,18 @@ def _resolve_registry(registry_path: str) -> dict:
         except Exception:
             pass  # user file corrupt → use system only
 
+    # Project-local custom overlay (git-untracked). Precedence:
+    # system < ~/.freely(home) < project custom. Whole-block; custom wins.
+    if registry_path.endswith('.toml'):
+        project_root = os.environ.get("FREELY_PROJECT") or os.getcwd()
+        custom_path = os.path.join(project_root, "custom-tool-registry.toml")
+        if os.path.isfile(custom_path):
+            try:
+                custom_data = _load_toml(custom_path)
+                data = _merge_registries(data, custom_data)
+            except Exception:
+                pass
+
     return data
 
 
