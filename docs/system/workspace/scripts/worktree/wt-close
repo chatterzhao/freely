@@ -129,6 +129,22 @@ _close_platform_ids_readonly() {
     close-multi "$platform_ids"
 }
 
+_release_doing_readonly() {
+  # Release the cross-device/session `doing` claim once the raw is closed.
+  # Fail-soft: a release failure is a warning, never a reason to block closeout
+  # (the claim mechanism must not become a lockout — raw-20261205T084654Z).
+  local raw_key="$1"
+  [[ -n "$raw_key" ]] || return 0
+  local out
+  if ! out="$(FREELY_PROJECT_ROOT="$PROJECT_ROOT" python3 \
+      "$PROJECT_ROOT/docs/system/workspace/scripts/sync/platform-adapter.py" \
+      release-doing "$raw_key" 2>&1)"; then
+    echo "wt-close: warning: could not release 'doing' claim for raw-${raw_key} (non-fatal)" >&2
+    echo "$out" >&2
+  fi
+  return 0
+}
+
 _local_id_open_replicas() {
   # READ-ONLY platform truth for one I-* (raw-20261125T071429Z).
   # rc: 0 = readable, no OPEN replica; 3 = OPEN replica exists; 1 = unreadable.
@@ -1010,6 +1026,7 @@ PLATFORM_BLOCK
   echo "wt-close: resolving and closing raw issue via platform-adapter (all platforms)..."
   if _close_issue_platforms_readonly "$raw_key" "$_po_issue_file" "$issue_id"; then
     echo "wt-close: raw issue closed (all platforms, local files unchanged)"
+    _release_doing_readonly "$raw_key"
   else
     echo "Error: platform close failed for $issue_id; cleanup stopped" >&2
     exit 1
@@ -1085,6 +1102,7 @@ WT_RAW_UNREADABLE
         exit 1
       fi
       echo "wt-close: raw platform verified closed (no OPEN replica), skipping issue-sync"
+      _release_doing_readonly "$_raw_key"
     else
       # platform_state is NOT closed.  In normal flow pr-merge-guarded should have
       # handled this.  Reaching here means the sync was missed — tell the user to
@@ -1160,6 +1178,7 @@ PY
             "$PROJECT_ROOT/docs/system/workspace/scripts/sync/platform-adapter.py" \
             close-dropped "$_raw_key" "$_wt_platform_ids" "$_close_comment" 2>&1; then
           echo "wt-close: platform issue dropped (commented + closed not-planned) ✓"
+          _release_doing_readonly "$_raw_key"
         else
           echo "Error: platform drop failed for $issue_id; cleanup stopped (worktree NOT deleted)" >&2
           exit 1

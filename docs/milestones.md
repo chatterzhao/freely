@@ -3394,6 +3394,23 @@
 - completed_at: 2026-12-03T10:15:00Z
 - issue_path: docs/B2-docs/gate/metadata-skeleton/raw-20261202T125255Z/issues/I-20261202T125255Z-A.md
 
+## M-20261205T084654Z-A
+- title: feat — wt-create doing 标签认领（跨设备/跨会话抢先占坑）
+- status: active
+### candidate_issues
+1. `C-20261205T084654Z-A`
+- milestone: M-20261205T084654Z-A
+- status: promoted
+- promoted_issue_id: `I-20261205T084654Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/wt-create/raw-20261205T084654Z/issues/I-20261205T084654Z-A.md
+- source_candidate: docs/B1-docs/raw-20261205T084654Z/candidates.md#C-20261205T084654Z-A
+### completed_issues
+1. `I-20261205T084654Z-A`
+- milestone: M-20261205T084654Z-A
+- phase_state: completed
+- completed_at: 2026-12-05T09:00:00Z
+- issue_path: docs/B2-docs/git-worktree/wt-create/raw-20261205T084654Z/issues/I-20261205T084654Z-A.md
+
 ## M-20261204T124211Z-A
 - title: fix — raw 副本对账比较基准同源与物化换行保真
 - status: active

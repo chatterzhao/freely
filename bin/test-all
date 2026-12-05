@@ -101,6 +101,7 @@ CORE=(
   test-feedback-severity.py
   test-install-state.py
   test-github-label-autocreate.py
+  test-wt-create-doing-claim.py
 )
 CI_CORE=(
   test-ci-machine-independence.py
@@ -176,6 +177,7 @@ CI_CORE=(
   test-command-lifecycle-raw-metadata.py
   test-command-lifecycle-materialization.py
   test-scan-frontmatter-nested.py
+  test-wt-create-doing-claim.py
 )
 EXTRA=(
   test-platform-write-channel
