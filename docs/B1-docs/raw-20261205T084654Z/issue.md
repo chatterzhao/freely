@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261205T084654Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261205T084654Z-A
 platform_ids:
   gitee:
     issue_id: IL0NEM
@@ -14,20 +14,21 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/4843
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
+canonical_issue_path: docs/B2-docs/git-worktree/wt-create/raw-20261205T084654Z/issues/I-20261205T084654Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-05T08:46:54Z'
-updated_at: '2026-12-05T16:46:55+08:00'
+updated_at: '2026-12-05T10:33:10Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
-promoted_children: []
-source_candidate: ''
-completed_at: ''
-closeout_note: ''
+platform_state: closed
+promoted_children:
+- I-20261205T084654Z-A
+source_candidate: docs/B1-docs/raw-20261205T084654Z/candidates.md#C-20261205T084654Z-A
+completed_at: '2026-12-05T10:12:34Z'
+closeout_note: wt-create doing 标签认领实现完成（AT-001 4/4 GREEN，真实双向验证通过）
 severity: P2
 ---
 
