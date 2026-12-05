@@ -1,6 +1,8 @@
-# tool-registry.toml.example — 参考模板（tracked）
+# tool-registry.toml.example — 参考模板（tracked，真源）
 # 系统支持的 ACP 工具 schema 参考。自定义 ACP 请**不要**改 tracked 的 tool-registry.toml；
-# 在项目根新建 git-untracked 的 custom-tool-registry.toml，以 [tool] 块整块覆盖/新增（custom 为准）。
+# 在项目 .freely/acp-tool-config.toml（优先）或 ~/.freely/acp-tool-config.toml（home）
+# 用 [tool] 块整块覆盖/新增（整块去重，项目优先于 home）。二者均 git 不跟踪。
+
 
 # =============================================================================
 # Freely Tool Capability Registry

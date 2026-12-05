@@ -7,7 +7,7 @@ produced_candidate: C-20261205T071215Z-A
 created_at: 2026-12-05
 ---
 
-# B1_IBM: ACP 工具配置 git-untracked 化（custom-tool-registry.toml + example + 组装）
+# B1_IBM: ACP 工具配置 git-untracked 化（acp-tool-config.toml + example + 组装）
 
 ## 0. 设计意图审计（先于方案）
 
@@ -33,13 +33,13 @@ created_at: 2026-12-05
 - 设计意图 `docs/PROJECT_INTENT.md`：外部 AI tooling 是 Freely core 编排的执行提供层 → 用户自定义 ACP 应可自助接入。
 
 ### 判定（五选一）
-- **设计不完整**：系统 registry 只有 home-global 覆盖（`~/.freely`），缺"项目本地、git-untracked 的 custom 层"；且校验器与运行时对同一 registry 的可见性不一致。→ 补 `custom-tool-registry.toml` 项目本地层 + 校验器读组装结果 + init 生成。
+- **设计不完整**：系统 registry 只有 home-global 覆盖（`~/.freely`），缺"项目本地、git-untracked 的 custom 层"；且校验器与运行时对同一 registry 的可见性不一致。→ 补 `acp-tool-config.toml` 项目本地层 + 校验器读组装结果 + init 生成。
 
 ### 与既有断言的冲突
 - 无（新增一层，不改既有"整块覆盖/用户为准"语义）。
 
 ### 影响面
-- `tool-registry-query.py`（合并顺序 + 项目 custom）、`harness-status`/`harness-select`/`doctor`（读组装结果）、`freely init`（生成 `custom-tool-registry.toml`）、新增 `tool-registry.toml.example`（tracked 参考）+ `custom-tool-registry.toml`（git-untracked）。
+- `tool-registry-query.py`（合并顺序 + 项目 custom）、`harness-status`/`harness-select`/`doctor`（读组装结果）、`freely init`（生成 `acp-tool-config.toml`）、新增 `tool-registry.toml.example`（tracked 参考）+ `acp-tool-config.toml`（git-untracked）。
 
 ## 0.1 全局适配反思（四问）
 - Q1 类别: 流程能力（配置分发 / 能力接入）
@@ -54,7 +54,7 @@ created_at: 2026-12-05
 把 ACP 配置写进 tracked `tool-registry.toml` 违反 develop 纪律；用户无法自助加自定义 ACP；版本升级无法安全合并；校验器≠运行时（详见 issue.md）。
 
 ## Decision
-**继续**，采用方案 A（stale-override 安全）：`custom-tool-registry.toml` 默认留空（仅格式注释），系统默认永远来自 tracked `tool-registry.toml`；运行 + 校验都读「system tool-registry.toml + ~/.freely/tool-registry.toml(home) + 项目 custom-tool-registry.toml」组装结果，按整块 `[tool]` 去重、**custom 为准**。
+**继续**，采用方案 A（stale-override 安全）：`acp-tool-config.toml` 默认留空（仅格式注释），系统默认永远来自 tracked `tool-registry.toml`；运行 + 校验都读「system tool-registry.toml + ~/.freely/tool-registry.toml(home) + 项目 acp-tool-config.toml」组装结果，按整块 `[tool]` 去重、**custom 为准**。
 
 ## 下一跳
 - 产出 candidate `C-20261205T071215Z-A`（promoted）→ 进入 `freely-doc-B2_IBM-execution`。
