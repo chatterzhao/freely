@@ -41,7 +41,7 @@ workflow_kind: feature
 |-------|-------|
 | local_id | `raw-20261205T071215Z` |
 | kind | `raw` |
-| phase_state | `proposed` |
+| phase_state | `absorbed` |
 | canonical | `none` |
 | created | 2026-12-05T07:12:15Z |
 | updated | 2026-12-05T07:12:15Z |
