@@ -125,8 +125,8 @@
   <text x="65" y="1241" fill="#333">test-performance</text>
   <rect id="story-raw-replica-body-cap" x="55" y="1230" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1243" fill="#333">raw-replica-body-cap</text>
-  <rect id="story-selfhost-closeout" x="55" y="1248" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
-  <text x="65" y="1261" fill="#333">selfhost-closeout</text>
+  <rect id="story-selfhost-closeout" x="55" y="1232" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1245" fill="#333">selfhost-closeout</text>
   <rect id="epic-git-worktree" x="35" y="1240" width="730" height="170" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" rx="4"/>
   <text x="50" y="1256" font-size="14" font-weight="bold" fill="#1565c0">git-worktree</text>
   <rect id="story-branch-pr" x="55" y="1266" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
