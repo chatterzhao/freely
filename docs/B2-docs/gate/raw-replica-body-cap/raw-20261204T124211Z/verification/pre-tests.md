@@ -139,14 +139,14 @@
 - required_evidence: bin/test-all --ci 输出 0 failed
 - evidence_level: end-to-end
 - artifact_ref: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/verification/test-evidence/AT-301.log
-- test_command: bash bin/test-all --ci
+- test_command: bash bin/test-lane premerge-integration -- bash bin/test-all --ci
 - expected_output: SUMMARY 0 failed
 - expected_RED_output: 断言被删或成员变化
-- actual_RED_output: 待采集
-- actual_output: 待采集
+- actual_RED_output: 不适用（全量套件是防退化护栏，实现前后都必须 0 failed）；实现前 verified subset 为 69 项，0 failed
+- actual_output: SUMMARY: 70 ok, 0 failed, known-broken=602（接入新回归后 69 → 70），freely test-gate run rc=0
 - evidence_file: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/verification/test-evidence/AT-301.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: pass
 - red_how: 全量套件作为防退化护栏，实现前后都必须 0 failed
 - task_refs: T5,T6
 - case_design: 在测试工位执行 bin/test-all --ci 并保存完整输出

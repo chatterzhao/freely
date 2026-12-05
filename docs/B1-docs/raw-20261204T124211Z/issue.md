@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261204T124211Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261204T124211Z-A
 platform_ids:
   github:
     issue_id: '4834'
@@ -14,19 +14,23 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IL0H0C
     synced_at: ''
 primary_platform: github
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/issues/I-20261204T124211Z-A.md
+last_synced_comment_at:
+  github: '2026-12-05T05:55:15Z'
+  gitee: '2026-12-05T05:55:15Z'
 hash: ''
 created_at: '2026-12-04T12:42:12Z'
-updated_at: '2026-12-04T12:42:21Z'
+updated_at: '2026-12-05T05:55:27Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261204T124211Z-A
+- I-20261204T124211Z-B
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-05T05:55:09Z'
 closeout_note: ''
 severity: P1
 ---
@@ -105,3 +109,12 @@ workflow_kind: fix
 1. 超过 `BODY_MAX_LINES` 的 raw 不再被报 `content_diverged`。
 2. 真实副本漂移（平台正文与本地投影不同）仍然被 block。
 3. 回归测试覆盖「截断一致」与「真实漂移」两种情形。
+
+### comment-20261205T055512Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261204T124211Z-A", "I-20261204T124211Z-B"]
+
+拆解为以下任务:
+1. [I-20261204T124211Z-A](will-be-updated)
+2. [I-20261204T124211Z-B](will-be-updated)
