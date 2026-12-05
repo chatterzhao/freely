@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261205T094556Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261205T094556Z-A
 platform_ids:
   github:
     issue_id: '4844'
@@ -14,19 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IL0O8Y
     synced_at: ''
 primary_platform: github
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261205T094556Z/issues/I-20261205T094556Z-A.md
+last_synced_comment_at:
+  github: '2026-12-05T10:18:30Z'
+  gitee: '2026-12-05T10:18:30Z'
 hash: ''
 created_at: '2026-12-05T09:45:57Z'
-updated_at: '2026-12-05T09:46:13Z'
+updated_at: '2026-12-05T10:19:23Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261205T094556Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-05T10:18:20Z'
 closeout_note: ''
 severity: P1
 ---
@@ -41,10 +44,10 @@ workflow_kind: fix
 |-------|-------|
 | local_id | `raw-20261205T094556Z` |
 | kind | `raw` |
-| phase_state | `proposed` |
-| canonical | `none` |
+| phase_state | `absorbed` |
+| canonical | `docs/B2-docs/command-wrapper/install-command-parity/raw-20261205T094556Z/issues/I-20261205T094556Z-A.md` |
 | created | 2026-12-05T09:45:57Z |
-| updated | 2026-12-05T09:46:13Z |
+| updated | 2026-12-05T10:19:23Z |
 
 ---
 
@@ -77,3 +80,11 @@ find "$out/docs" -name __pycache__ -type d -prune -exec rm -rf {} +
 - develop 上 `python3 docs/system/workspace/scripts/tests/test-obs-ops-backlog.py` → 11 ok / 0 failed。
 - 大环境（模拟长 PYTHONPATH）下打包产物无 `__pycache__` / `*.bak.py`。
 - macOS/Linux 打包行为不回退。
+
+### comment-20261205T101824Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261205T094556Z-A"]
+
+拆解为以下任务:
+1. [I-20261205T094556Z-A](will-be-updated)
