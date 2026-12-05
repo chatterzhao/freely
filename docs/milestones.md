@@ -45,7 +45,14 @@
 ### committed_issues
 1. `I-20261205T094556Z-A`
 - milestone: M-20261205T094556Z-A
-- phase_state: done_b2_ibm
+- phase_state: completed
+- issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261205T094556Z/issues/I-20261205T094556Z-A.md
+
+### completed_issues
+1. `I-20261205T094556Z-A`
+- milestone: M-20261205T094556Z-A
+- phase_state: completed
+- completed_at: 2026-12-05T10:15:00Z
 - issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261205T094556Z/issues/I-20261205T094556Z-A.md
 
 ## M-20261201T093053Z-A
