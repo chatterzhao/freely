@@ -33,6 +33,20 @@
 - milestone: M-20261204T105048Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/gate/selfhost-closeout/raw-20261204T105048Z/issues/I-20261204T105048Z-C.md
+## M-20261205T094556Z-A
+- title: fix — freely-package 打包缓存清理的 MSYS 大环境健壮性
+- status: active
+### candidate_issues
+1. `C-20261205T094556Z-A`
+- milestone: M-20261205T094556Z-A
+- status: promoted
+- promoted_issue_id: `I-20261205T094556Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261205T094556Z/issues/I-20261205T094556Z-A.md
+### committed_issues
+1. `I-20261205T094556Z-A`
+- milestone: M-20261205T094556Z-A
+- phase_state: done_b2_ibm
+- issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261205T094556Z/issues/I-20261205T094556Z-A.md
 
 ## M-20261201T093053Z-A
 - title: fix — adapter 写路径统一候选链与自动回退
