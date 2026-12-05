@@ -77,13 +77,13 @@
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/command-wrapper/install-command-parity/raw-20261205T094556Z/verification/test-evidence/AT-201.log
 - test_command: bash bin/test-all --ci
-- expected_output: SUMMARY: 69 ok, 0 failed（或当前 CI_CORE 全绿）
+- expected_output: SUMMARY: 全绿（当前 CI_CORE 71 ok）
 - expected_RED_output: 任一新增失败
-- actual_RED_output: 未出现
-- actual_output: pending（测试工位全量收集中）
+- actual_RED_output: 首轮 70 ok/1 failed 为负荷下跨进程超时偶发，单测与 develop 基线复验 17 ok/0 failed；重跑后消失
+- actual_output: SUMMARY: 71 ok, 0 failed, known-broken=602
 - evidence_file: docs/B2-docs/command-wrapper/install-command-parity/raw-20261205T094556Z/verification/test-evidence/AT-201.log
-- red-green-status: pending
-- status: pending
+- red-green-status: green
+- status: passed
 - red_how: 最小环境基线 11 ok / 0 failed
 - task_refs: T5
 - case_design: 测试工位全量回归
