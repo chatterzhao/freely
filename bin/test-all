@@ -67,6 +67,7 @@ CORE=(
   test-wt-close-dropped-closeout.py
   test-projection-consistency.py
   test-bin-projection.py
+  test-merge-gate-projections.py
   test-runtime-split.py
   test-cross-process-contract.py
   test-coordination-contract.py
@@ -149,6 +150,7 @@ CI_CORE=(
   test-wt-close-dropped-closeout.py
   test-projection-consistency.py
   test-bin-projection.py
+  test-merge-gate-projections.py
   test-runtime-split.py
   test-cross-process-contract.py
   test-coordination-contract.py

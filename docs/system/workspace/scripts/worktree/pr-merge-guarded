@@ -70,6 +70,8 @@ fail() {
   exit 1
 }
 
+source "$PROJECT_ROOT/docs/system/workspace/scripts/worktree/projection-gate.sh"
+
 merge_lock_dir() {
   # Use --git-common-dir so the lock is in the main repo, not a worktree subdir.
   # Multiple worktrees share the main repo; the lock must protect the shared develop branch.
@@ -127,11 +129,6 @@ ORPHAN_LOCK
   echo $$ > "$lock_pid_file"
   echo "[MERGE-GUARD] merge lock acquired (waited ${waited}s)."
   trap 'release_merge_lock' EXIT
-}
-release_merge_lock() {
-  local lock_dir; lock_dir="$(merge_lock_dir)"
-  rm -f "$lock_dir/pid" 2>/dev/null || true
-  rmdir "$lock_dir" 2>/dev/null || true
 }
 cleanup_merge_residue() {
   # Belt-and-suspenders: ensure no MERGE_HEAD leaks past a failed merge attempt.
@@ -714,7 +711,9 @@ do_initial_merge() {
   validate_merge_direction "$target" "$source_branch"
   blocked_merge_branch "$target" && fail "blocked_merge: target"
   blocked_merge_branch "$source_branch" && fail "blocked_merge: source"
+
   if [[ "$dry_run" == "1" ]]; then
+    assert_projections_consistent "$(projection_precheck_root "$target" "$source_branch")"
     echo "[MERGE-GUARD] --dry-run: validating gates without actual merge for $source_branch -> $target"
   else
     echo "[MERGE-GUARD] allowed: $source_branch -> $target"
@@ -864,6 +863,7 @@ MERGE_DIRTY
   set +e; git merge --no-commit --no-ff "$source_branch"; local merge_rc=$?; set -e
   [[ "$merge_rc" -ne 0 ]] && return "$merge_rc"
   require_merge_in_progress; require_matching_merge_head "$source_branch"
+  assert_projections_consistent "$PROJECT_ROOT"
   write_merge_message_file "$merge_message"
 
   # ── Semantic conflict detection ──────────────────────────────
