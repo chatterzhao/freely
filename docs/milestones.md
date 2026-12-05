@@ -3357,3 +3357,14 @@
 - phase_state: completed
 - completed_at: 2026-12-03T10:15:00Z
 - issue_path: docs/B2-docs/gate/metadata-skeleton/raw-20261202T125255Z/issues/I-20261202T125255Z-A.md
+
+## M-20261205T071215Z-A
+- title: feat — ACP 工具配置 git-untracked custom-tool-registry.toml + 组装
+- status: active
+### candidate_issues
+1. `C-20261205T071215Z-A`
+- milestone: M-20261205T071215Z-A
+- status: promoted
+- promoted_issue_id: `I-20261205T071215Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/custom-tool-registry/raw-20261205T071215Z/issues/I-20261205T071215Z-A.md
+- source_candidate: docs/B1-docs/raw-20261205T071215Z/candidates.md#C-20261205T071215Z-A
