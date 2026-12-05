@@ -1,0 +1,6 @@
+command: python3 docs/system/workspace/scripts/tests/test-raw-replica-body-cap.py
+worktree: test-pre-merge-20261204T124211Z-raw-replica-body-cap
+head: acb35c24d
+
+  [ok] C1 an inline comment block still reconciles
+  [ok] C2 the local comment dimension is not empty after projection

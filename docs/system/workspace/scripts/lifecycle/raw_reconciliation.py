@@ -52,12 +52,23 @@ def _strip_meta(text: str) -> str:
     return "\n".join(lines)
 
 
-def _comments(body: object, values: object = ()) -> tuple[str, ...]:
-    inline = [
-        _text(_strip_meta(match.group(1))).lower()
+def inline_comment_texts(body: object) -> list[str]:
+    """Comment bodies written inline in a document body.
+
+    Exposed because the replica gate projects the local document through
+    ``issue_create_contract.platform_body()``, which drops the comment channel
+    from the body projection. Such a caller must hand these texts over through
+    the ``comments`` field instead of relying on the body to carry them.
+    """
+    return [
+        _text(_strip_meta(match.group(1)))
         for match in _COMMENT_BLOCK.finditer(str(body or ""))
         if _text(_strip_meta(match.group(1)))
     ]
+
+
+def _comments(body: object, values: object = ()) -> tuple[str, ...]:
+    inline = [item.lower() for item in inline_comment_texts(body)]
     remote = [
         _text(item).lower()
         for item in (values or [])

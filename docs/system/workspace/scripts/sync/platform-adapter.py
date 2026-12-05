@@ -2084,6 +2084,13 @@ def pull_raw_issue(raw_key: str, target_dir: Path,
             + "- source: platform\n- event: mirrored\n\n"
             + _text_comment + "\n"
         )
+    # Platform bodies arrive as CRLF. `write_text` translates `\n` to the OS
+    # newline, so writing them verbatim produced `\r\r\n`, and the next
+    # read/write round trip turned that into a real extra blank line per line —
+    # doubling the local line count until `BODY_MAX_LINES` truncated real
+    # content instead of whitespace (raw-20261204T124211Z). Normalise first and
+    # let the writer apply the repository's own newline convention.
+    rendered_body = rendered_body.replace("\r\n", "\n").replace("\r", "\n")
     (target_dir / "issue.md").write_text(
         f"---\n{fm_str}\n---\n\n{rendered_body}\n", encoding="utf-8"
     )
