@@ -1,0 +1,5 @@
+AT-001 RED baseline evidence (develop bcd829157)
+platform-adapter.py at bcd829157 contains 'claim-doing'/'def claim_doing': False
+=> AT-001 imports pa.claim_doing / pa.release_doing -> AttributeError on baseline.
+Observed earlier: 'AttributeError: module platform_adapter_claim_at has no attribute claim_doing/release_doing'
+Ran 4 tests -> FAILED (errors=4)

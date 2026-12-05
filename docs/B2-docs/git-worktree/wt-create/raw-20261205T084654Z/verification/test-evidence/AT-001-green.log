@@ -1,0 +1,9 @@
+test_any_doing_blocks_and_writes_nothing (__main__.DoingClaimTests.test_any_doing_blocks_and_writes_nothing) ... ok
+test_no_doing_acquires_on_all_platforms (__main__.DoingClaimTests.test_no_doing_acquires_on_all_platforms) ... ok
+test_release_removes_doing (__main__.DoingClaimTests.test_release_removes_doing) ... ok
+test_unreadable_only_platform_does_not_claim (__main__.DoingClaimTests.test_unreadable_only_platform_does_not_claim) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
