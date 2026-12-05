@@ -1,0 +1,8 @@
+raw-20261204T124211Z source: D:\code\my-freely\freely-worktrees\fix-raw-20261204T124211Z-raw-replica-body-cap
+  [ok] S1 the phase update no longer stops at the first I-* document
+  [ok] S2 the phase update iterates every matching I-* document
+  [ok] B1 the first I-* advances to completed (got 'completed')
+  [ok] B2 the second I-* also advances to completed (got 'completed')
+  [ok] B3 an I-* that is not done_b2_ibm is left alone (got 'in_dev')
+  [ok] B4 exactly the two done_b2_ibm documents are reported (got 2)
+SUMMARY: 6 ok, 0 failed

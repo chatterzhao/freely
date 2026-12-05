@@ -3377,9 +3377,9 @@
 ### committed_issues
 1. `I-20261204T124211Z-A`
 - milestone: M-20261204T124211Z-A
-- phase_state: done_b2_ibm
+- phase_state: completed
 - issue_path: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/issues/I-20261204T124211Z-A.md
 2. `I-20261204T124211Z-B`
 - milestone: M-20261204T124211Z-A
-- phase_state: done_b2_ibm
+- phase_state: completed
 - issue_path: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/issues/I-20261204T124211Z-B.md

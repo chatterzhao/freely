@@ -150,3 +150,24 @@
 - red_how: 全量套件作为防退化护栏，实现前后都必须 0 failed
 - task_refs: T5,T6
 - case_design: 在测试工位执行 bin/test-all --ci 并保存完整输出
+
+### acceptance-AT-302
+- id: AT-302
+- requirement: 拥有多个 I-* 的 lane，review 通过后所有 I-* 都必须推进到 completed
+- acceptance_target: `pr-review-guarded::_update_issue_phase_state()` 不再只处理 `find | head -1` 的第一个 I-*
+- testing_layer: unit
+- target_environment: test-pre-merge-20261204T124211Z-raw-replica-body-cap
+- required_evidence: 真实 bash 函数在临时仓库里把两个 done_b2_ibm 的 I-* 都翻成 completed，且不动非 done_b2_ibm 的文档
+- evidence_level: unit
+- artifact_ref: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/verification/test-evidence/AT-302.log
+- test_command: python3 docs/system/workspace/scripts/tests/test-pr-review-multi-issue-phase.py
+- expected_output: 两个 done_b2_ibm 的 I-* 都变 completed，in_dev 的保持不变，SUMMARY 无 failed
+- expected_RED_output: 只有第一个 I-* 被翻转，第二个仍为 done_b2_ibm
+- actual_RED_output: 基线 0db0c5395 实测 `2 ok, 4 failed`——B2 第二个 I-* 仍是 done_b2_ibm，B4 只报告 1 次翻转
+- actual_output: `6 ok, 0 failed`——两个 I-* 都 completed，in_dev 未被触碰，报告 2 次翻转
+- evidence_file: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/verification/test-evidence/AT-302.log
+- red-green-status: green
+- status: pass
+- red_how: 先写「两个 I-* 都必须翻转」的断言，在修复前运行，head -1 必然只翻一个
+- task_refs: T8
+- case_design: 从脚本里抽出真实函数，在临时 git 仓库放 I-A/I-B（done_b2_ibm）与 I-C（in_dev），断言翻转范围
