@@ -24,6 +24,7 @@ EXTRACTED_INTO=""
 SKIP_PLATFORM=false
 PLATFORM_ONLY=false
 DRY_RUN=false
+PRUNE_ORPHAN_DIR=false
 
 usage() {
   cat <<USAGE
@@ -63,6 +64,8 @@ Options (按场景选择):
   ── 其他 ──
   --skip-platform    跳过平台 issue 关闭。
   --dry-run          只打印操作，不执行。
+  --prune-orphan-dir 清理本 raw key 的未注册残留工位目录（默认 dry-run；
+                     删除需同时 --force --reason）。
 
 Scenarios:
     # PR 已 merge，正常收口
@@ -199,6 +202,7 @@ while [[ $# -gt 0 ]]; do
     --raw-key) RAW_KEY="$2"; shift 2 ;;
     --platform-only) PLATFORM_ONLY=true; shift ;;
     --dry-run) DRY_RUN=true; shift ;;
+    --prune-orphan-dir) PRUNE_ORPHAN_DIR=true; shift ;;
     --help|-h) usage; exit 0 ;;
     -*) echo "Unknown: $1" >&2; usage; exit 1 ;;
     *) args+=("$1"); shift ;;
@@ -209,6 +213,25 @@ if [[ ${#args[@]} -gt 0 ]]; then
   set -- "${args[@]}"
 else
   set --
+fi
+
+# ── Orphan directory prune (before the raw lifecycle gate) ──
+# Branch-centric close cannot see a directory whose branch and registration
+# are already gone; a completed/closed raw would also trip the autonomous
+# close gate. This mode is deliberately separate and requires its own audit.
+if [[ "$PRUNE_ORPHAN_DIR" == true ]]; then
+  if [[ -z "${RAW_KEY:-}" ]]; then
+    echo "prune: --prune-orphan-dir requires --raw-key" >&2
+    exit 1
+  fi
+  _prune_project="${PROJECT_ROOT:-$(pwd -P)}"
+  _prune_root="${PROJECT_WORKTREES_ROOT:-${_prune_project}-worktrees}"
+  _prune_args=(--project "$_prune_project" --worktrees-root "$_prune_root" --raw-key "$RAW_KEY")
+  [[ "$DRY_RUN" == true ]] && _prune_args+=(--dry-run)
+  [[ "$FORCE" == true ]] && _prune_args+=(--force)
+  [[ -n "${FORCE_REASON:-}" ]] && _prune_args+=(--reason "$FORCE_REASON")
+  python3 "$_prune_project/docs/system/workspace/scripts/worktree/orphan_prune.py" "${_prune_args[@]}"
+  exit $?
 fi
 
 # ── Bypass hardening (raw-20261125T071429Z) ──

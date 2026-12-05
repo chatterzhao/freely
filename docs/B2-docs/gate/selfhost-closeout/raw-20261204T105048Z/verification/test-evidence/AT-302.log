@@ -1,0 +1,58 @@
+Preparing worktree (detached HEAD 2bf01a1)
+HEAD is now at 2bf01a1 init
+prune: --force requires --reason
+  [ok] raw key extracted from branch
+  [ok] missing raw key rejected
+  [ok] tooling-only directory is orphan
+  [ok] registered worktree refused
+  [ok] .git directory refused
+  [ok] business files refused
+  [ok] same key directories are discovered
+  [ok] other raw key directories are not discovered
+  [ok] foreign-key directory refused
+prune: refused D:\Temp\orphan-prune-bpsel_ck\project-worktrees\feature-raw-20261130T073134Z-registered [registered]: path is still a registered git worktree
+prune: DRY-RUN would remove D:\Temp\orphan-prune-bpsel_ck\project-worktrees\fix-raw-20261130T073134Z-bootstrap [orphan]: only .freely/.githooks tooling residue
+prune:   - .freely
+prune:   - .freely/config.toml
+prune:   - .githooks
+prune:   - .githooks/pre-commit
+prune: refused D:\Temp\orphan-prune-bpsel_ck\project-worktrees\fix-raw-20261130T073134Z-business [business-files]: unexpected top-level entries: src
+prune: DRY-RUN would remove D:\Temp\orphan-prune-bpsel_ck\project-worktrees\fix-raw-20261130T073134Z-foreign [orphan]: only .freely/.githooks tooling residue
+prune:   - .freely
+prune:   - .freely/config.toml
+prune:   - .githooks
+prune:   - .githooks/pre-commit
+prune: refused D:\Temp\orphan-prune-bpsel_ck\project-worktrees\fix-raw-20261130T073134Z-git [has-git]: directory contains .git
+prune: dry-run candidates=5 removable=2
+  [ok] dry-run leaves orphan on disk
+  [ok] dry-run does not touch .git directory
+prune: refused D:\Temp\orphan-prune-bpsel_ck\project-worktrees\feature-raw-20261130T073134Z-registered [registered]: path is still a registered git worktree
+prune: removed D:\Temp\orphan-prune-bpsel_ck\project-worktrees\fix-raw-20261130T073134Z-bootstrap [orphan]: cleanup residue
+prune: refused D:\Temp\orphan-prune-bpsel_ck\project-worktrees\fix-raw-20261130T073134Z-business [business-files]: unexpected top-level entries: src
+prune: removed D:\Temp\orphan-prune-bpsel_ck\project-worktrees\fix-raw-20261130T073134Z-foreign [orphan]: cleanup residue
+prune: refused D:\Temp\orphan-prune-bpsel_ck\project-worktrees\fix-raw-20261130T073134Z-git [has-git]: directory contains .git
+prune: removed=2 refused=3
+  [ok] force removes tooling-only orphan
+  [ok] force keeps registered/.git/business directories
+  [ok] force reports refused candidates
+prune: raw=20261130T073134Z worktrees_root=D:\Temp\orphan-prune-bpsel_ck\project-worktrees
+prune: refused D:\Temp\orphan-prune-bpsel_ck\project-worktrees\feature-raw-20261130T073134Z-registered [registered]: path is still a registered git worktree
+prune: refused D:\Temp\orphan-prune-bpsel_ck\project-worktrees\fix-raw-20261130T073134Z-business [business-files]: unexpected top-level entries: src
+prune: DRY-RUN would remove D:\Temp\orphan-prune-bpsel_ck\project-worktrees\fix-raw-20261130T073134Z-cli [orphan]: only .freely/.githooks tooling residue
+prune:   - .freely
+prune:   - .freely/config.toml
+prune:   - .githooks
+prune:   - .githooks/pre-commit
+prune: refused D:\Temp\orphan-prune-bpsel_ck\project-worktrees\fix-raw-20261130T073134Z-git [has-git]: directory contains .git
+prune: dry-run candidates=4 removable=1
+  [ok] CLI defaults to dry-run
+prune: raw=20261130T073134Z worktrees_root=D:\Temp\orphan-prune-bpsel_ck\project-worktrees
+  [ok] CLI force without reason is refused
+prune: raw=20261130T073134Z worktrees_root=D:\Temp\orphan-prune-bpsel_ck\project-worktrees
+prune: refused D:\Temp\orphan-prune-bpsel_ck\project-worktrees\feature-raw-20261130T073134Z-registered [registered]: path is still a registered git worktree
+prune: refused D:\Temp\orphan-prune-bpsel_ck\project-worktrees\fix-raw-20261130T073134Z-business [business-files]: unexpected top-level entries: src
+prune: removed D:\Temp\orphan-prune-bpsel_ck\project-worktrees\fix-raw-20261130T073134Z-cli [orphan]: cleanup residue
+prune: refused D:\Temp\orphan-prune-bpsel_ck\project-worktrees\fix-raw-20261130T073134Z-git [has-git]: directory contains .git
+prune: removed=1 refused=3
+  [ok] CLI force+reason removes only orphan
+SUMMARY: 17 ok, 0 failed

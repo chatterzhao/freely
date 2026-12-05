@@ -148,42 +148,42 @@ docs/B2-docs/{epic-name}/{story-name}/
 | `tasks.md` | （见上树） | 任务分解，关联 owner issue |
 | `code-reviews/` | （见上树） | Implementation Decision Note（5 字段） |
 
-**I-* issue 完整示例**（`docs/B2-docs/{epic-name}/{story-name}/raw-{raw key}/issues/I-{raw key}-{suffix}.md`，此处 suffix = A）：
+**I-* issue 唯一允许的生成方式**（`docs/B2-docs/{epic-name}/{story-name}/raw-{raw key}/issues/I-{raw key}-{suffix}.md`）：
+
+```bash
+bash bin/freely meta scaffold linked \
+  --key 20260508T011858Z \
+  --issue I-20260508T011858Z-A \
+  --title "skill 引导与门禁对齐" \
+  --milestone M-20260508T011858Z-A \
+  --pre-tests-path docs/B2-docs/skill-gate-fix/raw-20260508T011858Z/verification/pre-tests.md \
+  --verification-dir docs/B2-docs/skill-gate-fix/raw-20260508T011858Z/code-reviews
+```
+
+生成的 YAML 头部如下（`schema_version: '1'` 是 merge gate 的硬性要求）：
 
 ```markdown
 ---
+schema_version: '1'
+issue_id: I-20260508T011858Z-A
 local_id: I-20260508T011858Z-A
 kind: linked
-status: in_dev
-phase_state: in_dev
+phase_state: in_b2_ibm
+milestone: M-20260508T011858Z-A
+source_candidate: docs/B1-docs/raw-20260508T011858Z/candidates.md#C-20260508T011858Z-A
 promoted_from: raw-20260508T011858Z
-source_candidate: docs/B1-docs/raw-20260508T011858Z/candidates.md
-canonical_issue_path: ""
-platform_ids: {}
-primary_platform: ""
-last_synced_comment_at: {}
-hash: ""
-created_at: 2026-05-08T01:18:58Z
-updated_at: 2026-05-08T01:18:58Z
-intake_id: ""
-author: zhaoquan
-channel: freely-workflow-guarded-execution
-session_refs: []
 pre_tests_path: docs/B2-docs/skill-gate-fix/raw-20260508T011858Z/verification/pre-tests.md
+tasks_path: docs/B2-docs/skill-gate-fix/raw-20260508T011858Z/verification/tasks.md
 verification_artifact_dir: docs/B2-docs/skill-gate-fix/raw-20260508T011858Z/code-reviews
+platform_state: open
+created_at: '...'
+updated_at: '...'
 ---
 
 # I-20260508T011858Z-A: skill 引导与门禁对齐
-
-- source_candidate: `docs/B1-docs/raw-20260508T011858Z/candidates.md`
-- pre_tests_path: `docs/B2-docs/skill-gate-fix/raw-20260508T011858Z/verification/pre-tests.md`
-- verification_artifact_dir: `docs/B2-docs/skill-gate-fix/raw-20260508T011858Z/code-reviews`
-
-## 实现
-...
 ```
 
-注意 `canonical_issue_path` 为空避免自引用；YAML frontmatter 和正文 bullet 字段都需要写关键字段。
+AI 只补正文 背景/目标/方案/边界/验收；**不要再手写或追加 bullet 元数据**。`dropped` linked issue 必须补 `closeout_note`，否则 gate 拒绝。
 
 ### pre-tests.md 完整模板
 
@@ -424,7 +424,7 @@ CLOSEOUT_REVIEW_ARTIFACT_POLICY=code-reviews
 | verification_artifact_dir too broad or non-canonical | 需以 /code-reviews 结尾，规范格式：docs/B2-docs/{epic-name}/{story-name}/raw-{raw key}/code-reviews | `docs/B2-docs/{epic-name}/{story-name}/raw-{raw key}/code-reviews` |
 | implementation decision note is incomplete | 需 5 个字段 | `decision` / `why_this` / `alternatives_considered` / `boundary_non_goals` / `residual_risk` |
 | owner issue 'missing' / that issue cannot be resolved | review/code-review 文件需 bullet 格式的 issue_id | `- issue_id: I-20260508T011858Z-A` |
-| I-* canonical fields silently cleared | I-* frontmatter 用了 `---` YAML 包裹格式；canonical reader 只解析 bullet | 去掉 `---` 包裹，用 bullet 格式：`- phase_state: completed` |
+| I-* canonical fields silently cleared / missing schema_version | I-* frontmatter 必须是 `---` 包裹的 YAML，且包含 `schema_version: '1'`；bullet 不算合法 frontmatter | 用 `bash bin/freely meta scaffold linked ...` 生成，不手写 |
 | phase_state cannot own capability/implementation changes | 实现变更的 I-* 需 completed | `phase_state: completed` |
 | pre_tests_path 验证失败 | I-* issue 需声明 pre_tests_path | `pre_tests_path: docs/B2-docs/{epic-name}/{story-name}/raw-{raw key}/verification/pre-tests.md` |
 | section missing acceptance_target/testing_layer | 字段名必须用下划线，不是空格 | `- acceptance_target:` / `- testing_layer:` / `- target_environment:` / `- required_evidence:` |
@@ -451,23 +451,36 @@ CLOSEOUT_REVIEW_ARTIFACT_POLICY=code-reviews
 
 ### I-* issue.md（完整模板）
 
+必须由 `freely meta scaffold linked` 生成，再补正文。禁止 bullet 元数据，禁止省略 `schema_version`。
+
 ```markdown
-<!-- I-* frontmatter 使用 bullet 格式（- key: value），不用 YAML --- 包裹。
-     canonical reader (cgrab) 解析 bullet 和 YAML 均可，但 bullet 是推荐格式。 -->
-- issue_id: I-20260508T011858Z-A
-- kind: fix
-- phase_state: completed
-- milestone: M-20260508T011858Z-A
-- source_candidate: docs/B1-docs/raw-20260508T011858Z/candidates.md#C-20260508T011858Z-A
-- verification_artifact_dir: docs/B2-docs/skill-gate-fix/raw-20260508T011858Z/code-reviews
-- canonical_issue_path: ""
-- title: 简短描述
+---
+schema_version: '1'
+issue_id: I-20260508T011858Z-A
+local_id: I-20260508T011858Z-A
+kind: linked
+phase_state: in_dev
+milestone: M-20260508T011858Z-A
+source_candidate: docs/B1-docs/raw-20260508T011858Z/candidates.md#C-20260508T011858Z-A
+promoted_from: raw-20260508T011858Z
+pre_tests_path: docs/B2-docs/skill-gate-fix/raw-20260508T011858Z/verification/pre-tests.md
+tasks_path: docs/B2-docs/skill-gate-fix/raw-20260508T011858Z/verification/tasks.md
+verification_artifact_dir: docs/B2-docs/skill-gate-fix/raw-20260508T011858Z/code-reviews
+platform_state: open
+created_at: '2026-05-08T01:18:58Z'
+updated_at: '2026-05-08T01:18:58Z'
+---
 
-# I-20260508T011858Z-A: 标题
+# I-20260508T011858Z-A: 简短描述
 
-- source_candidate: docs/B1-docs/raw-20260508T011858Z/candidates.md#C-20260508T011858Z-A
-- verification_artifact_dir: docs/B2-docs/skill-gate-fix/raw-20260508T011858Z/code-reviews
+## 背景
+## 目标
+## 方案
+## 边界
+## 验收
 ```
+
+> `dropped` 收口必须增加 `closeout_note: <被谁取代 / 为何不再实现>`。
 
 ### Implementation Decision Note（完整模板）
 
