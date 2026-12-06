@@ -1,3 +1,22 @@
+## M-20261206T080153Z-A
+- title: fix — dev-loop progress 路径与 governance gate 单一契约
+- status: active
+### candidate_issues
+1. `C-20261206T080153Z-A`
+- milestone: M-20261206T080153Z-A
+- status: promoted
+- promoted_issue_id: `I-20261206T080153Z-A`
+- promoted_issue_path: docs/B2-docs/gate/progress-artifact-binding/raw-20261206T080153Z/issues/I-20261206T080153Z-A.md
+- source_candidate: docs/B1-docs/raw-20261206T080153Z/candidates.md#C-20261206T080153Z-A
+### committed_issues
+
+### completed_issues
+1. `I-20261206T080153Z-A`
+- milestone: M-20261206T080153Z-A
+- phase_state: completed
+- completed_at: 2026-12-06T09:47:43Z
+- issue_path: docs/B2-docs/gate/progress-artifact-binding/raw-20261206T080153Z/issues/I-20261206T080153Z-A.md
+
 ## M-20261204T105048Z-A
 - title: fix — Freely 自举收口一致性（linked 元数据、superseded 收口、残留工位）
 - status: active

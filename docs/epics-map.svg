@@ -103,6 +103,8 @@
   <text x="65" y="1063" fill="#333">governance-merge-gate-review-aware-regression-alignment-governance</text>
   <rect id="story-platform" x="55" y="1068" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1081" fill="#333">platform</text>
+  <rect id="story-progress-artifact-binding" x="55" y="1082" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1095" fill="#333">progress-artifact-binding</text>
   <rect id="story-pretests-adequacy-item-schema-materialization-governance" x="55" y="1086" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1099" fill="#333">pretests-adequacy-item-schema-materialization-governance</text>
   <rect id="story-pretests-gate-field-parsing-compat" x="55" y="1104" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>

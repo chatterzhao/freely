@@ -1,0 +1,22 @@
+[FAIL] canonical issue-colocated progress should satisfy the in_dev gate
+[FAIL] develop merge governance gate blocked.
+
+── 需要阅读的 Skill ──
+  skill:freely-doc-B1_IBM-execution §门禁常见坑速查 (1 个错误)
+  skill:freely-doc-B2_IBM-execution §门禁常见坑速查 (1 个错误)
+
+── B1_IBM 相关错误 (1) ──
+  - I-20260327-2205-A in docs/B1-docs/I-20260327-2205-A/issue.md touches capability/implementation changes while still in phase 'in_dev', but the same develop-bound diff carries no same-line progress artifact. Runtime or product-surface changes must bring the concrete progress owner into the same diff, not just the bare issue document.
+
+── B2_IBM 相关错误 (1) ──
+  - I-20260327-2205-A in docs/B2-docs/sample/story/issues/I-20260327-2205-A.md touches capability/implementation changes while still in phase 'in_dev', but the same develop-bound diff carries no same-line progress artifact. Runtime or product-surface changes must bring the concrete progress owner into the same diff, not just the bare issue document.
+
+Allowed candidate statuses before merge:
+- needs_research (还需要继续研究；可停在 milestone candidate_issues，但必须有 next_action 和 revisit_trigger)
+- blocked (当前 pre-brainstorm 已识别阻塞；可停在 milestone candidate_issues，但必须写清 blocker 后的下一步)
+- promoted (不允许停在当前环；必须已经 materialize 成一个或多个 I-{issue-id}*)
+- absorbed (允许不新开独立 issue，但必须指向吸收它的 canonical owner issue)
+- dropped (允许不进入下一环，但必须写清不再推进的原因)
+
+不要对着错误逐条改字段。
+先看上面「需要阅读的 Skill」——加载对应的 skill 按规范流程修正。
