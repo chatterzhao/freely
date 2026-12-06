@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261129T083825Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261129T083825Z-A
 platform_ids:
   github:
     issue_id: '4772'
@@ -14,19 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IKYR34
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/command-wrapper/manual-review-round-budget/raw-20261129T083825Z/issues/I-20261129T083825Z-A.md
+last_synced_comment_at:
+  github: '2026-12-06T17:13:53Z'
+  gitee: '2026-12-06T17:13:53Z'
 hash: ''
 created_at: '2026-11-29T08:38:25Z'
-updated_at: '2026-12-07T01:09:06+08:00'
+updated_at: '2026-12-06T17:13:59Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261129T083825Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-06T17:13:52Z'
 closeout_note: ''
 severity: P1
 ---
@@ -66,3 +69,11 @@ ACP round accounting and MAX_ROUNDS escalation apply only when an independent AC
 - ACP review still increments rounds and escalates after the configured maximum.
 - Existing review-session.env state is preserved or ignored safely in manual mode.
 - Regression tests cover fresh and stale ACP session files plus the ACP path.
+
+### comment-20261206T171352Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261129T083825Z-A"]
+
+拆解为以下任务:
+1. [I-20261129T083825Z-A](will-be-updated)
