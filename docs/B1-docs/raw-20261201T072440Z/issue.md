@@ -9,6 +9,10 @@ platform_ids:
     issue_id: IKZCPA
     url: https://gitee.com/zhaoquan/freely/issues/IKZCPA
     synced_at: ''
+  github:
+    issue_id: '4794'
+    url: https://github.com/chatterzhao/freely/issues/4794
+    synced_at: ''
 primary_platform: gitee
 canonical_issue_path: ''
 last_synced_comment_at: {}
