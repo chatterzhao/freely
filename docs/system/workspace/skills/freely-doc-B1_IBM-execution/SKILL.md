@@ -98,6 +98,7 @@ B1_IBM 是 IBM Framework 第一阶段。I（Input）由 `freely wt-create` 命�
 3. Candidate 的 `promoted_issue_id` 字段**决定 I-* issue 的身份标识**。值是 I-* 的 key（如 `I-20260629T095905Z-A`），suffix 继承 candidate 的 suffix（C-{key}-A → I-{key}-A，C-{key}-B → I-{key}-B）。`freely-doc-B2_IBM-execution` skill 根据此 ID 确定 epic/story 后构造完整路径并物化文件。
 4. Candidate 路径：`proposed → needs_research → blocked → promoted / absorbed / dropped`
 5. 状态变为 promoted 后，handoff 给 `freely-doc-B2_IBM-execution` skill
+6. **吸收收口**：raw 进入 `absorbed` 前必须执行 `freely issue-sync promote-finalize <raw_id>`（本地终态 + 关闭评论 + 双平台关闭，幂等）；无平台凭证时不得只改 frontmatter，须显式记 sync-debt 并留下待办（raw-20261206T064906Z）
 
 **candidates.md 示例**（promoted 状态）：
 

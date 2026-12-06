@@ -154,6 +154,27 @@ def non_canonical_title_diagnostic(
     }
 
 
+def content_diverged_diagnostic(scope: str, raw_key: str, detail: str) -> dict[str, str]:
+    """Actionable, write-free hint for a `content_diverged` fact.
+
+    The command is advisory only: it is never part of the canonical projection
+    or fingerprint, so `ok` / `decision` stay byte-for-byte identical.
+    """
+    if scope == "local":
+        command = (
+            f"freely issue-sync promote-finalize {raw_key}  "
+            f"# 若本地 absorbed 且平台仍 open；否则 freely issue-sync update {raw_key}"
+        )
+    else:
+        command = f"freely issue-sync update {raw_key}"
+    return {
+        "scope": scope,
+        "code": "content_diverged",
+        "detail": detail,
+        "suggested_command": command,
+    }
+
+
 def reconcile(
     *, raw_key: str, configured_platforms: Iterable[str], replicas: Mapping[str, Mapping[str, Any]],
     local: Mapping[str, Any] | None = None, allow_degraded: bool = False,
@@ -198,7 +219,8 @@ def reconcile(
         elif baseline is None:
             baseline = projection
         elif projection["fingerprint"] != baseline["fingerprint"]:
-            diagnostics.append({"scope": platform, "code": "content_diverged", "detail": "canonical title/body/state/labels/comments differ"})
+            diagnostics.append(content_diverged_diagnostic(
+                platform, key, "canonical title/body/state/labels/comments differ"))
 
     if local is not None:
         local_projection = canonical_projection(local)
@@ -212,7 +234,8 @@ def reconcile(
                 _same = (local_projection["fingerprint_no_labels"]
                          == baseline["fingerprint_no_labels"])
             if not _same:
-                diagnostics.append({"scope": "local", "code": "content_diverged", "detail": "local canonical content differs from platforms"})
+                diagnostics.append(content_diverged_diagnostic(
+                    "local", key, "local canonical content differs from platforms"))
 
     blocked_by_facts = bool(diagnostics)
     unreadable = bool(degraded)

@@ -135,7 +135,7 @@
 ### committed_issues
 1. `I-20261206T064906Z-A`
 - milestone: M-20261206T064906Z-A
-- phase_state: done_b2_ibm
+- phase_state: in_dev
 - issue_path: docs/B2-docs/platform-sync/close-merged/raw-20261206T064906Z/issues/I-20261206T064906Z-A.md
 
 ## M-20261130T100418Z-A
