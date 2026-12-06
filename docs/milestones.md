@@ -3523,3 +3523,20 @@
 - phase_state: completed
 - completed_at: 2026-12-06T23:50:00Z
 - issue_path: docs/B2-docs/command-wrapper/wt-fleet-status-dispatch/raw-20261129T083846Z/issues/I-20261129T083846Z-A.md
+
+## M-20261129T085408Z-A
+- title: fix — expose documented test-lane and check-epics-map commands
+- status: active
+### candidate_issues
+1. `C-20261129T085408Z-A`
+- milestone: M-20261129T085408Z-A
+- status: promoted
+- promoted_issue_id: `I-20261129T085408Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/test-lane-check-epics-map-dispatch/raw-20261129T085408Z/issues/I-20261129T085408Z-A.md
+- source_candidate: docs/B1-docs/raw-20261129T085408Z/candidates.md#C-20261129T085408Z-A
+### completed_issues
+1. `I-20261129T085408Z-A`
+- milestone: M-20261129T085408Z-A
+- phase_state: completed
+- completed_at: 2026-12-07T00:20:00Z
+- issue_path: docs/B2-docs/command-wrapper/test-lane-check-epics-map-dispatch/raw-20261129T085408Z/issues/I-20261129T085408Z-A.md
