@@ -56,9 +56,12 @@ def main() -> int:
     check("platform-adapter search subcommand used in edit",
           '"$adapter" search' in edit or '"$_adapter" search' in edit or 'platform-adapter.py" search' in edit or 'search "$raw_key"' in edit,
           "must call `adapter search <raw_key>` for platform ids")
+    module_path = src / "docs/system/workspace/scripts/sync/feedback_edit_discovery.py"
+    module_text = module_path.read_text() if module_path.exists() else ""
     check("discovery assembles platform_ids from search result",
-          "issue_number" in edit and "platform_ids" in edit,
-          "must map discovered issue_number into platform_ids")
+          ("issue_number" in edit and "platform_ids" in edit) or
+          ("issue_number" in module_text and "platform_ids" in module_text and "feedback_edit_discovery.py" in edit),
+          "must map discovered issue_number into platform_ids (inline or via the shared module)")
 
     # Behavioural model
     def discover(search_result: dict) -> dict:
