@@ -3574,3 +3574,20 @@
 - phase_state: completed
 - completed_at: 2026-12-07T01:00:00Z
 - issue_path: docs/B2-docs/runtime/unit-cache-env-fingerprint/raw-20261205T103841Z/issues/I-20261205T103841Z-A.md
+
+## M-20261129T083825Z-A
+- title: fix — manual review 不应消耗 ACP 轮次预算
+- status: active
+### candidate_issues
+1. `C-20261129T083825Z-A`
+- milestone: M-20261129T083825Z-A
+- status: promoted
+- promoted_issue_id: `I-20261129T083825Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/manual-review-round-budget/raw-20261129T083825Z/issues/I-20261129T083825Z-A.md
+- source_candidate: docs/B1-docs/raw-20261129T083825Z/candidates.md#C-20261129T083825Z-A
+### completed_issues
+1. `I-20261129T083825Z-A`
+- milestone: M-20261129T083825Z-A
+- phase_state: completed
+- completed_at: 2026-12-07T01:15:00Z
+- issue_path: docs/B2-docs/command-wrapper/manual-review-round-budget/raw-20261129T083825Z/issues/I-20261129T083825Z-A.md
