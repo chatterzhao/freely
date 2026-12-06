@@ -3551,8 +3551,9 @@
 - promoted_issue_id: `I-20261201T094858Z-A`
 - promoted_issue_path: docs/B2-docs/git-worktree/wt-close-suffixed-path/raw-20261201T094858Z/issues/I-20261201T094858Z-A.md
 - source_candidate: docs/B1-docs/raw-20261201T094858Z/candidates.md#C-20261201T094858Z-A
-### committed_issues
+### completed_issues
 1. `I-20261201T094858Z-A`
 - milestone: M-20261201T094858Z-A
-- phase_state: done_b2_ibm
+- phase_state: completed
+- completed_at: 2026-12-07T00:45:00Z
 - issue_path: docs/B2-docs/git-worktree/wt-close-suffixed-path/raw-20261201T094858Z/issues/I-20261201T094858Z-A.md
