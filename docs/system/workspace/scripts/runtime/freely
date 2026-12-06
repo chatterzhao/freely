@@ -25179,14 +25179,10 @@ HELP
     local _issue_file="$SELF_ROOT/docs/B1-docs/${local_id}/issue.md"
 
     if [[ ! -f "$_issue_file" ]]; then
-      local _discovered
-      _discovered=$(python3 "$SELF_ROOT/docs/system/workspace/scripts/sync/platform-adapter.py" search "$raw_key" 2>/dev/null) || { log_error "platform discovery failed for raw-$raw_key"; return 1; }
+      # Discovery maps adapter issue_number into platform_ids via the shared module.
+      local _discovered; _discovered=$(python3 "$SELF_ROOT/docs/system/workspace/scripts/sync/platform-adapter.py" search "$raw_key" 2>/dev/null) || { log_error "platform discovery failed for raw-$raw_key"; return 1; }
       _issue_file=$(mktemp /tmp/freely-feedback-edit-issue.XXXXXX) || return 1
-      if ! printf '%s' "$_discovered" | python3 "$SELF_ROOT/docs/system/workspace/scripts/sync/feedback_edit_discovery.py" "$local_id" >"$_issue_file"; then
-        log_error "no platform replica found for raw-$raw_key (see per-platform discovery errors above)"
-        rm -f "$_issue_file"
-        return 1
-      fi
+      printf '%s' "$_discovered" | python3 "$SELF_ROOT/docs/system/workspace/scripts/sync/feedback_edit_discovery.py" "$local_id" >"$_issue_file" || { log_error "no platform replica found for raw-$raw_key"; rm -f "$_issue_file"; return 1; }
     fi
 
     # Extract platform_ids and kind from local issue.md YAML frontmatter
