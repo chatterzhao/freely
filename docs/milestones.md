@@ -9,9 +9,12 @@
 - promoted_issue_path: docs/B2-docs/gate/progress-artifact-binding/raw-20261206T080153Z/issues/I-20261206T080153Z-A.md
 - source_candidate: docs/B1-docs/raw-20261206T080153Z/candidates.md#C-20261206T080153Z-A
 ### committed_issues
+
+### completed_issues
 1. `I-20261206T080153Z-A`
 - milestone: M-20261206T080153Z-A
-- phase_state: in_dev
+- phase_state: completed
+- completed_at: 2026-12-06T09:47:43Z
 - issue_path: docs/B2-docs/gate/progress-artifact-binding/raw-20261206T080153Z/issues/I-20261206T080153Z-A.md
 
 ## M-20261204T105048Z-A
