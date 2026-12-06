@@ -3447,8 +3447,9 @@
 - promoted_issue_id: `I-20261206T003924Z-A`
 - promoted_issue_path: docs/B2-docs/git-worktree/wt-create/raw-20261206T003924Z/issues/I-20261206T003924Z-A.md
 - source_candidate: docs/B1-docs/raw-20261206T003924Z/candidates.md#C-20261206T003924Z-A
-### committed_issues
+### completed_issues
 1. `I-20261206T003924Z-A`
 - milestone: M-20261206T003924Z-A
-- phase_state: in_b2_ibm
+- phase_state: completed
+- completed_at: 2026-12-06T05:30:00Z
 - issue_path: docs/B2-docs/git-worktree/wt-create/raw-20261206T003924Z/issues/I-20261206T003924Z-A.md
