@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261129T083846Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261129T083846Z-A
 platform_ids:
   github:
     issue_id: '4773'
@@ -14,19 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IKYR39
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/command-wrapper/wt-fleet-status-dispatch/raw-20261129T083846Z/issues/I-20261129T083846Z-A.md
+last_synced_comment_at:
+  github: '2026-12-06T15:47:47Z'
+  gitee: '2026-12-06T15:47:47Z'
 hash: ''
 created_at: '2026-11-29T08:38:46Z'
-updated_at: '2026-12-06T23:41:00+08:00'
+updated_at: '2026-12-06T15:47:53Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261129T083846Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-06T15:47:46Z'
 closeout_note: ''
 severity: P2
 ---
@@ -66,3 +69,11 @@ The canonical freely CLI exposes wt-fleet-status with --project and passes throu
 - The documented command works from the repository root and from another cwd with --project.
 - Existing freely fleet-status behavior remains unchanged.
 - A focused test asserts the public command contract.
+
+### comment-20261206T154746Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261129T083846Z-A"]
+
+拆解为以下任务:
+1. [I-20261129T083846Z-A](will-be-updated)
