@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261206T003924Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261206T003924Z-A
 platform_ids:
   gitee:
     issue_id: IL0Q90
@@ -18,13 +18,14 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-06T00:39:36Z'
-updated_at: '2026-12-06T00:39:36Z'
+updated_at: '2026-12-06T05:35:00Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
 platform_state: open
-promoted_children: []
+promoted_children:
+- I-20261206T003924Z-A
 source_candidate: ''
 completed_at: ''
 closeout_note: ''
@@ -39,10 +40,10 @@ workflow_kind: fix
 |-------|-------|
 | local_id | `raw-20261206T003924Z` |
 | kind | `raw` |
-| phase_state | `proposed` |
+| phase_state | `absorbed` |
 | canonical | `none` |
 | created | 2026-12-06T00:39:36Z |
-| updated | 2026-12-06T00:39:36Z |
+| updated | 2026-12-06T05:35:00Z |
 
 ---
 
