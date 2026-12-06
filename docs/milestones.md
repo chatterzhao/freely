@@ -3503,5 +3503,5 @@
 ### committed_issues
 1. `I-20261201T072440Z-A`
 - milestone: M-20261201T072440Z-A
-- phase_state: done_b2_ibm
+- phase_state: completed
 - issue_path: docs/B2-docs/gate/generated-cache-ignore/raw-20261201T072440Z/issues/I-20261201T072440Z-A.md

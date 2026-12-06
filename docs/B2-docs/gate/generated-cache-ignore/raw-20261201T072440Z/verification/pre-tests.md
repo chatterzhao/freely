@@ -79,6 +79,7 @@
 - required_evidence: git check-ignore 命中
 - blocker_taxonomy: execution_pending_or_failed
 
+1. 运行 `bash docs/system/workspace/scripts/tests/test-generated-cache-ignored.sh at-001`，断言 `.gitignore` 命中 `docs/B1-docs/ISSUES.md`（AT-001，证据 at-001.log）。
 ## Integration
 - acceptance_target: clean 检查（--exclude-standard）对生成缓存与真实未跟踪的区分
 - testing_layer: integration
@@ -86,6 +87,7 @@
 - required_evidence: AT-002/AT-003 通过
 - blocker_taxonomy: execution_pending_or_failed
 
+1. 运行 `bash docs/system/workspace/scripts/tests/test-generated-cache-ignored.sh at-002`，断言生成缓存不出现在 `git ls-files --others --exclude-standard`（AT-002，证据 at-002.log）。
 ## End-to-End
 - acceptance_target: pr-merge-guarded 收尾 clean 检查不再因生成缓存阻断（真实未提交仍阻断）
 - testing_layer: end-to-end
@@ -93,6 +95,7 @@
 - required_evidence: guarded merge receipts + AT-001~003 全绿
 - blocker_taxonomy: execution_pending_or_failed
 
+1. 运行 `bash docs/system/workspace/scripts/tests/test-generated-cache-ignored.sh at-003`，断言真实未跟踪探针仍被检出，并在 test-pre-merge 工位跑全脚本三断言全绿（AT-003，证据 at-003.log）。
 ## Real-Environment
 - real_environment_status: pass
 - real_environment_reason: 在真实 worktree 上用 git 真实执行 check-ignore / ls-files，不使用 mock
