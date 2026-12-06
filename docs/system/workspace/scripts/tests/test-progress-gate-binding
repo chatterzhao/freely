@@ -101,7 +101,7 @@ verification_artifact_dir: docs/B2-docs/sample/story/raw-20260327-2205-A/code-re
 - verification_artifact_dir: `docs/B2-docs/sample/story/raw-20260327-2205-A/code-reviews`
 EOF
 
-git add bin docs/system/workspace/scripts
+git add bin docs/system/workspace/scripts docs/B1-docs/I-20260327-2205-A/issue.md
 git commit -q -m "seed progress gate fixture"
 
 mkdir -p "$REPO/docs/B2-docs/sample/story/raw-20260327-2205-A/progress"
@@ -130,7 +130,6 @@ EOF
 echo "console.log('canonical progress');" > "$REPO/src-sample.js"
 git add docs/milestones.md \
   docs/B1-docs/sample/candidates.md \
-  docs/B1-docs/I-20260327-2205-A/issue.md \
   docs/B2-docs/sample/story/issues/I-20260327-2205-A.md \
   docs/B2-docs/sample/story/raw-20260327-2205-A/progress/p-I-20260327-2205-A.md \
   docs/B2-docs/sample/story/raw-20260327-2205-A/code-reviews/r-sample-a.md \

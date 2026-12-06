@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/fix-raw-20261206T080153Z-progress-path-gate-alignment/docs/system/workspace/scripts/tests/test-progress-path-contract.py", line 71, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/fix-raw-20261206T080153Z-progress-path-gate-alignment/docs/system/workspace/scripts/tests/test-progress-path-contract.py", line 66, in main
+    case_skill(gate)
+    ~~~~~~~~~~^^^^^^
+  File "/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/fix-raw-20261206T080153Z-progress-path-gate-alignment/docs/system/workspace/scripts/tests/test-progress-path-contract.py", line 50, in case_skill
+    assert match, "dev-loop skill must document the canonical issue-colocated progress path"
+           ^^^^^
+AssertionError: dev-loop skill must document the canonical issue-colocated progress path

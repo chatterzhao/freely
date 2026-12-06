@@ -11,7 +11,7 @@
 ### committed_issues
 1. `I-20261206T080153Z-A`
 - milestone: M-20261206T080153Z-A
-- phase_state: done_b2_ibm
+- phase_state: in_dev
 - issue_path: docs/B2-docs/gate/progress-artifact-binding/raw-20261206T080153Z/issues/I-20261206T080153Z-A.md
 
 ## M-20261204T105048Z-A

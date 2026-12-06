@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/fix-raw-20261206T080153Z-progress-path-gate-alignment/docs/system/workspace/scripts/tests/test-progress-path-contract.py", line 71, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/fix-raw-20261206T080153Z-progress-path-gate-alignment/docs/system/workspace/scripts/tests/test-progress-path-contract.py", line 64, in main
+    case_contract(gate)
+    ~~~~~~~~~~~~~^^^^^^
+  File "/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/fix-raw-20261206T080153Z-progress-path-gate-alignment/docs/system/workspace/scripts/tests/test-progress-path-contract.py", line 32, in case_contract
+    is_progress_path = getattr(gate, "is_progress_path")
+AttributeError: module 'governance_merge_gate_contract' has no attribute 'is_progress_path'

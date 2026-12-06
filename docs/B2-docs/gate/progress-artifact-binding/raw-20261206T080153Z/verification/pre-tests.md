@@ -17,10 +17,10 @@
 - expected_output: OK: contract
 - expected_RED_output: ImportError / AssertionError（is_progress_path 不存在或路径判定不符）
 - actual_RED_output: AttributeError: module 'governance_merge_gate_contract' has no attribute 'is_progress_path'
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: docs/B2-docs/gate/progress-artifact-binding/raw-20261206T080153Z/verification/test-evidence/red-at-001.log
-- red-green-status: red
-- status: pending
+- actual_output: OK: contract
+- evidence_file: docs/B2-docs/gate/progress-artifact-binding/raw-20261206T080153Z/verification/test-evidence/green-at-001.log
+- red-green-status: green
+- status: pass
 - blocker:
 - surface_kind: unit
 - target_lane: feature-local
@@ -42,10 +42,10 @@
 - expected_output: OK: skill-aligned
 - expected_RED_output: AssertionError（skill 仍写 epic 级路径或 gate 不识别 canonical 示例）
 - actual_RED_output: AssertionError: dev-loop skill must document the canonical issue-colocated progress path
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: docs/B2-docs/gate/progress-artifact-binding/raw-20261206T080153Z/verification/test-evidence/red-at-002.log
-- red-green-status: red
-- status: pending
+- actual_output: OK: skill-aligned
+- evidence_file: docs/B2-docs/gate/progress-artifact-binding/raw-20261206T080153Z/verification/test-evidence/green-at-002.log
+- red-green-status: green
+- status: pass
 - blocker:
 - surface_kind: integration
 - target_lane: premerge-integration
@@ -67,10 +67,10 @@
 - expected_output: OK: progress gate binding
 - expected_RED_output: [FAIL] canonical issue-colocated progress should satisfy the in_dev gate
 - actual_RED_output: [FAIL] canonical issue-colocated progress should satisfy the in_dev gate；门禁仅输出两条 carries no same-line progress artifact
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: docs/B2-docs/gate/progress-artifact-binding/raw-20261206T080153Z/verification/test-evidence/red-at-003.log
-- red-green-status: red
-- status: pending
+- actual_output: OK: progress gate binding
+- evidence_file: docs/B2-docs/gate/progress-artifact-binding/raw-20261206T080153Z/verification/test-evidence/green-at-003.log
+- red-green-status: green
+- status: pass
 - blocker:
 - surface_kind: end_to_end
 - target_lane: premerge-integration
