@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261201T072440Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261201T072440Z-A
 platform_ids:
   gitee:
     issue_id: IKZCPA
@@ -14,19 +14,22 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/4794
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/gate/generated-cache-ignore/raw-20261201T072440Z/issues/I-20261201T072440Z-A.md
+last_synced_comment_at:
+  github: '2026-12-06T14:44:36Z'
+  gitee: '2026-12-06T14:44:36Z'
 hash: ''
 created_at: '2026-12-01T07:24:42Z'
-updated_at: '2026-12-06T22:17:40+08:00'
+updated_at: '2026-12-06T14:44:43Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261201T072440Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-06T14:44:35Z'
 closeout_note: ''
 severity: P1
 ---
@@ -83,3 +86,11 @@ raw-20261201T042749Z 分支执行 `freely pr-merge-guarded develop fix/...` 时�
 ## 临时处置
 
 本地在 `.git/info/exclude` 忽略该缓存以继续本轮合并（不改变仓库跟踪内容）。
+
+### comment-20261206T144436Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261201T072440Z-A"]
+
+拆解为以下任务:
+1. [I-20261201T072440Z-A](will-be-updated)
