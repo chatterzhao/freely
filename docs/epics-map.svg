@@ -525,4 +525,6 @@
   <text x="65" y="4013" fill="#333">unit-cache-env-fingerprint</text>
   <rect id="story-manual-review-round-budget" x="55" y="590" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="603" fill="#333">manual-review-round-budget</text>
+  <rect id="story-platform-config-drift-guard" x="55" y="3700" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="3713" fill="#333">platform-config-drift-guard</text>
 </svg>

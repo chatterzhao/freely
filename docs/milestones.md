@@ -3591,3 +3591,20 @@
 - phase_state: completed
 - completed_at: 2026-12-07T01:15:00Z
 - issue_path: docs/B2-docs/command-wrapper/manual-review-round-budget/raw-20261129T083825Z/issues/I-20261129T083825Z-A.md
+
+## M-20261201T055620Z-A
+- title: fix — 工位平台配置漂移导致 GitHub PR 被静默跳过
+- status: active
+### candidate_issues
+1. `C-20261201T055620Z-A`
+- milestone: M-20261201T055620Z-A
+- status: promoted
+- promoted_issue_id: `I-20261201T055620Z-A`
+- promoted_issue_path: docs/B2-docs/platform-sync/platform-config-drift-guard/raw-20261201T055620Z/issues/I-20261201T055620Z-A.md
+- source_candidate: docs/B1-docs/raw-20261201T055620Z/candidates.md#C-20261201T055620Z-A
+### completed_issues
+1. `I-20261201T055620Z-A`
+- milestone: M-20261201T055620Z-A
+- phase_state: completed
+- completed_at: 2026-12-07T01:30:00Z
+- issue_path: docs/B2-docs/platform-sync/platform-config-drift-guard/raw-20261201T055620Z/issues/I-20261201T055620Z-A.md
