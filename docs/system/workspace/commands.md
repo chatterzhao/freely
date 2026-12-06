@@ -103,10 +103,13 @@ Freely 的每条封装命令内部都执行了多个关键步骤。直接用 `gi
 | `--skill <name>` | 可选。覆盖默认 workflow skill |
 
 **封装步骤**:
-1. 创建 dev worktree + test-pre-merge 测试工位
-2. 同步 tooling（config、session-store、bootstrap）
-3. 从平台拉取 raw issue 到本地 B1-docs
-4. 输出工位路径
+1. 认领检查：对 raw issue 调用 `platform-adapter.py claim-doing`，任一平台已有 `doing` 标签则拒绝建工位并打印恢复提示；平台不可读（degraded）只记 sync-debt、不阻塞
+2. 创建 dev worktree + test-pre-merge 测试工位
+3. 同步 tooling（config、session-store、bootstrap）
+4. 从平台拉取 raw issue 到本地 B1-docs
+5. 输出工位路径
+
+`claim-doing` 退出码：`0`=已认领并继续，`3`=已被其他会话/设备认领（拒绝），`1`=平台不可读（不阻塞）。
 
 **使用场景**: 已有 raw issue，准备开始开发时。
 
