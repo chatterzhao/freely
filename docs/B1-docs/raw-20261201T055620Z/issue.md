@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261201T055620Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261201T055620Z-A
 platform_ids:
   github:
     issue_id: '4786'
@@ -14,19 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IKZ9VK
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/platform-sync/platform-config-drift-guard/raw-20261201T055620Z/issues/I-20261201T055620Z-A.md
+last_synced_comment_at:
+  github: '2026-12-06T17:29:35Z'
+  gitee: '2026-12-06T17:29:35Z'
 hash: ''
 created_at: '2026-12-01T05:56:21Z'
-updated_at: '2026-12-07T01:24:54+08:00'
+updated_at: '2026-12-06T17:29:46Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261201T055620Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-06T17:29:34Z'
 closeout_note: ''
 severity: P2
 ---
@@ -67,3 +70,11 @@ raw-20261201T042749Z 收口时 `freely pr-create-guarded` 返回 rc=0、`failed_
 
 ## 临时处置
 本次以 `FREELY_REPO_PLATFORMS=github,gitee` 环境变量重跑 pr-create-guarded，确保双平台 PR 建立。
+
+### comment-20261206T172935Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261201T055620Z-A"]
+
+拆解为以下任务:
+1. [I-20261201T055620Z-A](will-be-updated)
