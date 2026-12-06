@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261205T103841Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261205T103841Z-A
 platform_ids:
   github:
     issue_id: '4846'
@@ -14,19 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IL0OHT
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/runtime/unit-cache-env-fingerprint/raw-20261205T103841Z/issues/I-20261205T103841Z-A.md
+last_synced_comment_at:
+  github: '2026-12-06T16:56:31Z'
+  gitee: '2026-12-06T16:56:31Z'
 hash: ''
 created_at: '2026-12-05T10:38:42Z'
-updated_at: '2026-12-07T00:50:30+08:00'
+updated_at: '2026-12-06T16:56:36Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261205T103841Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-06T16:56:30Z'
 closeout_note: ''
 severity: P1
 ---
@@ -73,3 +76,11 @@ workflow_kind: fix
 - 切换 python3 解释器后 unit 缓存 miss，重新执行并得到真实结果。
 - 不改变语料时，稳定环境下仍命中缓存且消费者断言不减。
 - 全量 `bin/test-all --ci` 在干净环境绿；不删断言、不跳过 CI_CORE。
+
+### comment-20261206T165630Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261205T103841Z-A"]
+
+拆解为以下任务:
+1. [I-20261205T103841Z-A](will-be-updated)
