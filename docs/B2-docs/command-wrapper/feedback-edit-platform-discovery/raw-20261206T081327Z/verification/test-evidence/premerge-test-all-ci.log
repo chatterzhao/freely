@@ -4,7 +4,28 @@
   [ok] test-example-runtime-parity.py
   [ok] test-guidance-text-single-source.py
   [ok] test-replica-metadata-decision.py
-  [ok] test-install-state-cli.py
+  [FAIL] test-install-state-cli.py (rc=1)
+  ----- diagnostic tail (/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/test-pre-merge-20261206T081327Z-feedback-edit-platform-discovery/.freely/run/test-all-logs/test-install-state-cli.py.log, 0s) -----
+  | AT-001 source: /Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/test-pre-merge-20261206T081327Z-feedback-edit-platform-discovery
+  | === STATIC: thin projection, one source of truth ===
+  |   [ok] S1 bin/install-state-check exists
+  |   [ok] S2 projection stays under the check-bin-projection threshold
+  |   [ok] S3 it forwards to the existing wrapper
+  |   [ok] S4 it does NOT copy the decision logic (no second source)
+  |   [ok] S5 forwarding uses exec (no wrapper semantics)
+  |   [FAIL] S6 runtime/freely stays within its 27166-line budget
+  |   [ok] S7 no dispatch line was added to the monolith
+  |   [ok] S8 commands.md documents the executable command
+  |   [ok] S9 the doctor/true-source relationship is explained
+  |   [ok] S10 the budget rationale is recorded, so nobody re-adds a dispatch line
+  | === BEHAVIOUR: byte-faithful forwarding ===
+  |   [ok] B1 --json output is identical to the true source (faithful forwarding)
+  |   [ok] B2 JSON carries project_head / packaged_from details
+  |   [ok] B3 a stale/missing install state is rejected
+  |   [ok] B4 --json reports ok:false with an error
+  |   [ok] B5 non-json output gives the repair command
+  | SUMMARY: 14 ok, 1 failed
+  ----- end diagnostic -----
   [ok] test-b1-design-intent-audit.py
   [ok] test-postmerge-commit-guard.py
   [ok] test-batch-scope-filter.py
@@ -14,7 +35,18 @@
   [ok] test-wt-close-children.py
   [ok] test-wt-close-platform-truth.py
   [ok] test-pr-merge-push-receipt.py
-  [ok] test-feedback-edit-platform-discovery.py
+  [FAIL] test-feedback-edit-platform-discovery.py (rc=1)
+  ----- diagnostic tail (/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/test-pre-merge-20261206T081327Z-feedback-edit-platform-discovery/.freely/run/test-all-logs/test-feedback-edit-platform-discovery.py.log, 0s) -----
+  | ok   runtime source readable
+  | ok   edit branch extracted
+  | ok   missing local file does not hard-fail outright
+  | ok   platform-adapter search subcommand used in edit
+  | FAIL discovery assembles platform_ids from search result — must map discovered issue_number into platform_ids
+  | ok   discovers both platform ids
+  | ok   empty discovery -> empty ids (fail-closed candidate)
+  | ok   multi-match/no-number not fabricated
+  | SUMMARY: 7 ok, 1 failed
+  ----- end diagnostic -----
   [ok] test-evidence-equivalence.py
   [ok] test-merge-followthrough-evidence.py
   [ok] test-retirement-gate-equivalence.py
@@ -40,7 +72,28 @@
   [ok] test-wt-close-dropped-closeout.py
   [ok] test-projection-consistency.py
   [ok] test-bin-projection.py
-  [ok] test-runtime-split.py
+  [FAIL] test-runtime-split.py (rc=1)
+  ----- diagnostic tail (/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/test-pre-merge-20261206T081327Z-feedback-edit-platform-discovery/.freely/run/test-all-logs/test-runtime-split.py.log, 0s) -----
+  | source: /Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/test-pre-merge-20261206T081327Z-feedback-edit-platform-discovery
+  |   [ok] extracted commands exist and are executable
+  |   [ok] runtime/lib/common.sh defines the moved helpers
+  |   [ok] monolith sources the shared lib
+  |   [ok] monolith no longer defines moved helpers
+  |   [ok] monolith no longer defines moved private helpers
+  |   [ok] three commands are exec projections
+  |   [ok] check-runtime-size and budget file exist
+  |   [ok] split-plan matrix covers every cmd_*
+  |   [ok] Rust PoC documents boundary/cost/rollback
+  |   [ok] AT wired into CORE and CI_CORE
+  |   [ok] story registered in epics-map
+  |   [FAIL] budget is below baseline and not above actual — budget=27166 actual=27170 baseline=27272
+  |   [FAIL] check-runtime-size honours the budget — rc=1 data={'ok': False, 'lines': 27170, 'budget': 27166} actual=27170
+  |   [ok] test-gate refuses non-test worktrees
+  |   [ok] evidence add refuses a missing file
+  |   [ok] extracted entrypoints reject unknown subcommands
+  | 
+  | SUMMARY: 14 ok, 2 failed
+  ----- end diagnostic -----
   [ok] test-cross-process-contract.py
   [ok] test-coordination-contract.py
   [ok] test-skill-merge-compat.py
@@ -51,8 +104,80 @@
   [ok] test-obs-ops-backlog.py
   [ok] test-platform-sync-entrypoint.py
   [ok] test-issue-sync-modules.py
-  [ok] test-runtime-tdd-evidence.py
-  [ok] test-runtime-unit
+  [FAIL] test-runtime-tdd-evidence.py (rc=1)
+  ----- diagnostic tail (/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/test-pre-merge-20261206T081327Z-feedback-edit-platform-discovery/.freely/run/test-all-logs/test-runtime-tdd-evidence.py.log, 16s) -----
+  | AT-001 source: /Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/test-pre-merge-20261206T081327Z-feedback-edit-platform-discovery
+  | === STATIC: unit corpus exists and covers the three contracts ===
+  |   [ok] tests/unit/harness.sh exists
+  |   [ok] tests/unit/run.sh exists
+  |   [ok] at least 10 function-level tests (got 43)
+  |   [ok] every test sources the harness ([])
+  |   [ok] every shell-runtime test loads the runtime ([])
+  |   [ok] state contract has >= 3 tests (got 4)
+  |   [ok] lock contract has >= 3 tests (got 4)
+  |   [ok] exit contract has >= 3 tests (got 4)
+  | === STATIC: RED evidence is wired into PR create + review ===
+  |   [ok] worktree/pr_body.py exists
+  |   [ok] quality/runtime_red_gate.py exists
+  |   [ok] pr-create-guarded composes the body through pr_body.py
+  |   [ok] the RED-evidence composer runs before the bare-body fallback
+  |   [ok] pr-review-guarded calls the core-runtime RED gate
+  | === BEHAVIOR: unit runner ===
+  |   [FAIL] unit runner discovers and passes every test (failing: t-comment-root-01.sh)
+  |   [ok] unit runner fails when a test fails
+  | === BEHAVIOR: PR body carries RED evidence ===
+  |   [ok] non-runtime diff marks RED as not applicable
+  |   [ok] runtime diff without evidence refuses the PR
+  |   [ok] runtime diff with evidence quotes the RED output
+  | === BEHAVIOR: review gate refuses runtime changes without RED ===
+  |   [ok] non-runtime diff is skipped
+  |   [ok] runtime diff without unit test is refused
+  |   [ok] runtime diff with unit test + evidence passes
+  | SUMMARY: 20 ok, 1 failed
+  ----- end diagnostic -----
+  [FAIL] test-runtime-unit (rc=1)
+  ----- diagnostic tail (/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/test-pre-merge-20261206T081327Z-feedback-edit-platform-discovery/.freely/run/test-all-logs/test-runtime-unit.log, 0s) -----
+  |   [ok] platform search queries title
+  |   [ok] body text never defines identity
+  | SUMMARY: 4 ok, 0 failed
+  | === t-utf8-text-io-01.sh
+  | ok: write_text normalizes newlines, no BOM
+  | ok: read_text strips one BOM
+  | ok: read_text rejects undecodable bytes
+  | ok: dump_json keeps non-ASCII literal
+  | ok: display_text degrades to U+FFFD
+  | ok: run_text decodes hostile-env child UTF-8
+  | SUMMARY: 6 ok, 0 failed
+  |   [ok] utf8_text_io contract holds under PYTHONUTF8=0 + gbk stdio
+  |   [ok] no failing contract check
+  | SUMMARY: 2 ok, 0 failed
+  | === t-worktree-preview-01.sh
+  |   [ok] Phase 6b block extracted
+  |   [ok] Phase 6b consults DRY_RUN
+  |   [ok] DRY_RUN=true leaves worktree and branch alone
+  |   [ok] DRY_RUN=false still performs the cleanup (negative control)
+  |   [ok] wt-create phase rewrite is confined to the dev worktree copy
+  | SUMMARY: 5 ok, 0 failed
+  | === t-wt-close-count-01.sh
+  |   [ok] resolver no longer appends a second zero
+  |   [ok] count capture tolerates grep exit 1
+  |   [ok] count is validated as a single number
+  |   [ok] resolver does not resolve test-pre-merge sandboxes
+  |   [ok] companion-only retirement exists
+  |   [ok] sandbox-only repo resolves no close target (no syntax error)
+  |   [ok] single fix branch still resolved
+  | SUMMARY: 7 ok, 0 failed
+  | === t-wt-close-premerge-guard-01.sh
+  |   [ok] guard has no --force/--discard-unmerged exception
+  |   [ok] guard still emits the refusal message
+  |   [ok] companion-only path declares zero platform/develop side effects
+  |   [ok] test-pre-merge refused even with both flags
+  |   [ok] develop stays protected
+  |   [ok] fix branch unaffected by the guard
+  | SUMMARY: 6 ok, 0 failed
+  | === unit: 43 file(s), 263 ok, 1 failed
+  | failing: t-comment-root-01.sh
+  ----- end diagnostic -----
   [ok] test-wt-close-protected-branch-guard
   [ok] test-contract-single-source.py
   [ok] test-dispatch-cas-sse-singleton.py
@@ -65,8 +190,39 @@
   [ok] test-issue-sync-write-result.py
   [ok] test-session-restore-exit-code.py
   [ok] test-b0-keyword-broad-search.py
-  [ok] test-command-name-contract.py
-  [ok] test-comment-root-variable.py
+  [FAIL] test-command-name-contract.py (rc=1)
+  ----- diagnostic tail (/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/test-pre-merge-20261206T081327Z-feedback-edit-platform-discovery/.freely/run/test-all-logs/test-command-name-contract.py.log, 0s) -----
+  | AT-001 source: /Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/test-pre-merge-20261206T081327Z-feedback-edit-platform-discovery
+  | === STATIC: no unimplemented command promise ===
+  |   [ok] S1 bin/freely no longer promises 'freely install'
+  |   [ok] S2 prod-mode comment points at the real activation command
+  |   [ok] S3 dev-path marker no longer promises automatic removal
+  |   [ok] S4 commands.md documents the real activation command
+  | === CONTRACT: reusable checker exists and is fail-closed ===
+  |   [ok] S5 command_name_contract.py exists
+  |   [ok] S6 checker self-test passes (valid command accepted, fake one rejected)
+  |   [ok] S7 checker passes on the current repository: 
+  | === REGRESSION: runtime budget untouched ===
+  |   [FAIL] S8 runtime/freely stays within 27166 lines
+  |   [ok] S9 no install dispatch was added to runtime/freely
+  |   [ok] S10 there are real 'freely <cmd>' promises to check
+  | SUMMARY: 9 ok, 1 failed
+  ----- end diagnostic -----
+  [FAIL] test-comment-root-variable.py (rc=1)
+  ----- diagnostic tail (/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/test-pre-merge-20261206T081327Z-feedback-edit-platform-discovery/.freely/run/test-all-logs/test-comment-root-variable.py.log, 0s) -----
+  | source: /Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/test-pre-merge-20261206T081327Z-feedback-edit-platform-discovery
+  |   ok   runtime/freely exists
+  |   ok   cmd_comment() body extracted
+  |   ok   cmd_comment() has no ${PROJECT_ROOT}
+  |   ok   notification block reuses ${SELF_ROOT} (>=4 refs)
+  |   ok   SELF_ROOT defined globally at runtime head
+  |   ok   agent_working lookup preserved
+  |   ok   ACP worker notification preserved
+  |   ok   platform-adapter comment write preserved
+  |   ok   bash -n runtime/freely rc=0
+  |   FAIL runtime lines 27170 <= budget 27166
+  | SUMMARY: 9 ok, 1 failed
+  ----- end diagnostic -----
   [ok] test-raw-replica-degraded.py
   [ok] test-meta-scaffold.py
   [ok] test-wt-orphan-prune.py
@@ -87,4 +243,5 @@
   - test-ai-cli-codex-apikey-slot-bundle-switch
   - test-ai-cli-codex-whoami-status-ignore-stale-active-slot
   ... and 596 more
-SUMMARY: 75 ok, 0 failed, known-broken=606
+SUMMARY: 68 ok, 7 failed, known-broken=606
+failing: test-install-state-cli.py test-feedback-edit-platform-discovery.py test-runtime-split.py test-runtime-tdd-evidence.py test-runtime-unit test-command-name-contract.py test-comment-root-variable.py
