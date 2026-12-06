@@ -43,7 +43,7 @@
 - expected_RED_output: AssertionError（edit 分支仍含 python3 -c 或未调用模块）
 - actual_RED_output: AssertionError: feedback edit discovery must not inline python -c
 - actual_output: OK: runtime-wiring
-- evidence_file: docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/verification/test-evidence/green-at-002.log
+- evidence_file: docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/verification/test-evidence/premerge-test-gate.log
 - red-green-status: green
 - status: pass
 - blocker:
@@ -68,7 +68,7 @@
 - expected_RED_output: [feedback] ERROR: no platform issue updated / SyntaxError
 - actual_RED_output: [FAIL] feedback edit should succeed without a local raw document；SyntaxError 与双平台 no issue_id 均复现
 - actual_output: OK: feedback edit dogfood
-- evidence_file: docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/verification/test-evidence/green-at-003.log
+- evidence_file: docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/verification/test-evidence/premerge-test-gate.log
 - red-green-status: green
 - status: pass
 - blocker:
@@ -99,11 +99,11 @@
 - acceptance_target: 真实 create → edit → close 链路成功
 - testing_layer: end_to_end
 - target_environment: test-pre-merge-20261206T081327Z-feedback-edit-platform-discovery → develop merge chain
-- required_evidence: AT-003 OK + 临时 raw 双平台 closed + pr-create 放行
+- required_evidence: AT-003 OK + 临时 raw 双平台 closed + premerge-test-all-ci.log 75 ok/0 failed + pr-create.log 中 PR #4874 / Gitee #189 创建成功
 - blocker_taxonomy: execution_pending_or_failed
-1. 运行 dogfood 脚本。
-2. 在 dev 工位跑 pr-create-guarded。
+1. 在 test-pre-merge 工位运行 dogfood 脚本与 bin/test-all --ci。
+2. 在 dev 工位跑 pr-create-guarded，证据见 verification/test-evidence/pr-create.log。
 
 ## Real-Environment
 - real_environment_status: pass
-- real_environment_reason: 本 lane 的核心缺陷只在真实 bash + 平台回执链路上复现，已用真实 platform adapter 的 dogfood 用例验证；不需要额外 GUI/守护进程环境。
+- real_environment_reason: 本 lane 的核心缺陷只在真实 bash + 平台回执链路上复现，已用真实 platform adapter 的 dogfood 用例验证（premerge-test-gate.log / premerge-test-all-ci.log）；不需要额外 GUI/守护进程环境。
