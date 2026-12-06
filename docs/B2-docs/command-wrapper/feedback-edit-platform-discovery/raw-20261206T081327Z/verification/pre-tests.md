@@ -17,10 +17,10 @@
 - expected_output: OK: module-contract
 - expected_RED_output: ModuleNotFoundError / AssertionError（模块不存在或解析结果不符）
 - actual_RED_output: FileNotFoundError: feedback_edit_discovery.py 不存在
-- actual_output: (GREEN 阶段填写)
-- evidence_file: docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/verification/test-evidence/red-at-001.log
-- red-green-status: red
-- status: pending
+- actual_output: OK: module-contract
+- evidence_file: docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/verification/test-evidence/green-at-001.log
+- red-green-status: green
+- status: pass
 - blocker:
 - surface_kind: unit
 - target_lane: feature-local
@@ -42,10 +42,10 @@
 - expected_output: OK: runtime-wiring
 - expected_RED_output: AssertionError（edit 分支仍含 python3 -c 或未调用模块）
 - actual_RED_output: AssertionError: feedback edit discovery must not inline python -c
-- actual_output: (GREEN 阶段填写)
-- evidence_file: docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/verification/test-evidence/red-at-002.log
-- red-green-status: red
-- status: pending
+- actual_output: OK: runtime-wiring
+- evidence_file: docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/verification/test-evidence/green-at-002.log
+- red-green-status: green
+- status: pass
 - blocker:
 - surface_kind: integration
 - target_lane: premerge-integration
@@ -67,10 +67,10 @@
 - expected_output: OK: feedback edit dogfood
 - expected_RED_output: [feedback] ERROR: no platform issue updated / SyntaxError
 - actual_RED_output: [FAIL] feedback edit should succeed without a local raw document；SyntaxError 与双平台 no issue_id 均复现
-- actual_output: (GREEN 阶段填写)
-- evidence_file: docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/verification/test-evidence/red-at-003.log
-- red-green-status: red
-- status: pending
+- actual_output: OK: feedback edit dogfood
+- evidence_file: docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/verification/test-evidence/green-at-003.log
+- red-green-status: green
+- status: pass
 - blocker:
 - surface_kind: end_to_end
 - target_lane: premerge-integration

@@ -7,18 +7,21 @@ TMP_DIR="$(mktemp -d /tmp/freely-feedback-edit-dogfood.XXXXXX)"
 KEY=""
 
 cleanup() {
+  set +e
   if [[ -n "$KEY" ]]; then
     local doc="$ROOT_DIR/docs/B1-docs/raw-$KEY/issue.md"
     local discovery
     discovery=$(python3 "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" search "$KEY" 2>/dev/null || true)
     if [[ -n "$discovery" ]]; then
+      printf '%s' "$discovery" >"$TMP_DIR/discovery.json"
       mkdir -p "$(dirname "$doc")"
-      printf '%s' "$discovery" | python3 - "$doc" <<'PYEOF'
+      python3 - "$TMP_DIR/discovery.json" "$doc" <<'PYEOF'
 import json
 import sys
 
-path = sys.argv[1]
-payload = json.load(sys.stdin)
+payload_path, path = sys.argv[1:]
+with open(payload_path, encoding="utf-8") as f:
+    payload = json.load(f)
 ids = {p: {"issue_id": str(v["issue_number"])} for p, v in payload.items() if v.get("issue_number")}
 front = {
     "schema_version": "1",
