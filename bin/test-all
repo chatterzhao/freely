@@ -79,6 +79,7 @@ CORE=(
   test-platform-sync-entrypoint.py
   test-issue-sync-modules.py
   test-runtime-tdd-evidence.py
+  test-tdd-probe-filter.py
   test-runtime-unit
   test-wt-close-protected-branch-guard
   test-contract-single-source.py
@@ -161,6 +162,7 @@ CI_CORE=(
   test-platform-sync-entrypoint.py
   test-issue-sync-modules.py
   test-runtime-tdd-evidence.py
+  test-tdd-probe-filter.py
   test-runtime-unit
   test-wt-close-protected-branch-guard
   test-contract-single-source.py
