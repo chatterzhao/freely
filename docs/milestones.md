@@ -1,3 +1,19 @@
+## M-20261206T081327Z-A
+- title: fix — feedback edit 无本地 raw 文档时的平台发现回归
+- status: active
+### candidate_issues
+1. `C-20261206T081327Z-A`
+- milestone: M-20261206T081327Z-A
+- status: promoted
+- promoted_issue_id: `I-20261206T081327Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/issues/I-20261206T081327Z-A.md
+- source_candidate: docs/B1-docs/raw-20261206T081327Z/candidates.md#C-20261206T081327Z-A
+### committed_issues
+1. `I-20261206T081327Z-A`
+- milestone: M-20261206T081327Z-A
+- phase_state: in_dev
+- issue_path: docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/issues/I-20261206T081327Z-A.md
+
 ## M-20261206T080153Z-A
 - title: fix — dev-loop progress 路径与 governance gate 单一契约
 - status: active

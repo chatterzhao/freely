@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/fix-raw-20261206T081327Z-feedback-edit-platform-discovery/docs/system/workspace/scripts/tests/test-feedback-edit-discovery-module.py", line 63, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/fix-raw-20261206T081327Z-feedback-edit-platform-discovery/docs/system/workspace/scripts/tests/test-feedback-edit-discovery-module.py", line 56, in main
+    case_module()
+    ~~~~~~~~~~~^^
+  File "/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/fix-raw-20261206T081327Z-feedback-edit-platform-discovery/docs/system/workspace/scripts/tests/test-feedback-edit-discovery-module.py", line 23, in case_module
+    module = load_module()
+  File "/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/fix-raw-20261206T081327Z-feedback-edit-platform-discovery/docs/system/workspace/scripts/tests/test-feedback-edit-discovery-module.py", line 18, in load_module
+    spec.loader.exec_module(module)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 1019, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1156, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1214, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/fix-raw-20261206T081327Z-feedback-edit-platform-discovery/docs/system/workspace/scripts/sync/feedback_edit_discovery.py'
