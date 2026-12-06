@@ -3500,14 +3500,9 @@
 - promoted_issue_id: `I-20261201T072440Z-A`
 - promoted_issue_path: docs/B2-docs/gate/generated-cache-ignore/raw-20261201T072440Z/issues/I-20261201T072440Z-A.md
 - source_candidate: docs/B1-docs/raw-20261201T072440Z/candidates.md#C-20261201T072440Z-A
-### committed_issues
+### completed_issues
 1. `I-20261201T072440Z-A`
 - milestone: M-20261201T072440Z-A
 - phase_state: completed
-- issue_path: docs/B2-docs/gate/generated-cache-ignore/raw-20261201T072440Z/issues/I-20261201T072440Z-A.md
-
-### M-20261201T072440Z-A completed_issues
-1. `I-20261201T072440Z-A`
-- milestone: M-20261201T072440Z-A
-- phase_state: completed
+- completed_at: 2026-12-06T14:50:00Z
 - issue_path: docs/B2-docs/gate/generated-cache-ignore/raw-20261201T072440Z/issues/I-20261201T072440Z-A.md
