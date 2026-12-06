@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261206T080153Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261206T080153Z-A
 platform_ids:
   github:
     issue_id: '4863'
@@ -14,19 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IL0S5A
     synced_at: ''
 primary_platform: github
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/gate/progress-artifact-binding/raw-20261206T080153Z/issues/I-20261206T080153Z-A.md
+last_synced_comment_at:
+  github: '2026-12-06T09:15:48Z'
+  gitee: '2026-12-06T09:15:48Z'
 hash: ''
 created_at: '2026-12-06T08:01:53Z'
-updated_at: '2026-12-06T08:38:22Z'
+updated_at: '2026-12-06T09:15:54Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261206T080153Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-06T09:15:48Z'
 closeout_note: ''
 severity: P1
 ---
@@ -81,3 +84,11 @@ progress 的职责来自 LAWS §2A/§2B：它是 dev-loop 执行态与恢复锚�
 ## 正确维护方式
 由 dev-loop 在 done_b2_ibm -> in_dev 时创建 progress；文件显式 issue_id/issue_path 绑定 owner；每次阶段迁移与 issue/milestone 同一治理事务更新；merge 后写终态；恢复按 recovery -> progress -> issue -> milestone 读取。门禁应按显式 owner 绑定识别 progress（legacy 只读兼容），而不是按目录硬编码；skill 与 gate 必须由同一契约和测试绑定，不降低 GATE。
 
+
+### comment-20261206T091548Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261206T080153Z-A"]
+
+拆解为以下任务:
+1. [I-20261206T080153Z-A](will-be-updated)
