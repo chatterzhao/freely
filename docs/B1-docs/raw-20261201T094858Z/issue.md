@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261201T094858Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261201T094858Z-A
 platform_ids:
   github:
     issue_id: '4802'
@@ -14,19 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IKZFMH
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/git-worktree/wt-close-suffixed-path/raw-20261201T094858Z/issues/I-20261201T094858Z-A.md
+last_synced_comment_at:
+  github: '2026-12-06T16:39:06Z'
+  gitee: '2026-12-06T16:39:06Z'
 hash: ''
 created_at: '2026-12-01T09:48:59Z'
-updated_at: '2026-12-07T00:33:20+08:00'
+updated_at: '2026-12-06T16:39:17Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261201T094858Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-06T16:39:05Z'
 closeout_note: ''
 severity: P1
 ---
@@ -74,3 +77,11 @@ workflow_kind: fix
 ## 现场
 
 本 raw 由 dogfood 触发：raw-20261130T073134Z 合并到 develop（e666f7207）后首次 wt-close 即被该缺陷阻断；现场以 `PROJECT_WORKTREE_PATH=<实际路径>` 显式覆盖完成收口，未使用 --force。
+
+### comment-20261206T163906Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261201T094858Z-A"]
+
+拆解为以下任务:
+1. [I-20261201T094858Z-A](will-be-updated)
