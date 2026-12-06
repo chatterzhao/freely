@@ -9,6 +9,10 @@
 - promoted_issue_path: docs/B2-docs/gate/raw-issue-body-readability/raw-20261205T074157Z/issues/I-20261205T074157Z-A.md
 - source_candidate: docs/B1-docs/raw-20261205T074157Z/candidates.md#C-20261205T074157Z-A
 ### committed_issues
+1. `I-20261205T074157Z-A`
+- milestone: M-20261205T074157Z-A
+- phase_state: done_b2_ibm
+- issue_path: docs/B2-docs/gate/raw-issue-body-readability/raw-20261205T074157Z/issues/I-20261205T074157Z-A.md
 
 ### completed_issues
 
