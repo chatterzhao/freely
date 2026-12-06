@@ -18,12 +18,12 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-06T00:39:36Z'
-updated_at: '2026-12-06T05:35:00Z'
+updated_at: '2026-12-06T06:09:08Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261206T003924Z-A
 source_candidate: ''
@@ -32,7 +32,7 @@ closeout_note: ''
 severity: P1
 ---
 
-# [RAW-20261206T003924Z] fix: wt-create 在做工认领后重试静默 rc=3
+# fix: wt-create 在做工认领后重试静默 rc=3
 
 workflow_kind: fix
 
@@ -69,7 +69,7 @@ workflow_kind: fix
 
 ## Comments
 
-### 2026-12-06T01:21:18Z · zhaoquan
+### comment-2026-12-06T01:21:18Z-zhaoquan
 
 **确认：这个 rc=3 静默退出是真问题，我复现了。**
 
