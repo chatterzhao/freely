@@ -71,6 +71,15 @@ create_out=$("$FREELY" feedback --title "fix: dogfood feedback edit discovery" -
 KEY=$(printf '%s\n' "$create_out" | tail -1 | sed 's/^raw-//')
 [[ "$KEY" =~ ^[0-9]{8}T[0-9]{6}Z$ ]] || { echo "$create_out" >&2; echo "[FAIL] cannot resolve temporary raw key" >&2; exit 1; }
 
+# Platform search indexes can lag right after creation; warm up before edit.
+for _attempt in 1 2 3; do
+  _probe=$(python3 "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" search "$KEY" 2>/dev/null || true)
+  if printf '%s' "$_probe" | python3 -c 'import sys,json; d=json.load(sys.stdin); assert d and all(v.get("issue_number") for v in d.values())' 2>/dev/null; then
+    break
+  fi
+  sleep 2
+done
+
 if ! "$FREELY" feedback edit --raw-key "$KEY" --title "fix: dogfood feedback edit discovery updated" --body "## 根因
 更新后的临时验证内容。
 
