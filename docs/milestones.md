@@ -3517,8 +3517,9 @@
 - promoted_issue_id: `I-20261129T083846Z-A`
 - promoted_issue_path: docs/B2-docs/command-wrapper/wt-fleet-status-dispatch/raw-20261129T083846Z/issues/I-20261129T083846Z-A.md
 - source_candidate: docs/B1-docs/raw-20261129T083846Z/candidates.md#C-20261129T083846Z-A
-### committed_issues
+### completed_issues
 1. `I-20261129T083846Z-A`
 - milestone: M-20261129T083846Z-A
-- phase_state: done_b2_ibm
+- phase_state: completed
+- completed_at: 2026-12-06T23:50:00Z
 - issue_path: docs/B2-docs/command-wrapper/wt-fleet-status-dispatch/raw-20261129T083846Z/issues/I-20261129T083846Z-A.md
