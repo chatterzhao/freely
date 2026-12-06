@@ -11,7 +11,7 @@
 - target_environment: test-pre-merge-20261206T064906Z-b1
 - required_evidence: 测试断言 receipt.diagnostics 中存在 scope=platform、code=content_diverged、suggested_command 含 issue-sync update
 - evidence_level: integration
-- artifact_ref: docs/B2-docs/platform-sync/close-merged/raw-20261206T064906Z/verification/test-evidence/AT-001-to-004.log
+- artifact_ref: docs/B2-docs/platform-sync/close-merged/raw-20261206T064906Z/verification/test-evidence/AT-001-to-004-dev-GREEN.log
 - surface_kind: integration
 - target_lane: premerge-integration
 - promotion_gate: develop_merge
@@ -21,11 +21,11 @@
 - expected_output: AT-001 ok（platform scope suggested_command 存在且含 issue-sync update）
 - expected_RED_output: KeyError 或断言失败——基线 diagnostics 无 suggested_command
 - actual_RED_output: 'test-absorb-finalize-guidance.py: 7 ok / 10 failed（suggested_command 缺失、pr-create 文案缺失、3 SKILL + ibm-framework 未提 promote-finalize）；既有 title/reconciliation 护栏 rc=0'
-- actual_output: (GREEN 阶段由 test-execution 填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
-- blocker: execution_pending_or_failed
+- actual_output: 'AT-001..004: 17 ok / 0 failed；AT-005: 三脚本全绿（17/17、20/20、4/4）；证据 AT-005-e2e.log'
+- evidence_file: docs/B2-docs/platform-sync/close-merged/raw-20261206T064906Z/verification/test-evidence/AT-005-e2e.log
+- red-green-status: green
+- status: passed
+- blocker: none
 - red_how: 在 develop 基线运行新增测试文件；断言 suggested_command 存在会失败，证明诊断当前不可操作
 
 ### acceptance-2: local scope 的 content_diverged 携带建议命令
@@ -36,7 +36,7 @@
 - target_environment: test-pre-merge-20261206T064906Z-b1
 - required_evidence: 测试断言 scope=local 的 content_diverged 含 suggested_command 与 promote-finalize 或 issue-sync 命令
 - evidence_level: integration
-- artifact_ref: docs/B2-docs/platform-sync/close-merged/raw-20261206T064906Z/verification/test-evidence/AT-001-to-004.log
+- artifact_ref: docs/B2-docs/platform-sync/close-merged/raw-20261206T064906Z/verification/test-evidence/AT-001-to-004-dev-GREEN.log
 - surface_kind: integration
 - target_lane: premerge-integration
 - promotion_gate: develop_merge
@@ -46,11 +46,11 @@
 - expected_output: AT-002 ok（local scope suggested_command 存在）
 - expected_RED_output: 基线 local 诊断无 suggested_command
 - actual_RED_output: 'test-absorb-finalize-guidance.py: 7 ok / 10 failed（suggested_command 缺失、pr-create 文案缺失、3 SKILL + ibm-framework 未提 promote-finalize）；既有 title/reconciliation 护栏 rc=0'
-- actual_output: (GREEN 阶段由 test-execution 填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
-- blocker: execution_pending_or_failed
+- actual_output: 'AT-001..004: 17 ok / 0 failed；AT-005: 三脚本全绿（17/17、20/20、4/4）；证据 AT-005-e2e.log'
+- evidence_file: docs/B2-docs/platform-sync/close-merged/raw-20261206T064906Z/verification/test-evidence/AT-005-e2e.log
+- red-green-status: green
+- status: passed
+- blocker: none
 - red_how: develop 基线运行新增测试，local scope 字段缺失导致断言失败
 
 ### acceptance-3: pr-create 失败块给出可执行判据与命令
@@ -61,7 +61,7 @@
 - target_environment: test-pre-merge-20261206T064906Z-b1
 - required_evidence: 结构断言读取 pr-create-guarded 失败块；既有 sentinel 保证未改成放行
 - evidence_level: integration
-- artifact_ref: docs/B2-docs/platform-sync/close-merged/raw-20261206T064906Z/verification/test-evidence/AT-001-to-004.log
+- artifact_ref: docs/B2-docs/platform-sync/close-merged/raw-20261206T064906Z/verification/test-evidence/AT-001-to-004-dev-GREEN.log
 - surface_kind: end_to_end
 - target_lane: premerge-integration
 - promotion_gate: develop_merge
@@ -71,11 +71,11 @@
 - expected_output: AT-003 ok（文案齐全、保留 exit 1）
 - expected_RED_output: 基线只有 resolve explicitly，断言失败
 - actual_RED_output: 'test-absorb-finalize-guidance.py: 7 ok / 10 failed（suggested_command 缺失、pr-create 文案缺失、3 SKILL + ibm-framework 未提 promote-finalize）；既有 title/reconciliation 护栏 rc=0'
-- actual_output: (GREEN 阶段由 test-execution 填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
-- blocker: execution_pending_or_failed
+- actual_output: 'AT-001..004: 17 ok / 0 failed；AT-005: 三脚本全绿（17/17、20/20、4/4）；证据 AT-005-e2e.log'
+- evidence_file: docs/B2-docs/platform-sync/close-merged/raw-20261206T064906Z/verification/test-evidence/AT-005-e2e.log
+- red-green-status: green
+- status: passed
+- blocker: none
 - red_how: develop 基线运行新增测试，文案缺失导致断言失败
 
 ### acceptance-4: 引导文档覆盖 promote-finalize 且判定不变
@@ -86,7 +86,7 @@
 - target_environment: test-pre-merge-20261206T064906Z-b1
 - required_evidence: 文档结构断言 + 既有 reconciliation 测试全绿
 - evidence_level: integration
-- artifact_ref: docs/B2-docs/platform-sync/close-merged/raw-20261206T064906Z/verification/test-evidence/AT-001-to-004.log
+- artifact_ref: docs/B2-docs/platform-sync/close-merged/raw-20261206T064906Z/verification/test-evidence/AT-001-to-004-dev-GREEN.log
 - surface_kind: end_to_end
 - target_lane: premerge-integration
 - promotion_gate: develop_merge
@@ -96,11 +96,11 @@
 - expected_output: AT-004 ok；test-raw-reconciliation 全绿；diverged 仍 ok=False decision=block
 - expected_RED_output: 三个 SKILL / commands / ibm-framework 缺 promote-finalize，断言失败
 - actual_RED_output: 'test-absorb-finalize-guidance.py: 7 ok / 10 failed（suggested_command 缺失、pr-create 文案缺失、3 SKILL + ibm-framework 未提 promote-finalize）；既有 title/reconciliation 护栏 rc=0'
-- actual_output: (GREEN 阶段由 test-execution 填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
-- blocker: execution_pending_or_failed
+- actual_output: 'AT-001..004: 17 ok / 0 failed；AT-005: 三脚本全绿（17/17、20/20、4/4）；证据 AT-005-e2e.log'
+- evidence_file: docs/B2-docs/platform-sync/close-merged/raw-20261206T064906Z/verification/test-evidence/AT-005-e2e.log
+- red-green-status: green
+- status: passed
+- blocker: none
 - red_how: develop 基线运行新增测试与既有 reconciliation 测试，文档覆盖断言失败
 
 ### acceptance-5: 端到端回归不破坏既有诊断体系
@@ -121,11 +121,11 @@
 - expected_output: 三脚本全部 ok / OK，无 FAIL
 - expected_RED_output: 基线新增脚本 FAIL；既有两脚本可 PASS（作为护栏）
 - actual_RED_output: 'test-absorb-finalize-guidance.py: 7 ok / 10 failed（suggested_command 缺失、pr-create 文案缺失、3 SKILL + ibm-framework 未提 promote-finalize）；既有 title/reconciliation 护栏 rc=0'
-- actual_output: (GREEN 阶段由 test-execution 填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
-- blocker: execution_pending_or_failed
+- actual_output: 'AT-001..004: 17 ok / 0 failed；AT-005: 三脚本全绿（17/17、20/20、4/4）；证据 AT-005-e2e.log'
+- evidence_file: docs/B2-docs/platform-sync/close-merged/raw-20261206T064906Z/verification/test-evidence/AT-005-e2e.log
+- red-green-status: green
+- status: passed
+- blocker: none
 - red_how: 在 test-pre-merge 工位执行整组命令；RED 阶段只有新增脚本失败，证明护栏未掩盖问题
 
 ## Unit
@@ -136,9 +136,9 @@
 - required_evidence: 新增测试对 platform/local 两个 scope 做结构断言；`ok` / `decision` 不变
 - blocker_taxonomy: execution_pending_or_failed
 1. python3 docs/system/workspace/scripts/tests/test-absorb-finalize-guidance.py
-- red-green-status: red
-- status: pending
-- blocker: execution_pending_or_failed
+- red-green-status: green
+- status: passed
+- blocker: none
 
 ## Integration
 
@@ -149,9 +149,9 @@
 - blocker_taxonomy: execution_pending_or_failed
 1. python3 docs/system/workspace/scripts/tests/test-absorb-finalize-guidance.py
 2. python3 docs/system/workspace/scripts/tests/test-raw-reconciliation.py
-- red-green-status: red
-- status: pending
-- blocker: execution_pending_or_failed
+- red-green-status: green
+- status: passed
+- blocker: none
 
 ## End-to-End
 
@@ -161,11 +161,11 @@
 - required_evidence: AT-005 命令全绿并有日志
 - blocker_taxonomy: execution_pending_or_failed
 1. python3 docs/system/workspace/scripts/tests/test-absorb-finalize-guidance.py && python3 docs/system/workspace/scripts/tests/test-raw-title-normalize.py && python3 docs/system/workspace/scripts/tests/test-raw-reconciliation.py
-- red-green-status: red
-- status: pending
-- blocker: execution_pending_or_failed
+- red-green-status: green
+- status: passed
+- blocker: none
 
 ## Real-Environment
 
-- real_environment_status: fail
-- real_environment_reason: B2 设计阶段尚未执行；GREEN 阶段在 test-pre-merge 工位完成三脚本连跑后改为 pass。
+- real_environment_status: pass
+- real_environment_reason: test-pre-merge-20261206T064906Z-b1 实跑：新增测试 17/17、title-normalize 20/20、reconciliation 4/4，epics-map 对齐（254 total）。

@@ -7,4 +7,4 @@
 - [x] A2 修改 `pr-create-guarded` Step 0b 失败块，补 promote-finalize / update / close 命令与 absorbed+open 判据，保留 exit 1
 - [x] A3 修改 workflow/B1/B2 三个 SKILL 与 `commands.md` 全链路图，写入 `promote-finalize` 作为吸收唯一入口
 - [x] A4 修改 `ibm-framework.md` sync 触发表，新增「raw 吸收」一行
-- [ ] A5 在 test-pre-merge 工位执行 AT-005 端到端回归并写入证据日志
+- [x] A5 在 test-pre-merge 工位执行 AT-005 端到端回归并写入证据日志
