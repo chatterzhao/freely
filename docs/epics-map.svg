@@ -521,4 +521,6 @@
   <text x="65" y="591" fill="#333">test-lane-check-epics-map-dispatch</text>
   <rect id="story-wt-close-suffixed-path" x="55" y="1300" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1313" fill="#333">wt-close-suffixed-path</text>
+  <rect id="story-unit-cache-env-fingerprint" x="55" y="4000" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="4013" fill="#333">unit-cache-env-fingerprint</text>
 </svg>
