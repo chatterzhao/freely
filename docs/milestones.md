@@ -132,10 +132,10 @@
 - promoted_issue_path: docs/B2-docs/platform-sync/close-merged/raw-20261206T064906Z/issues/I-20261206T064906Z-A.md
 - next_action: 进入 B2 物化 I-20261206T064906Z-A → RED → dev → GREEN → guarded PR
 - revisit_trigger: 若 review 要求改判定逻辑或新增合并命令，退回 B1 重定边界
-### committed_issues
+### completed_issues
 1. `I-20261206T064906Z-A`
 - milestone: M-20261206T064906Z-A
-- phase_state: in_dev
+- phase_state: completed
 - issue_path: docs/B2-docs/platform-sync/close-merged/raw-20261206T064906Z/issues/I-20261206T064906Z-A.md
 
 ## M-20261130T100418Z-A
