@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261129T085408Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261129T085408Z-A
 platform_ids:
   github:
     issue_id: '4776'
@@ -14,19 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IKYR6A
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/command-wrapper/test-lane-check-epics-map-dispatch/raw-20261129T085408Z/issues/I-20261129T085408Z-A.md
+last_synced_comment_at:
+  github: '2026-12-06T16:11:18Z'
+  gitee: '2026-12-06T16:11:18Z'
 hash: ''
 created_at: '2026-11-29T08:54:08Z'
-updated_at: '2026-12-07T00:06:59+08:00'
+updated_at: '2026-12-06T16:11:24Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261129T085408Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-06T16:11:17Z'
 closeout_note: ''
 severity: P2
 ---
@@ -67,3 +70,11 @@ The canonical freely CLI exposes both documented commands with --project and pas
 - Both documented commands work from the repository root and from another cwd with --project.
 - Existing bin script behavior and freely fleet-status behavior remain unchanged.
 - Focused tests assert the public command contract.
+
+### comment-20261206T161117Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261129T085408Z-A"]
+
+拆解为以下任务:
+1. [I-20261129T085408Z-A](will-be-updated)
