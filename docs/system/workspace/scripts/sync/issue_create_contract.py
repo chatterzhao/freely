@@ -28,6 +28,7 @@ CLI (used by the shell callers so no shell code re-implements the shape)::
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -45,6 +46,11 @@ BODY_MAX_LINES = 80
 
 _WORKFLOW_KIND = re.compile(r"^workflow_kind:\s*(\S+)\s*$", re.MULTILINE)
 _COMMENT_HEADING = re.compile(r"^#{3,4}\s+(?:comment|resolution)-", re.IGNORECASE)
+# Invisible machine channel (#raw-20261205T074157Z). Platform renderers hide HTML
+# comments, so the durable copy stays parseable without dumping YAML into the
+# human-visible body.
+_META_COMMENT = re.compile(r"<!--\s*freely-raw-meta:\s*(\{.*?\})\s*-->", re.DOTALL)
+_WORKFLOW_COMMENT = re.compile(r"<!--\s*workflow_kind:\s*(\S+?)\s*-->")
 
 
 def strip_frontmatter(text: str) -> tuple[dict, str]:
@@ -174,6 +180,66 @@ def strip_repeated_header(markdown_body: str, title: str) -> str:
     return "\n".join(lines[cursor:]).lstrip("\n")
 
 
+def parse_machine_metadata(markdown_body: str) -> tuple[dict, str, str]:
+    """Split machine metadata from the human body.
+
+    Recognises the current invisible ``<!-- freely-raw-meta: {json} -->`` block
+    and falls back to legacy ``---`` YAML frontmatter. Returns
+    ``(metadata, workflow_kind, human_body)`` so every writer/reader shares one
+    parser (raw-20261205T074157Z).
+    """
+    text = str(markdown_body or "").lstrip("\n")
+    metadata: dict = {}
+    meta_match = _META_COMMENT.match(text)
+    if meta_match:
+        try:
+            loaded = json.loads(meta_match.group(1))
+            metadata = loaded if isinstance(loaded, dict) else {}
+        except (ValueError, TypeError):
+            metadata = {}
+        text = text[meta_match.end():]
+    else:
+        parts = text.split("---", 2)
+        if len(parts) >= 3 and parts[0].strip() == "":
+            loaded = yaml.safe_load(parts[1]) or {}
+            if isinstance(loaded, dict):
+                metadata = loaded
+                text = parts[2]
+    text = text.lstrip("\n")
+    workflow_match = _WORKFLOW_COMMENT.match(text)
+    if workflow_match:
+        workflow_kind = workflow_match.group(1)
+        text = text[workflow_match.end():]
+    else:
+        workflow_kind, text = split_workflow_kind(text)
+    return metadata, workflow_kind, text.lstrip("\n")
+
+
+def strip_machine_header(markdown_body: str) -> str:
+    """Drop a previously generated machine header/governance from a body.
+
+    A document pulled back from a platform copy carries the invisible machine
+    comments and the trailing governance line. Re-projecting it must not stack
+    another copy (projection has to be idempotent) — raw-20261205T074157Z.
+    """
+    text = str(markdown_body or "").lstrip("\n")
+    changed = True
+    while changed:
+        changed = False
+        for pattern in (_META_COMMENT, _WORKFLOW_COMMENT):
+            match = pattern.match(text)
+            if match:
+                text = text[match.end():].lstrip("\n")
+                changed = True
+    lines = text.rstrip().splitlines()
+    kept = [line for line in lines if not line.lstrip().startswith("> **Freely 治理**")]
+    while kept and not kept[-1].strip():
+        kept.pop()
+    while kept and not kept[0].strip():
+        kept.pop(0)
+    return "\n".join(kept)
+
+
 def platform_body(
     local_id: str,
     title: str,
@@ -181,42 +247,26 @@ def platform_body(
     markdown_body: str,
     max_lines: int = BODY_MAX_LINES,
 ) -> str:
-    """Render the platform body for ``local_id`` from its local document."""
+    """Render the human-readable platform body for ``local_id``.
+
+    The durable machine copy rides in an invisible ``<!-- freely-raw-meta -->``
+    comment so ``pull_raw_issue`` can still re-materialize strict metadata while
+    readers see only real content (raw-20261205T074157Z).
+    """
     kind = str(metadata.get("kind") or "unknown")
-    phase = str(metadata.get("phase_state") or "none")
-    canonical = str(metadata.get("canonical_issue_path") or "none")
-    created = str(metadata.get("created_at") or "unknown")
-    updated = str(metadata.get("updated_at") or "unknown")
     workflow_kind, human_body = split_workflow_kind(markdown_body)
     human_body = strip_local_h1(human_body)
+    human_body = strip_machine_header(human_body)
     human_body = strip_repeated_header(human_body, title)
 
     lines: list[str] = []
     if metadata:
-        dumped = yaml.safe_dump(
-            metadata, default_flow_style=False, allow_unicode=True, sort_keys=False
-        ).strip()
-        lines += ["---", dumped, "---", ""]
+        payload = json.dumps(metadata, ensure_ascii=False, sort_keys=False)
+        lines.append(f"<!-- freely-raw-meta: {payload} -->")
     if workflow_kind:
-        lines += [f"workflow_kind: {workflow_kind}", ""]
-
-    lines += [
-        f"## {title}",
-        "",
-        "| Field | Value |",
-        "|-------|-------|",
-        f"| local_id | `{local_id}` |",
-        f"| kind | `{kind}` |",
-        f"| phase_state | `{phase}` |",
-        f"| canonical | `{canonical}` |",
-        f"| created | {created} |",
-        f"| updated | {updated} |",
-        "",
-        "---",
-        "",
-    ]
-    if kind == "raw":
-        lines += _governance(local_id)
+        lines.append(f"<!-- workflow_kind: {workflow_kind} -->")
+    if lines:
+        lines.append("")
 
     body_lines = drop_comment_channel(human_body)
     while body_lines and not body_lines[0].strip():
@@ -224,6 +274,15 @@ def platform_body(
     while body_lines and not body_lines[-1].strip():
         body_lines.pop()
     lines += body_lines[:max_lines]
+
+    if kind == "raw":
+        key = local_id[4:] if local_id.startswith("raw-") else local_id
+        lines += [
+            "",
+            f"> **Freely 治理**：这是 raw issue `{local_id}`。实现前请用 "
+            f"`wt-create --raw-key {key}` 创建专属工位，确保代码修改在包含此 "
+            "raw-key 的分支上进行。",
+        ]
     return "\n".join(lines).rstrip("\n") + "\n"
 
 

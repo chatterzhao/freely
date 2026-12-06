@@ -19,6 +19,7 @@ The behavioural checks load the REAL modules and stub only transport.
 from __future__ import annotations
 
 import importlib.util
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -113,11 +114,21 @@ def local_document(markdown_body: str) -> str:
 
 def human_lines(text: str, title: str) -> list[str]:
     module = contract()
+    # The platform projection now carries its machine metadata in an invisible
+    # HTML comment (raw-20261205T074157Z); it is not human body, so drop it
+    # before counting lines.
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
+    text = text.replace("\r\n", "\n")
     _metadata, body = module.strip_frontmatter(text)
     _kind, body = module.split_workflow_kind(body)
     body = module.strip_local_h1(body)
     body = module.strip_repeated_header(body, title)
-    return module.drop_comment_channel(body)
+    lines = module.drop_comment_channel(body)
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    while lines and not lines[-1].strip():
+        lines.pop()
+    return lines
 
 
 def platform_body(markdown_body: str, max_lines: int | None = None) -> str:

@@ -22,6 +22,7 @@ Exit 0 iff zero failures; prints "SUMMARY: N ok, M failed".
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 
@@ -233,11 +234,14 @@ def behavior_checks() -> None:
         doc.write_text(RAW_DOC, encoding="utf-8")
 
         body = source_call(fix, f'_issue_body "{doc}" "raw-20260101T000000Z"').stdout
-        expect(body.startswith("---\n") and body.count("schema_version") == 1,
-               "platform body carries exactly one fenced frontmatter block")
-        expect("workflow_kind: fix" in body, "platform body keeps workflow_kind")
-        expect("## 探针标题" in body and "| local_id | `raw-20260101T000000Z` |" in body,
-               "platform body keeps the title header and the field table")
+        expect(body.startswith("<!-- freely-raw-meta:") and body.count("schema_version") == 1,
+               "platform body carries its machine metadata in one invisible HTML comment")
+        expect("<!-- workflow_kind: fix -->" in body,
+               "platform body keeps workflow_kind in an HTML comment")
+        visible = re.sub(r"<!--.*?-->", "", body, flags=re.DOTALL)
+        expect("## 探针标题" not in visible
+               and "| local_id | `raw-20260101T000000Z` |" not in visible,
+               "platform body no longer duplicates the title header or field table")
         expect("## 根因" in body and "正文第一段。" in body,
                "platform body keeps the human body")
         expect("这行不该出现在平台正文里" not in body,

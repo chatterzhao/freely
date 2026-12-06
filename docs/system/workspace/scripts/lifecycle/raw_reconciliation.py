@@ -79,11 +79,22 @@ def _comments(body: object, values: object = ()) -> tuple[str, ...]:
 
 def _body(value: object) -> str:
     text = str(value or "").replace("\r\n", "\n").strip()
+    # The invisible machine metadata (raw-20261205T074157Z) is frontmatter, not
+    # body semantics: compare only the human-readable projection. Mirrors the
+    # legacy `---` strip below for the new `<!-- freely-raw-meta -->` carrier.
+    text = re.sub(r"<!--\s*freely-raw-meta:\s*\{.*?\}\s*-->", "", text, flags=re.DOTALL)
+    text = re.sub(r"<!--\s*workflow_kind:\s*\S+?\s*-->", "", text)
     if text.startswith("---") and text.count("---") >= 2:
         text = text.split("---", 2)[2]
     # Comment blocks live in the body but are compared separately, so the body
     # projection must exclude them (platform copies never inline them).
     text = _COMMENT_BLOCK.sub("", text)
+    # The governance note is generated boilerplate appended by platform_body;
+    # it is not human content and must not create a projection diff.
+    text = "\n".join(
+        line for line in text.split("\n")
+        if not line.lstrip().startswith("> **Freely 治理**")
+    )
     text = _UPDATED_ROW.sub(
         lambda match: match.group(1) + _UPDATED_ROW_PLACEHOLDER + match.group(2), text
     )

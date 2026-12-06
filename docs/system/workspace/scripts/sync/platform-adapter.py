@@ -33,6 +33,7 @@ Usage:
 """
 from __future__ import annotations
 import concurrent.futures
+import importlib.util
 import json, os, random, re, subprocess, sys, time
 import urllib.error
 import urllib.parse
@@ -1887,6 +1888,21 @@ def severity_from_replicas(readable: dict[str, dict]) -> tuple[Optional[str], li
     return (next(iter(distinct)) if distinct else None), warnings
 
 
+def _parse_machine_body(body: str) -> tuple[dict, str, str]:
+    """Parse the machine metadata from a platform body.
+
+    Delegates to the single owner ``issue_create_contract.parse_machine_metadata``
+    so both the new invisible ``<!-- freely-raw-meta -->`` comment and legacy
+    ``---`` YAML bodies materialize identically (raw-20261205T074157Z).
+    """
+    contract_path = Path(__file__).resolve().parent / "issue_create_contract.py"
+    spec = importlib.util.spec_from_file_location("issue_create_contract", contract_path)
+    module = importlib.util.module_from_spec(spec)
+    assert spec and spec.loader
+    spec.loader.exec_module(module)
+    return module.parse_machine_metadata(body)
+
+
 def pull_raw_issue(raw_key: str, target_dir: Path,
                    preferred_platform: str = "") -> Optional[dict]:
     """Materialize a raw issue from the first READABLE configured platform.
@@ -2014,12 +2030,7 @@ def pull_raw_issue(raw_key: str, target_dir: Path,
     import yaml
     yaml.SafeLoader.yaml_implicit_resolvers.pop('tag:yaml.org,2002:timestamp', None)
     body = details.get("body", "")
-    payload = {}
-    if body.startswith("---"):
-        body_parts = body.split("---", 2)
-        if len(body_parts) >= 3:
-            payload = yaml.safe_load(body_parts[1]) or {}
-            body = body_parts[2].strip()
+    payload, _machine_workflow_kind, body = _parse_machine_body(body)
 
     if str(payload.get("schema_version", "")) == "1":
         lifecycle_dir = _SCRIPTS_DIR / "lifecycle"
