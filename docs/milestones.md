@@ -3602,8 +3602,9 @@
 - promoted_issue_id: `I-20261201T055620Z-A`
 - promoted_issue_path: docs/B2-docs/platform-sync/platform-config-drift-guard/raw-20261201T055620Z/issues/I-20261201T055620Z-A.md
 - source_candidate: docs/B1-docs/raw-20261201T055620Z/candidates.md#C-20261201T055620Z-A
-### committed_issues
+### completed_issues
 1. `I-20261201T055620Z-A`
 - milestone: M-20261201T055620Z-A
-- phase_state: done_b2_ibm
+- phase_state: completed
+- completed_at: 2026-12-07T01:30:00Z
 - issue_path: docs/B2-docs/platform-sync/platform-config-drift-guard/raw-20261201T055620Z/issues/I-20261201T055620Z-A.md
