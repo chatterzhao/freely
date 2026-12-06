@@ -1,0 +1,67 @@
+=== AT-001..004 ===
+AT source: /Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/test-pre-merge-20261206T064906Z-b1
+=== AT-001 / AT-002: suggested_command on content_diverged ===
+  [ok] platform scope content_diverged present
+  [ok] AT-001 platform suggests issue-sync update
+  [ok] local scope content_diverged present
+  [ok] AT-002 local suggests sync/promote-finalize recovery
+=== AT-004: decision unchanged ===
+  [ok] AT-004 diverged replicas remain not-ok
+  [ok] AT-004 diverged replicas remain block
+=== AT-003: pr-create failure block is actionable ===
+  [ok] AT-003 pr-create names promote-finalize
+  [ok] AT-003 pr-create names issue-sync update
+  [ok] AT-003 pr-create names issue-sync close
+  [ok] AT-003 pr-create states absorbed+open criterion
+  [ok] AT-003 fail-closed block retained
+=== AT-004: canonical guidance covers promote-finalize ===
+  [ok] AT-004 workflow SKILL names promote-finalize
+  [ok] AT-004 B1 SKILL names promote-finalize
+  [ok] AT-004 B2 SKILL names promote-finalize
+  [ok] AT-004 commands names promote-finalize
+  [ok] AT-004 ibm-framework names promote-finalize
+  [ok] existing suggested_command renderer intact
+SUMMARY: 17 ok, 0 failed
+AT14_RC=0
+=== AT-005 title-normalize guard ===
+source: /Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/test-pre-merge-20261206T064906Z-b1
+AT-001 S1: normalisation module exposes the preflight API
+  ok   normalize_open_raw_titles() exists
+AT-001 S2: non-canonical title is fixed and from→to is printed
+  ok   preflight reports ok
+  ok   both platforms written (got 2)
+  ok   titles are canonical after write
+  ok   body is never rewritten
+  ok   stdout carries `旧 → 新` before/after
+  ok   changes record the authoritative raw key (without raw- prefix)
+AT-001 S3: canonical title is a no-op; dry-run never writes
+  ok   already-canonical title causes zero writes
+  ok   dry-run causes zero writes
+  ok   dry-run still prints from→to
+AT-001 S4: partial platform failure is reported, never declared success
+  ok   partial failure returns ok=False
+  ok   errors are surfaced
+AT-001 S4b: a linked I-* issue is not a raw title candidate
+  ok   linked issues cause zero platform writes
+  ok   linked-only scan is ok (skips are not failures)
+AT-001 S5: scan analyser and pre-scan helper stay read-only
+  ok   task-lifecycle-scan.py has no platform-write calls (found [])
+  ok   pre-scan-fix.sh has no platform-write calls (found [])
+AT-002 S1: gate emits structured non_canonical_title diagnostic
+  ok   reconcile() knows the non_canonical_title code
+  ok   diagnostic carries suggested_command
+AT-002 S2: scan command and pr-create preflight call the normaliser
+  ok   cmd_task_source_scan wires the preflight
+  ok   pr-create-guarded has a preflight
+SUMMARY: 20 ok, 0 failed
+TITLE_RC=0
+=== AT-005 reconciliation guard ===
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+OK
+RECON_RC=0
+=== epics-map ===
+[epics-map] OK: 17 epics, 237 stories aligned (254 total)
+EPICS_RC=0

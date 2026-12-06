@@ -111,6 +111,8 @@ PHASE
     fi
     freely_wt_assert_raw_reconciled_readonly "$_raw_key" "$ROOT_DIR" || {
       echo "[PR-CREATE] raw replicas are inconsistent; resolve explicitly, then retry." >&2
+      echo "[PR-CREATE] 判据：若本地 phase_state=absorbed 而平台 issue 仍 open，说明吸收未走 freely issue-sync promote-finalize" >&2
+      echo "[PR-CREATE] 修复命令：freely issue-sync update <raw_key>；若本地 absorbed 且平台 open，再 freely issue-sync close <raw_key>（正向路径：freely issue-sync promote-finalize <raw_key>）" >&2
       exit 1
     }
     echo "Step 0b/4: raw replicas reconciled ✓"

@@ -41,6 +41,8 @@ supersedes: []
 
 > 全链路: [skill][here] freely-workflow-guarded-execution → [cmd] freely feedback → [cmd] freely wt-create（创建工位后cd到工位进行工作） → [skill] freely-doc-B1_IBM-execution → [skill] freely-doc-B2_IBM-execution → [skill] freely-test-RED-execution → [skill] freely-dev-loop-execution → [skill] freely-test-execution → [cmd] freely pr-create-guarded → [cmd] freely pr-review-guarded → [cmd] freely pr-merge-guarded → [cmd] freely wt-close
 >
+> **吸收收口**：B1/B2 判定 `absorbed` 后，必须执行 [cmd] `freely issue-sync promote-finalize <raw_id>` 关闭双平台 raw 副本；无平台凭证时显式记 sync-debt 并留下待办，**不得只改 frontmatter**（raw-20261206T064906Z）。
+>
 > 文档中可能用简称指代上述节点。对应关系:
 >
 > | 简称 | 全称 | 类型 |

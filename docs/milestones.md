@@ -121,6 +121,23 @@
 - completed_at: 2026-11-30T15:40:00Z
 - issue_path: docs/B2-docs/platform/utf8-text-io/raw-20261130T095609Z/issues/I-20261130T095609Z-A.md
 
+## M-20261206T064906Z-A
+- title: fix — 吸收归属与 content_diverged 处置引导
+- status: active
+### candidate_issues
+1. `C-20261206T064906Z-A`
+- milestone: M-20261206T064906Z-A
+- status: promoted
+- promoted_issue_id: `I-20261206T064906Z-A`
+- promoted_issue_path: docs/B2-docs/platform-sync/close-merged/raw-20261206T064906Z/issues/I-20261206T064906Z-A.md
+- next_action: 进入 B2 物化 I-20261206T064906Z-A → RED → dev → GREEN → guarded PR
+- revisit_trigger: 若 review 要求改判定逻辑或新增合并命令，退回 B1 重定边界
+### completed_issues
+1. `I-20261206T064906Z-A`
+- milestone: M-20261206T064906Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform-sync/close-merged/raw-20261206T064906Z/issues/I-20261206T064906Z-A.md
+
 ## M-20261130T100418Z-A
 - title: fix — 升级所有 example 模板与运行时真源同步进化
 - status: active

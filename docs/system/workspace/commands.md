@@ -306,7 +306,7 @@ Freely 的每条封装命令内部都执行了多个关键步骤。直接用 `gi
 ## 完整开发流程
 
 ```
-freely feedback → freely wt-create → B1 预研 → B2 设计 → RED 测试先行 → dev 实现 → GREEN 验证 → freely pr-create-guarded → freely pr-review-guarded → freely pr-merge-guarded → freely wt-close
+freely feedback → freely wt-create → B1 预研 → B2 设计 → RED 测试先行 → dev 实现 → GREEN 验证 → freely pr-create-guarded → freely pr-review-guarded → freely pr-merge-guarded → freely wt-close（absorbed 收口必须执行 `freely issue-sync promote-finalize <raw_id>`）
 ```
 
 被 hook 拦截了？从你当前阶段对应的命令重新开始——不要绕过门禁。
