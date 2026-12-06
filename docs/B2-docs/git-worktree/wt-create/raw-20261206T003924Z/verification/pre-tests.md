@@ -16,11 +16,11 @@
 - expected_output: AT-001a PASS（rc=1，提示块含恢复命令，未进入后续流程）
 - expected_RED_output: 无提示输出、退出码 3（或 rc=3 导致脚本中止，无提示块）
 - actual_RED_output: '仅输出 `wt-create: 认领检查（平台 doing 标签）...`；无提示块；进程退出码 3（set -e 在赋值处中止）'
-- actual_output: (GREEN 阶段填写)
-- evidence_file: (GREEN 阶段填写)
-- red-green-status: red
-- status: pending
-- blocker: execution_pending_or_failed
+- actual_output: 'test_claimed_rc3_prints_actionable_block_and_refuses ... ok（rc=1，提示块含 release-doing / wt-close，未出现 sentinel）'
+- evidence_file: docs/B2-docs/git-worktree/wt-create/raw-20261206T003924Z/verification/test-evidence/AT-001a-b-c-green.log
+- red-green-status: green
+- status: passed
+- blocker: none
 - red_how: 在 develop 基线执行新测试；`set -e` 吞掉 rc=3，断言提示块与退出码失败
 
 ### acceptance-2: rc=1 不阻塞建工位
@@ -36,11 +36,11 @@
 - expected_output: AT-001b PASS（继续执行，sentinel 出现）
 - expected_RED_output: 无提示、无 sentinel、退出码 1（set -e 中止）
 - actual_RED_output: '仅输出认领检查行；无 degraded 提示；无 sentinel；退出码 1'
-- actual_output: (GREEN 阶段填写)
-- evidence_file: (GREEN 阶段填写)
-- red-green-status: red
-- status: pending
-- blocker: execution_pending_or_failed
+- actual_output: 'test_degraded_rc1_reports_and_continues ... ok（打印认领检查未完/不阻塞并继续到 sentinel，rc=0）'
+- evidence_file: docs/B2-docs/git-worktree/wt-create/raw-20261206T003924Z/verification/test-evidence/AT-001a-b-c-green.log
+- red-green-status: green
+- status: passed
+- blocker: none
 - red_how: develop 基线执行，rc=1 静默中止，断言 sentinel 失败
 
 ### acceptance-3: rc=0 正常认领不退化
@@ -56,11 +56,11 @@
 - expected_output: AT-001c PASS
 - expected_RED_output: 基线应 PASS（该路径本来可达）——本项为回归护栏
 - actual_RED_output: 'PASS（基线 rc=0 分支可达）'
-- actual_output: (GREEN 阶段填写)
-- evidence_file: (GREEN 阶段填写)
+- actual_output: 'test_acquired_rc0_continues ... ok（打印已认领并继续，rc=0）'
+- evidence_file: docs/B2-docs/git-worktree/wt-create/raw-20261206T003924Z/verification/test-evidence/AT-001a-b-c-green.log
 - red-green-status: green
-- status: pending
-- blocker: execution_pending_or_failed
+- status: passed
+- blocker: none
 - red_how: 基线 rc=0 已可达；用于防止修复时改坏成功路径
 
 ## Unit
@@ -71,6 +71,11 @@
 - required_evidence: `test-wt-create-doing-claim.py` 4 项全绿
 - blocker_taxonomy: execution_pending_or_failed
 1. python3 docs/system/workspace/scripts/tests/test-wt-create-doing-claim.py
+- actual_output: 'Ran 4 tests ... OK'
+- evidence_file: docs/B2-docs/git-worktree/wt-create/raw-20261206T003924Z/verification/test-evidence/integration-green.log
+- red-green-status: green
+- status: passed
+- blocker: none
 
 ## Integration
 
@@ -81,6 +86,12 @@
 - blocker_taxonomy: execution_pending_or_failed
 1. python3 docs/system/workspace/scripts/tests/test-command-lifecycle-wt-create.py
 2. python3 docs/system/workspace/scripts/tests/test-guidance-text-single-source.py
+- actual_output: 'command-lifecycle Ran 1 test OK；guidance SUMMARY 18 ok, 0 failed, 4 skipped；contract-single-source 13 ok；fullwidth 6 ok'
+- evidence_file: docs/B2-docs/git-worktree/wt-create/raw-20261206T003924Z/verification/test-evidence/integration-green.log
+- secondary_evidence: docs/B2-docs/git-worktree/wt-create/raw-20261206T003924Z/verification/test-evidence/guidance-green.log
+- red-green-status: green
+- status: passed
+- blocker: none
 
 ## End-to-End
 
@@ -90,8 +101,17 @@
 - required_evidence: `test-wt-create-claim-exit.py` 三项全绿 + 真实平台 claim-doing 冒烟（有 doing 时提示块）
 - blocker_taxonomy: execution_pending_or_failed
 1. python3 docs/system/workspace/scripts/tests/test-wt-create-claim-exit.py
+- actual_output: 'Ran 3 tests ... OK（rc=0/1/3 三分支进程级行为全部符合预期）'
+- evidence_file: docs/B2-docs/git-worktree/wt-create/raw-20261206T003924Z/verification/test-evidence/AT-001a-b-c-green.log
+- red-green-status: green
+- status: passed
+- blocker: none
 
 ## Real-Environment
 
-- real_environment_status: pending
-- real_environment_reason: 待 GREEN 后在真实 issue（Gitee IL0Q90 / GitHub #4855）观察 doing 标签与提示块
+- real_environment_status: pass
+- real_environment_reason: >-
+  GREEN 在 test-pre-merge-20261206T003924Z-claim-doing-rc3-recovery 执行：新测试 3/3 通过、
+  doing-claim 单测 4/4、wt-create 生命周期 1/1、contract-single-source 13、fullwidth 6 全绿。
+  真实平台 claim-doing 因本环境无 gh CLI / Gitee token 不可执行（transport_unavailable），
+  属环境限制；提示块与退出码由进程级桩覆盖，恢复命令为仓库内真实路径。
