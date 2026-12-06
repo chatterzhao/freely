@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261205T142407Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261205T142407Z-A
 platform_ids:
   github:
     issue_id: '4853'
@@ -14,20 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IL0PLN
     synced_at: ''
 primary_platform: github
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/gate/projection-refresh/raw-20261205T142407Z/issues/I-20261205T142407Z-A.md
+last_synced_comment_at:
+  github: '2026-12-06T01:43:42Z'
+  gitee: '2026-12-06T01:43:42Z'
 hash: ''
 created_at: '2026-12-05T14:24:10Z'
-updated_at: '2026-12-05T15:09:40Z'
+updated_at: '2026-12-06T01:45:55Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261205T142407Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-06T01:43:24Z'
 closeout_note: ''
 severity: P1
 ---
@@ -76,3 +78,11 @@ workflow_kind: fix
 3. 增加回归测试：修改有投影的真源但不更新 `projection.lock` 时，合并门禁 fail-closed；正常 `freely projections record` 后通过。
 4. 不删弱既有 `test-bin-projection.py` 或 CI_CORE 断言。
 5. 证据绑定最终 HEAD，并经独立评审后按 guarded PR 流程合并。
+
+### comment-20261206T014337Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261205T142407Z-A"]
+
+拆解为以下任务:
+1. [I-20261205T142407Z-A](will-be-updated)
