@@ -43,7 +43,7 @@
 - expected_RED_output: AssertionError（skill 仍写 epic 级路径或 gate 不识别 canonical 示例）
 - actual_RED_output: AssertionError: dev-loop skill must document the canonical issue-colocated progress path
 - actual_output: OK: skill-aligned
-- evidence_file: docs/B2-docs/gate/progress-artifact-binding/raw-20261206T080153Z/verification/test-evidence/green-at-002.log
+- evidence_file: docs/B2-docs/gate/progress-artifact-binding/raw-20261206T080153Z/verification/test-evidence/premerge-test-gate.log
 - red-green-status: green
 - status: pass
 - blocker:
@@ -68,7 +68,7 @@
 - expected_RED_output: [FAIL] canonical issue-colocated progress should satisfy the in_dev gate
 - actual_RED_output: [FAIL] canonical issue-colocated progress should satisfy the in_dev gate；门禁仅输出两条 carries no same-line progress artifact
 - actual_output: OK: progress gate binding
-- evidence_file: docs/B2-docs/gate/progress-artifact-binding/raw-20261206T080153Z/verification/test-evidence/green-at-003.log
+- evidence_file: docs/B2-docs/gate/progress-artifact-binding/raw-20261206T080153Z/verification/test-evidence/premerge-test-gate.log
 - red-green-status: green
 - status: pass
 - blocker:
@@ -91,20 +91,20 @@
 - acceptance_target: skill 示例路径与 gate 谓词一致；owner 绑定解析不被放宽
 - testing_layer: integration
 - target_environment: test-pre-merge-20261206T080153Z-progress-path-gate-alignment
-- required_evidence: AT-002 输出 OK: skill-aligned；AT-003 全量门禁 PASS
+- required_evidence: AT-002 输出 OK: skill-aligned；AT-003 输出 OK: progress gate binding；`bash bin/test-all --ci` 全量回归 75 ok / 0 failed
 - blocker_taxonomy: execution_pending_or_failed
 1. 运行 `--case skill` 对齐 skill 文本与 gate 谓词。
-2. 运行 test-governance-merge-gate 全量回归。
+2. 运行 `test-progress-gate-binding` 与 `bash bin/test-all --ci`；后者证据见 verification/test-evidence/premerge-test-all-ci.log（既有 test-governance-merge-gate 在 develop 基线已因缺 B1/B2 fixture 漂移失败，本 lane 用聚焦 fixture 替代，未改旧断言）。
 
 ## End-to-End
 - acceptance_target: in_dev 实现变更按 skill 落 progress 后可通过 guarded promote，未绑定 owner 仍被拦
 - testing_layer: end_to_end
 - target_environment: test-pre-merge-20261206T080153Z-progress-path-gate-alignment → develop merge chain
-- required_evidence: AT-003 的 git fixture 门禁结果 + pr-create-guarded 实际放行
+- required_evidence: AT-003 的 git fixture 门禁结果、premerge-test-all-ci.log 全量回归、pr-create.log 中 PR #4865 / Gitee #188 创建成功且无 no same-line progress 误拦
 - blocker_taxonomy: execution_pending_or_failed
-1. 在 test-pre-merge 工位跑 AT-003。
-2. 在 dev 工位跑 pr-create-guarded，确认不再出现 no same-line progress 误拦。
+1. 在 test-pre-merge 工位跑 AT-003 与 bin/test-all --ci。
+2. 在 dev 工位跑 pr-create-guarded，证据见 verification/test-evidence/pr-create.log。
 
 ## Real-Environment
 - real_environment_status: pass
-- real_environment_reason: 本次变更只涉及 gate 判据、skill 文本与测试，不需要额外真实环境测试；真实 git fixture 已在 test-pre-merge 工位直接执行门禁。
+- real_environment_reason: 本次变更只涉及 gate 判据、skill 文本与测试，不需要额外真实环境测试；真实 git fixture 与 bin/test-all --ci 已在 test-pre-merge 工位执行（premerge-test-gate.log / premerge-test-all-ci.log）。
