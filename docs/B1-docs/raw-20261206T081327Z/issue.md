@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261206T081327Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261206T081327Z-A
 platform_ids:
   github:
     issue_id: '4864'
@@ -14,19 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IL0S92
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/issues/I-20261206T081327Z-A.md
+last_synced_comment_at:
+  github: '2026-12-06T10:57:53Z'
+  gitee: '2026-12-06T10:57:53Z'
 hash: ''
 created_at: '2026-12-06T08:13:27Z'
-updated_at: '2026-12-06T18:09:07+08:00'
+updated_at: '2026-12-06T10:57:58Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261206T081327Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-06T10:57:52Z'
 closeout_note: ''
 severity: P1
 ---
@@ -67,3 +70,11 @@ feedback create 后无法直接 edit；用户只能改用 freely comment 追加�
 
 ## 验收
 1) 在只存在平台单、无本地 docs/B1-docs/raw-<key>/issue.md 的情况下，feedback edit --raw-key <key> --title 与 --body 均 rc=0，且双平台标题/正文实际更新；2) 平台不可读或部分失败时输出逐平台可操作回执，非零退出；3) 回归测试覆盖 create -> edit 无本地文档链路，并固定 issue_id 发现失败不得误报成功；4) 不要求 wt-create，不写本地 issue.md，不改变 comment 语义。
+
+### comment-20261206T105753Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261206T081327Z-A"]
+
+拆解为以下任务:
+1. [I-20261206T081327Z-A](will-be-updated)
