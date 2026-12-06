@@ -513,4 +513,6 @@
   <text x="65" y="1223" fill="#333">cross-platform-compat</text>
   <rect id="story-adapter-rest-fallback" x="55" y="3666" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3679" fill="#333">adapter-rest-fallback</text>
+  <rect id="story-generated-cache-ignore" x="55" y="1120" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1133" fill="#333">generated-cache-ignore</text>
 </svg>
