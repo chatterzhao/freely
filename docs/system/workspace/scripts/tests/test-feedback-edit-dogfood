@@ -2,6 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../../.." && pwd -P)"
+DEV_DIR="${ROOT_DIR/test-pre-merge-/fix-}"
 FREELY="${FREELY_BIN:-/Users/zhaoyu/.local/bin/freely}"
 TMP_DIR="$(mktemp -d /tmp/freely-feedback-edit-dogfood.XXXXXX)"
 EVID="$ROOT_DIR/docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/verification/test-evidence"
@@ -10,7 +11,7 @@ KEY=""
 cleanup() {
   set +e
   if [[ -n "$KEY" ]]; then
-    local doc="$ROOT_DIR/docs/B1-docs/raw-$KEY/issue.md"
+    local doc="$DEV_DIR/docs/B1-docs/raw-$KEY/issue.md"
     local discovery
     discovery=$(python3 "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" search "$KEY" 2>/dev/null || true)
     if [[ -n "$discovery" ]]; then
@@ -52,8 +53,8 @@ import yaml
 with open(path, "w", encoding="utf-8") as f:
     f.write("---\n" + yaml.safe_dump(front, sort_keys=False, allow_unicode=True) + "---\n\n# temporary dogfood fixture\n")
 PYEOF
-      "$FREELY" issue-sync --project "$ROOT_DIR" close "raw-$KEY" >"$TMP_DIR/close.log" 2>&1 || true
-      { echo "== close raw-$KEY =="; cat "$TMP_DIR/close.log"; } >>"$EVID/dogfood-close.log" 2>/dev/null || true
+      (cd "$DEV_DIR" && "$FREELY" issue-sync --project "$DEV_DIR" close "raw-$KEY") >"$TMP_DIR/close.log" 2>&1 || true
+      { echo "== close raw-$KEY =="; cat "$TMP_DIR/close.log"; } >>"$EVID/dogfood-close-final.log" 2>/dev/null || true
       rm -rf "$(dirname "$doc")"
     fi
   fi
