@@ -37,7 +37,7 @@
       "kind": "hooks",
       "source": "docs/system/workspace/hooks/pre-commit.sh",
       "target": ".githooks/pre-commit",
-      "sha256": "ae55c9bc9ee5048a5a29d5314f405ebce88e05dfc6501ec095e210763cb7ff30",
+      "sha256": "8d72c254f92a53be4a22a8bd7a10286ded2e5080c6efe39d2d0a331c30d442ea",
       "mode": "delegate",
       "note": "wrapper must exec this truth script"
     },
@@ -501,7 +501,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-close",
       "target": "bin/wt-close",
-      "sha256": "fa23716146cd5281bb8ea016b87d04ef4ea6891671cc35531d5b5f0bc9d639b1",
+      "sha256": "72db4ac44cf3df4f9de5cb09c4bfa80bd239352e5c15ef0e024dc2c0122c8b87",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -509,7 +509,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-create",
       "target": "bin/wt-create",
-      "sha256": "13e3fd83c42e7dd3a57a418fca1de20e7d3b0f061c333c0597d116912f4afc97",
+      "sha256": "fcae12e739fa54b79790e20ab582b9f2f44d142163d3955ea2be8a5d5243638b",
       "mode": "delegate",
       "note": "exec projection"
     },

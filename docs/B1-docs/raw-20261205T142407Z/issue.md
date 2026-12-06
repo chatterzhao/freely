@@ -44,10 +44,10 @@ workflow_kind: fix
 |-------|-------|
 | local_id | `raw-20261205T142407Z` |
 | kind | `raw` |
-| phase_state | `proposed` |
-| canonical | `none` |
+| phase_state | `absorbed` |
+| canonical | `docs/B2-docs/gate/projection-refresh/raw-20261205T142407Z/issues/I-20261205T142407Z-A.md` |
 | created | 2026-12-05T14:24:10Z |
-| updated | 2026-12-05T15:09:40Z |
+| updated | 2026-12-06T01:45:55Z |
 
 ---
 
