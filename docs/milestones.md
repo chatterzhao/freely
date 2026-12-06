@@ -3568,8 +3568,9 @@
 - promoted_issue_id: `I-20261205T103841Z-A`
 - promoted_issue_path: docs/B2-docs/runtime/unit-cache-env-fingerprint/raw-20261205T103841Z/issues/I-20261205T103841Z-A.md
 - source_candidate: docs/B1-docs/raw-20261205T103841Z/candidates.md#C-20261205T103841Z-A
-### committed_issues
+### completed_issues
 1. `I-20261205T103841Z-A`
 - milestone: M-20261205T103841Z-A
-- phase_state: done_b2_ibm
+- phase_state: completed
+- completed_at: 2026-12-07T01:00:00Z
 - issue_path: docs/B2-docs/runtime/unit-cache-env-fingerprint/raw-20261205T103841Z/issues/I-20261205T103841Z-A.md
