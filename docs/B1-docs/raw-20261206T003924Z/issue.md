@@ -71,6 +71,12 @@ workflow_kind: fix
 
 ### comment-2026-12-06T01:21:18Z-zhaoquan
 
+#### resolution-20261206T061457Z
+- status: adopted
+- reason: 采纳评论建议的 `_claim_rc=0` + `|| _claim_rc=$?` 写法，使 rc=3/rc=1 分支可达；并按评论意见一并覆盖 rc=1（degraded 不阻塞）路径。实现见 6fcef6139，回归见 test-wt-create-claim-exit.py（rc=0/1/3 三分支）
+- resolved_by: freely-agent
+
+
 **确认：这个 rc=3 静默退出是真问题，我复现了。**
 
 **定位**：`wt-create` 顶部 `set -euo pipefail`（L2），认领段 L421–423 是 `_claim_out="$(... platform-adapter.py claim-doing "$raw_key" 2>&1)"; _claim_rc=$?`。`set -e` 下这个纯赋值的退出码就是命令替换的退出码，`claim-doing` 返回 3 时赋值语句本身失败 → 在到达 `if [[ $_claim_rc -eq 3 ]]` 之前就退出（rc=3），友好提示块不可达。最小复现：`bash -c 'set -euo pipefail; x="$(bash -c "exit 3")"; rc=$?; echo reached'` → 无任何输出、退出码 3。
