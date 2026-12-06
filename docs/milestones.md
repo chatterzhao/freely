@@ -3436,3 +3436,20 @@
 - milestone: M-20261204T124211Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/gate/raw-replica-body-cap/raw-20261204T124211Z/issues/I-20261204T124211Z-B.md
+
+## M-20261206T003924Z-A
+- title: fix — wt-create doing 认领失败静默退出（rc=3 / rc=1）
+- status: active
+### candidate_issues
+1. `C-20261206T003924Z-A`
+- milestone: M-20261206T003924Z-A
+- status: promoted
+- promoted_issue_id: `I-20261206T003924Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/wt-create/raw-20261206T003924Z/issues/I-20261206T003924Z-A.md
+- source_candidate: docs/B1-docs/raw-20261206T003924Z/candidates.md#C-20261206T003924Z-A
+### completed_issues
+1. `I-20261206T003924Z-A`
+- milestone: M-20261206T003924Z-A
+- phase_state: completed
+- completed_at: 2026-12-06T05:30:00Z
+- issue_path: docs/B2-docs/git-worktree/wt-create/raw-20261206T003924Z/issues/I-20261206T003924Z-A.md

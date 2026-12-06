@@ -1,0 +1,24 @@
+test_acquired_rc0_continues (__main__.WtCreateClaimExitTests.test_acquired_rc0_continues) ... ok
+test_claimed_rc3_prints_actionable_block_and_refuses (__main__.WtCreateClaimExitTests.test_claimed_rc3_prints_actionable_block_and_refuses) ... FAIL
+test_degraded_rc1_reports_and_continues (__main__.WtCreateClaimExitTests.test_degraded_rc1_reports_and_continues) ... FAIL
+
+======================================================================
+FAIL: test_claimed_rc3_prints_actionable_block_and_refuses (__main__.WtCreateClaimExitTests.test_claimed_rc3_prints_actionable_block_and_refuses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codespace/freely-worktrees/fix-raw-20261206T003924Z-claim-doing-rc3-recovery/docs/system/workspace/scripts/tests/test-wt-create-claim-exit.py", line 115, in test_claimed_rc3_prints_actionable_block_and_refuses
+    self.assertIn("已被其他会话/设备认领", out)
+AssertionError: '已被其他会话/设备认领' not found in 'wt-create: 认领检查（平台 doing 标签）...\n'
+
+======================================================================
+FAIL: test_degraded_rc1_reports_and_continues (__main__.WtCreateClaimExitTests.test_degraded_rc1_reports_and_continues)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/codespace/freely-worktrees/fix-raw-20261206T003924Z-claim-doing-rc3-recovery/docs/system/workspace/scripts/tests/test-wt-create-claim-exit.py", line 123, in test_degraded_rc1_reports_and_continues
+    self.assertIn("认领检查未完", out)
+AssertionError: '认领检查未完' not found in 'wt-create: 认领检查（平台 doing 标签）...\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.071s
+
+FAILED (failures=2)
