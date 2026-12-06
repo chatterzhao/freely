@@ -3585,8 +3585,9 @@
 - promoted_issue_id: `I-20261129T083825Z-A`
 - promoted_issue_path: docs/B2-docs/command-wrapper/manual-review-round-budget/raw-20261129T083825Z/issues/I-20261129T083825Z-A.md
 - source_candidate: docs/B1-docs/raw-20261129T083825Z/candidates.md#C-20261129T083825Z-A
-### committed_issues
+### completed_issues
 1. `I-20261129T083825Z-A`
 - milestone: M-20261129T083825Z-A
-- phase_state: done_b2_ibm
+- phase_state: completed
+- completed_at: 2026-12-07T01:15:00Z
 - issue_path: docs/B2-docs/command-wrapper/manual-review-round-budget/raw-20261129T083825Z/issues/I-20261129T083825Z-A.md
