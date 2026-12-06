@@ -3540,3 +3540,20 @@
 - phase_state: completed
 - completed_at: 2026-12-07T00:20:00Z
 - issue_path: docs/B2-docs/command-wrapper/test-lane-check-epics-map-dispatch/raw-20261129T085408Z/issues/I-20261129T085408Z-A.md
+
+## M-20261201T094858Z-A
+- title: fix — wt-close 读取派生目录而非真实工位路径
+- status: active
+### candidate_issues
+1. `C-20261201T094858Z-A`
+- milestone: M-20261201T094858Z-A
+- status: promoted
+- promoted_issue_id: `I-20261201T094858Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/wt-close-suffixed-path/raw-20261201T094858Z/issues/I-20261201T094858Z-A.md
+- source_candidate: docs/B1-docs/raw-20261201T094858Z/candidates.md#C-20261201T094858Z-A
+### completed_issues
+1. `I-20261201T094858Z-A`
+- milestone: M-20261201T094858Z-A
+- phase_state: completed
+- completed_at: 2026-12-07T00:45:00Z
+- issue_path: docs/B2-docs/git-worktree/wt-close-suffixed-path/raw-20261201T094858Z/issues/I-20261201T094858Z-A.md
