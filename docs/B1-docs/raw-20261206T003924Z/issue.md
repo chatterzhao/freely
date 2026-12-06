@@ -32,6 +32,8 @@ closeout_note: ''
 severity: P1
 ---
 
+# [RAW-20261206T003924Z] fix: wt-create 在做工认领后重试静默 rc=3
+
 workflow_kind: fix
 
 ## fix: wt-create 在做工认领后重试静默 rc=3
