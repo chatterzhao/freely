@@ -1,0 +1,5 @@
+FAIL at-001: wt-close keeps derived PROJECT_WORKTREE_PATH
+FAIL at-002: ISSUES_DIR points to derived path without suffix
+wt-close: worktree = /tmp/at-wt-close-suffix-se7r5ud_/wts/fix-raw-20261201T094858Z-slug-c57cfac2
+FINAL_ISSUES_DIR=/tmp/at-wt-close-suffix-se7r5ud_/wts/fix-raw-20261201T094858Z-slug/docs/B1-docs
+FINAL_WT=/tmp/at-wt-close-suffix-se7r5ud_/wts/fix-raw-20261201T094858Z-slug

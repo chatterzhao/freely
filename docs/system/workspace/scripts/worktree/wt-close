@@ -598,6 +598,11 @@ if [[ -z "$wt_path" ]]; then
   fi
 else
   echo "wt-close: worktree = $wt_path"
+  # The resolved worktree path (git worktree list) is the single source of truth.
+  # The directory name derived from the branch lacks wt-create's uniqueness suffix
+  # (raw-20261201T094858Z), so downstream phases must read the real path.
+  PROJECT_WORKTREE_PATH="$wt_path"
+  ISSUES_DIR="$PROJECT_WORKTREE_PATH/docs/B1-docs"
 fi
 
 # ── Extract issue id ──
