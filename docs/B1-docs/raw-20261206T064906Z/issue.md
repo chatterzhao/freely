@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261206T064906Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261206T064906Z-A
 platform_ids:
   github:
     issue_id: '4860'
@@ -14,19 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IL0RUG
     synced_at: ''
 primary_platform: github
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/platform-sync/close-merged/raw-20261206T064906Z/issues/I-20261206T064906Z-A.md
+last_synced_comment_at:
+  github: '2026-12-06T07:45:41Z'
+  gitee: '2026-12-06T07:45:41Z'
 hash: ''
 created_at: '2026-12-06T06:49:06Z'
-updated_at: '2026-12-06T07:31:12Z'
+updated_at: '2026-12-06T07:45:50Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261206T064906Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-06T07:45:41Z'
 closeout_note: ''
 severity: P1
 ---
@@ -128,3 +131,11 @@ workflow_kind: fix
 
 - 纯增量：新增诊断字段、新增文档步骤、补充报错文案；无 schema 破坏性变更（消费方若未读取 `suggested_command` 不受影响）。
 - 不改 `platform-adapter`、不改 `issue-sync` 子命令语义、不改任何门禁判定。
+
+### comment-20261206T074541Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261206T064906Z-A"]
+
+拆解为以下任务:
+1. [I-20261206T064906Z-A](will-be-updated)
