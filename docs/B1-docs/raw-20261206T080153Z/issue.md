@@ -72,6 +72,11 @@ progress 路径存在两套说法：skill 是 agent 的权威指引，gate 是�
 - source: platform
 - event: mirrored
 
+#### resolution-20261206T092335Z
+- status: adopted
+- reason: 平台评论给出的独立落点判断已作为 B1 决策依据，canonical progress 与 gate 谓词按该方向实现。
+- resolved_by: workbuddy
+
 ## 独立补充分析（不单以 skill 或门禁为准）
 progress 的职责来自 LAWS §2A/§2B：它是 dev-loop 执行态与恢复锚点，绑定在 I-* issue -> progress/recovery -> completed 链上；跟踪实现、测试、阻塞、恢复与回写，不跟踪 B1/B2 文档收敛。因此它应属于某个 I-* issue 的延续产物，必须显式绑定 owner，并且可发现、可恢复。
 
