@@ -3557,3 +3557,20 @@
 - phase_state: completed
 - completed_at: 2026-12-07T00:45:00Z
 - issue_path: docs/B2-docs/git-worktree/wt-close-suffixed-path/raw-20261201T094858Z/issues/I-20261201T094858Z-A.md
+
+## M-20261205T103841Z-A
+- title: fix — unit 缓存指纹缺少 Python 解释器/PATH
+- status: active
+### candidate_issues
+1. `C-20261205T103841Z-A`
+- milestone: M-20261205T103841Z-A
+- status: promoted
+- promoted_issue_id: `I-20261205T103841Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/unit-cache-env-fingerprint/raw-20261205T103841Z/issues/I-20261205T103841Z-A.md
+- source_candidate: docs/B1-docs/raw-20261205T103841Z/candidates.md#C-20261205T103841Z-A
+### completed_issues
+1. `I-20261205T103841Z-A`
+- milestone: M-20261205T103841Z-A
+- phase_state: completed
+- completed_at: 2026-12-07T01:00:00Z
+- issue_path: docs/B2-docs/runtime/unit-cache-env-fingerprint/raw-20261205T103841Z/issues/I-20261205T103841Z-A.md
