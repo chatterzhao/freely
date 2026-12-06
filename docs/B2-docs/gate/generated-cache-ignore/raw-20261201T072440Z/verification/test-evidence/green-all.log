@@ -1,0 +1,3 @@
+PASS at-001: docs/B1-docs/ISSUES.md is ignored
+PASS at-002: generated cache excluded from untracked scan
+PASS at-003: real untracked file still detected
