@@ -3506,3 +3506,19 @@
 - phase_state: completed
 - completed_at: 2026-12-06T14:50:00Z
 - issue_path: docs/B2-docs/gate/generated-cache-ignore/raw-20261201T072440Z/issues/I-20261201T072440Z-A.md
+
+## M-20261129T083846Z-A
+- title: fix — expose the documented wt-fleet-status command
+- status: active
+### candidate_issues
+1. `C-20261129T083846Z-A`
+- milestone: M-20261129T083846Z-A
+- status: promoted
+- promoted_issue_id: `I-20261129T083846Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/wt-fleet-status-dispatch/raw-20261129T083846Z/issues/I-20261129T083846Z-A.md
+- source_candidate: docs/B1-docs/raw-20261129T083846Z/candidates.md#C-20261129T083846Z-A
+### committed_issues
+1. `I-20261129T083846Z-A`
+- milestone: M-20261129T083846Z-A
+- phase_state: done_b2_ibm
+- issue_path: docs/B2-docs/command-wrapper/wt-fleet-status-dispatch/raw-20261129T083846Z/issues/I-20261129T083846Z-A.md

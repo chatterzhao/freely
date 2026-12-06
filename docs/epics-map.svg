@@ -515,4 +515,6 @@
   <text x="65" y="3679" fill="#333">adapter-rest-fallback</text>
   <rect id="story-generated-cache-ignore" x="55" y="1120" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1133" fill="#333">generated-cache-ignore</text>
+  <rect id="story-wt-fleet-status-dispatch" x="55" y="560" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="573" fill="#333">wt-fleet-status-dispatch</text>
 </svg>
