@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261207T035240Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261207T035240Z-A
 platform_ids:
   github:
     issue_id: '4917'
@@ -14,19 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IL0YCZ
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/gate/pretests-gate-merge-scope/raw-20261207T035240Z/issues/I-20261207T035240Z-A.md
+last_synced_comment_at:
+  github: '2026-12-07T04:09:23Z'
+  gitee: '2026-12-07T04:09:23Z'
 hash: ''
 created_at: '2026-12-07T03:52:41Z'
-updated_at: '2026-12-07T11:57:17+08:00'
+updated_at: '2026-12-07T04:09:30Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261207T035240Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-07T04:09:22Z'
 closeout_note: ''
 severity: P2
 ---
@@ -69,3 +72,11 @@ fix/raw-20261201T064305Z 执行 pr-create-guarded 时，因 origin/develop 前�
 
 ## 复现
 在含 raw-20261130T135652Z 的 develop 上新建任意 feature，与 develop 有重叠路径的合并（如 lifecycle/raw_reconciliation.py）时，pr-create 触发 merge 即复现。
+
+### comment-20261207T040922Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261207T035240Z-A"]
+
+拆解为以下任务:
+1. [I-20261207T035240Z-A](will-be-updated)
