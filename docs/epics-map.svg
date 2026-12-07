@@ -527,4 +527,8 @@
   <text x="65" y="603" fill="#333">manual-review-round-budget</text>
   <rect id="story-platform-config-drift-guard" x="55" y="3700" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="3713" fill="#333">platform-config-drift-guard</text>
+  <rect id="story-b2-evidence-ladder-ref" x="55" y="2000" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="2013" fill="#333">b2-evidence-ladder-ref</text>
+  <rect id="story-test-all-timings" x="55" y="4020" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="4033" fill="#333">test-all-timings</text>
 </svg>
