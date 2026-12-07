@@ -178,7 +178,7 @@
 - acceptance_target: 角色解析 / reconcile 四态 / claim 与 PR 聚合
 - testing_layer: unit
 - target_environment: feature-raw-20261207T072749Z-primary-intake-issue-only
-- required_evidence: AT-001..AT-009 全绿（31 ok / 0 failed）
+- required_evidence: AT-001..AT-011 全绿（42 ok / 0 failed）
 - blocker_taxonomy: execution_pending_or_failed
 1. 运行 `python3 docs/system/workspace/scripts/tests/test-platform-capability-roles.py`（证据 green-all.log）。
 

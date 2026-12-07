@@ -270,9 +270,80 @@ def at009() -> int:
     return 0 if FAIL == 0 else 1
 
 
+def at010() -> int:
+    """Issue writes: create primary-only; update/close intake best-effort."""
+    original_configured = adapter.configured_platforms
+    original_handler = adapter._handler_for
+    keys = ("FREELY_PRIMARY_PLATFORM", "FREELY_INTAKE_PLATFORMS")
+    saved = {k: os.environ.get(k) for k in keys}
+    calls: list[str] = []
+
+    class Handler:
+        def __init__(self, name):
+            self.name = name
+
+        def create_issue(self, *a, **k):
+            calls.append(f"create:{self.name}")
+            return {"status": "created", "issue_id": "1"}
+
+        def update_issue(self, *a, **k):
+            calls.append(f"update:{self.name}")
+            return {"status": "updated"}
+
+        def close_issue(self, *a, **k):
+            calls.append(f"close:{self.name}")
+            return {"status": "closed" if self.name == "gitee" else "error"}
+
+    adapter.configured_platforms = lambda: ["gitee", "github"]
+    adapter._handler_for = lambda p: Handler(p)
+    try:
+        os.environ["FREELY_PRIMARY_PLATFORM"] = "gitee"
+        os.environ["FREELY_INTAKE_PLATFORMS"] = "github"
+        created = adapter.create_issue("I-x", "t", "b")
+        check("create writes only primary", calls == ["create:gitee"], str(calls))
+        check("intake create explicitly skipped", created["github"]["status"] == "skipped", str(created))
+
+        calls.clear()
+        ids = {"gitee": {"issue_id": "1"}, "github": {"issue_id": "2"}}
+        updated = adapter.update_issue("I-x", ids, "t", "b")
+        check("update writes both primary and existing intake", set(calls) == {"update:gitee", "update:github"}, str(calls))
+        check("intake update marked best_effort", updated["github"].get("best_effort") is True, str(updated))
+
+        calls.clear()
+        closed = adapter.close_issue("I-x", ids)
+        check("close writes both primary and existing intake", set(calls) == {"close:gitee", "close:github"}, str(calls))
+        check("intake close failure marked best_effort", closed["github"].get("best_effort") is True, str(closed))
+        check("best_effort failure does not fail close exit", adapter._close_exit_code(closed) == 0, str(adapter._close_exit_code(closed)))
+    finally:
+        adapter.configured_platforms = original_configured
+        adapter._handler_for = original_handler
+        for k in keys:
+            if saved[k] is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = saved[k]
+    return 0 if FAIL == 0 else 1
+
+
+def at011() -> int:
+    """Source-level guard: GitHub issue writes must be detectable (A9)."""
+    path = ROOT / "bin/issue-sync.d/lib-platform.sh"
+    source = path.read_text(encoding="utf-8")
+    start = source.find("_gh_update() {")
+    check("_gh_update helper exists", start >= 0, str(path))
+    if start < 0:
+        return 1
+    end = source.find("\n}", start)
+    body = source[start:end if end > start else None]
+    check("_gh_update no longer swallows errors with `|| true`", "|| true" not in body, body[:200])
+    check("_gh_update returns non-zero on write failure", "return 1" in body, body[:200])
+    check("_gh_update echoes fail on write failure", 'echo "fail"' in body, body[:200])
+    return 0 if FAIL == 0 else 1
+
+
 CASES = {"at-001": at001, "at-002": at002, "at-003": at003, "at-004": at004,
          "at-005": at005, "at-006": at006, "at-007": at007, "at-008": at008,
-         "at-009": at009}
+         "at-009": at009, "at-010": at010, "at-011": at011}
 
 
 def main() -> int:

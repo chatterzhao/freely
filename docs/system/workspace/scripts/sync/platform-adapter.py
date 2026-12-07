@@ -1118,9 +1118,30 @@ def detected_git_remote_platforms() -> list[str]:
     return found
 
 
+def _issue_write_targets(platform_ids: dict | None = None) -> tuple[list[str], tuple[str, ...]]:
+    """Return (required, best_effort) platforms for an issue write.
+
+    With capability roles configured, only the primary receives new issues.
+    An *existing* intake replica may be updated/closed best-effort so it is
+    not orphaned; a failed best-effort write is a debt, never a hard failure.
+    Without roles, every configured platform stays required (legacy).
+    """
+    configured = configured_platforms()
+    roles = resolve_roles(configured, os.environ)
+    if not roles.primary:
+        return configured, ()
+    refs = platform_ids or {}
+    optional = tuple(
+        p for p in roles.intake
+        if p in configured and refs.get(p) and (isinstance(refs.get(p), dict) and refs[p].get("issue_id"))
+    )
+    return [roles.primary], optional
+
+
 def create_issue(local_id: str, title: str, body: str, labels: str = "") -> dict[str, dict]:
+    required, optional = _issue_write_targets()
     results = {}
-    for platform in configured_platforms():
+    for platform in required:
         handler = _handler_for(platform)
         if not handler:
             results[platform] = {"status": "error", "error": _unavailable_error(platform)}
@@ -1131,6 +1152,11 @@ def create_issue(local_id: str, title: str, body: str, labels: str = "") -> dict
             _safe(handler.create_issue, title, body, labels)
             if labels else _safe(handler.create_issue, title, body)
         )
+    for platform in configured_platforms():
+        if platform not in results:
+            # Explicit skip (LAWS 4f: no silent omission). Intake is an issue
+            # entry point; migration creates its primary issue instead.
+            results[platform] = {"status": "skipped", "reason": "intake issue entry only; create goes to primary"}
     return results
 
 DOING_LABEL = "doing"
@@ -1230,18 +1256,23 @@ def release_doing(raw_key: str) -> dict:
 
 
 def close_issue(local_id: str, platform_ids: dict = None, close_reason: str = "", comment_body: str = "") -> dict[str, dict]:
+    required, optional = _issue_write_targets(platform_ids)
     results = {}
-    for platform in configured_platforms():
+    for platform in list(required) + list(optional):
+        best_effort = platform in optional
         h = _handler_for(platform)
         if not h:
-            results[platform] = {"status": "error", "error": _unavailable_error(platform)}
+            result = {"status": "error", "error": _unavailable_error(platform)}
+            results[platform] = {**result, "best_effort": True} if best_effort else result
             continue
         pid = (platform_ids or {}).get(platform, {})
         issue_id = pid.get('issue_id', '') if isinstance(pid, dict) else str(pid or '')
         if not issue_id:
-            results[platform] = {'status': 'error', 'error': f'no issue_id for {platform}'}
+            result = {'status': 'error', 'error': f'no issue_id for {platform}'}
+            results[platform] = {**result, "best_effort": True} if best_effort else result
             continue
-        results[platform] = _safe(h.close_issue, issue_id, close_reason, comment_body)
+        result = _safe(h.close_issue, issue_id, close_reason, comment_body)
+        results[platform] = {**result, "best_effort": True} if best_effort else result
     return results
 
 
@@ -1412,18 +1443,23 @@ def add_comment(local_id: str, platform_ids: dict = None, comment_body: str = ""
     return results
 
 def update_issue(local_id: str, platform_ids: dict, title: str = "", body: str = "") -> dict[str, dict]:
+    required, optional = _issue_write_targets(platform_ids)
     results = {}
-    for platform in configured_platforms():
+    for platform in list(required) + list(optional):
+        best_effort = platform in optional
         handler = _handler_for(platform)
         if not handler:
-            results[platform] = {"status": "error", "error": _unavailable_error(platform)}
+            result = {"status": "error", "error": _unavailable_error(platform)}
+            results[platform] = {**result, "best_effort": True} if best_effort else result
             continue
         reference = (platform_ids or {}).get(platform, {})
         issue_id = reference.get("issue_id", "") if isinstance(reference, dict) else str(reference or "")
         if not issue_id:
-            results[platform] = {"status": "error", "error": f"no issue_id for {platform}"}
+            result = {"status": "error", "error": f"no issue_id for {platform}"}
+            results[platform] = {**result, "best_effort": True} if best_effort else result
             continue
-        results[platform] = _safe(handler.update_issue, issue_id, title, body)
+        result = _safe(handler.update_issue, issue_id, title, body)
+        results[platform] = {**result, "best_effort": True} if best_effort else result
     return results
 
 def search_raw_issue(raw_key: str) -> dict[str, dict]:
@@ -2258,6 +2294,8 @@ def _close_exit_code(results: object) -> int:
     statuses = [
         item.get("status") if isinstance(item, dict) else None
         for item in results.values()
+        # Best-effort intake writes are debt, not a gate (raw-20261207T072749Z).
+        if not (isinstance(item, dict) and item.get("best_effort"))
     ]
     closed = [status for status in statuses if status == "closed"]
     if len(closed) == len(statuses):
