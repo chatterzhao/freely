@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+import windows_test_support as wbs  # raw-20261207T095011Z: no WSL shim
 
 DISPATCH_RE = re.compile(r'^    ([a-z][a-z0-9-]*)\)\s', re.M)
 MAIN_BLOCK_RE = re.compile(
@@ -56,11 +57,11 @@ def _run(args: list[str]) -> subprocess.CompletedProcess:
 
 def at002() -> int:
     ok = True
-    c1 = _run(["bash", str(ROOT / "bin/freely"), "check-epics-map", "--project", str(ROOT)])
+    c1 = _run([wbs.bash(), str(ROOT / "bin/freely"), "check-epics-map", "--project", str(ROOT)])
     o1 = (c1.stdout or "") + (c1.stderr or "")
     if not (c1.returncode == 0 and "epics-map" in o1 and "unknown command" not in o1):
         ok = False
-    c2 = _run(["bash", str(ROOT / "bin/freely"), "test-lane", "--help"])
+    c2 = _run([wbs.bash(), str(ROOT / "bin/freely"), "test-lane", "--help"])
     o2 = (c2.stdout or "") + (c2.stderr or "")
     if not (c2.returncode == 0 and "Usage" in o2 and "unknown command" not in o2):
         ok = False

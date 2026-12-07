@@ -27,6 +27,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import windows_test_support as wbs  # raw-20261207T095011Z: no WSL shim
 
 PROJECT = Path(__file__).resolve().parents[5]
 SRC = Path(os.environ.get("FAMILY_SOURCE_ROOT", str(PROJECT))).resolve()
@@ -110,7 +111,7 @@ def _run_shell(src: Path, root: Path, body: str) -> tuple[int, str]:
     script = f'source "{src}/docs/system/workspace/scripts/runtime/freely"\n{body}\n'
     env = dict(os.environ)
     env["PROJECT_ROOT"] = str(root)
-    r = subprocess.run(["bash", "-c", script], env=env, capture_output=True,
+    r = subprocess.run([wbs.bash(), "-c", script], env=env, capture_output=True,
                        text=True, timeout=120)
     return r.returncode, r.stdout + r.stderr
 

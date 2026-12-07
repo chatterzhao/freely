@@ -1,3 +1,19 @@
+## M-20261207T095011Z-A
+- title: fix — 测试裸 bash 统一走 windows_test_support
+- status: active
+### candidate_issues
+1. `C-20261207T095011Z-A`
+- milestone: M-20261207T095011Z-A
+- status: promoted
+- promoted_issue_id: `I-20261207T095011Z-A`
+- promoted_issue_path: docs/B2-docs/platform/windows-test-lane/raw-20261207T095011Z/issues/I-20261207T095011Z-A.md
+- source_candidate: docs/B1-docs/raw-20261207T095011Z/candidates.md#C-20261207T095011Z-A
+### committed_issues
+1. `I-20261207T095011Z-A`
+- milestone: M-20261207T095011Z-A
+- status: in_dev
+- issue_path: docs/B2-docs/platform/windows-test-lane/raw-20261207T095011Z/issues/I-20261207T095011Z-A.md
+
 ## M-20261207T070858Z-A
 - title: fix — doing 认领标签生命周期统一
 - status: active
