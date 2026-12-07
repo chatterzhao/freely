@@ -5,22 +5,21 @@ kind: raw
 phase_state: absorbed
 absorbed_into: I-20261207T055200Z-A
 platform_ids:
+  github:
+    issue_id: '4948'
+    url: https://github.com/chatterzhao/freely/issues/4948
+    synced_at: ''
   gitee:
     issue_id: IL0ZAN
     url: https://gitee.com/zhaoquan/freely/issues/IL0ZAN
     synced_at: ''
-  github:
-    issue_id: '4948'
-    url: https://github.com/chatterzhao/freely/issues/4948
-    synced_at: '2026-12-07T06:42:58Z'
 primary_platform: gitee
-canonical_issue_path: docs/B2-docs/gate/github-search-transport-fallback/raw-20261207T055200Z/issues/I-20261207T055200Z-A.md
+canonical_issue_path: docs/B2-docs/platform/gh-search-transport-not-missing/raw-20261207T055200Z/issues/I-20261207T055200Z-A.md
 last_synced_comment_at:
-  github: '2026-12-07T06:47:08Z'
-  gitee: '2026-12-07T06:47:08Z'
+  github: '2026-12-07T06:48:32Z'
 hash: ''
 created_at: '2026-12-07T05:52:00Z'
-updated_at: '2026-12-07T06:47:16Z'
+updated_at: '2026-12-07T06:56:25Z'
 intake_id: ''
 author: platform
 channel: github
@@ -28,15 +27,13 @@ session_refs: []
 platform_state: closed
 promoted_children:
 - I-20261207T055200Z-A
-source_candidate: docs/B1-docs/raw-20261207T055200Z/candidates.md#C-20261207T055200Z-A
-completed_at: '2026-12-07T06:50:00Z'
+source_candidate: ''
+completed_at: '2026-12-07T06:48:31Z'
 closeout_note: ''
 severity: P1
 ---
 
 # fix: GitHub GraphQL 传输错误被误判为 raw 副本缺失，pr-create 假拦截
-
-workflow_kind: fix
 
 ## fix: GitHub GraphQL 传输错误被误判为 raw 副本缺失，pr-create 假拦截
 
@@ -75,7 +72,7 @@ docs/system/workspace/scripts/sync/platform-adapter.py 的 GitHubHandler.search_
 - 直接查询：gh issue list --repo chatterzhao/freely --state all --search 'RAW-20261204T130216Z in:title' → #4936
 - 传输错误：Post https://api.github.com/graphql: net/http: TLS handshake timeout
 
-### comment-20261207T064708Z
+### comment-20261207T064832Z
 - source: system
 - event: promote_finalized
 - children: ["I-20261207T055200Z-A"]

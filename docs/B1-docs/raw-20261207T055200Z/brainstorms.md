@@ -2,55 +2,62 @@
 b1_id: B1-20261207T055200Z
 phase_state: completed
 source_raw: raw-20261207T055200Z
+source_url: https://github.com/chatterzhao/freely/issues/4944
 produced_candidate: C-20261207T055200Z-A
 created_at: 2026-12-07
 ---
 
-# B1_IBM: GitHub 搜索传输错误被误判为副本缺失
+# B1_IBM: fix — GitHub GraphQL 传输错误被误判为 raw 副本缺失
 
 ## 0. 设计意图审计（先于方案）
 
 ### B0 前置：关键词广搜 + 多文档交叉
+- 关键词族表（≥3 组）:
+  - 搜索入口 `search_raw_issue` → `platform-adapter.py:463`（GitHubHandler）；`:851`（GiteeHandler）。
+  - 判读 `_discover_one` / `_retry_read` / `_resolve_raw_identity` → `platform-adapter.py:1382-1445`。
+  - 传输失败语义 `unknown` / `degraded` / `sync-debt` → `_TERMINAL_MARKERS`、`_retryable`、`discover_raw_replicas`。
+- 怀疑多份文档: 是——「search 的读语义」与「_discover_one 的 missing/unknown 映射」。
+- 三类分层表:
+  - 当前生效实现: GitHubHandler.search_raw_issue rc!=0 时仍返回 `{"matches": []}`（缺陷）。
+  - 历史局部文档: issue 正文的 TLS 超时复现（背景）。
+  - 当前权威恢复点: `_retry_read`（非 None 即成功 + 重试）+ `_discover_one`（missing 仅在读成功且确认无匹配）。
+- 矛盾清单: `_discover_one` 注释声称「Uncertainty is unknown, never missing」，但 search 的 rc!=0 被转成空匹配，又被判 missing。
+- 二元决策: 继续（方向：search_raw_issue 在 rc!=0 返回 None；真空匹配保留 missing；补回归测试）。
 
-| 族 | 关键词 | 主要命中 |
-|---|---|---|
-| 函数 | `search_raw_issue` / `_discover_one` / `_retry_read` | platform-adapter.py:463、:1414、:1395 |
-| 门禁 | `missing` / `reconciliation` / `fail-fast` | worktree-common.sh:328-370；raw-reconciliation-gate.py |
-| 既有先例 | `_open_issue_records_via_rest` / `GraphQL 504` | platform-adapter.py:603；test-platform-adapter-github-rest-fallback.py |
-| raw key | `raw-20261207T055200Z` / `raw-20261204T130216Z` | 本 issue.md；另一 lane 的 PR 回执 |
+### 外部锚点（引用原文，至少两类）:
+- 缺陷源码: `platform-adapter.py:479-491` 未检查 `result.returncode`，rc!=0 时 `return {"matches": candidates}` 其中 candidates 为空。
+- 权威语义: `platform-adapter.py:1416`「Read a single platform replica. Uncertainty is unknown, never missing」。
+- 既有实现: `_retry_read`（value is None 才重试）；`_discover_one`（`if "not found" in identity_error: status=missing`）。
+- 判定（五选一）: **实现偏差**——读语义承诺 unknown，实现把传输失败落成 missing。
+- 与既有断言的冲突: 无。修复让传输失败走 unknown 重试，不削弱真 missing 检出。
+- 影响面: platform-adapter.py search_raw_issue。
 
-多份文档交叉：适配层既有 REST 回退只覆盖 `list_open_issue_records`，`search_raw_issue` 没有；只读函数注释声明「Uncertainty is unknown, never missing」，与实现中的误判冲突。
+## 0.1 全局适配反思（四问）
+- Q1 类别: 流程能力（平台读语义正确性）。
+- Q2 职责边界: search_raw_issue 拥有「读成功/读失败/无匹配」三态判定；_discover_one 消费它。
+- Q3 结构性冲突: 无。
+- Q4 门禁失配: gate 对 missing fail-fast 不重试，传输失败被伪造成 missing 即假拦截；修复对齐 unknown/重试语义。
 
-三类分层：
-- 当前生效实现：platform-adapter.py:463-490（真相）。
-- 历史局部文档：raw-20261201T093053Z（写路径回退先例，仅背景）。
-- 权威恢复点：test-platform-adapter-github-rest-fallback.py（回退应如何测试）；worktree-common.sh 的 fail-fast 分类（missing 是事实，必须准确）。
+## Input
+- raw issue `raw-20261207T055200Z`（GitHub #4944），kind=fix，severity=P1。
+- 现象：gh issue list TLS 超时，search_raw_issue 返回空 matches，被 _discover_one 判 missing，pr-create 硬拦截（重复 5+ 次）。
 
-矛盾清单：
-1. `_discover_one` 注释要求“不确定→unknown”，但 `search_raw_issue` 在 rc≠0 时返回 `{"matches": []}`，`_retry_read` 视为非 None 即成功 → `_resolve_raw_identity` 判 “not found” → `missing`。
-2. 同一 handler 的 `list_open_issue_records` 有 REST 回退，`search_raw_issue` 没有：同类读取两套策略。
-3. pr-create-guarded 对 missing fail-fast，不重试；一次 TLS 超时即可假拦截。
+## Problem
+GitHubHandler.search_raw_issue 未区分「读失败」与「确认无匹配」，rc!=0 落成空 matches → missing。
 
-二元决策：继续——修 `search_raw_issue`：传输失败返回 None 并补 REST 回退；确认无匹配才返回空 matches。无覆盖者。
+## Brainstorm
+### Option A: rc!=0 return None（走 retry/unknown），rc==0 空匹配才返回 matches=[]（真 missing）
+- 优点：最小、对齐 unknown/retry 语义。
+### Option B: return 带 error 的 unknown dict
+- 缺点：需改 _discover_one 消费约定，影响面大。
+### Option C: 在 search 内部加 REST 回退
+- 优点：issue 建议之一。缺点：范围扩大，可作后续 enhancement。
 
-### 外部锚点
-- 既有代码注释：platform-adapter.py:1415「Read a single platform replica. Uncertainty is `unknown`, never `missing`.」
-- 既有测试：test-platform-adapter-github-rest-fallback.py「GraphQL failed twice; the REST fallback is preserved」
-- 门禁语义：worktree-common.sh 对 `missing` fail-fast，对 `unknown` 重试。
-- raw issue：本 issue.md 现象/根因/期望。
+## Decision: Option A
+- 理由：最小、直接对齐 `_retry_read`（None 触发重试）与 `_discover_one`（unknown 而非 missing）。REST 回退留作后续。
 
-判定：bug（实现偏差：注释与契约要求不确定→unknown，实现把传输失败伪造成事实级 missing）。
-与既有断言冲突：无；REST 回退沿用既有 `gh api --paginate --slurp` seam。
-影响面：GitHubHandler.search_raw_issue、新增单测；不改门禁、不改变 verified absence 的 missing 语义。
-
-## 0.1 全局适配反思
-- Q1 流程能力（平台读取的传输健壮性）。
-- Q2 与 `_retry_read` / `_discover_one` 共享职责；handler 拥有“读成功与否”的判定，gate 拥有“事实 vs 不确定”的分类。
-- Q3 不会要求每文档一工位；只在单函数内补回退与错误传播。
-- Q4 门禁测的是事实级诊断；本轮修的是诊断输入真伪，不改门禁。
-
-## Decision: Option A（传输失败→None + REST 回退）
 ## Candidate
 - candidate_id: C-20261207T055200Z-A
 - status: promoted
 - milestone: M-20261207T055200Z-A
+- design_verdict: 实现偏差

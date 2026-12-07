@@ -474,9 +474,11 @@ class GitHubHandler(PlatformHandler):
                  "--json", "number,title,url"],
                 capture_output=True, text=True, timeout=15,
             )
-            # A transport failure is NOT an observation of absence. Returning
-            # {"matches": []} here used to be read as "verified missing" by
-            # _discover_one, which made guarded PRs fail on a TLS blip.
+            # A transport failure is NOT an observation of absence. Fall back
+            # to REST; only a confirmed REST result may be read as presence or
+            # absence. Returning {"matches": []} here used to be read as
+            # "verified missing" by _discover_one, which made guarded PRs fail
+            # on a TLS blip (raw-20261207T055200Z).
             if result.returncode != 0:
                 return self._search_raw_issue_via_rest(raw_key, repo)
             if result.stdout.strip():
