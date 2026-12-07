@@ -2,28 +2,30 @@
 schema_version: '1'
 local_id: raw-20261204T130216Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261204T130216Z-A
 platform_ids:
   gitee:
     issue_id: IL0H4D
     url: https://gitee.com/zhaoquan/freely/issues/IL0H4D
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/runtime/runtime-start-stop-lifecycle-and-process-leak-governance/raw-20261204T130216Z/issues/I-20261204T130216Z-A.md
+last_synced_comment_at:
+  gitee: '2026-12-07T05:13:09Z'
 hash: ''
 created_at: '2026-12-04T13:02:17Z'
-updated_at: '2026-12-07T12:54:23+08:00'
+updated_at: '2026-12-07T05:13:09Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
 platform_state: open
-promoted_children: []
-source_candidate: ''
-completed_at: ''
-closeout_note: ''
+promoted_children:
+- I-20261204T130216Z-A
+source_candidate: docs/B1-docs/raw-20261204T130216Z/candidates.md#C-20261204T130216Z-A
+completed_at: '2026-12-07T05:13:07Z'
+closeout_note: 'promote-finalize 完成：本地 absorbed 并已评论 Gitee IL0H4D；双平台 close 因 handler unavailable 失败，已记 sync-debt（github/gitee 各 1 条），待凭证恢复后对账关闭。'
 severity: P1
 ---
 
@@ -66,3 +68,11 @@ workflow_kind: fix
 - `freely start` 不再因 `recovered: unbound variable` 使 daemon 退出；
 - `freely daemon stop` 不再报 `watchdog_candidates: unbound variable`；
 - `bash -n` 通过，其它行为不变。
+
+### comment-20261207T051309Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261204T130216Z-A"]
+
+拆解为以下任务:
+1. [I-20261204T130216Z-A](will-be-updated)
