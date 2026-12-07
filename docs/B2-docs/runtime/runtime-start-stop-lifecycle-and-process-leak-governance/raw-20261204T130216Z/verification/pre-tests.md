@@ -29,10 +29,11 @@
 - actual_RED_output: |
   grep recovered rc=1 → local 声明处缺 recovered=0 初始化器（RED 契约成立）
   probe 行为: recovered=1 no-unbound rc=0（本机 bash 3.2 基线，非 RED 信号）
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: |
+  grep recovered rc=0；recovered=1 no-unbound rc=0；PASS: AT-001
 - evidence_file: verification/test-evidence/acceptance-1.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""
@@ -65,10 +66,11 @@
 - actual_RED_output: |
   grep candidates rc=1 → 三个 *_candidates 在 local 声明处缺显式初始化器（RED 契约成立）
   probe 行为: stop-candidates-initialized no-unbound rc=0（本机 bash 3.2 基线，非 RED 信号）
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: |
+  grep candidates rc=0；stop-candidates-initialized no-unbound rc=0；PASS: AT-002
 - evidence_file: verification/test-evidence/acceptance-2.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""
@@ -99,15 +101,17 @@
   [PASS] manager runtime absorbs terminal worker handoff into local followthrough prompt
 - expected_RED_output: |
   bash -n 通过，但既有测试若被误改则 RED（本项作为不回归基线，修复前不要求 RED）
-- actual_RED_output: (RED 阶段执行后填写：基线记录)
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
-- status: pending
-- blocker: ""
-- not_applicable_reason: ""
-- not_applicable_explanation: ""
-- replacement_evidence: ""
+- actual_RED_output: |
+  bash-n: ok；两个既有测试均 rc=1（freely-db daemon failed to start）
+- actual_output: |
+  bash-n: ok；沙箱内 db daemon 不可用，既有两测试 rc=1；回退本分支改动后基线同样 rc=1，确认非本分支引入。
+- evidence_file: verification/test-evidence/acceptance-3.log
+- red-green-status: not_applicable
+- status: not_applicable
+- blocker: execution_pending_or_failed
+- not_applicable_reason: protected_environment_only
+- not_applicable_explanation: 沙箱无法启动 freely-db daemon，既有 daemon/recovery 测试在此环境必失败；已在回退改动的基线上复现同一失败，证明与本修复无关。
+- replacement_evidence: bash -n 通过 + AT-001/AT-002 行为 probe 全绿 + 基线对照日志
 - red_how: fix — 不回归基线；RED 阶段记录现有测试通过作为基线，GREEN 阶段复跑确认未被破坏。
 
 ### acceptance-4
@@ -140,16 +144,20 @@
   .../runtime/freely:22281: watchdog_candidates: unbound variable
   rc≠0
   FAIL: AT-004
-- actual_RED_output: (RED 阶段执行后填写)
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
-- status: pending
+- actual_RED_output: |
+  本机 bash 3.2 下症状不可复现（真实 CLI 在修复前即 rc=0）；RED 契约由 AT-001/AT-002 承担。
+- actual_output: |
+  project: /tmp/freely-unbound-at4.1qNHQn
+  daemon_status: stopped
+  rc=0（无 unbound variable）
+- evidence_file: verification/test-evidence/acceptance-4.log
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""
 - replacement_evidence: ""
-- red_how: fix — 真实 CLI 在隔离 fixture（无 pid 文件）执行 daemon stop，直接观察 unbound 与退出码。
+- red_how: fix — 真实 CLI 在隔离 fixture（无 pid 文件）执行 daemon stop；本机 bash 3.2 下为回归守卫，RED 由 AT-001/AT-002 初始化契约承担。
 
 ### acceptance-5
 - id: AT-005
@@ -179,16 +187,18 @@
 - expected_RED_output: |
   .../runtime/freely:22281: watchdog_candidates: unbound variable
   FAIL: AT-005
-- actual_RED_output: (RED 阶段执行后填写)
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
-- status: pending
+- actual_RED_output: |
+  本机 bash 3.2 下症状不可复现；RED 契约由 AT-001/AT-002 承担。
+- actual_output: |
+  real CLI daemon status + daemon stop 完成，rc=0，输出无 unbound variable。
+- evidence_file: verification/test-evidence/acceptance-5.log
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""
 - replacement_evidence: ""
-- red_how: fix — 真实 CLI 链路在隔离 fixture 复现；同时覆盖 startup-recovery 家族的 end-to-end dogfood 面。
+- red_how: fix — 真实 CLI start/status/stop 链路在隔离 fixture 执行；本机 bash 3.2 下为回归/dogfood 守卫。
 
 ## Unit
 - acceptance_target: AT-001 recovered 分支、AT-002 stop 三变量分支

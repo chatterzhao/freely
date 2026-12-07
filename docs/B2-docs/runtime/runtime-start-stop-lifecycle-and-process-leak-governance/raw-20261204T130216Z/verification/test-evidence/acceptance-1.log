@@ -1,0 +1,6 @@
+grep recovered rc=0
+recovered=1 no-unbound rc=0
+
+PASS: AT-001
+[PASS] runtime start/stop unbound locals regression
+probe rc=0

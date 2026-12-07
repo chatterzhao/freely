@@ -11,7 +11,7 @@
 ### committed_issues
 1. `I-20261204T130216Z-A`
 - milestone: M-20261204T130216Z-A
-- status: in_b2_ibm
+- status: in_dev
 - issue_path: docs/B2-docs/runtime/runtime-start-stop-lifecycle-and-process-leak-governance/raw-20261204T130216Z/issues/I-20261204T130216Z-A.md
 
 ### completed_issues
