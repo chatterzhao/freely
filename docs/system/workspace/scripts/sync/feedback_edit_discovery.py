@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import sys
+from pathlib import Path
 
 import yaml
 
@@ -59,7 +60,27 @@ def render_feedback_edit_issue(local_id: str, platform_ids: dict) -> str:
     return body
 
 
+def read_feedback_edit_issue(path: str) -> dict:
+    """Read platform_ids/kind from a temp issue.md without shell-side YAML."""
+    content = Path(path).read_text(encoding="utf-8").replace("\r\n", "\n")
+    parts = content.split("---\n", 2)
+    if len(parts) < 2:
+        raise ValueError("no frontmatter")
+    fm = yaml.safe_load(parts[1]) or {}
+    return {"platform_ids": fm.get("platform_ids", {}), "kind": fm.get("kind", "raw")}
+
+
 def main(argv: list[str]) -> int:
+    if len(argv) > 1 and argv[1] == "--read-frontmatter":
+        path = argv[2] if len(argv) > 2 else ""
+        try:
+            result = read_feedback_edit_issue(path)
+        except (OSError, UnicodeDecodeError, ValueError, yaml.YAMLError) as exc:
+            print(f"feedback_edit_discovery: cannot read issue frontmatter: {exc}", file=sys.stderr)
+            return 1
+        sys.stdout.buffer.write(json.dumps(result, ensure_ascii=False).encode("utf-8"))
+        return 0
+
     local_id = argv[1] if len(argv) > 1 else ""
     if not local_id.startswith("raw-"):
         print("feedback_edit_discovery: local_id must start with 'raw-'", file=sys.stderr)

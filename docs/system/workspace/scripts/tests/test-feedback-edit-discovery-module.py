@@ -3,6 +3,7 @@
 import argparse
 import importlib.util
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
@@ -30,6 +31,12 @@ def case_module() -> None:
     text = module.render_feedback_edit_issue("raw-20261206T081327Z", ids)
     assert "schema_version: '1'" in text and "platform_ids:" in text
     assert "\r\n" not in text, "frontmatter must use LF; Windows CRLF breaks shell split"
+
+    with tempfile.TemporaryDirectory() as tmp:
+        issue = Path(tmp) / "issue.md"
+        issue.write_bytes(text.replace("\n", "\r\n").encode("utf-8"))
+        parsed = module.read_feedback_edit_issue(str(issue))
+        assert parsed["kind"] == "raw" and parsed["platform_ids"] == ids, parsed
 
     errors = module.platform_discovery_errors(
         {"github": {"issue_number": "4864"}, "gitee": {"title": "t"}}

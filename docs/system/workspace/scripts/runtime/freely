@@ -25187,23 +25187,8 @@ HELP
 
     # Extract platform_ids and kind from local issue.md YAML frontmatter
     local _fm_data _platform_ids_json _issue_kind
-    _fm_data=$("$_py" -c "
-import sys, json
-with open('$_issue_file', encoding='utf-8') as f:
-    content = f.read().replace('\r\n', '\n')
-parts = content.split('---\n', 2)
-if len(parts) < 2:
-    print(json.dumps({'error': 'no frontmatter'}))
-    sys.exit(1)
-import yaml
-fm = yaml.safe_load(parts[1]) or {}
-print(json.dumps({
-    'platform_ids': fm.get('platform_ids', {}),
-    'kind': fm.get('kind', 'raw')
-}))
-" 2>&1) || {
-      log_error "failed to read issue frontmatter: $_fm_data"
-      return 1
+    _fm_data=$("$_py" "$SELF_ROOT/docs/system/workspace/scripts/sync/feedback_edit_discovery.py" --read-frontmatter "$_issue_file" 2>&1) || {
+      log_error "failed to read issue frontmatter: $_fm_data"; return 1
     }
 
     _platform_ids_json=$(echo "$_fm_data" | "$_py" -c "import sys,json; print(json.dumps(json.load(sys.stdin)['platform_ids']))" 2>/dev/null)
