@@ -16,11 +16,11 @@ platform_ids:
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/platform/doing-claim-lifecycle/raw-20261207T070858Z/issues/I-20261207T070858Z-A.md
 last_synced_comment_at:
-  github: '2026-12-07T11:37:33Z'
+  github: '2026-12-07T11:48:46Z'
   gitee: '2026-12-07T11:37:33Z'
 hash: ''
 created_at: '2026-12-07T07:08:58Z'
-updated_at: '2026-12-07T11:37:49Z'
+updated_at: '2026-12-07T11:48:46Z'
 intake_id: ''
 author: platform
 channel: github
