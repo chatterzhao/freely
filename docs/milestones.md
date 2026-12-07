@@ -1,4 +1,21 @@
 <!-- file_size_check: skip — historic governance ledger -->
+## M-20261206T081327Z-A
+- title: fix — feedback edit 无本地 raw 文档时的平台发现回归
+- status: active
+### candidate_issues
+1. `C-20261206T081327Z-A`
+- milestone: M-20261206T081327Z-A
+- status: promoted
+- promoted_issue_id: `I-20261206T081327Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/issues/I-20261206T081327Z-A.md
+- source_candidate: docs/B1-docs/raw-20261206T081327Z/candidates.md#C-20261206T081327Z-A
+### committed_issues
+1. `I-20261206T081327Z-A`
+- milestone: M-20261206T081327Z-A
+- status: completed
+- completed_at: 2026-12-07T06:45:45Z
+- issue_path: docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/issues/I-20261206T081327Z-A.md
+
 ## M-20261130T135652Z-A
 - title: fix — checkpoint-guard 回归测试修复与 bad substitution 锁定
 - status: active
