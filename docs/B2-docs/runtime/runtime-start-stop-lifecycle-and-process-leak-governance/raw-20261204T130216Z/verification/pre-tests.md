@@ -31,7 +31,7 @@
   probe 行为: recovered=1 no-unbound rc=0（本机 bash 3.2 基线，非 RED 信号）
 - actual_output: |
   grep recovered rc=0；recovered=1 no-unbound rc=0；PASS: AT-001
-- evidence_file: verification/test-evidence/acceptance-1.log
+- evidence_file: docs/B2-docs/runtime/runtime-start-stop-lifecycle-and-process-leak-governance/raw-20261204T130216Z/verification/test-evidence/acceptance-1.log
 - red-green-status: green
 - status: pass
 - blocker: ""
@@ -68,7 +68,7 @@
   probe 行为: stop-candidates-initialized no-unbound rc=0（本机 bash 3.2 基线，非 RED 信号）
 - actual_output: |
   grep candidates rc=0；stop-candidates-initialized no-unbound rc=0；PASS: AT-002
-- evidence_file: verification/test-evidence/acceptance-2.log
+- evidence_file: docs/B2-docs/runtime/runtime-start-stop-lifecycle-and-process-leak-governance/raw-20261204T130216Z/verification/test-evidence/acceptance-2.log
 - red-green-status: green
 - status: pass
 - blocker: ""
@@ -105,7 +105,7 @@
   bash-n: ok；两个既有测试均 rc=1（freely-db daemon failed to start）
 - actual_output: |
   bash-n: ok；沙箱内 db daemon 不可用，既有两测试 rc=1；回退本分支改动后基线同样 rc=1，确认非本分支引入。
-- evidence_file: verification/test-evidence/acceptance-3.log
+- evidence_file: docs/B2-docs/runtime/runtime-start-stop-lifecycle-and-process-leak-governance/raw-20261204T130216Z/verification/test-evidence/acceptance-3.log
 - red-green-status: not_applicable
 - status: not_applicable
 - blocker: execution_pending_or_failed
@@ -150,7 +150,7 @@
   project: /tmp/freely-unbound-at4.1qNHQn
   daemon_status: stopped
   rc=0（无 unbound variable）
-- evidence_file: verification/test-evidence/acceptance-4.log
+- evidence_file: docs/B2-docs/runtime/runtime-start-stop-lifecycle-and-process-leak-governance/raw-20261204T130216Z/verification/test-evidence/acceptance-4.log
 - red-green-status: green
 - status: pass
 - blocker: ""
@@ -191,7 +191,7 @@
   本机 bash 3.2 下症状不可复现；RED 契约由 AT-001/AT-002 承担。
 - actual_output: |
   real CLI daemon status + daemon stop 完成，rc=0，输出无 unbound variable。
-- evidence_file: verification/test-evidence/acceptance-5.log
+- evidence_file: docs/B2-docs/runtime/runtime-start-stop-lifecycle-and-process-leak-governance/raw-20261204T130216Z/verification/test-evidence/acceptance-5.log
 - red-green-status: green
 - status: pass
 - blocker: ""
