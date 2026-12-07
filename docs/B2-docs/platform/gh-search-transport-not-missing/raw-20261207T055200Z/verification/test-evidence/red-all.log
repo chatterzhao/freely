@@ -1,0 +1,3 @@
+FAIL transport failure returns None (not empty matches) — {'matches': []}
+ok   genuine zero-match returns empty matches
+SUMMARY: 1 ok, 0 failed
