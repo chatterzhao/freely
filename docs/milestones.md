@@ -1,3 +1,21 @@
+## M-20261207T082750Z-A
+- title: fix — pr-merge 证据门禁 fail-closed
+- status: active
+### candidate_issues
+1. `C-20261207T082750Z-A`
+- milestone: M-20261207T082750Z-A
+- status: promoted
+- promoted_issue_id: `I-20261207T082750Z-A`
+- promoted_issue_path: docs/B2-docs/gate/pr-merge-evidence-fail-closed/raw-20261207T082750Z/issues/I-20261207T082750Z-A.md
+- source_candidate: docs/B1-docs/raw-20261207T082750Z/candidates.md#C-20261207T082750Z-A
+### committed_issues
+1. `I-20261207T082750Z-A`
+- milestone: M-20261207T082750Z-A
+- status: completed
+- completed_at: 2026-12-07T12:30:00Z
+- issue_path: docs/B2-docs/gate/pr-merge-evidence-fail-closed/raw-20261207T082750Z/issues/I-20261207T082750Z-A.md
+### completed_issues
+
 ## M-20261207T070858Z-A
 - title: fix — doing 认领标签生命周期统一
 - status: active
