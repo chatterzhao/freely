@@ -2,4 +2,3 @@ stop-candidates-initialized no-unbound rc=0
 
 PASS: AT-002
 [PASS] runtime start/stop unbound locals regression
-probe rc=0

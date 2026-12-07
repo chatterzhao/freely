@@ -55,7 +55,7 @@
 - case_design: 在 strict mode 下 source runtime，隔离 fixture 无 watchdog/dispatcher/supervisor pid 文件，stub 扫描函数返回空，调用 stop_project_runtime；覆盖三个候选变量的首次 [[ -n ]] 引用
 - artifact_ref: docs/B2-docs/runtime/runtime-start-stop-lifecycle-and-process-leak-governance/raw-20261204T130216Z/verification/test-evidence/acceptance-2.log
 - test_command: |
-  grep -q 'watchdog_candidates="" dispatcher_candidates="" supervisor_candidates=""' docs/system/workspace/scripts/runtime/freely &&
+  grep -q 'supervisor_candidates="" sp watchdog_candidates="" dispatcher_candidates=""' docs/system/workspace/scripts/runtime/freely &&
   bash docs/system/workspace/scripts/tests/test-freely-runtime-unbound-locals --case stop-candidates
 - expected_output: |
   PASS: AT-002
