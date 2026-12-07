@@ -1,0 +1,5 @@
+# RED: unfixed runtime (stop_project_runtime declared candidate vars uninitialised)
+$ bash docs/system/workspace/scripts/tests/test-daemon-stop-candidates-unbound.sh
+FAIL: daemon stop hit unbound variable
+docs/system/workspace/scripts/runtime/freely: line 22281: watchdog_candidates: unbound variable
+exit=1
