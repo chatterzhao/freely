@@ -201,6 +201,8 @@
 - red_how: fix — 真实 CLI start/status/stop 链路在隔离 fixture 执行；本机 bash 3.2 下为回归/dogfood 守卫。
 
 ## Unit
+1. AT-001: grep 断言 `recovered=0` 初始化器存在，并运行 `test-freely-runtime-unbound-locals --case recovered` 验证函数返回数字且 rc=0。
+2. AT-002: grep 断言三个 `*_candidates=""` 初始化器存在，并运行 `test-freely-runtime-unbound-locals --case stop-candidates` 验证 stop 正常返回。
 - acceptance_target: AT-001 recovered 分支、AT-002 stop 三变量分支
 - testing_layer: unit
 - target_environment: test-pre-merge-20261204T130216Z-runtime-unbound-vars
@@ -211,6 +213,8 @@
 - replacement_evidence: ""
 
 ## Integration
+1. AT-003: 运行 `bash -n docs/system/workspace/scripts/runtime/freely` 验证语法。
+2. AT-003: 在回退本分支改动的基线上跑既有 daemon/recovery 测试，记录同一环境失败以排除本分支责任。
 - acceptance_target: AT-003 语法与既有 daemon/recovery 回归
 - testing_layer: integration
 - target_environment: test-pre-merge-20261204T130216Z-runtime-unbound-vars
@@ -221,6 +225,8 @@
 - replacement_evidence: ""
 
 ## End-to-End
+1. AT-004: 在隔离 fixture 上执行真实 `bin/freely daemon stop --project <fixture>`，断言 rc=0 且输出无 unbound variable。
+2. AT-005: 在同一 fixture 上执行 `daemon status` → `daemon stop` 链路，保存 live artifact。
 - acceptance_target: AT-004 / AT-005 真实 CLI 链路
 - testing_layer: end-to-end
 - target_environment: test-pre-merge-20261204T130216Z-runtime-unbound-vars → develop merge chain
