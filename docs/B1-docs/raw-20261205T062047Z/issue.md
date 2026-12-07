@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261205T062047Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261205T062047Z-A
 platform_ids:
   gitee:
     issue_id: IL0MFI
@@ -14,19 +14,22 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/4838
     synced_at: '2026-12-07T09:54:47Z'
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/ibm/issue-lifecycle-disposition-guidance/raw-20261205T062047Z/issues/I-20261205T062047Z-A.md
+last_synced_comment_at:
+  github: '2026-12-07T09:57:01Z'
+  gitee: '2026-12-07T09:57:01Z'
 hash: ''
 created_at: '2026-12-05T06:20:47Z'
-updated_at: '2026-12-07T09:54:47Z'
+updated_at: '2026-12-07T09:57:35Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
-promoted_children: []
-source_candidate: ''
-completed_at: ''
+platform_state: closed
+promoted_children:
+- I-20261205T062047Z-A
+source_candidate: docs/B1-docs/raw-20261205T062047Z/candidates.md#C-20261205T062047Z-A
+completed_at: '2026-12-07T10:05:00Z'
 closeout_note: ''
 severity: P2
 ---
@@ -83,3 +86,11 @@ severity: P2
 
 - 这是狗粮：B1 §0 引导缺陷由 freely 自己用 feedback 立项修复。
 - 触发场景：raw-20261201T063244Z (IKZAKW) 在 B1 §0 判定"已被 raw-20261103T132526Z（_retry_read 包裹）/ raw-20261102T130603Z（retry 测试）实现覆盖"时暴露。
+
+### comment-20261207T095701Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261205T062047Z-A"]
+
+拆解为以下任务:
+1. [I-20261205T062047Z-A](will-be-updated)
