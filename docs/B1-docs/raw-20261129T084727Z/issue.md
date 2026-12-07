@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261129T084727Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261129T084727Z-A
 platform_ids:
   github:
     issue_id: '4775'
@@ -14,19 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IKYR5X
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/ibm/b2-evidence-ladder-ref/raw-20261129T084727Z/issues/I-20261129T084727Z-A.md
+last_synced_comment_at:
+  github: '2026-12-07T02:42:13Z'
+  gitee: '2026-12-07T02:42:13Z'
 hash: ''
 created_at: '2026-11-29T08:47:27Z'
-updated_at: '2026-12-07T10:36:14+08:00'
+updated_at: '2026-12-07T02:42:19Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261129T084727Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-07T02:42:12Z'
 closeout_note: ''
 severity: P2
 ---
@@ -66,3 +69,11 @@ The references resolve to the canonical existing artifact, or a stable capabilit
 - All three references resolve to an existing canonical document.
 - The target preserves the five-level ladder and completion/retirement gate mapping semantics.
 - A focused test checks referenced local Markdown paths exist.
+
+### comment-20261207T024213Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261129T084727Z-A"]
+
+拆解为以下任务:
+1. [I-20261129T084727Z-A](will-be-updated)
