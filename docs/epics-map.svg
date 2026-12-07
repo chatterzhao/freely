@@ -485,6 +485,8 @@
   <text x="65" y="4455" fill="#333">watchdog-live-status-surface-and-manager-supervision</text>
   <rect id="story-watchdog-restart-storm-and-process-churn-governance" x="55" y="4478" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4491" fill="#333">watchdog-restart-storm-and-process-churn-governance</text>
+  <rect id="story-package-bootstrap-guidance" x="55" y="4460" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4473" fill="#333">package-bootstrap-guidance</text>
   <rect id="epic-skills" x="35" y="4486" width="730" height="80" fill="#fff8e1" stroke="#f57f17" stroke-width="2" rx="4"/>
   <text x="50" y="4502" font-size="14" font-weight="bold" fill="#f57f17">skills</text>
   <rect id="story-skill-merge-compat" x="55" y="4512" width="690" height="18" fill="#fff" stroke="#f57f17" stroke-width="1" rx="2"/>
