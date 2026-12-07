@@ -33,5 +33,13 @@ else
   ut_ok "edit discovery has no inline python -c"
 fi
 
+DOGFOOD="$ROOT/docs/system/workspace/scripts/tests/test-feedback-edit-dogfood"
+grep -qF 'DEV_DIR="${ROOT_DIR/test-pre-merge-/fix-raw-}"' "$DOGFOOD" \
+  && ut_ok "dogfood maps test worktree to raw dev worktree" \
+  || ut_bad "dogfood dev path mapping is wrong"
+grep -qF 'get-issue-state' "$DOGFOOD" \
+  && ut_ok "dogfood verifies real platform closure" \
+  || ut_bad "dogfood trusts local close result without platform check"
+
 lines=$(wc -l < "$RUNTIME"); budget=$(cat "$ROOT/docs/system/workspace/scripts/runtime/.size-budget")
 [[ "$lines" -le "$budget" ]] && ut_ok "runtime size within budget ($lines/$budget)" || ut_bad "runtime over budget ($lines/$budget)"

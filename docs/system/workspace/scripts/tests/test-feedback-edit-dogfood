@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../../.." && pwd -P)"
-DEV_DIR="${ROOT_DIR/test-pre-merge-/fix-}"
+DEV_DIR="${ROOT_DIR/test-pre-merge-/fix-raw-}"
 FREELY="${FREELY_BIN:-$ROOT_DIR/bin/freely}"
 PY_BIN="${FREELY_PYTHON:-python3}"; command -v "$PY_BIN" >/dev/null 2>&1 || PY_BIN="python"
 TMP_DIR="${TMPDIR:-/tmp}"; TMP_DIR="$(mktemp -d "$TMP_DIR/freely-feedback-edit-dogfood.XXXXXX")"
