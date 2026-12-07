@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261201T064305Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261201T064305Z-A
 platform_ids:
   github:
     issue_id: '4791'
@@ -14,19 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IKZAW2
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/gate/raw-reconciliation-projection-rows/raw-20261201T064305Z/issues/I-20261201T064305Z-A.md
+last_synced_comment_at:
+  github: '2026-12-07T03:38:42Z'
+  gitee: '2026-12-07T03:38:42Z'
 hash: ''
 created_at: '2026-12-01T06:43:06Z'
-updated_at: '2026-12-07T11:30:56+08:00'
+updated_at: '2026-12-07T03:38:48Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261201T064305Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-07T03:38:41Z'
 closeout_note: ''
 severity: P1
 ---
@@ -89,3 +92,11 @@ receipt 显示：
 
 这说明「元数据脚本化」125255Z 覆盖了初始骨架，但**生命周期状态机写 frontmatter 后没有同步正文投影表**；与本 raw 的「平台重建 body 后永久假漂移」同属派生数据漂移，建议把 `promote`/`promote-finalize`/`absorbed` 写入路径统一走一个 body 投影更新器，而不是让每个 AI 手改表格。
 
+
+### comment-20261207T033842Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261201T064305Z-A"]
+
+拆解为以下任务:
+1. [I-20261201T064305Z-A](will-be-updated)
