@@ -3644,3 +3644,20 @@
 - phase_state: completed
 - completed_at: 2026-12-07T10:40:00Z
 - issue_path: docs/B2-docs/ibm/b2-evidence-ladder-ref/raw-20261129T084727Z/issues/I-20261129T084727Z-A.md
+
+## M-20261201T092635Z-A
+- title: feat — test-all 逐用例耗时统计
+- status: active
+### candidate_issues
+1. `C-20261201T092635Z-A`
+- milestone: M-20261201T092635Z-A
+- status: promoted
+- promoted_issue_id: `I-20261201T092635Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/test-all-timings/raw-20261201T092635Z/issues/I-20261201T092635Z-A.md
+- source_candidate: docs/B1-docs/raw-20261201T092635Z/candidates.md#C-20261201T092635Z-A
+### completed_issues
+1. `I-20261201T092635Z-A`
+- milestone: M-20261201T092635Z-A
+- phase_state: completed
+- completed_at: 2026-12-07T11:15:00Z
+- issue_path: docs/B2-docs/runtime/test-all-timings/raw-20261201T092635Z/issues/I-20261201T092635Z-A.md
