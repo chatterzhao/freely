@@ -1,3 +1,17 @@
+## M-20261205T062047Z-A
+- title: fix — raw issue 终态语义与 B1 处置引导补齐
+- status: active
+### candidate_issues
+1. `C-20261205T062047Z-A`
+- milestone: M-20261205T062047Z-A
+- status: promoted
+- promoted_issue_id: `I-20261205T062047Z-A`
+- promoted_issue_path: docs/B2-docs/ibm/issue-lifecycle-disposition-guidance/raw-20261205T062047Z/issues/I-20261205T062047Z-A.md
+- source_candidate: docs/B1-docs/raw-20261205T062047Z/candidates.md#C-20261205T062047Z-A
+### committed_issues
+
+### completed_issues
+
 <!-- file_size_check: skip — historic governance ledger -->
 ## M-20261206T081327Z-A
 - title: fix — feedback edit 无本地 raw 文档时的平台发现回归

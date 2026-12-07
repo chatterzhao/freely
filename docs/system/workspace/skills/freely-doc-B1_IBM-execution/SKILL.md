@@ -48,6 +48,15 @@ B1_IBM 是 IBM Framework 第一阶段。I（Input）由 `freely wt-create` 命�
 
 > **dropped 的举证责任（raw-20261114T095625Z）**：dropped 只允许两种理由——「前提被推翻」或「诉求已被其他 issue/实现覆盖」。判 dropped 必须给出**覆盖者证据**（具体 issue / 实现路径与原文），**禁止**以「研究耗时长 / 历史文档多 / 方向看起来复杂」为由。dropped 的研究结论必须用 `freely comment --issue <raw> --file ...` 留到双平台，避免工位删除后证据丢失。
 
+**raw issue 终态三收束（评审后必须选一；raw-20261205T062047Z）**：
+
+- **继续**：诉求需要实现 → candidate promoted → 进入 milestone / B2 / dev。
+- **absorbed**：诉求已被某个 `I-*` 承接（含新建 owner issue）→ 写 `absorbed_into=I-*` 与 `completed_at`，并留本地 brainstorms 记录。
+- **dropped**：前提被推翻，或诉求已被其它 issue/实现覆盖且无 I-* owner → 写 `closeout_note` 与 `completed_at`，并用 `freely comment` 把证据留到双平台。
+- **终态不变式**：每条 raw issue 必须收敛到 `absorbed|dropped`，且必须留下**本地可搜索记录**（`brainstorms.md` §0 + raw 元数据），并随分支 commit → pr-create → pr-merge 持久化到 `develop`；工位删除后不得丢失。
+- **落地顺序**：改 `phase_state` → 提交 B1 文档走 pr-create → merge 持久化 → `freely issue-sync promote-finalize <raw>` 关闭双平台副本（缺凭证时显式记 sync-debt）。
+- **禁止**：把 `doc only`（`FREELY_SKIP_IBM_GATE` 的变更类型）当处置态；用 `wt-close --platform-only` 或裸关平台而不落本地记录。
+
 **B0：设计意图审计（先于发散，必做；raw-20261114T031605Z / 广搜增强 raw-20261114T095625Z）**
 
 > 四层审查与 review L0 回答「下层是否忠于上层」「实现是否偏离项目」；
