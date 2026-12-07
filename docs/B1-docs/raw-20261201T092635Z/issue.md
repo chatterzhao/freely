@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261201T092635Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261201T092635Z-A
 platform_ids:
   github:
     issue_id: '4800'
@@ -14,19 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IKZFC1
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/runtime/test-all-timings/raw-20261201T092635Z/issues/I-20261201T092635Z-A.md
+last_synced_comment_at:
+  github: '2026-12-07T03:17:22Z'
+  gitee: '2026-12-07T03:17:22Z'
 hash: ''
 created_at: '2026-12-01T09:26:36Z'
-updated_at: '2026-12-07T11:08:40+08:00'
+updated_at: '2026-12-07T03:17:28Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261201T092635Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-07T03:17:21Z'
 closeout_note: ''
 severity: P2
 ---
@@ -71,3 +74,11 @@ workflow_kind: feature
 - 连续两次 `bin/test-all --ci` 都产出 timings 文件，且包含全部用例记录；
 - 不改变现有 `[test-all] verified subset` / `SUMMARY:` 行的契约（CI_CORE 断言不受影响）；
 - 对已知扫描型慢用例能直接看到耗时排名。
+
+### comment-20261207T031722Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261201T092635Z-A"]
+
+拆解为以下任务:
+1. [I-20261201T092635Z-A](will-be-updated)
