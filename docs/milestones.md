@@ -9,6 +9,11 @@
 - promoted_issue_path: docs/B2-docs/platform/merge-guard-issue-sync-repo-env/raw-20261207T103357Z/issues/I-20261207T103357Z-A.md
 - source_candidate: docs/B1-docs/raw-20261207T103357Z/candidates.md#C-20261207T103357Z-A
 ### committed_issues
+1. `I-20261207T103357Z-A`
+- milestone: M-20261207T103357Z-A
+- status: completed
+- completed_at: 2026-12-07T10:50:00Z
+- issue_path: docs/B2-docs/platform/merge-guard-issue-sync-repo-env/raw-20261207T103357Z/issues/I-20261207T103357Z-A.md
 
 ### completed_issues
 
