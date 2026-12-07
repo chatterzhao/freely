@@ -1,0 +1,5 @@
+FAIL phase_state projection row does not split replicas — f28ec39695ba vs 134c2a7d0675
+FAIL canonical projection row does not split replicas
+ok   true state divergence (open vs closed) still detected
+FAIL reconcile ok despite stale local projection rows — content_diverged
+SUMMARY: 1 ok, 3 failed

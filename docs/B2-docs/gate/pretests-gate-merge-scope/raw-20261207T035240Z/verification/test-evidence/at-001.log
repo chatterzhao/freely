@@ -1,0 +1,1 @@
+ok   pre-commit.sh guards pretests-gate with MERGE_HEAD skip

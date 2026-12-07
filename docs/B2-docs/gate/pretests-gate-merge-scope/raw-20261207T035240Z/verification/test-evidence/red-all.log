@@ -1,0 +1,3 @@
+FAIL pre-commit.sh guards pretests-gate with MERGE_HEAD skip
+FAIL guard block found — start marker missing
+SUMMARY: 0 ok, 1 failed
