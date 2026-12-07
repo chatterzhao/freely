@@ -3680,6 +3680,23 @@
 - completed_at: 2026-12-07T11:15:00Z
 - issue_path: docs/B2-docs/runtime/test-all-timings/raw-20261201T092635Z/issues/I-20261201T092635Z-A.md
 
+## M-20261207T035240Z-A
+- title: fix — pre-commit pretests-gate 误扫外源 develop 债务阻断 merge
+- status: active
+### candidate_issues
+1. `C-20261207T035240Z-A`
+- milestone: M-20261207T035240Z-A
+- status: promoted
+- promoted_issue_id: `I-20261207T035240Z-A`
+- promoted_issue_path: docs/B2-docs/gate/pretests-gate-merge-scope/raw-20261207T035240Z/issues/I-20261207T035240Z-A.md
+- source_candidate: docs/B1-docs/raw-20261207T035240Z/candidates.md#C-20261207T035240Z-A
+### completed_issues
+1. `I-20261207T035240Z-A`
+- milestone: M-20261207T035240Z-A
+- phase_state: completed
+- completed_at: 2026-12-07T12:05:00Z
+- issue_path: docs/B2-docs/gate/pretests-gate-merge-scope/raw-20261207T035240Z/issues/I-20261207T035240Z-A.md
+
 ## M-20261207T042711Z-A
 - title: fix — feedback 本地 body 未归一导致对账永久漂移
 - status: active
