@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/fix-raw-20261206T081327Z-feedback-edit-platform-discovery/docs/system/workspace/scripts/tests/test-feedback-edit-discovery-module.py", line 63, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/fix-raw-20261206T081327Z-feedback-edit-platform-discovery/docs/system/workspace/scripts/tests/test-feedback-edit-discovery-module.py", line 58, in main
+    case_static()
+    ~~~~~~~~~~~^^
+  File "/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/fix-raw-20261206T081327Z-feedback-edit-platform-discovery/docs/system/workspace/scripts/tests/test-feedback-edit-discovery-module.py", line 46, in case_static
+    assert "python3 -c" not in block, "feedback edit discovery must not inline python -c"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: feedback edit discovery must not inline python -c

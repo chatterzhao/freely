@@ -43,7 +43,7 @@
   <text x="65" y="445" fill="#333">coordination-contract</text>
   <rect id="story-super-agent-architecture-comparison" x="55" y="450" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>
   <text x="65" y="463" fill="#333">super-agent-architecture-comparison</text>
-  <rect id="epic-command-wrapper" x="35" y="476" width="730" height="116" fill="#eceff1" stroke="#455a64" stroke-width="2" rx="4"/>
+  <rect id="epic-command-wrapper" x="35" y="476" width="730" height="134" fill="#eceff1" stroke="#455a64" stroke-width="2" rx="4"/>
   <text x="50" y="492" font-size="14" font-weight="bold" fill="#455a64">command-wrapper</text>
   <rect id="story-metadata-lifecycle" x="55" y="502" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="515" fill="#333">metadata-lifecycle</text>
@@ -57,6 +57,8 @@
   <text x="65" y="587" fill="#333">implementation-projection</text>
   <rect id="story-implementation-projection" x="55" y="574" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="605" fill="#333">implementation-projection</text>
+  <rect id="story-feedback-edit-platform-discovery" x="55" y="592" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="605" fill="#333">feedback-edit-platform-discovery</text>
   <rect id="epic-config" x="35" y="618" width="730" height="116" fill="#f5f5f5" stroke="#616161" stroke-width="2" rx="4"/>
   <text x="50" y="634" font-size="14" font-weight="bold" fill="#616161">config</text>
   <rect id="story-agent-working-correct-slot" x="55" y="644" width="690" height="18" fill="#fff" stroke="#616161" stroke-width="1" rx="2"/>
@@ -541,4 +543,6 @@
   <rect id="story-raw-reconcile-h1-strip" x="55" y="1210" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1223" fill="#333">raw-reconcile-h1-strip</text>
 
+  <rect id="story-gh-search-transport-not-missing" x="55" y="3620" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="3633" fill="#333">gh-search-transport-not-missing</text>
 </svg>

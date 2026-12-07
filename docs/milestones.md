@@ -1,3 +1,20 @@
+<!-- file_size_check: skip — historic governance ledger -->
+## M-20261206T081327Z-A
+- title: fix — feedback edit 无本地 raw 文档时的平台发现回归
+- status: active
+### candidate_issues
+1. `C-20261206T081327Z-A`
+- milestone: M-20261206T081327Z-A
+- status: promoted
+- promoted_issue_id: `I-20261206T081327Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/issues/I-20261206T081327Z-A.md
+- source_candidate: docs/B1-docs/raw-20261206T081327Z/candidates.md#C-20261206T081327Z-A
+### committed_issues
+1. `I-20261206T081327Z-A`
+- milestone: M-20261206T081327Z-A
+- status: completed
+- completed_at: 2026-12-07T06:45:45Z
+- issue_path: docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/issues/I-20261206T081327Z-A.md
 ## M-20261204T130216Z-A
 - title: fix — runtime start/stop 未初始化局部变量致 set -u 崩溃
 - status: active
@@ -3750,3 +3767,20 @@
 - completed_at: 2026-12-07T13:00:00Z
 - issue_path: docs/B2-docs/gate/raw-reconcile-h1-strip/raw-20261207T042711Z/issues/I-20261207T042711Z-A.md
 
+
+## M-20261207T055200Z-A
+- title: fix — GitHub GraphQL 传输错误被误判为 raw 副本缺失
+- status: active
+### candidate_issues
+1. `C-20261207T055200Z-A`
+- milestone: M-20261207T055200Z-A
+- status: promoted
+- promoted_issue_id: `I-20261207T055200Z-A`
+- promoted_issue_path: docs/B2-docs/platform/gh-search-transport-not-missing/raw-20261207T055200Z/issues/I-20261207T055200Z-A.md
+- source_candidate: docs/B1-docs/raw-20261207T055200Z/candidates.md#C-20261207T055200Z-A
+### completed_issues
+1. `I-20261207T055200Z-A`
+- milestone: M-20261207T055200Z-A
+- phase_state: completed
+- completed_at: 2026-12-07T14:40:00Z
+- issue_path: docs/B2-docs/platform/gh-search-transport-not-missing/raw-20261207T055200Z/issues/I-20261207T055200Z-A.md

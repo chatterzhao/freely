@@ -1,0 +1,1 @@
+ok   transport failure returns None (not empty matches)
