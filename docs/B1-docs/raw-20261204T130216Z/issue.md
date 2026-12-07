@@ -17,9 +17,10 @@ primary_platform: gitee
 canonical_issue_path: docs/B2-docs/runtime/runtime-start-stop-lifecycle-and-process-leak-governance/raw-20261204T130216Z/issues/I-20261204T130216Z-A.md
 last_synced_comment_at:
   gitee: '2026-12-07T05:13:09Z'
+  github: '2026-12-07T05:33:37Z'
 hash: ''
 created_at: '2026-12-04T13:02:17Z'
-updated_at: '2026-12-07T05:25:30Z'
+updated_at: '2026-12-07T05:33:37Z'
 intake_id: ''
 author: platform
 channel: github
