@@ -67,6 +67,7 @@
 - target_environment: feature worktree
 - required_evidence: grep 命中 set-tool/init
 - blocker_taxonomy: execution_pending_or_failed
+1. `grep -Eq 'freely set-tool|freely init' bin/freely-package` → rc=0（源码含可操作修复指引）
 
 ## Integration
 - acceptance_target: AT-002 未知缺失仍 abort
@@ -74,6 +75,7 @@
 - target_environment: test-pre-merge 工位
 - required_evidence: 回归测试子用例通过
 - blocker_taxonomy: execution_pending_or_failed
+1. `test-freely-package-generates-missing-bootstrap` CASE 2：未知 allowlist 条目缺失 → packaging rc!=0 且日志命名该条目（fail-closed）
 
 ## End-to-End
 - acceptance_target: AT-001 迷你工程缺 bootstrap 时打包成功并生成占位
@@ -81,6 +83,7 @@
 - target_environment: test-pre-merge 工位
 - required_evidence: 回归测试 PASS + 产物含占位文件
 - blocker_taxonomy: execution_pending_or_failed
+1. `test-freely-package-generates-missing-bootstrap` CASE 1：迷你工程缺 bootstrap → packaging rc=0、产物含 `.freely/tool-boundary-bootstrap.md`、日志含 WARNING 与修复命令
 
 ## Real-Environment
 - real_environment_status: pass
