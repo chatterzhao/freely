@@ -1,3 +1,21 @@
+## M-20261204T130216Z-A
+- title: fix — runtime start/stop 未初始化局部变量致 set -u 崩溃
+- status: active
+### candidate_issues
+1. `C-20261204T130216Z-A`
+- milestone: M-20261204T130216Z-A
+- status: promoted
+- promoted_issue_id: `I-20261204T130216Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/runtime-start-stop-lifecycle-and-process-leak-governance/raw-20261204T130216Z/issues/I-20261204T130216Z-A.md
+- source_candidate: docs/B1-docs/raw-20261204T130216Z/candidates.md#C-20261204T130216Z-A
+### committed_issues
+1. `I-20261204T130216Z-A`
+- milestone: M-20261204T130216Z-A
+- status: in_b2_ibm
+- issue_path: docs/B2-docs/runtime/runtime-start-stop-lifecycle-and-process-leak-governance/raw-20261204T130216Z/issues/I-20261204T130216Z-A.md
+
+### completed_issues
+
 ## M-20261130T135652Z-A
 - title: fix — checkpoint-guard 回归测试修复与 bad substitution 锁定
 - status: active
