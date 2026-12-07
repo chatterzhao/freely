@@ -29,6 +29,7 @@ def case_module() -> None:
     assert ids == {"github": {"issue_id": "4864"}, "gitee": {"issue_id": "IL0S92"}}, ids
     text = module.render_feedback_edit_issue("raw-20261206T081327Z", ids)
     assert "schema_version: '1'" in text and "platform_ids:" in text
+    assert "\r\n" not in text, "frontmatter must use LF; Windows CRLF breaks shell split"
 
     errors = module.platform_discovery_errors(
         {"github": {"issue_number": "4864"}, "gitee": {"title": "t"}}
@@ -45,6 +46,8 @@ def case_static() -> None:
     block = text[block_start:block_end]
     assert "python3 -c" not in block, "feedback edit discovery must not inline python -c"
     assert "feedback_edit_discovery.py" in block, "feedback edit discovery must call the shared module"
+    assert '"$_py"' in block, "feedback edit must resolve python3/python portably"
+    assert "TMPDIR" in block, "temp issue path must respect platform temp dir"
     print("OK: runtime-wiring")
 
 

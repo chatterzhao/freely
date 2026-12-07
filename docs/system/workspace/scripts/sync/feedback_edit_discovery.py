@@ -66,8 +66,10 @@ def main(argv: list[str]) -> int:
         return 1
 
     try:
-        payload = json.load(sys.stdin)
-    except json.JSONDecodeError as exc:
+        # Decode explicitly: Windows consoles may use a non-UTF-8 locale, and
+        # platform titles are Unicode. Reading text mode would corrupt them.
+        payload = json.loads(sys.stdin.buffer.read().decode("utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
         print(f"feedback_edit_discovery: invalid search payload: {exc}", file=sys.stderr)
         return 1
 
@@ -78,7 +80,10 @@ def main(argv: list[str]) -> int:
             print(f"  - {error}", file=sys.stderr)
         return 1
 
-    sys.stdout.write(render_feedback_edit_issue(local_id, build_platform_ids(payload)))
+    # Write bytes so Windows never translates LF into CRLF; the shell layer
+    # splits frontmatter on the literal "---\n" marker.
+    text = render_feedback_edit_issue(local_id, build_platform_ids(payload))
+    sys.stdout.buffer.write(text.encode("utf-8"))
     return 0
 
 
