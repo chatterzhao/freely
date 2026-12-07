@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261207T055200Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261207T055200Z-A
 platform_ids:
   gitee:
     issue_id: IL0ZAN
@@ -14,19 +14,22 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/4948
     synced_at: '2026-12-07T06:42:58Z'
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/gate/github-search-transport-fallback/raw-20261207T055200Z/issues/I-20261207T055200Z-A.md
+last_synced_comment_at:
+  github: '2026-12-07T06:47:08Z'
+  gitee: '2026-12-07T06:47:08Z'
 hash: ''
 created_at: '2026-12-07T05:52:00Z'
-updated_at: '2026-12-07T06:42:58Z'
+updated_at: '2026-12-07T06:47:16Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: []
-source_candidate: ''
-completed_at: ''
+platform_state: closed
+promoted_children:
+- I-20261207T055200Z-A
+source_candidate: docs/B1-docs/raw-20261207T055200Z/candidates.md#C-20261207T055200Z-A
+completed_at: '2026-12-07T06:50:00Z'
 closeout_note: ''
 severity: P1
 ---
@@ -71,3 +74,11 @@ docs/system/workspace/scripts/sync/platform-adapter.py 的 GitHubHandler.search_
 - 回执：/var/folders/4y/s0ffqqjx6y392zmmp6rpm5_c0000gn/T/freely-replica-assert.*（github: missing）
 - 直接查询：gh issue list --repo chatterzhao/freely --state all --search 'RAW-20261204T130216Z in:title' → #4936
 - 传输错误：Post https://api.github.com/graphql: net/http: TLS handshake timeout
+
+### comment-20261207T064708Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261207T055200Z-A"]
+
+拆解为以下任务:
+1. [I-20261207T055200Z-A](will-be-updated)
