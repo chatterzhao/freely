@@ -1,0 +1,6 @@
+bash-n: ok
+[2026-12-07T05:09:56Z] [ERROR] freely-db daemon failed to start
+--- baseline comparison (dev-change stashed) ---
+baseline daemon rc=1 (freely-db daemon failed to start)
+baseline recovery rc=1
+=> identical failures without our change: pre-existing sandbox environment limitation
