@@ -76,3 +76,10 @@ workflow_kind: fix
 
 拆解为以下任务:
 1. [I-20261204T130216Z-A](will-be-updated)
+
+### comment-20261207T051800Z
+- source: system
+- event: platform_close
+- platform: gitee
+
+raw-20261204T130216Z absorbed into I-20261204T130216Z-A; fix merged to develop via guarded PR.
