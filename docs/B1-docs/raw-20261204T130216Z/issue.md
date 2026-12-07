@@ -9,13 +9,17 @@ platform_ids:
     issue_id: IL0H4D
     url: https://gitee.com/zhaoquan/freely/issues/IL0H4D
     synced_at: ''
+  github:
+    issue_id: '4936'
+    url: https://github.com/chatterzhao/freely/issues/4936
+    synced_at: '2026-12-07T05:25:24Z'
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/runtime/runtime-start-stop-lifecycle-and-process-leak-governance/raw-20261204T130216Z/issues/I-20261204T130216Z-A.md
 last_synced_comment_at:
   gitee: '2026-12-07T05:13:09Z'
 hash: ''
 created_at: '2026-12-04T13:02:17Z'
-updated_at: '2026-12-07T05:13:09Z'
+updated_at: '2026-12-07T05:25:30Z'
 intake_id: ''
 author: platform
 channel: github
@@ -25,7 +29,8 @@ promoted_children:
 - I-20261204T130216Z-A
 source_candidate: docs/B1-docs/raw-20261204T130216Z/candidates.md#C-20261204T130216Z-A
 completed_at: '2026-12-07T05:13:07Z'
-closeout_note: 'promote-finalize 完成：本地 absorbed；Gitee IL0H4D 已评论并关闭（经 gitee-issue CLI）；无 GitHub 副本。'
+closeout_note: promote-finalize 完成：本地 absorbed；Gitee IL0H4D 已评论并关闭（经 gitee-issue CLI）；无
+  GitHub 副本。
 severity: P1
 ---
 
