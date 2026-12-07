@@ -1,3 +1,59 @@
+## M-20261207T070858Z-A
+- title: fix — doing 认领标签生命周期统一
+- status: active
+### candidate_issues
+1. `C-20261207T070858Z-A`
+- milestone: M-20261207T070858Z-A
+- status: promoted
+- promoted_issue_id: `I-20261207T070858Z-A`
+- promoted_issue_path: docs/B2-docs/platform/doing-claim-lifecycle/raw-20261207T070858Z/issues/I-20261207T070858Z-A.md
+- source_candidate: docs/B1-docs/raw-20261207T070858Z/candidates.md#C-20261207T070858Z-A
+### committed_issues
+1. `I-20261207T070858Z-A`
+- milestone: M-20261207T070858Z-A
+- status: completed
+- completed_at: 2026-12-07T11:40:00Z
+- issue_path: docs/B2-docs/platform/doing-claim-lifecycle/raw-20261207T070858Z/issues/I-20261207T070858Z-A.md
+### completed_issues
+
+## M-20261207T103357Z-A
+- title: fix — GitHub repo 解析支持显式 GH_REPO
+- status: active
+### candidate_issues
+1. `C-20261207T103357Z-A`
+- milestone: M-20261207T103357Z-A
+- status: promoted
+- promoted_issue_id: `I-20261207T103357Z-A`
+- promoted_issue_path: docs/B2-docs/platform/merge-guard-issue-sync-repo-env/raw-20261207T103357Z/issues/I-20261207T103357Z-A.md
+- source_candidate: docs/B1-docs/raw-20261207T103357Z/candidates.md#C-20261207T103357Z-A
+### committed_issues
+1. `I-20261207T103357Z-A`
+- milestone: M-20261207T103357Z-A
+- status: completed
+- completed_at: 2026-12-07T10:50:00Z
+- issue_path: docs/B2-docs/platform/merge-guard-issue-sync-repo-env/raw-20261207T103357Z/issues/I-20261207T103357Z-A.md
+
+### completed_issues
+
+## M-20261205T062047Z-A
+- title: fix — raw issue 终态语义与 B1 处置引导补齐
+- status: active
+### candidate_issues
+1. `C-20261205T062047Z-A`
+- milestone: M-20261205T062047Z-A
+- status: promoted
+- promoted_issue_id: `I-20261205T062047Z-A`
+- promoted_issue_path: docs/B2-docs/ibm/issue-lifecycle-disposition-guidance/raw-20261205T062047Z/issues/I-20261205T062047Z-A.md
+- source_candidate: docs/B1-docs/raw-20261205T062047Z/candidates.md#C-20261205T062047Z-A
+### committed_issues
+1. `I-20261205T062047Z-A`
+- milestone: M-20261205T062047Z-A
+- status: completed
+- completed_at: 2026-12-07T10:07:00Z
+- issue_path: docs/B2-docs/ibm/issue-lifecycle-disposition-guidance/raw-20261205T062047Z/issues/I-20261205T062047Z-A.md
+
+### completed_issues
+
 <!-- file_size_check: skip — historic governance ledger -->
 ## M-20261206T081327Z-A
 - title: fix — feedback edit 无本地 raw 文档时的平台发现回归
@@ -15,6 +71,23 @@
 - status: completed
 - completed_at: 2026-12-07T06:45:45Z
 - issue_path: docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/issues/I-20261206T081327Z-A.md
+## M-20261204T130216Z-A
+- title: fix — runtime start/stop 未初始化局部变量致 set -u 崩溃
+- status: active
+### candidate_issues
+1. `C-20261204T130216Z-A`
+- milestone: M-20261204T130216Z-A
+- status: promoted
+- promoted_issue_id: `I-20261204T130216Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/runtime-start-stop-lifecycle-and-process-leak-governance/raw-20261204T130216Z/issues/I-20261204T130216Z-A.md
+- source_candidate: docs/B1-docs/raw-20261204T130216Z/candidates.md#C-20261204T130216Z-A
+### committed_issues
+1. `I-20261204T130216Z-A`
+- milestone: M-20261204T130216Z-A
+- status: in_dev
+- issue_path: docs/B2-docs/runtime/runtime-start-stop-lifecycle-and-process-leak-governance/raw-20261204T130216Z/issues/I-20261204T130216Z-A.md
+
+### completed_issues
 
 ## M-20261130T135652Z-A
 - title: fix — checkpoint-guard 回归测试修复与 bad substitution 锁定

@@ -18364,7 +18364,7 @@ manager_hygiene_alerts() {
 }
 
 manager_runtime_recover_workers_if_needed() {
-  local project="$1" repo_root wt_path branch desired_state role_hint exit_reason supervisor_state recovered latest_continuity_file normalized_project normalized_wt_path
+  local project="$1" repo_root wt_path branch desired_state role_hint exit_reason supervisor_state recovered=0 latest_continuity_file normalized_project normalized_wt_path
   local worker_signature worker_prompt_file terminal_kind terminal_exit_reason handoff_prompt_file allow_terminal_handoff_absorb terminal_intake_id
   local skip_continuity_recovery="${2:-false}"
   repo_root="$(git -C "$project" rev-parse --show-toplevel 2>/dev/null || true)"
@@ -22217,7 +22217,7 @@ latest_interruption_resolution_file_for_project() {
 
 stop_project_runtime() {
   local project="$1" stop_reason="${2:-operator_stop}"
-  local sdir run_dir stop_marker supervisor_candidates sp watchdog_candidates dispatcher_candidates
+  local sdir run_dir stop_marker supervisor_candidates="" sp watchdog_candidates="" dispatcher_candidates=""
   local stop_lock_acquired="0"
   sdir="$(state_dir "$project")"
   run_dir="$(run_dir_for_project "$project")"
