@@ -310,7 +310,9 @@ class GitHubHandler(PlatformHandler):
         # #4166: shells that orchestrate a specific repo (issue-sync) pass it
         # explicitly; fixtures and worktrees without a matching remote fall
         # back to git detection.
-        return os.environ.get("FREELY_PLATFORM_REPO") or self.detect_repo()
+        return (os.environ.get("FREELY_PLATFORM_REPO")
+                or os.environ.get("GH_REPO")
+                or self.detect_repo())
 
     @staticmethod
     def _label_names(labels: str) -> list[str]:

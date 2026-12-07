@@ -1,0 +1,7 @@
+test_doing_excluded_from_projection (__main__.ClaimLabelTests.test_doing_excluded_from_projection) ... ok
+test_other_labels_still_compared (__main__.ClaimLabelTests.test_other_labels_still_compared) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK

@@ -1,0 +1,8 @@
+FAIL: absorbed
+FAIL: dropped
+PASS: terminal
+PASS: absorbed
+PASS: dropped
+FAIL: doc-only
+PASS: promote-finalize
+PASS: commit
