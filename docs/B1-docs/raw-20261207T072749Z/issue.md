@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261207T072749Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261207T072749Z-A
 platform_ids:
   github:
     issue_id: '4953'
@@ -166,8 +166,18 @@ strict 全平台一致模式、mirror 副本对账与 content_diverged 判定、
 3. 是否允许「多 primary」（双主）？建议否，明确单主。
 4. debt 与现有 `platform_state` 缓存的关系：是否废弃 `platform_state`，改为「primary 事实 + debt」？
 
+#### resolution-20261207T134215Z
+- status: adopted
+- reason: 平台续写中的 strict 全平台一致、mirror 副本对账与 debt 重放方案已按 2026-12-07 平台评论重定界作废；主仓权威 + 次仓只做 issue 入口的现行模型见本文档 §二/§三/§四，实现落在本 lane 的 I-20261207T072749Z-A。
+- resolved_by: codebuddy
+
 ### comment-platform-2
 - source: platform
 - event: mirrored
 
 是否可以这样研究考虑，主仓外，只用来管理issue。不推代码？也是一样主平台 issue 为主，次要仓库尽力读和更新。次平台的issue 会确定要做则搬运到主平台，并在评论登记主平台 issue url，然后关闭次平台。也是尽量操作。写一个脚本对 open的用脚本定期扫了加主平台已经搬运的 issue 到评论，之后关闭，脚本进行。重试和超时即可，不保证成功，不阻塞其他。思考，如果是这样。那上面的那些方法应该思考怎么做，是否直接关闭这个 issue,重新建。
+
+#### resolution-20261207T134216Z
+- status: adopted
+- reason: 该提问即 2026-12-07 平台重定界后的目标模型（主仓权威 + 次仓只做 issue 入口、不推代码；搬运与清扫尽力、不阻塞），已在本 lane 实现并验证；阶段 2/3 的自动搬运与清扫按 §六 分阶段推进，不重开本 issue。
+- resolved_by: codebuddy
