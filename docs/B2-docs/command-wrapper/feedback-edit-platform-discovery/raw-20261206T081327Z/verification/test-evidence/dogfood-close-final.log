@@ -2,3 +2,20 @@
 github: closed #4884; gitee: closed IL0TVT
 == close raw-20261206T130743Z ==
 github: closed #4885; gitee: closed IL0TWD
+== close raw-20261207T033155Z ==
+  ▸ freely [dev]
+{
+  "github": {
+    "status": "closed",
+    "issue_ids": [
+      "4913"
+    ]
+  },
+  "gitee": {
+    "status": "closed",
+    "issue_ids": [
+      "IL0Y2T"
+    ]
+  }
+}
+[issue-sync] close complete: raw-20261207T033155Z

@@ -4,30 +4,42 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../../.." && pwd -P)"
 DEV_DIR="${ROOT_DIR/test-pre-merge-/fix-}"
 FREELY="${FREELY_BIN:-/Users/zhaoyu/.local/bin/freely}"
-TMP_DIR="$(mktemp -d /tmp/freely-feedback-edit-dogfood.XXXXXX)"
+PY_BIN="${FREELY_PYTHON:-python3}"; command -v "$PY_BIN" >/dev/null 2>&1 || PY_BIN="python"
+TMP_DIR="${TMPDIR:-/tmp}"; TMP_DIR="$(mktemp -d "$TMP_DIR/freely-feedback-edit-dogfood.XXXXXX")"
 EVID="$ROOT_DIR/docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/verification/test-evidence"
 KEY=""
 
 cleanup() {
   set +e
+  local _py="$PY_BIN" close_ok=1
   if [[ -n "$KEY" ]]; then
     local doc="$DEV_DIR/docs/B1-docs/raw-$KEY/issue.md"
     local discovery
-    discovery=$(python3 "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" search "$KEY" 2>/dev/null || true)
+    discovery=$("$_py" "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" search "$KEY" 2>/dev/null || true)
     if [[ -n "$discovery" ]]; then
       printf '%s' "$discovery" >"$TMP_DIR/discovery.json"
       mkdir -p "$(dirname "$doc")"
-      python3 - "$TMP_DIR/discovery.json" "$doc" <<'PYEOF'
+      "$_py" - "$TMP_DIR/discovery.json" "$doc" <<'PYEOF'
 import json
 import sys
 
 payload_path, path = sys.argv[1:]
 with open(payload_path, encoding="utf-8") as f:
     payload = json.load(f)
-ids = {p: {"issue_id": str(v["issue_number"])} for p, v in payload.items() if v.get("issue_number")}
+ids = {}
+for platform, value in payload.items():
+    number = value.get("issue_number")
+    if not number:
+        continue
+    url = value.get("url") or ""
+    if not url:
+        base = ("https://github.com/chatterzhao/freely/issues/" if platform == "github"
+                else "https://gitee.com/zhaoquan/freely/issues/")
+        url = base + str(number)
+    ids[platform] = {"issue_id": str(number), "url": url, "synced_at": "2026-12-06T18:00:00Z"}
 front = {
     "schema_version": "1",
-    "local_id": path.split("/")[-2],
+    "local_id": path.split("/")[-2].replace("\\", "/").split("/")[-1],
     "kind": "raw",
     "phase_state": "dropped",
     "absorbed_into": "",
@@ -53,12 +65,19 @@ import yaml
 with open(path, "w", encoding="utf-8") as f:
     f.write("---\n" + yaml.safe_dump(front, sort_keys=False, allow_unicode=True) + "---\n\n# temporary dogfood fixture\n")
 PYEOF
-      (cd "$DEV_DIR" && "$FREELY" issue-sync --project "$DEV_DIR" close "raw-$KEY") >"$TMP_DIR/close.log" 2>&1 || true
+      if (cd "$DEV_DIR" && "$FREELY" issue-sync --project "$DEV_DIR" close "raw-$KEY") >"$TMP_DIR/close.log" 2>&1; then
+        close_ok=0
+      fi
       { echo "== close raw-$KEY =="; cat "$TMP_DIR/close.log"; } >>"$EVID/dogfood-close-final.log" 2>/dev/null || true
-      rm -rf "$(dirname "$doc")"
+      if [[ $close_ok -eq 0 ]]; then
+        rm -rf "$(dirname "$doc")"
+      else
+        echo "[FAIL] dogfood cleanup failed for raw-$KEY" >&2
+      fi
     fi
   fi
   rm -rf "$TMP_DIR"
+  [[ $close_ok -eq 0 ]] || exit 1
 }
 trap cleanup EXIT
 
@@ -76,8 +95,8 @@ KEY=$(printf '%s\n' "$create_out" | tail -1 | sed 's/^raw-//')
 
 # Platform search indexes can lag right after creation; warm up before edit.
 for _attempt in 1 2 3; do
-  _probe=$(python3 "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" search "$KEY" 2>/dev/null || true)
-  if printf '%s' "$_probe" | python3 -c 'import sys,json; d=json.load(sys.stdin); assert d and all(v.get("issue_number") for v in d.values())' 2>/dev/null; then
+  _probe=$("$PY_BIN" "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" search "$KEY" 2>/dev/null || true)
+  if printf '%s' "$_probe" | "$PY_BIN" -c 'import sys,json; d=json.load(sys.stdin); assert d and all(v.get("issue_number") for v in d.values())' 2>/dev/null; then
     break
   fi
   sleep 2
@@ -97,7 +116,7 @@ if ! "$FREELY" feedback edit --raw-key "$KEY" --title "fix: dogfood feedback edi
 fi
 grep -q 'issue updated' "$TMP_DIR/edit.log" || { cat "$TMP_DIR/edit.log" >&2; exit 1; }
 
-discovery=$(python3 "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" search "$KEY" 2>/dev/null)
-printf '%s' "$discovery" | python3 -c 'import sys,json; d=json.load(sys.stdin); assert all(v.get("issue_number") for v in d.values()), d; assert all("updated" in v.get("title","") for v in d.values()), d'
+discovery=$("$PY_BIN" "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" search "$KEY" 2>/dev/null)
+printf '%s' "$discovery" | "$PY_BIN" -c 'import sys,json; d=json.load(sys.stdin); assert all(v.get("issue_number") for v in d.values()), d; assert all("updated" in v.get("title","") for v in d.values()), d'
 
 echo "OK: feedback edit dogfood"
