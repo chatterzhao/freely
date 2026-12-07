@@ -34,7 +34,7 @@ milestone: M-20261130T135652Z-A
   - summary: 生产代码已是 issue 要求的写法；缺口在测试未捕获 rc=2 且未进入 test-all，方案不改门禁语义。
   - verdict: pass
 - promoted_issue_id: I-20261130T135652Z-A
-- promoted_issue_path: docs/B2-docs/gate/checkpoint-guard-regression/raw-20261130T135652Z/issues/I-20261130T135652Z-A.md
+- promoted_issue_path: docs/B2-docs/gate/checkpoint-commit-and-multi-worktree-supervision-governance/raw-20261130T135652Z/issues/I-20261130T135652Z-A.md
 - milestone: M-20261130T135652Z-A
 - session_refs:
   - tool: dsh

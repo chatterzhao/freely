@@ -6,7 +6,7 @@
 - milestone: M-20261130T135652Z-A
 - status: promoted
 - promoted_issue_id: `I-20261130T135652Z-A`
-- promoted_issue_path: docs/B2-docs/gate/checkpoint-guard-regression/raw-20261130T135652Z/issues/I-20261130T135652Z-A.md
+- promoted_issue_path: docs/B2-docs/gate/checkpoint-commit-and-multi-worktree-supervision-governance/raw-20261130T135652Z/issues/I-20261130T135652Z-A.md
 - source_candidate: docs/B1-docs/raw-20261130T135652Z/candidates.md#C-20261130T135652Z-A
 ### committed_issues
 1. `I-20261130T135652Z-A`
