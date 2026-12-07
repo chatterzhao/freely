@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261207T034257Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261207T034257Z-A
 platform_ids:
   github:
     issue_id: '4915'
@@ -14,19 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IL0Y7S
     synced_at: ''
 primary_platform: github
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/runtime/daemon/raw-20261207T034257Z/issues/I-20261207T034257Z-A.md
+last_synced_comment_at:
+  github: '2026-12-07T03:56:00Z'
+  gitee: '2026-12-07T03:56:00Z'
 hash: ''
 created_at: '2026-12-07T03:42:57Z'
-updated_at: '2026-12-07T03:45:10Z'
+updated_at: '2026-12-07T03:56:07Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261207T034257Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-07T03:55:59Z'
 closeout_note: ''
 severity: P2
 ---
@@ -51,3 +54,11 @@ daemon stop 在无 watchdog/dispatcher/supervisor 进程（最常见路径）时
 - 镜像自 GitHub #4824 / Gitee IL067Y（外部无 raw-key issue）。
 
 > **Freely 治理**：这是 raw issue `raw-20261207T034257Z`。实现前请用 `wt-create --raw-key 20261207T034257Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+
+### comment-20261207T035600Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261207T034257Z-A"]
+
+拆解为以下任务:
+1. [I-20261207T034257Z-A](will-be-updated)
