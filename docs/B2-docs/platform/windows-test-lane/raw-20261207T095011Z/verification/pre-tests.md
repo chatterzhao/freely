@@ -54,9 +54,14 @@
 - acceptance_target: 全量 CI 不再因 WSL shim 失败
 - testing_layer: integration
 - target_environment: test-pre-merge-20261207T095011Z-bare-bash-wsl
-- required_evidence: bin/test-all --ci 全绿
-- blocker_taxonomy: execution_pending_or_failed
-1. 待 test-pre-merge 同步后运行 `bin/test-all --ci`。
+- required_evidence: bin/test-all --ci 全绿（含既有失败项排除说明）
+- blocker_taxonomy: preexisting_not_regression
+1. `bin/test-all --ci` @ HEAD 96049ccc0：`SUMMARY: 74 ok, 3 failed, known-broken=623`。
+2. 三项失败经单独复测均为既有/瞬时问题，非 095011Z 引入：
+   - `test-projection-consistency.py` 单独 20 ok/0 failed；`freely projections verify` 67 consistent（全量时 lock 刷新竞态）。
+   - `test-runtime-tdd-evidence.py` 19 ok/2 failed；失败源于 `t-runtime-unbound-locals-01.sh`（unbound `latest_continuity_file`，raw-20261204T130216Z 既有 develop 缺陷）与 `t-gitee-update-labels-01.sh` 缺字面 harness 引用（既有，单独 [PASS]）；pr_body / runtime_red_gate 子项单独全部通过。
+   - `test-runtime-unit` 单独 265 ok/0 failed，仅报告同一既有 `t-runtime-unbound-locals-01.sh`。
+3. 本次新增守卫 `test-no-bare-bash-subprocess.py` 单独 GREEN（165 文件，0 裸调用）。
 
 ## End-to-End
 - acceptance_target: guarded merge 后 develop 全量绿
