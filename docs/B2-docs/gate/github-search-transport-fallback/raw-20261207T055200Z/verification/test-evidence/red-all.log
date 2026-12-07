@@ -1,0 +1,30 @@
+test_both_transports_fail_returns_none (__main__.GitHubSearchTransportTests.test_both_transports_fail_returns_none) ... FAIL
+test_discover_one_classifies_transport_vs_verified_absence (__main__.GitHubSearchTransportTests.test_discover_one_classifies_transport_vs_verified_absence) ... ok
+test_graphql_transport_error_falls_back_to_rest (__main__.GitHubSearchTransportTests.test_graphql_transport_error_falls_back_to_rest) ... FAIL
+test_verified_empty_rest_returns_empty_matches (__main__.GitHubSearchTransportTests.test_verified_empty_rest_returns_empty_matches) ... ok
+
+======================================================================
+FAIL: test_both_transports_fail_returns_none (__main__.GitHubSearchTransportTests.test_both_transports_fail_returns_none)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/fix-raw-20261207T055200Z-github-search-transport-gate/docs/system/workspace/scripts/tests/test-github-search-transport-fallback.py", line 61, in test_both_transports_fail_returns_none
+    self.assertIsNone(self.handler.search_raw_issue(KEY))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'matches': []} is not None
+
+======================================================================
+FAIL: test_graphql_transport_error_falls_back_to_rest (__main__.GitHubSearchTransportTests.test_graphql_transport_error_falls_back_to_rest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/fix-raw-20261207T055200Z-github-search-transport-gate/docs/system/workspace/scripts/tests/test-github-search-transport-fallback.py", line 52, in test_graphql_transport_error_falls_back_to_rest
+    self.assertEqual(str(found.get("issue_number")), "4944")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'None' != '4944'
+- None
++ 4944
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.131s
+
+FAILED (failures=2)

@@ -474,7 +474,12 @@ class GitHubHandler(PlatformHandler):
                  "--json", "number,title,url"],
                 capture_output=True, text=True, timeout=15,
             )
-            if result.returncode == 0 and result.stdout.strip():
+            # A transport failure is NOT an observation of absence. Returning
+            # {"matches": []} here used to be read as "verified missing" by
+            # _discover_one, which made guarded PRs fail on a TLS blip.
+            if result.returncode != 0:
+                return self._search_raw_issue_via_rest(raw_key, repo)
+            if result.stdout.strip():
                 for issue in json.loads(result.stdout):
                     if not is_identity_title(issue.get("title", ""), raw_key):
                         continue
@@ -491,6 +496,43 @@ class GitHubHandler(PlatformHandler):
             return {"matches": candidates}
         except Exception:
             return None
+
+    def _search_raw_issue_via_rest(self, raw_key, repo):
+        """REST fallback for raw-key title search (GraphQL is unreliable)."""
+        query = f"raw-{raw_key}+in:title+repo:{repo}"
+        try:
+            r = run_text(
+                ["gh", "api", "--paginate", "--slurp",
+                 f"search/issues?q={query}&per_page=100"],
+                capture_output=True, text=True, timeout=30,
+            )
+            if r.returncode != 0 or not r.stdout.strip():
+                return None
+            pages = json.loads(r.stdout)
+        except Exception:
+            return None
+        matches = {}
+        page_list = pages if isinstance(pages, list) else [pages]
+        for page in page_list:
+            items = page.get("items", []) if isinstance(page, dict) else page
+            if not isinstance(items, list):
+                continue
+            for issue in items:
+                if not isinstance(issue, dict):
+                    continue
+                if not is_identity_title(issue.get("title", ""), raw_key):
+                    continue
+                number = str(issue.get("number", "") or "")
+                if number:
+                    matches[number] = {
+                        "issue_number": number,
+                        "title": issue.get("title", ""),
+                        "url": issue.get("html_url", ""),
+                    }
+        candidates = list(matches.values())
+        if len(candidates) == 1:
+            return {**candidates[0], "matches": candidates}
+        return {"matches": candidates}
 
     def fetch_issue(self, issue_number):
         try:

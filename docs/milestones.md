@@ -1,3 +1,17 @@
+## M-20261207T055200Z-A
+- title: fix — GitHub raw 搜索传输失败不得伪造为副本缺失
+- status: active
+### candidate_issues
+1. `C-20261207T055200Z-A`
+- milestone: M-20261207T055200Z-A
+- status: promoted
+- promoted_issue_id: `I-20261207T055200Z-A`
+- promoted_issue_path: docs/B2-docs/gate/github-search-transport-fallback/raw-20261207T055200Z/issues/I-20261207T055200Z-A.md
+- source_candidate: docs/B1-docs/raw-20261207T055200Z/candidates.md#C-20261207T055200Z-A
+### committed_issues
+
+### completed_issues
+
 ## M-20261130T135652Z-A
 - title: fix — checkpoint-guard 回归测试修复与 bad substitution 锁定
 - status: active
