@@ -121,3 +121,8 @@ lib-platform.sh 的 _gitee_update() 只写 title/body，不写 labels；cmd-upda
 
 拆解为以下任务:
 1. [I-20261207T070858Z-A](will-be-updated)
+
+#### resolution-20261207T114900Z
+- status: adopted
+- reason: 补充分析中的标签写路径统一、关闭即释放 doing、投影排除认领噪声三条建议已在本 lane 实现；一主多从由 IL10QM 独立承接。
+- resolved_by: codebuddy
