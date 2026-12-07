@@ -24,15 +24,15 @@ author: platform
 channel: github
 session_refs: []
 platform_state: open
-promoted_children: []
+promoted_children:
+- I-20261207T095011Z-A
 source_candidate: ''
 completed_at: ''
 closeout_note: ''
 severity: P1
 ---
 
-# fix: 测试裸调 bash 在 Windows 命中 WSL 启动器导致失败
-
+<!-- freely-raw-meta: {"schema_version": "1", "local_id": "raw-20261207T095011Z", "kind": "raw", "phase_state": "proposed", "absorbed_into": "", "platform_ids": {}, "primary_platform": "github", "canonical_issue_path": "", "last_synced_comment_at": {}, "hash": "", "created_at": "2026-12-07T09:50:13Z", "updated_at": "2026-12-07T09:50:13Z", "intake_id": "", "author": "platform", "channel": "github", "session_refs": [], "platform_state": "open", "promoted_children": [], "source_candidate": "", "completed_at": "", "closeout_note": "", "severity": "P1"} -->
 <!-- workflow_kind: fix -->
 
 ## 现象
