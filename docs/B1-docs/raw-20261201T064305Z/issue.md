@@ -92,6 +92,11 @@ receipt 显示：
 
 这说明「元数据脚本化」125255Z 覆盖了初始骨架，但**生命周期状态机写 frontmatter 后没有同步正文投影表**；与本 raw 的「平台重建 body 后永久假漂移」同属派生数据漂移，建议把 `promote`/`promote-finalize`/`absorbed` 写入路径统一走一个 body 投影更新器，而不是让每个 AI 手改表格。
 
+#### resolution-20261207T034500Z
+- status: adopted
+- reason: 补充证据确认同一根因（frontmatter 写入后正文投影表未同步）；本 raw 以对账归一化（Option A）根治假漂移，正文投影更新器（Option B）作为 revisit_trigger 留后续
+- resolved_by: chatterzhao
+
 
 ### comment-20261207T033842Z
 - source: system
