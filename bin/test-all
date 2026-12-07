@@ -32,6 +32,7 @@ CORE=(
   test-replica-metadata-decision.py
   test-install-state-cli.py
   test-b1-design-intent-audit.py
+  test-checkpoint-guard
   test-postmerge-commit-guard.py
   test-batch-scope-filter.py
   test-closeout-chain.py
@@ -113,6 +114,7 @@ CI_CORE=(
   test-replica-metadata-decision.py
   test-install-state-cli.py
   test-b1-design-intent-audit.py
+  test-checkpoint-guard
   test-postmerge-commit-guard.py
   test-batch-scope-filter.py
   test-closeout-chain.py

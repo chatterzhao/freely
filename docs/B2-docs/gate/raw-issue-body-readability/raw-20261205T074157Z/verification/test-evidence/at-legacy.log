@@ -1,0 +1,7 @@
+[assignee] github: ok
+raw-20261205T074157Z source: /workspace/freely-worktrees/fix-raw-20261205T074157Z-raw-issue-body-markdown
+=== legacy ===
+  [ok] X1 legacy '---' body still materializes strict
+  [ok] X2 legacy pull kept local_id
+  [ok] X3 legacy pull kept kind
+SUMMARY: 3 ok, 0 failed

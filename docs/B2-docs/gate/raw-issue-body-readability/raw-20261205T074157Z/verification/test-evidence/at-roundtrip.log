@@ -1,0 +1,9 @@
+[assignee] github: ok
+raw-20261205T074157Z source: /workspace/freely-worktrees/fix-raw-20261205T074157Z-raw-issue-body-markdown
+=== roundtrip ===
+  [ok] W1 pull kept strict schema_version
+  [ok] W2 pull kept local_id
+  [ok] W3 pull kept kind
+  [ok] W4 pull kept created_at
+  [ok] W5 strict metadata validates
+SUMMARY: 5 ok, 0 failed

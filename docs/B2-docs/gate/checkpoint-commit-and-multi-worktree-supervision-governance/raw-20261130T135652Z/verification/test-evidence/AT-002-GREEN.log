@@ -1,0 +1,4 @@
+$ grep -n "^  test-checkpoint-guard$" bin/test-all
+33:  test-checkpoint-guard
+115:  test-checkpoint-guard
+rc=0
