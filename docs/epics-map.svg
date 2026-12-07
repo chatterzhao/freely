@@ -379,6 +379,8 @@
   <text x="65" y="3453" fill="#333">worker-reactivation-and-local-reentry-residual-runtime-governance</text>
   <rect id="story-workflow" x="55" y="3458" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>
   <text x="65" y="3471" fill="#333">workflow</text>
+  <rect id="story-issue-lifecycle-disposition-guidance" x="55" y="3468" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>
+  <text x="65" y="3481" fill="#333">issue-lifecycle-disposition-guidance</text>
   <rect id="epic-platform" x="35" y="3484" width="730" height="188" fill="#e1f5fe" stroke="#0277bd" stroke-width="2" rx="4"/>
   <text x="50" y="3500" font-size="14" font-weight="bold" fill="#0277bd">platform</text>
   <rect id="story-github-rest-fallback" x="55" y="3510" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
