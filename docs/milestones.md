@@ -3619,8 +3619,9 @@
 - promoted_issue_id: `I-20261129T084727Z-A`
 - promoted_issue_path: docs/B2-docs/ibm/b2-evidence-ladder-ref/raw-20261129T084727Z/issues/I-20261129T084727Z-A.md
 - source_candidate: docs/B1-docs/raw-20261129T084727Z/candidates.md#C-20261129T084727Z-A
-### committed_issues
+### completed_issues
 1. `I-20261129T084727Z-A`
 - milestone: M-20261129T084727Z-A
-- phase_state: done_b2_ibm
+- phase_state: completed
+- completed_at: 2026-12-07T10:40:00Z
 - issue_path: docs/B2-docs/ibm/b2-evidence-ladder-ref/raw-20261129T084727Z/issues/I-20261129T084727Z-A.md
