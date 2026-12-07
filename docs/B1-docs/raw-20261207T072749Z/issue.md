@@ -117,6 +117,55 @@ strict 全平台一致模式、mirror 副本对账与 content_diverged 判定、
 - event: mirrored
 
 ## 续：正文第 3.5 节之后（平台正文 80 行上限截断，此为完整补录）
+
+### 3.5 状态面
+- `freely live-status` / `fleet-status` 增加：primary 健康、mirror 健康、未结 debt 数、最近失败原因。
+- `freely doctor` 增加平台角色体检：primary 可达性、mirror 是否落后、debt 是否超阈值。
+
+### 3.6 严格模式
+`FREELY_SYNC_POLICY=strict` 时恢复今日语义（全平台一致才放行），供发布前核对或审计使用。
+
+## 四、影响面
+
+- 配置：`templates/config.toml.example`、`.freely/config.toml`（`freely init` 生成逻辑）、`docs/system/workspace/commands.md`
+- 适配层：`sync/platform-adapter.py`（configured_platforms → primary/mirrors、degraded 语义、debt 写入）
+- 生命周期：`lifecycle/raw-reconciliation-gate.py`、`worktree/worktree-common.sh`
+- 同步写入：`bin/issue-sync`（update/create/close/batch）、`bin/issue-sync.d/*`
+- 合并/推送：`worktree/pr-create-guarded`、`worktree/pr-merge-guarded`、`freely develop-push`
+- 收口：`worktree/wt-close`
+- 状态：`freely live-status`、`fleet-status`、`doctor`
+- 技能/文档：`docs/system/workspace/skills/freely-workflow-guarded-execution`、`freely-doc-*`、`AGENTS.md` 平台说明
+- 认领：`claim_doing` / `release_doing` 与 `wt-create`、`wt-close`
+
+## 五、风险与边界
+
+1. **真分叉被掩盖**：best_effort 可能让 mirror 长期落后。缓解：debt 上限告警、`doctor` 体检、`strict` 模式、发布门禁强制 strict。
+2. **关闭不可证明**：mirror 关闭失败时，本地不能宣称「全平台已关闭」。要求状态区分 `primary_closed` / `mirror_pending`，禁止用 `closed` 掩盖。
+3. **认领安全**：mirror 不可读时若允许认领，存在「两端同时认领」的竞态。缓解：primary 权威读 + 恢复后补标 + 冲突时以 primary 为准并告警；`strict` 下阻塞。
+4. **可重复性**：debt 重放必须幂等，禁止重复建 issue。
+5. **不降低安全性**：任何「跳过平台」都必须留下 debt 记录，不能变成静默成功。
+
+## 六、验收标准
+
+1. 模拟 GitHub（mirror）不可读/不可写：primary-only 流程（wt-create 认领、pr-create、pr-merge、wt-close）全绿，且 debt 有记录、状态面可见。
+2. 恢复后 `freely sync-debt retry` 能把 issue 创建/更新/关闭/doing 补齐，且不产生重复 issue。
+3. `strict` 模式下行为与今日一致（全平台一致才放行）。
+4. 单平台配置行为不变（回归）。
+5. `doing` 两端最终一致：认领后两端都有（或在 mirror 恢复后补上），关闭后两端都无。
+
+## 七、建议分阶段
+
+- 阶段 1（最小可用）：配置引入 primary/mirrors + 门禁按角色分级 + debt 文件与 `sync-debt list/retry` + 认领补标。
+- 阶段 2：写路径全部走 debt（issue-sync、PR、push、close），状态面接入。
+- 阶段 3：doctor/fleet-status 体检、strict 模式、发布门禁、迁移提示与文档收敛。
+
+## 八、开放问题
+
+1. primary 是否允许中途切换？切换时 debt 与 platform_ids 如何对账？
+2. mirror 长期不可用（如 > N 天）是否自动降级为「不配置」并提示？
+3. 是否允许「多 primary」（双主）？建议否，明确单主。
+4. debt 与现有 `platform_state` 缓存的关系：是否废弃 `platform_state`，改为「primary 事实 + debt」？
+
 ### comment-platform-2
 - source: platform
 - event: mirrored
