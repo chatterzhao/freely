@@ -3642,3 +3642,19 @@
 - phase_state: completed
 - completed_at: 2026-12-07T11:15:00Z
 - issue_path: docs/B2-docs/runtime/test-all-timings/raw-20261201T092635Z/issues/I-20261201T092635Z-A.md
+
+## M-20261201T064305Z-A
+- title: fix — raw 对账 phase_state/canonical 表行假漂移
+- status: active
+### candidate_issues
+1. `C-20261201T064305Z-A`
+- milestone: M-20261201T064305Z-A
+- status: promoted
+- promoted_issue_id: `I-20261201T064305Z-A`
+- promoted_issue_path: docs/B2-docs/gate/raw-reconciliation-projection-rows/raw-20261201T064305Z/issues/I-20261201T064305Z-A.md
+- source_candidate: docs/B1-docs/raw-20261201T064305Z/candidates.md#C-20261201T064305Z-A
+### committed_issues
+1. `I-20261201T064305Z-A`
+- milestone: M-20261201T064305Z-A
+- phase_state: done_b2_ibm
+- issue_path: docs/B2-docs/gate/raw-reconciliation-projection-rows/raw-20261201T064305Z/issues/I-20261201T064305Z-A.md
