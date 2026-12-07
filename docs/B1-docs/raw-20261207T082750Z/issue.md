@@ -15,16 +15,19 @@ platform_ids:
     synced_at: ''
 primary_platform: github
 canonical_issue_path: docs/B2-docs/gate/pr-merge-evidence-fail-closed/raw-20261207T082750Z/issues/I-20261207T082750Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-07T12:25:49Z'
+  gitee: '2026-12-07T12:25:49Z'
 hash: ''
 created_at: '2026-12-07T08:27:51Z'
-updated_at: '2026-12-07T12:20:10Z'
+updated_at: '2026-12-07T12:25:56Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: ['I-20261207T082750Z-A']
+platform_state: closed
+promoted_children:
+- I-20261207T082750Z-A
 source_candidate: docs/B1-docs/raw-20261207T082750Z/candidates.md#C-20261207T082750Z-A
 completed_at: '2026-12-07T12:30:00Z'
 closeout_note: ''
@@ -60,3 +63,11 @@ severity: P1
 - 长命令超时 / CI 编排串行化属独立 CI lane，不在本 issue 范围。
 
 > **Freely 治理**：这是 raw issue `raw-20261207T082750Z`。实现前请用 `wt-create --raw-key 20261207T082750Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+
+### comment-20261207T122549Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261207T082750Z-A"]
+
+拆解为以下任务:
+1. [I-20261207T082750Z-A](will-be-updated)
