@@ -11,7 +11,8 @@
 ### committed_issues
 1. `I-20261206T081327Z-A`
 - milestone: M-20261206T081327Z-A
-- phase_state: in_dev
+- status: completed
+- completed_at: 2026-12-07T06:45:45Z
 - issue_path: docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/issues/I-20261206T081327Z-A.md
 
 ## M-20261130T135652Z-A
