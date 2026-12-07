@@ -32,6 +32,14 @@ cmd_close() {
     _raw_effect close-platforms "$file" "$ROOT_DIR" || _effect_rc=$?
     if [[ "$_effect_rc" -eq 0 ]]; then
       echo "[issue-sync] close complete: $local_id"
+      # Release the cross-device claim together with the close transaction:
+      # a closed replica must not keep `doing` (raw-20261207T070858Z).
+      local _claim_key="${local_id#raw-}"
+      _claim_key="${_claim_key%%-*}"
+      if [[ -n "$_claim_key" ]]; then
+        python3 "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" \
+          release-doing "$_claim_key" >/dev/null 2>&1 || true
+      fi
       return 0
     fi
     if [[ "$_effect_rc" -eq 3 ]]; then

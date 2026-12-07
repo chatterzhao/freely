@@ -138,9 +138,14 @@ def canonical_projection(record: Mapping[str, Any]) -> dict[str, Any]:
     # never update (proposed -> absorbed -> closed). severity/* IS now
     # materialized into the raw frontmatter (#4231), so it is comparable again:
     # excluding it here would hide a real priority divergence between replicas.
+    # `doing` is a cross-device claim label, not a projection of the local
+    # document. Platforms may drop it independently on label rewrites; it is
+    # released by the explicit claim lifecycle on platform close
+    # (raw-20261207T070858Z), so it must not create a replica divergence.
     labels = [
         item for item in labels
         if not _text(item).lower().startswith("phase/")
+        and _text(item).lower() != "doing"
     ]
     state = _text(record.get("state")).lower()
     lifecycle_state = "open" if state in {"open", "proposed"} else "closed" if state in {"closed", "absorbed", "dropped"} else state
