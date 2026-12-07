@@ -78,3 +78,37 @@ github: closed #4885; gitee: closed IL0TWD
   }
 }
 [issue-sync] close complete: raw-20261207T040720Z
+== close raw-20261207T041942Z ==
+  ▸ freely [dev]
+{
+  "github": {
+    "status": "closed",
+    "issue_ids": [
+      "4924"
+    ]
+  },
+  "gitee": {
+    "status": "closed",
+    "issue_ids": [
+      "IL0YM2"
+    ]
+  }
+}
+[issue-sync] close complete: raw-20261207T041942Z
+== close raw-20261207T042942Z ==
+  ▸ freely [dev]
+{
+  "github": {
+    "status": "closed",
+    "issue_ids": [
+      "4926"
+    ]
+  },
+  "gitee": {
+    "status": "closed",
+    "issue_ids": [
+      "IL0YO5"
+    ]
+  }
+}
+[issue-sync] close complete: raw-20261207T042942Z
