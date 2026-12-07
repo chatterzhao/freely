@@ -221,7 +221,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-review-guarded",
       "target": "bin/pr-review-guarded",
-      "sha256": "2b4007fc26de947bf516af14cd6aaaed0fb73e2e311727eb089ab368ae0126f6",
+      "sha256": "c33bf661cc864f521c84a5b22547fac72d87f713035c3f616c73b0ee2566530c",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -285,7 +285,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/tests/test-checkpoint-guard",
       "target": "bin/test-checkpoint-guard",
-      "sha256": "0d5a50755fe803f4b6dbe229dd1b2308208a957cd86408c12e0b6838154c89e6",
+      "sha256": "9e6cff813edaeade9d6b8e2b25a2502c3998aecf0c13832b5d81b4d497e69dd9",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -501,7 +501,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-close",
       "target": "bin/wt-close",
-      "sha256": "fa23716146cd5281bb8ea016b87d04ef4ea6891671cc35531d5b5f0bc9d639b1",
+      "sha256": "72db4ac44cf3df4f9de5cb09c4bfa80bd239352e5c15ef0e024dc2c0122c8b87",
       "mode": "delegate",
       "note": "exec projection"
     },
