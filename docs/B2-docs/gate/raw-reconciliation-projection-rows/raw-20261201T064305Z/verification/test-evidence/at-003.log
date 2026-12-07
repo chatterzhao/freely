@@ -1,0 +1,2 @@
+ok   true state divergence (open vs closed) still detected
+ok   reconcile ok despite stale local projection rows

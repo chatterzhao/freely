@@ -533,8 +533,12 @@
   <text x="65" y="2013" fill="#333">b2-evidence-ladder-ref</text>
   <rect id="story-test-all-timings" x="55" y="4020" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="4033" fill="#333">test-all-timings</text>
+
+  <rect id="story-raw-reconciliation-projection-rows" x="55" y="1200" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1213" fill="#333">raw-reconciliation-projection-rows</text>
 <rect id="story-pretests-gate-merge-scope" x="55" y="1220" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1233" fill="#333">pretests-gate-merge-scope</text>
   <rect id="story-raw-reconcile-h1-strip" x="55" y="1210" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1223" fill="#333">raw-reconcile-h1-strip</text>
+
 </svg>
