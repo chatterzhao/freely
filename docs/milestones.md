@@ -3608,3 +3608,20 @@
 - phase_state: completed
 - completed_at: 2026-12-07T01:30:00Z
 - issue_path: docs/B2-docs/platform-sync/platform-config-drift-guard/raw-20261201T055620Z/issues/I-20261201T055620Z-A.md
+
+## M-20261129T084727Z-A
+- title: fix — B2 references a missing testing evidence ladder PRD
+- status: active
+### candidate_issues
+1. `C-20261129T084727Z-A`
+- milestone: M-20261129T084727Z-A
+- status: promoted
+- promoted_issue_id: `I-20261129T084727Z-A`
+- promoted_issue_path: docs/B2-docs/ibm/b2-evidence-ladder-ref/raw-20261129T084727Z/issues/I-20261129T084727Z-A.md
+- source_candidate: docs/B1-docs/raw-20261129T084727Z/candidates.md#C-20261129T084727Z-A
+### completed_issues
+1. `I-20261129T084727Z-A`
+- milestone: M-20261129T084727Z-A
+- phase_state: completed
+- completed_at: 2026-12-07T10:40:00Z
+- issue_path: docs/B2-docs/ibm/b2-evidence-ladder-ref/raw-20261129T084727Z/issues/I-20261129T084727Z-A.md
