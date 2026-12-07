@@ -3,7 +3,7 @@ schema_version: '1'
 local_id: raw-20261207T095011Z
 kind: raw
 phase_state: absorbed
-absorbed_into: 'I-20261207T095011Z-A'
+absorbed_into: I-20261207T095011Z-A
 platform_ids:
   github:
     issue_id: '4959'
@@ -15,15 +15,17 @@ platform_ids:
     synced_at: ''
 primary_platform: github
 canonical_issue_path: docs/B2-docs/platform/windows-test-lane/raw-20261207T095011Z/issues/I-20261207T095011Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-07T13:57:01Z'
+  gitee: '2026-12-07T13:57:01Z'
 hash: ''
 created_at: '2026-12-07T09:50:13Z'
-updated_at: '2026-12-07T12:32:30Z'
+updated_at: '2026-12-07T14:00:17Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261207T095011Z-A
 source_candidate: ''
@@ -31,6 +33,8 @@ completed_at: '2026-12-07T13:45:00Z'
 closeout_note: ''
 severity: P1
 ---
+
+# fix: 测试裸调 bash 在 windows 命中 wsl 启动器导致失败
 
 <!-- freely-raw-meta: {"schema_version": "1", "local_id": "raw-20261207T095011Z", "kind": "raw", "phase_state": "proposed", "absorbed_into": "", "platform_ids": {}, "primary_platform": "github", "canonical_issue_path": "", "last_synced_comment_at": {}, "hash": "", "created_at": "2026-12-07T09:50:13Z", "updated_at": "2026-12-07T09:50:13Z", "intake_id": "", "author": "platform", "channel": "github", "session_refs": [], "platform_state": "open", "promoted_children": [], "source_candidate": "", "completed_at": "", "closeout_note": "", "severity": "P1"} -->
 <!-- workflow_kind: fix -->
@@ -75,3 +79,11 @@ grep 发现至少 13 个测试文件用裸 `"bash"` 调 subprocess，其中多�
 用户无需为 WSL 放开安全黑名单——freely 不需要 WSL。
 
 > **Freely 治理**：这是 raw issue `raw-20261207T095011Z`。实现前请用 `wt-create --raw-key 20261207T095011Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+
+### comment-20261207T135647Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261207T095011Z-A"]
+
+拆解为以下任务:
+1. [I-20261207T095011Z-A](will-be-updated)
