@@ -541,6 +541,6 @@
   <rect id="story-raw-reconcile-h1-strip" x="55" y="1210" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1223" fill="#333">raw-reconcile-h1-strip</text>
 
-  <rect id="story-github-search-transport-fallback" x="55" y="1240" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
-  <text x="65" y="1253" fill="#333">github-search-transport-fallback</text>
+  <rect id="story-github-search-transport-fallback" x="55" y="1230" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1243" fill="#333">github-search-transport-fallback</text>
 </svg>
