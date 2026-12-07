@@ -37,7 +37,7 @@
       "kind": "hooks",
       "source": "docs/system/workspace/hooks/pre-commit.sh",
       "target": ".githooks/pre-commit",
-      "sha256": "ae55c9bc9ee5048a5a29d5314f405ebce88e05dfc6501ec095e210763cb7ff30",
+      "sha256": "8d72c254f92a53be4a22a8bd7a10286ded2e5080c6efe39d2d0a331c30d442ea",
       "mode": "delegate",
       "note": "wrapper must exec this truth script"
     },
@@ -213,7 +213,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-merge-guarded",
       "target": "bin/pr-merge-guarded",
-      "sha256": "d183226dbf833750df8fc07d0c740c22a90bf81e204ecbe73c8d41d4ed159a8d",
+      "sha256": "ad93d548e287553000389c13fdcf63640415448188a8c95c8b6bd7ef6b11f998",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -501,7 +501,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-close",
       "target": "bin/wt-close",
-      "sha256": "72db4ac44cf3df4f9de5cb09c4bfa80bd239352e5c15ef0e024dc2c0122c8b87",
+      "sha256": "f9fdc8eec7180e56edf6ef4d6b53d01ab7b124717f32f9cc352ed86675b85909",
       "mode": "delegate",
       "note": "exec projection"
     },
