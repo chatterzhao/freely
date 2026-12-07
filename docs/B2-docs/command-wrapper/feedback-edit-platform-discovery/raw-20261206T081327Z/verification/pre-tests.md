@@ -99,10 +99,10 @@
 - acceptance_target: 真实 create → edit → close 链路成功
 - testing_layer: end_to_end
 - target_environment: test-pre-merge-20261206T081327Z-feedback-edit-platform-discovery → develop merge chain
-- required_evidence: AT-003 OK + dogfood-close-final.log 显示临时 raw 双平台 closed + premerge-test-all-ci.log 75 ok/0 failed + pr-create-final.log 指向被评审 HEAD 且 PR #4874 / Gitee #189 复用成功
+- required_evidence: AT-003 OK + dogfood-close-final.log 显示临时 raw 双平台 closed + premerge-test-all-ci.log 75 ok/0 failed + pr-create.log 指向被评审 HEAD 且 PR #4874 / Gitee #189 复用成功
 - blocker_taxonomy: execution_pending_or_failed
 1. 在 test-pre-merge 工位运行 dogfood 脚本与 bin/test-all --ci。
-2. 在 dev 工位跑 pr-create-guarded，证据见 verification/test-evidence/pr-create-final.log；关闭证据见 dogfood-close-final.log。
+2. 在 dev 工位跑 pr-create-guarded，证据见 verification/test-evidence/pr-create.log；关闭证据见 dogfood-close-final.log。
 
 ## Real-Environment
 - real_environment_status: pass
