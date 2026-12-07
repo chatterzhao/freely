@@ -3679,3 +3679,15 @@
 - phase_state: completed
 - completed_at: 2026-12-07T11:15:00Z
 - issue_path: docs/B2-docs/runtime/test-all-timings/raw-20261201T092635Z/issues/I-20261201T092635Z-A.md
+
+## M-20261207T042711Z-A
+- title: fix — feedback 本地 body 未归一导致对账永久漂移
+- status: active
+### candidate_issues
+1. `C-20261207T042711Z-A`
+- milestone: M-20261207T042711Z-A
+- status: promoted
+- promoted_issue_id: `I-20261207T042711Z-A`
+- promoted_issue_path: docs/B2-docs/gate/raw-reconcile-h1-strip/raw-20261207T042711Z/issues/I-20261207T042711Z-A.md
+- source_candidate: docs/B1-docs/raw-20261207T042711Z/candidates.md#C-20261207T042711Z-A
+### committed_issues
