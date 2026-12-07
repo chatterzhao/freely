@@ -474,6 +474,12 @@ class GitHubHandler(PlatformHandler):
                  "--json", "number,title,url"],
                 capture_output=True, text=True, timeout=15,
             )
+            # A transport failure (non-zero rc, TLS/GraphQL timeout, 5xx) is NOT
+            # an absence. Return None so _retry_read retries and, on exhaustion,
+            # _discover_one reports `unknown` (sync-debt) instead of a hard
+            # `missing` that pr-create fail-fasts on (raw-20261207T055200Z).
+            if result.returncode != 0:
+                return None
             if result.returncode == 0 and result.stdout.strip():
                 for issue in json.loads(result.stdout):
                     if not is_identity_title(issue.get("title", ""), raw_key):
