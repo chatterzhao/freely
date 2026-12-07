@@ -65,6 +65,7 @@ sys.path.insert(0, str(_RUNTIME_DIR))
 sys.path.insert(0, str(_LIFECYCLE_DIR))
 from freely_user_env import value as freely_env_value
 from freely_config import read_config
+from platform_roles import resolve_roles
 from raw_title_contract import (canonical_raw_title, find_local_heading,
                                is_canonical_raw_title, local_heading_title)
 from utf8_text_io import configure_stdio, run_text
@@ -1135,6 +1136,21 @@ def create_issue(local_id: str, title: str, body: str, labels: str = "") -> dict
 DOING_LABEL = "doing"
 
 
+def _claim_platforms() -> list[str]:
+    """Platforms that participate in the `doing` claim.
+
+    With capability roles enabled, the claim is authoritative on the primary
+    only (raw-20261207T072749Z §1.6). Labelling intake copies as well used to
+    fork labels between platforms: a later `issue-sync update` rewrote GitHub
+    labels while Gitee kept `doing`, so reconciliation hard-blocked. Intake is
+    an issue entry point, not a claim holder. Without role config, today's
+    "every configured platform" behaviour is preserved.
+    """
+    configured = configured_platforms()
+    roles = resolve_roles(configured, os.environ)
+    return [roles.primary] if roles.primary else configured
+
+
 def claim_doing(raw_key: str) -> dict:
     """Cross-device/session claim via the platform `doing` label.
 
@@ -1147,7 +1163,7 @@ def claim_doing(raw_key: str) -> dict:
     and never fabricates a claim. `holders` lists the platforms that already own
     the label (they may be one, several, or all).
     """
-    platforms = configured_platforms()
+    platforms = _claim_platforms()
     resolved: dict[str, str] = {}
     degraded: list[str] = []
     labels_by_platform: dict[str, list[str]] = {}
@@ -1187,8 +1203,12 @@ def claim_doing(raw_key: str) -> dict:
 
 
 def release_doing(raw_key: str) -> dict:
-    """Remove the `doing` label from every readable replica (wt-close / dropped)."""
-    platforms = configured_platforms()
+    """Remove the `doing` label from the authoritative claim set (wt-close / dropped).
+
+    Mirrors ``claim_doing``: with roles configured, only the primary ever
+    carries the label, so release must only touch the primary.
+    """
+    platforms = _claim_platforms()
     released: list[str] = []
     degraded: list[str] = []
     failures: dict[str, object] = {}
@@ -1407,11 +1427,28 @@ def update_issue(local_id: str, platform_ids: dict, title: str = "", body: str =
     return results
 
 def search_raw_issue(raw_key: str) -> dict[str, dict]:
+    """Search configured platforms for a raw replica.
+
+    A transport failure used to be silently dropped here (non-dict / None
+    handler result), so a caller could not tell "platform unreadable" from
+    "no replica" and could re-create an existing issue or hard-block on a
+    phantom `missing` (raw-20261207T072749Z §1.2, extending
+    raw-20261207T055200Z). Preserve such platforms as explicit `unknown`
+    so `_discover_one` / the gate can report degraded debt, never absence.
+    """
     results = {}
     for h in _handlers():
         info = _safe(h.search_raw_issue, raw_key)
-        if info and isinstance(info, dict):
+        if isinstance(info, dict):
             results[h.name] = info
+        else:
+            # None / non-dict => transport returned no observation.
+            detail = "" if info is None else str(info)[:200]
+            results[h.name] = {
+                "status": "unknown",
+                "reason": "search transport returned no observation",
+                "error": detail or "search transport failure",
+            }
     return results
 
 def fetch_issue(platform: str, issue_number: str) -> dict:
@@ -1720,9 +1757,14 @@ def guarded_pr_update(
     from pr_lifecycle import (aggregate_results, classify_branch,
                               plan_platform_updates, recovery_for_plan)
 
-    platforms = configured_platforms()
+    all_configured = configured_platforms()
+    roles = resolve_roles(all_configured, os.environ)
+    platforms = [roles.primary] if roles.primary else all_configured
     detected = detected_git_remote_platforms()
-    missing = [p for p in detected if p not in platforms]
+    # A known intake/CI platform may exist as a git remote without receiving
+    # code; it must not fail-closed the primary-only distribution path.
+    non_code = set(roles.intake) | ({roles.ci} if roles.ci else set())
+    missing = [p for p in detected if p not in platforms and p not in non_code]
     if missing:
         return {
             "success": False,
@@ -1807,7 +1849,10 @@ def guarded_pr_update(
         result["pr"] = pr
         results[platform] = result
 
-    aggregate = aggregate_results(platforms, results)
+    aggregate = aggregate_results(
+        platforms, results,
+        primary_platform=roles.primary, intake_platforms=roles.intake,
+    )
     aggregate["stage"] = "complete"
     return aggregate
 
