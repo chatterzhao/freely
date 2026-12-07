@@ -6,8 +6,8 @@ phase_state: absorbed
 absorbed_into: I-20261207T055200Z-A
 platform_ids:
   github:
-    issue_id: '4944'
-    url: https://github.com/chatterzhao/freely/issues/4944
+    issue_id: '4948'
+    url: https://github.com/chatterzhao/freely/issues/4948
     synced_at: ''
   gitee:
     issue_id: IL0ZAN
