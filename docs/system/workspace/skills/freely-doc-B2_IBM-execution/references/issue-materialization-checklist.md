@@ -252,7 +252,7 @@ Issue front matter 还应显式绑定：
 
 Acceptance items MUST reference the five-level testing evidence ladder by name — do not redefine levels locally.
 
-Refer to `docs/B2-docs/testing-evidence-ladder/testing-evidence-ladder-and-gate-mapping/prd.md` for:
+Refer to `docs/B2-docs/ibm/red-green/raw-20260325T033300Z/prd.md` for:
 
 - **Five evidence levels**: script regression, integration, end-to-end scenario, application-native real-environment, protected-env post-merge acceptance.
 - **Completion verification minimum evidence**: per issue class, the minimum `evidence_level` required before `phase_state: completed` may be set.

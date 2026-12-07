@@ -1,0 +1,105 @@
+  ▸ freely [dev]
+[CMD] pr-create-guarded called, raw-key: unknown
+=== pr-create-guarded: fix/raw-20261206T080153Z-progress-path-gate-alignment → develop ===
+
+Step 0a/4: worktree clean ✓
+Step 0b/4: phase_state=absorbed ✓
+Step 0b/4: raw replica reconciliation...
+[title] skip: github:4824: no raw-<key> in title or body
+[title] skip: github:4823: no raw-<key> in title or body
+[title] skip: gitee:IL0H31: no raw-<key> in title or body
+[title] skip: gitee:IL06N6: no raw-<key> in title or body
+[title] skip: gitee:IL06N4: no raw-<key> in title or body
+[title] skip: gitee:IL06N5: no raw-<key> in title or body
+[title] skip: gitee:IL067X: no raw-<key> in title or body
+[title] skip: gitee:IL067Y: no raw-<key> in title or body
+[title] skip: gitee:IL05A4: no raw-<key> in title or body
+[title] skip: gitee:IL03O7: no raw-<key> in title or body
+[title] skip: gitee:IL03NV: no raw-<key> in title or body
+[title] skip: gitee:IL03NO: no raw-<key> in title or body
+[title] skip: gitee:IL0380: no raw-<key> in title or body
+[title] skip: gitee:IL037W: no raw-<key> in title or body
+[title] skip: gitee:IL037T: no raw-<key> in title or body
+[title] skip: gitee:IL037O: no raw-<key> in title or body
+[title] skip: gitee:IL037I: no raw-<key> in title or body
+[title] skip: gitee:IL0376: no raw-<key> in title or body
+[title] skip: gitee:IL02KN: no raw-<key> in title or body
+Step 0b/4: raw replicas reconciled ✓
+Step 0c/4: dev↔test consistency...
+Step 0c/4: dev↔test consistent ✓
+Step 2a/4: epics-map alignment...
+[epics-map] OK: 17 epics, 238 stories aligned (255 total)
+
+
+Step 2c/4: IBM governance gate...
+Develop merge governance gate passed.
+[GOVERNANCE-GATE] IBM governance artifacts: OK
+
+Step 2c2/4: review signature check...
+[REVIEW-GATE] review check skipped (no review data available)
+
+Step 2d/4: pretests execution evidence check...
+[PRETESTS-GATE] pretests execution evidence: OK ✓
+
+Step 2e/4: comment resolution check...
+  all comments resolved
+
+
+Step 3/4: rebasing fix/raw-20261206T080153Z-progress-path-gate-alignment onto latest develop...
+From gitee-zhaoquan:zhaoquan/freely
+ * branch                develop    -> FETCH_HEAD
+Already up to date.
+
+Step 3/4: pushing + PR on all platforms...
+{
+  "success": true,
+  "failed_platforms": [],
+  "platforms": {
+    "github": {
+      "branch_state": "equal",
+      "local_head": "93720452644d6fccf9d68f0258dcd2ec98c97455",
+      "remote_head": "93720452644d6fccf9d68f0258dcd2ec98c97455",
+      "remote": "all",
+      "push": {
+        "status": "pushed",
+        "remote": "all"
+      },
+      "pr_state": "created",
+      "pr": {
+        "url": "https://github.com/chatterzhao/freely/pull/4865",
+        "number": "4865",
+        "status": "created",
+        "credential_source": "keyring",
+        "strategy": "graphql"
+      },
+      "success": true
+    },
+    "gitee": {
+      "branch_state": "equal",
+      "local_head": "93720452644d6fccf9d68f0258dcd2ec98c97455",
+      "remote_head": "93720452644d6fccf9d68f0258dcd2ec98c97455",
+      "remote": "origin",
+      "push": {
+        "status": "pushed",
+        "remote": "origin"
+      },
+      "pr_state": "created",
+      "pr": {
+        "status": "created",
+        "number": "188",
+        "url": "https://gitee.com/zhaoquan/freely/pulls/188"
+      },
+      "success": true
+    }
+  },
+  "stage": "complete"
+}
+
+Step 4/4: dry-run merge gate against synchronized PR heads...
+[MERGE-GUARD] fetching latest develop from origin...
+[MERGE-GUARD] --dry-run: validating gates without actual merge for fix/raw-20261206T080153Z-progress-path-gate-alignment -> develop
+[MERGE-GUARD] local↔remote sync: ✓ (93720452644d6fccf9d68f0258dcd2ec98c97455)
+[MERGE-GUARD] --dry-run complete.
+
+Next: freely pr-review-guarded fix/raw-20261206T080153Z-progress-path-gate-alignment
+

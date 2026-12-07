@@ -57,6 +57,7 @@ coverage/
 tmp/
 temp/
 docs/B1-docs/.scan-state
+docs/B1-docs/ISSUES.md
 
 # Logs and temp
 *.log

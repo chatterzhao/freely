@@ -33,6 +33,7 @@ Usage:
 """
 from __future__ import annotations
 import concurrent.futures
+import importlib.util
 import json, os, random, re, subprocess, sys, time
 import urllib.error
 import urllib.parse
@@ -308,7 +309,9 @@ class GitHubHandler(PlatformHandler):
         # #4166: shells that orchestrate a specific repo (issue-sync) pass it
         # explicitly; fixtures and worktrees without a matching remote fall
         # back to git detection.
-        return os.environ.get("FREELY_PLATFORM_REPO") or self.detect_repo()
+        return (os.environ.get("FREELY_PLATFORM_REPO")
+                or os.environ.get("GH_REPO")
+                or self.detect_repo())
 
     @staticmethod
     def _label_names(labels: str) -> list[str]:
@@ -473,7 +476,14 @@ class GitHubHandler(PlatformHandler):
                  "--json", "number,title,url"],
                 capture_output=True, text=True, timeout=15,
             )
-            if result.returncode == 0 and result.stdout.strip():
+            # A transport failure is NOT an observation of absence. Fall back
+            # to REST; only a confirmed REST result may be read as presence or
+            # absence. Returning {"matches": []} here used to be read as
+            # "verified missing" by _discover_one, which made guarded PRs fail
+            # on a TLS blip (raw-20261207T055200Z).
+            if result.returncode != 0:
+                return self._search_raw_issue_via_rest(raw_key, repo)
+            if result.stdout.strip():
                 for issue in json.loads(result.stdout):
                     if not is_identity_title(issue.get("title", ""), raw_key):
                         continue
@@ -490,6 +500,43 @@ class GitHubHandler(PlatformHandler):
             return {"matches": candidates}
         except Exception:
             return None
+
+    def _search_raw_issue_via_rest(self, raw_key, repo):
+        """REST fallback for raw-key title search (GraphQL is unreliable)."""
+        query = f"raw-{raw_key}+in:title+repo:{repo}"
+        try:
+            r = run_text(
+                ["gh", "api", "--paginate", "--slurp",
+                 f"search/issues?q={query}&per_page=100"],
+                capture_output=True, text=True, timeout=30,
+            )
+            if r.returncode != 0 or not r.stdout.strip():
+                return None
+            pages = json.loads(r.stdout)
+        except Exception:
+            return None
+        matches = {}
+        page_list = pages if isinstance(pages, list) else [pages]
+        for page in page_list:
+            items = page.get("items", []) if isinstance(page, dict) else page
+            if not isinstance(items, list):
+                continue
+            for issue in items:
+                if not isinstance(issue, dict):
+                    continue
+                if not is_identity_title(issue.get("title", ""), raw_key):
+                    continue
+                number = str(issue.get("number", "") or "")
+                if number:
+                    matches[number] = {
+                        "issue_number": number,
+                        "title": issue.get("title", ""),
+                        "url": issue.get("html_url", ""),
+                    }
+        candidates = list(matches.values())
+        if len(candidates) == 1:
+            return {**candidates[0], "matches": candidates}
+        return {"matches": candidates}
 
     def fetch_issue(self, issue_number):
         try:
@@ -1052,6 +1099,25 @@ def configured_platforms() -> list[str]:
             project = resolved.stdout.strip() if resolved.returncode == 0 else os.getcwd()
         configured = str(read_config(project).get("FREELY_REPO_PLATFORMS", "")).strip()
     return list(dict.fromkeys(p.strip() for p in configured.split(",") if p.strip()))
+
+
+def detected_git_remote_platforms() -> list[str]:
+    """Platforms visible from `git remote -v` (github.com / gitee.com).
+
+    Used to cross-check a possibly-stale worktree `FREELY_REPO_PLATFORMS`: a
+    worktree config can lag behind the main clone after a platform onboarding
+    (raw-20261201T055620Z). A remote platform that the config omits must never be
+    silently skipped.
+    """
+    out = run_text(["git", "remote", "-v"], capture_output=True, text=True)
+    text = (out.stdout or "") if out.returncode == 0 else ""
+    found: list[str] = []
+    if "github.com" in text:
+        found.append("github")
+    if "gitee.com" in text:
+        found.append("gitee")
+    return found
+
 
 def create_issue(local_id: str, title: str, body: str, labels: str = "") -> dict[str, dict]:
     results = {}
@@ -1657,6 +1723,19 @@ def guarded_pr_update(
                               plan_platform_updates, recovery_for_plan)
 
     platforms = configured_platforms()
+    detected = detected_git_remote_platforms()
+    missing = [p for p in detected if p not in platforms]
+    if missing:
+        return {
+            "success": False,
+            "stage": "configured_platforms",
+            "error": (
+                "configured platforms %s omit platform(s) present in git remotes: %s; "
+                "refresh .freely/config.toml (FREELY_REPO_PLATFORMS)" % (platforms, missing)
+            ),
+            "platforms": {},
+            "detected_platforms": detected,
+        }
     local = run_text(
         ["git", "rev-parse", branch], capture_output=True, text=True
     )
@@ -1887,6 +1966,21 @@ def severity_from_replicas(readable: dict[str, dict]) -> tuple[Optional[str], li
     return (next(iter(distinct)) if distinct else None), warnings
 
 
+def _parse_machine_body(body: str) -> tuple[dict, str, str]:
+    """Parse the machine metadata from a platform body.
+
+    Delegates to the single owner ``issue_create_contract.parse_machine_metadata``
+    so both the new invisible ``<!-- freely-raw-meta -->`` comment and legacy
+    ``---`` YAML bodies materialize identically (raw-20261205T074157Z).
+    """
+    contract_path = Path(__file__).resolve().parent / "issue_create_contract.py"
+    spec = importlib.util.spec_from_file_location("issue_create_contract", contract_path)
+    module = importlib.util.module_from_spec(spec)
+    assert spec and spec.loader
+    spec.loader.exec_module(module)
+    return module.parse_machine_metadata(body)
+
+
 def pull_raw_issue(raw_key: str, target_dir: Path,
                    preferred_platform: str = "") -> Optional[dict]:
     """Materialize a raw issue from the first READABLE configured platform.
@@ -2014,12 +2108,7 @@ def pull_raw_issue(raw_key: str, target_dir: Path,
     import yaml
     yaml.SafeLoader.yaml_implicit_resolvers.pop('tag:yaml.org,2002:timestamp', None)
     body = details.get("body", "")
-    payload = {}
-    if body.startswith("---"):
-        body_parts = body.split("---", 2)
-        if len(body_parts) >= 3:
-            payload = yaml.safe_load(body_parts[1]) or {}
-            body = body_parts[2].strip()
+    payload, _machine_workflow_kind, body = _parse_machine_body(body)
 
     if str(payload.get("schema_version", "")) == "1":
         lifecycle_dir = _SCRIPTS_DIR / "lifecycle"

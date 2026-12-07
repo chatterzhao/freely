@@ -1,0 +1,2 @@
+FAIL at-001: dispatch missing test-lane/check-epics-map
+FAIL at-002: command returned unknown command

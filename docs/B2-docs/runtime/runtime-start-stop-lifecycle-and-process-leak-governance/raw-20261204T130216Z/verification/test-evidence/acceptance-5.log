@@ -1,0 +1,131 @@
+fixture=/tmp/freely-unbound-at5.IlB0lY
+  ▸ freely [dev]
+control_plane: daemon
+[2026-12-07T05:10:51Z] [ERROR] owner-lane claim skipped: [owner-lane] no claim: rows_unreadable: AgentWorkingError
+[2026-12-07T05:10:51Z] [ERROR] unable to resolve agent identity for /Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/fix-raw-20261204T130216Z-runtime-unbound-vars: agent_working has no entry
+project: /tmp/freely-unbound-at5.IlB0lY
+branch: unknown
+role_hint: worker
+activity_state: idle
+process_inspection_state: available
+desired_runtime_state: unknown
+last_supervisor_state: unknown
+last_ai_state: unknown
+last_exit_reason: unknown
+last_role_hint: worker
+last_state_updated_at: unknown
+autonomy_profile: autonomous-default
+interaction_posture: non-interactive
+approval_posture: automatic-where-supported
+activation_consent_required: true
+activation_consent_status: accepted
+activation_consent_recorded_at: unavailable
+activation_consent_recorded_via: not-required
+[2026-12-07T05:10:51Z] [ERROR] task_mode DB query failed after 3 retries (freely-db daemon not ready or crashed). Run: freely task-mode set --project <project> --task-mode auto
+task_mode: error:db_unavailable
+safeguard_guidance_posture: recommended-nonblocking
+runtime_decision_posture: internal-ai-escalation-before-stop
+minimal_risk_posture: last-resort-safe-stop
+security_review_policy: advisory-on-high-risk-or-uncertainty
+security_review_scope: execution-boundary-and-reviewer-support
+execution_boundary_summary: tool=none mode=none codex_sandbox=project-bootstrap-managed codex_approval=project-bootstrap-managed codex_cwd=project-root
+execution_boundary_audit_status: pass
+execution_boundary_audit_detail: aligned
+intake_active_items: 0
+intake_classified_items: 0
+intake_delegated_items: 0
+last_launch_kind: unavailable
+last_rotation_reason: unavailable
+pending_delegated_continuation_ids: none
+last_consumed_delegated_continuation_ids: none
+last_consumed_delegated_continuation_at: unavailable
+restart_storm_signal_at: unavailable
+restart_storm_signal_reason: unavailable
+restart_storm_signal_summary: window=0s count=0 peak=0
+restart_storm_escalation_target: unavailable
+semantic_loop_signal_reason: unavailable
+semantic_loop_signal_summary: none
+scan_summary_state: none
+scan_summary_generated_at: unavailable
+scan_summary_reason: unavailable
+scan_summary_surface_counts: none
+scan_summary_top_refs: none
+blocked_supervision_state: none
+blocked_supervision_reason: none
+blocked_supervision_summary: none
+blocked_supervision_artifact: none
+manager_handoff_state: none
+manager_handoff_reason: none
+manager_handoff_expected_path: none
+manager_handoff_latest_generated: none
+manager_handoff_prompt_file: none
+manager_handoff_writer: none
+manager_handoff_summary: none
+manager_continuity_gap_state: none
+manager_continuity_gap_reason: none
+manager_continuity_gap_expected_path: none
+manager_continuity_gap_latest_generated: none
+manager_continuity_gap_prompt_file: none
+manager_continuity_gap_age_secs: none
+manager_continuity_gap_age_state: none
+manager_continuity_gap_writer_state: none
+manager_continuity_gap_summary: none
+current_slot_switch_lock_state: idle
+current_slot_switch_lock_detail: lock_dir_absent
+current_slot_switch_lock_owner_pid: none
+current_slot_switch_lock_started_at: none
+current_slot_switch_lock_reason: none
+current_slot_switch_lock_path: /Users/zhaoyu/.codex/slot-switch.lock
+ownership_holder_state: none
+ownership_holder_status: none
+ownership_conflict_state: none
+ownership_conflict_summary: none
+develop_push_followthrough_state: not_applicable
+develop_push_followthrough_summary: branch_not_develop
+develop_push_followthrough_blocked_reason: none
+develop_push_followthrough_blocked_updated_at: unavailable
+develop_push_followthrough_push_urgency: none
+develop_push_followthrough_resync_required: false
+current_prompt_has_delegated_continuation: 0
+latest_manager_continuity_generated: unavailable
+latest_manager_continuity_consumed: unavailable
+latest_manager_worker_prompts_generated: none
+latest_manager_worker_prompts_consumed: none
+latest_manager_worker_prompt_intents_generated: none
+latest_manager_worker_prompt_intents_consumed: none
+queued_worker_prompts: none
+queued_worker_prompt_blockers: none
+manager_pending_ownership_conflicts: none
+max_parallel_workers: unknown
+active_running_worker_count: unknown
+available_new_worker_slots: unknown
+ownership_conflict_signature: none
+ownership_conflict_with: none
+active_processes: none
+current_focus:
+- prompt_file: none
+- manager_continuity_file: none
+- intake_snapshot: none
+deep_refs:
+- run_dir: /tmp/freely-unbound-at5.IlB0lY/.freely/run
+- last_tool_jsonl_path: unavailable
+- last_tool_session_id: unavailable
+- last_tool_resume_target: unavailable
+- last_cycle_log: unavailable
+- develop_push_followthrough_state_file: /tmp/freely-unbound-at5.IlB0lY/.freely/run/develop-push-followthrough.env
+- develop_push_attempt_state_file: /tmp/freely-unbound-at5.IlB0lY/.freely/run/develop-push-attempt.env
+- develop_push_followthrough_upstream: none
+- develop_push_followthrough_ahead: 0
+- develop_push_followthrough_behind: 0
+- develop_push_followthrough_defer_reason: none
+- develop_push_followthrough_defer_updated_at: unavailable
+- develop_push_followthrough_blocked_reason: none
+- develop_push_followthrough_blocked_updated_at: unavailable
+- develop_push_followthrough_blocked_head: none
+- develop_push_followthrough_blocked_note: none
+- develop_push_followthrough_push_urgency: none
+- develop_push_followthrough_resync_required: false
+  ▸ freely [dev]
+project: /tmp/freely-unbound-at5.IlB0lY
+daemon_status: stopped
+rc=0
