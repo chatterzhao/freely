@@ -17,9 +17,10 @@ primary_platform: gitee
 canonical_issue_path: docs/B2-docs/runtime/projection-lock-gate/raw-20261207T094311Z/issues/I-20261207T094311Z-A.md
 last_synced_comment_at:
   gitee: '2026-12-07T13:53:47Z'
+  github: '2026-12-07T14:02:42Z'
 hash: ''
 created_at: '2026-12-07T09:43:11Z'
-updated_at: '2026-12-07T13:57:24Z'
+updated_at: '2026-12-07T14:02:42Z'
 intake_id: ''
 author: platform
 channel: github
