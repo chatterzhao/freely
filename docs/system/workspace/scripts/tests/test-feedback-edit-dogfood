@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../../.." && pwd -P)"
 DEV_DIR="${ROOT_DIR/test-pre-merge-/fix-}"
-FREELY="${FREELY_BIN:-/Users/zhaoyu/.local/bin/freely}"
+FREELY="${FREELY_BIN:-$ROOT_DIR/bin/freely}"
 PY_BIN="${FREELY_PYTHON:-python3}"; command -v "$PY_BIN" >/dev/null 2>&1 || PY_BIN="python"
 TMP_DIR="${TMPDIR:-/tmp}"; TMP_DIR="$(mktemp -d "$TMP_DIR/freely-feedback-edit-dogfood.XXXXXX")"
 EVID="$ROOT_DIR/docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/verification/test-evidence"
@@ -65,8 +65,38 @@ import yaml
 with open(path, "w", encoding="utf-8") as f:
     f.write("---\n" + yaml.safe_dump(front, sort_keys=False, allow_unicode=True) + "---\n\n# temporary dogfood fixture\n")
 PYEOF
-      if (cd "$DEV_DIR" && "$FREELY" issue-sync --project "$DEV_DIR" close "raw-$KEY") >"$TMP_DIR/close.log" 2>&1; then
-        close_ok=0
+      # Always close through the dev worktree wrapper: it owns the raw issue
+      # and honours --project. A test-pre-merge wrapper may report success
+      # without a platform write when invoked from the protected worktree.
+      local close_rc=1 search_rc=1
+      if (cd "$DEV_DIR" && "$DEV_DIR/bin/freely" issue-sync --project "$DEV_DIR" close "raw-$KEY") >"$TMP_DIR/close.log" 2>&1; then
+        close_rc=0
+      fi
+      if [[ $close_rc -eq 0 ]]; then
+        "$PY_BIN" - "$TMP_DIR/discovery.json" "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" <<'PYEOF'
+import json
+import subprocess
+import sys
+
+discovery_path, adapter = sys.argv[1:]
+with open(discovery_path, encoding="utf-8") as handle:
+    data = json.load(handle)
+states = {}
+for platform, info in data.items():
+    number = info.get("issue_number") if isinstance(info, dict) else None
+    if not number:
+        continue
+    result = subprocess.run(
+        [sys.executable, adapter, "get-issue-state", platform, str(number)],
+        capture_output=True, text=True,
+    )
+    states[platform] = result.stdout.strip().lower()
+bad = {p: s for p, s in states.items() if s not in ("closed", "absent")}
+if not states or bad:
+    print(f"[FAIL] dogfood replicas not closed: {bad or 'no states'}", file=sys.stderr)
+    raise SystemExit(1)
+PYEOF
+        [[ $? -eq 0 ]] && close_ok=0
       fi
       { echo "== close raw-$KEY =="; cat "$TMP_DIR/close.log"; } >>"$EVID/dogfood-close-final.log" 2>/dev/null || true
       if [[ $close_ok -eq 0 ]]; then
