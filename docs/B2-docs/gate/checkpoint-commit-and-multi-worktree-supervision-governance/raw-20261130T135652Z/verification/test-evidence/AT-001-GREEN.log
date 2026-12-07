@@ -1,0 +1,3 @@
+$ bash docs/system/workspace/scripts/tests/test-checkpoint-guard
+[PASS] checkpoint-guard detects clean trees and blocks mixed staged scope commits
+rc=0

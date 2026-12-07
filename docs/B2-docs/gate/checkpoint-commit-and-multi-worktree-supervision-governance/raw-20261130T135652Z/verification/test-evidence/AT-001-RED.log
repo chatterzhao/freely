@@ -1,0 +1,2 @@
+$ bash docs/system/workspace/scripts/tests/test-checkpoint-guard
+rc=2

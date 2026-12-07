@@ -1,3 +1,21 @@
+## M-20261130T135652Z-A
+- title: fix — checkpoint-guard 回归测试修复与 bad substitution 锁定
+- status: active
+### candidate_issues
+1. `C-20261130T135652Z-A`
+- milestone: M-20261130T135652Z-A
+- status: promoted
+- promoted_issue_id: `I-20261130T135652Z-A`
+- promoted_issue_path: docs/B2-docs/gate/checkpoint-commit-and-multi-worktree-supervision-governance/raw-20261130T135652Z/issues/I-20261130T135652Z-A.md
+- source_candidate: docs/B1-docs/raw-20261130T135652Z/candidates.md#C-20261130T135652Z-A
+### committed_issues
+1. `I-20261130T135652Z-A`
+- milestone: M-20261130T135652Z-A
+- status: completed
+- completed_at: 2026-12-07T03:34:59Z
+- issue_path: docs/B2-docs/gate/checkpoint-commit-and-multi-worktree-supervision-governance/raw-20261130T135652Z/issues/I-20261130T135652Z-A.md
+
+### completed_issues
 ## M-20261205T074157Z-A
 - title: fix — raw issue 平台正文 Markdown 可读性（机读元数据改不可见）
 - status: active

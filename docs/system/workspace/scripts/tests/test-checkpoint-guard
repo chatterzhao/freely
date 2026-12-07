@@ -25,19 +25,44 @@ git commit -q -m "init"
 
 clean_output="$(bash "$ROOT_DIR/bin/checkpoint-guard" --project "$REPO")"
 printf '%s\n' "$clean_output" | grep -q 'checkpoint_required: no'
+case "$clean_output" in
+  *"bad substitution"*)
+    echo "[FAIL] clean checkpoint-guard emitted bad substitution" >&2
+    exit 1
+    ;;
+esac
 
 echo "change" >> docs/LAWS.md
 echo "// change" >> src-tauri/src/lib.rs
 
-mixed_output="$(bash "$ROOT_DIR/bin/checkpoint-guard" --project "$REPO")"
+# checkpoint-guard defaults to FAIL_ON_REQUIRED=1 (fail-closed, b678b8204),
+# so the mixed tree exits 2. Capture the status explicitly: a bare assignment
+# under `set -e` would abort the test before any assertion could run.
+set +e
+mixed_output="$(bash "$ROOT_DIR/bin/checkpoint-guard" --project "$REPO" 2>&1)"
+mixed_rc=$?
+set -e
+[[ "$mixed_rc" -eq 2 ]]
 printf '%s\n' "$mixed_output" | grep -q 'checkpoint_required: yes'
 printf '%s\n' "$mixed_output" | grep -q 'mixed_control_and_product_planes'
+case "$mixed_output" in
+  *"bad substitution"*)
+    echo "[FAIL] mixed checkpoint-guard emitted bad substitution" >&2
+    exit 1
+    ;;
+esac
 
 git add docs/LAWS.md src-tauri/src/lib.rs
 set +e
-bash "$ROOT_DIR/bin/checkpoint-guard" --project "$REPO" --staged-only --fail-on-required >/dev/null 2>&1
-rc=$?
+staged_output="$(bash "$ROOT_DIR/bin/checkpoint-guard" --project "$REPO" --staged-only --fail-on-required 2>&1)"
+staged_rc=$?
 set -e
-[[ "$rc" -eq 2 ]]
+[[ "$staged_rc" -eq 2 ]]
+case "$staged_output" in
+  *"bad substitution"*)
+    echo "[FAIL] staged-only checkpoint-guard emitted bad substitution" >&2
+    exit 1
+    ;;
+esac
 
 echo "[PASS] checkpoint-guard detects clean trees and blocks mixed staged scope commits"
