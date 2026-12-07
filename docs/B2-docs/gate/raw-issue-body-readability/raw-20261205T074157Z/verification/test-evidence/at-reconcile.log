@@ -1,0 +1,6 @@
+raw-20261205T074157Z source: /workspace/freely-worktrees/fix-raw-20261205T074157Z-raw-issue-body-markdown
+=== reconcile ===
+  [ok] R1 a healthy new-format body reconciles as allow
+  [ok] R2 a real body drift still blocks
+  [ok] R3 the drift diagnostic is content_diverged
+SUMMARY: 3 ok, 0 failed
