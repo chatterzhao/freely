@@ -1,0 +1,3 @@
+ok   transport failure returns None (not empty matches)
+ok   genuine zero-match returns empty matches
+SUMMARY: 2 ok, 0 failed
