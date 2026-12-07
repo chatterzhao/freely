@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261205T074157Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261205T074157Z-A
 platform_ids:
   github:
     issue_id: '4842'
@@ -14,19 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IL0MVT
     synced_at: ''
 primary_platform: github
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/gate/raw-issue-body-readability/raw-20261205T074157Z/issues/I-20261205T074157Z-A.md
+last_synced_comment_at:
+  github: '2026-12-07T02:32:42Z'
+  gitee: '2026-12-07T02:32:42Z'
 hash: ''
 created_at: '2026-12-05T07:41:57Z'
-updated_at: '2026-12-06T13:34:30Z'
+updated_at: '2026-12-07T02:32:48Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261205T074157Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-07T02:32:41Z'
 closeout_note: ''
 severity: P2
 ---
@@ -129,3 +132,11 @@ workflow_kind: feature
 - `workflow_kind` 若仍被工具依赖 → 用 HTML 注释 `<!-- workflow_kind: fix -->` 之类**不可见**形式承载，不显示给读者。
 - 治理提示压缩成**一行**，放末尾。
 - 正文以 `## 背景 / 期望 / 验收` 等正常 Markdown 组织，层级清晰、首屏即实质内容。
+
+### comment-20261207T023242Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261205T074157Z-A"]
+
+拆解为以下任务:
+1. [I-20261205T074157Z-A](will-be-updated)
