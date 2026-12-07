@@ -3,6 +3,15 @@ set -euo pipefail
 
 source "$(dirname "${BASH_SOURCE[0]}")/worktree-common.sh"
 
+# Platform capability roles (raw-20261207T072749Z). Fallback keeps today's
+# github-authoritative behaviour when the helper is absent or roles unconfigured.
+if [[ -f "$(dirname "${BASH_SOURCE[0]}")/../runtime/platform-roles.sh" ]]; then
+  # shellcheck source=/dev/null
+  source "$(dirname "${BASH_SOURCE[0]}")/../runtime/platform-roles.sh"
+else
+  freely_platform_primary() { printf '\n'; }
+fi
+
 # Paths from config.toml (single source of truth)
 PROJECT_ROOT="${PROJECT_ROOT:-}"
 PROJECT_WORKTREES_ROOT="${PROJECT_WORKTREES_ROOT:-}"
@@ -1715,8 +1724,13 @@ if [[ "$branch" == test-pre-merge-* ]]; then
       git fetch "$remote" develop 2>/dev/null || true
     done
 
-    # 2. Find authoritative SHA (github as primary platform)
-    authoritative_sha=$(git rev-parse github/develop 2>/dev/null || echo "")
+    # 2. Find authoritative SHA. raw-20261207T072749Z: the authoritative remote
+    #    comes from the configured primary platform; github is only the legacy
+    #    fallback when capability roles are not configured.
+    local _primary_remote
+    _primary_remote="$(freely_platform_primary "${PROJECT_ROOT:-$(pwd)}" 2>/dev/null || true)"
+    [[ -n "$_primary_remote" ]] || _primary_remote="github"
+    authoritative_sha=$(git rev-parse "$_primary_remote/develop" 2>/dev/null || echo "")
 
     if [[ -n "$authoritative_sha" ]]; then
       # 3. Sync local develop if needed
@@ -1732,15 +1746,19 @@ if [[ "$branch" == test-pre-merge-* ]]; then
         fi
       fi
 
-      # 4. Sync to other platforms (origin/gitee)
-      origin_sha=$(git rev-parse origin/develop 2>/dev/null || echo "")
+      # 4. Legacy only: sync other configured platforms (origin/gitee).
+      #    With capability roles configured, intake platforms are issue entry
+      #    points and must never receive code.
+      if [[ -z "$(freely_platform_primary "${PROJECT_ROOT:-$(pwd)}" 2>/dev/null || true)" ]]; then
+        origin_sha=$(git rev-parse origin/develop 2>/dev/null || echo "")
 
-      if [[ -n "$origin_sha" && "$origin_sha" != "$authoritative_sha" ]]; then
-        echo "wt-close: syncing develop to gitee (origin)..."
-        if git push origin "develop:develop" 2>/dev/null; then
-          echo "wt-close: gitee develop synced ✓"
-        else
-          echo "wt-close: warning - failed to sync gitee (may need manual sync)" >&2
+        if [[ -n "$origin_sha" && "$origin_sha" != "$authoritative_sha" ]]; then
+          echo "wt-close: syncing develop to gitee (origin)..."
+          if git push origin "develop:develop" 2>/dev/null; then
+            echo "wt-close: gitee develop synced ✓"
+          else
+            echo "wt-close: warning - failed to sync gitee (may need manual sync)" >&2
+          fi
         fi
       fi
     fi

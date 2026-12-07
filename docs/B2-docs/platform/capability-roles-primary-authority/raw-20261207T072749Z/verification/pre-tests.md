@@ -178,9 +178,10 @@
 - acceptance_target: 角色解析 / reconcile 四态 / claim 与 PR 聚合
 - testing_layer: unit
 - target_environment: feature-raw-20261207T072749Z-primary-intake-issue-only
-- required_evidence: AT-001..AT-011 全绿（42 ok / 0 failed）
+- required_evidence: AT-001..AT-013 全绿（54 ok / 0 failed）
 - blocker_taxonomy: execution_pending_or_failed
 1. 运行 `python3 docs/system/workspace/scripts/tests/test-platform-capability-roles.py`（证据 green-all.log）。
+2. shell 改动（A8/A9a/A9b/A10a）仅有源码级守卫（AT-011/012/013）；运行时验证待具备 Git Bash 的环境。
 
 ## Integration
 - acceptance_target: 门禁接线 + 既有 reconcile/PR 测试无回归

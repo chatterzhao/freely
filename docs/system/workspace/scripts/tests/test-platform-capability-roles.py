@@ -341,9 +341,36 @@ def at011() -> int:
     return 0 if FAIL == 0 else 1
 
 
+def at012() -> int:
+    """Static guard: code distribution uses role helper, no all-remotes loop."""
+    helper = ROOT / "docs/system/workspace/scripts/runtime/platform-roles.sh"
+    check("platform-roles.sh helper exists", helper.is_file(), str(helper))
+    src = helper.read_text(encoding="utf-8") if helper.is_file() else ""
+    for fn in ("freely_platform_primary", "freely_platform_ci", "freely_platform_code_remotes"):
+        check(f"helper defines {fn}", f"{fn}()" in src, fn)
+    pm = (ROOT / "docs/system/workspace/scripts/worktree/pr-merge-guarded").read_text(encoding="utf-8")
+    check("pr-merge-guarded sources role helper", "platform-roles.sh" in pm, "source missing")
+    check("code remotes resolved by role", "freely_platform_code_remotes" in pm, "role helper unused")
+    check("no literal all-remotes push loop", "pushing to all remotes" not in pm, "legacy all-remotes message remains")
+    check("CI best-effort channel wired", "freely_ci_branch_push_best_effort" in pm, "CI channel not called")
+    check("helper implements CI best-effort push", "CI push" in src and "debt, not blocking" in src, "CI channel missing in helper")
+    return 0 if FAIL == 0 else 1
+
+
+def at013() -> int:
+    """Static guard: wt-close resolves authoritative remote by role."""
+    wc = (ROOT / "docs/system/workspace/scripts/worktree/wt-close").read_text(encoding="utf-8")
+    check("wt-close sources role helper", "platform-roles.sh" in wc, "source missing")
+    check("authoritative remote resolved by role", "freely_platform_primary" in wc, "role helper unused")
+    check("no hardcoded github/develop rev-parse", 'git rev-parse github/develop' not in wc, "hardcode remains")
+    check("legacy other-platform sync gated by role", "Legacy only: sync other configured platforms" in wc, "gate missing")
+    return 0 if FAIL == 0 else 1
+
+
 CASES = {"at-001": at001, "at-002": at002, "at-003": at003, "at-004": at004,
          "at-005": at005, "at-006": at006, "at-007": at007, "at-008": at008,
-         "at-009": at009, "at-010": at010, "at-011": at011}
+         "at-009": at009, "at-010": at010, "at-011": at011,
+         "at-012": at012, "at-013": at013}
 
 
 def main() -> int:
