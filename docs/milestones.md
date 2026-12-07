@@ -3690,4 +3690,9 @@
 - promoted_issue_id: `I-20261207T042711Z-A`
 - promoted_issue_path: docs/B2-docs/gate/raw-reconcile-h1-strip/raw-20261207T042711Z/issues/I-20261207T042711Z-A.md
 - source_candidate: docs/B1-docs/raw-20261207T042711Z/candidates.md#C-20261207T042711Z-A
-### committed_issues
+### completed_issues
+1. `I-20261207T042711Z-A`
+- milestone: M-20261207T042711Z-A
+- phase_state: completed
+- completed_at: 2026-12-07T13:00:00Z
+- issue_path: docs/B2-docs/gate/raw-reconcile-h1-strip/raw-20261207T042711Z/issues/I-20261207T042711Z-A.md
