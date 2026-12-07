@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261130T150738Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261130T150738Z-A
 platform_ids:
   gitee:
     issue_id: IKZ4S0
@@ -14,19 +14,22 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/4927
     synced_at: '2026-12-07T04:37:43Z'
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/runtime/package-bootstrap-guidance/raw-20261130T150738Z/issues/I-20261130T150738Z-A.md
+last_synced_comment_at:
+  github: '2026-12-07T04:44:03Z'
+  gitee: '2026-12-07T04:44:03Z'
 hash: ''
 created_at: '2026-11-30T15:07:38Z'
-updated_at: '2026-12-07T04:37:43Z'
+updated_at: '2026-12-07T04:44:09Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261130T150738Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-07T04:44:02Z'
 closeout_note: ''
 severity: P2
 ---
@@ -86,3 +89,11 @@ Windows Git Bash 下验证 UTF-8 契约（raw-20261130T095609Z）时发现；与
 
 影响：合并本身 rc=0 且 develop 已推双平台，但本机安装态未刷新，后续 `freely` 命令仍来自旧包。请在本 raw 的修复中保证 bootstrap 种子文件在打包/安装态刷新时可靠存在（或与 allowlist 对齐），不要把错误降级为静默成功。
 
+
+### comment-20261207T044402Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261130T150738Z-A"]
+
+拆解为以下任务:
+1. [I-20261130T150738Z-A](will-be-updated)
