@@ -26,14 +26,19 @@ _COMMENT_BLOCK = re.compile(
     re.IGNORECASE | re.MULTILINE | re.DOTALL,
 )
 _META_LINE = re.compile(r"^(?:-\s+[A-Za-z_][\w-]*:.*|\{.*\})\s*$")
-# The `| updated | <ts> |` row is a projection of frontmatter `updated_at`
-# (issue_create_contract.platform_body:213). It has several legitimate writers
-# (lifecycle transitions, comments, platform pull) and none of them rewrites the
-# local Markdown table, so comparing its value reports a permanent fake drift.
-# Require the row to exist, but compare a fixed placeholder instead of its value.
-# Every other table row — including phase_state and created — stays strict.
+# The `| updated |`, `| phase_state |`, `| canonical |` rows are projections of
+# frontmatter rendered by issue_create_contract.platform_body(). They have several
+# legitimate writers (lifecycle transitions, issue-sync update/create backfill,
+# platform pull) and none of them rewrites the local Markdown table, so comparing
+# their values reports a permanent fake drift once a raw is absorbed
+# (raw-20261201T064305Z). Require the rows to exist, but compare a fixed
+# placeholder instead of their values. True lifecycle divergence is still caught
+# by the separate `state` field (open vs closed) in canonical_projection.
+# Every other table row — including created — stays strict.
 _UPDATED_ROW = re.compile(r"(\|\s*updated\s*\|\s*)[^|\n]*(\|)", re.IGNORECASE)
-_UPDATED_ROW_PLACEHOLDER = "<generated>"
+_PHASE_STATE_ROW = re.compile(r"(\|\s*phase_state\s*\|\s*)[^|\n]*(\|)", re.IGNORECASE)
+_CANONICAL_ROW = re.compile(r"(\|\s*canonical\s*\|\s*)[^|\n]*(\|)", re.IGNORECASE)
+_PROJECTION_PLACEHOLDER = "<projected>"
 
 
 def normalize_raw_key(value: object) -> str:
@@ -77,6 +82,28 @@ def _comments(body: object, values: object = ()) -> tuple[str, ...]:
     return tuple(sorted(inline + remote))
 
 
+def _strip_local_h1(text: str) -> str:
+    """Drop the document's own ``# <title>`` H1 (raw-20261207T042711Z).
+
+    A raw document carries a real H1 so the replica gate can read the local
+    title, but ``platform_body()`` already declares that title as ``## <title>``
+    plus the metadata table and strips the H1 before pushing. Without stripping
+    it here, a feedback-created raw (which keeps the H1) can never match its
+    platform copy and reports a permanent ``local content_diverged``.
+    """
+    lines = str(text or "").splitlines()
+    for index, line in enumerate(lines):
+        if not line.strip():
+            continue
+        if line.startswith("# "):
+            rest = lines[index + 1:]
+            while rest and not rest[0].strip():
+                rest.pop(0)
+            return "\n".join(rest)
+        return text
+    return text
+
+
 def _body(value: object) -> str:
     text = str(value or "").replace("\r\n", "\n").strip()
     # The invisible machine metadata (raw-20261205T074157Z) is frontmatter, not
@@ -86,6 +113,7 @@ def _body(value: object) -> str:
     text = re.sub(r"<!--\s*workflow_kind:\s*\S+?\s*-->", "", text)
     if text.startswith("---") and text.count("---") >= 2:
         text = text.split("---", 2)[2]
+    text = _strip_local_h1(text)
     # Comment blocks live in the body but are compared separately, so the body
     # projection must exclude them (platform copies never inline them).
     text = _COMMENT_BLOCK.sub("", text)
@@ -95,9 +123,10 @@ def _body(value: object) -> str:
         line for line in text.split("\n")
         if not line.lstrip().startswith("> **Freely 治理**")
     )
-    text = _UPDATED_ROW.sub(
-        lambda match: match.group(1) + _UPDATED_ROW_PLACEHOLDER + match.group(2), text
-    )
+    for _row in (_UPDATED_ROW, _PHASE_STATE_ROW, _CANONICAL_ROW):
+        text = _row.sub(
+            lambda match: match.group(1) + _PROJECTION_PLACEHOLDER + match.group(2), text
+        )
     return _text(text)
 
 
