@@ -14,7 +14,7 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IL134O
     synced_at: ''
 primary_platform: github
-canonical_issue_path: ''
+canonical_issue_path: docs/B2-docs/platform/windows-test-lane/raw-20261207T095011Z/issues/I-20261207T095011Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-07T09:50:13Z'
@@ -27,7 +27,7 @@ platform_state: open
 promoted_children:
 - I-20261207T095011Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-07T13:45:00Z'
 closeout_note: ''
 severity: P1
 ---
