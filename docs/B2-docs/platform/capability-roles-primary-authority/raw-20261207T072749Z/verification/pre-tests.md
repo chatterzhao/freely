@@ -178,10 +178,10 @@
 - acceptance_target: 角色解析 / reconcile 四态 / claim 与 PR 聚合
 - testing_layer: unit
 - target_environment: feature-raw-20261207T072749Z-primary-intake-issue-only
-- required_evidence: AT-001..AT-013 全绿（54 ok / 0 failed）
+- required_evidence: AT-001..AT-013 全绿（55 ok / 0 failed）
 - blocker_taxonomy: execution_pending_or_failed
-1. 运行 `python3 docs/system/workspace/scripts/tests/test-platform-capability-roles.py`（证据 green-all.log）。
-2. shell 改动（A8/A9a/A9b/A10a）仅有源码级守卫（AT-011/012/013）；运行时验证待具备 Git Bash 的环境。
+1. 运行 `python3 docs/system/workspace/scripts/tests/test-platform-capability-roles.py`（证据 green-all.log，2026-12-07 复跑 55 ok / 0 failed）。
+2. shell 改动（A8/A9a/A9b/A10a）有源码级守卫（AT-011/012/013）；Git Bash 已通过全路径 `D:/Scoop_Installed_App/Scoop_UserApps/apps/git/current/bin/bash.exe` 可用，运行时验证见 End-to-End / Real-Environment。
 
 ## Integration
 - acceptance_target: 门禁接线 + 既有 reconcile/PR 测试无回归
@@ -196,12 +196,12 @@
 - acceptance_target: 角色配置下 pr-create/pr-merge 只依赖主仓
 - testing_layer: end-to-end
 - target_environment: test-pre-merge-20261207T072749Z-primary-intake-issue-only → develop merge chain
-- required_evidence: 待 bash/freely 门禁环境可用后补 guarded merge receipts
+- required_evidence: test-pre-merge 工位全量 CI + guarded PR/review receipts
 - blocker_taxonomy: execution_pending_or_failed
 - not_applicable_reason: protected_environment_only
-- not_applicable_explanation: 本机工具边界禁止从 PowerShell 派生 bash，freely 封装命令与 pr-create/merge 门禁无法执行；Python 侧语义已由 AT-001..009 覆盖
-- replacement_evidence: green-all.log + green-gate-import.log + B2 文档中记录的未执行步骤清单
+- not_applicable_explanation: pr-merge / wt-close 属于受保护分支操作，须在 team-lead 放行后由 guarded 命令执行；Python 侧语义已由 AT-001..009 覆盖，shell/gated 语义由 AT-011..013 与全量 CI 覆盖
+- replacement_evidence: green-all.log + green-gate-import.log + test-pre-merge 全量 CI 日志
 
 ## Real-Environment
 - real_environment_status: fail
-- real_environment_reason: 本机无法执行 bash 封装命令；端到端门禁证据待具备 Git Bash 执行能力的环境补齐（不伪造）
+- real_environment_reason: Git Bash 已通过全路径可用，test-pre-merge 工位全量 CI 与 guarded PR 证据待补齐（不伪造）；待 CI 与 PR/review 完成后据实更新
