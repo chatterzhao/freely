@@ -9,18 +9,24 @@ platform_ids:
     issue_id: IL131O
     url: https://gitee.com/zhaoquan/freely/issues/IL131O
     synced_at: ''
+  github:
+    issue_id: '4958'
+    url: https://github.com/chatterzhao/freely/issues/4958
+    synced_at: '2026-12-07T13:57:24Z'
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/runtime/projection-lock-gate/raw-20261207T094311Z/issues/I-20261207T094311Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  gitee: '2026-12-07T13:53:47Z'
 hash: ''
 created_at: '2026-12-07T09:43:11Z'
-updated_at: '2026-12-07T21:43:29+08:00'
+updated_at: '2026-12-07T13:57:24Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: ['I-20261207T094311Z-A']
+platform_state: closed
+promoted_children:
+- I-20261207T094311Z-A
 source_candidate: docs/B1-docs/raw-20261207T094311Z/candidates.md#C-20261207T094311Z-A
 completed_at: '2026-12-07T13:55:00Z'
 closeout_note: ''
@@ -66,3 +72,11 @@ develop 上三个 sha 互不相同：
 - 与 raw-20261207T082750Z（fail-open 证据门禁）、raw-20261207T083400Z（跑测试前对齐上游）独立，不合并——两者都不覆盖"record 不写副本 + verify 不进门禁"这两点。
 
 > **Freely 治理**：这是 raw issue `raw-20261207T094311Z`。实现前请用 `wt-create --raw-key 20261207T094311Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+
+### comment-20261207T135347Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261207T094311Z-A"]
+
+拆解为以下任务:
+1. [I-20261207T094311Z-A](will-be-updated)
