@@ -1,3 +1,21 @@
+## M-20261130T135652Z-A
+- title: fix — checkpoint-guard 回归测试修复与 bad substitution 锁定
+- status: active
+### candidate_issues
+1. `C-20261130T135652Z-A`
+- milestone: M-20261130T135652Z-A
+- status: promoted
+- promoted_issue_id: `I-20261130T135652Z-A`
+- promoted_issue_path: docs/B2-docs/gate/checkpoint-guard-regression/raw-20261130T135652Z/issues/I-20261130T135652Z-A.md
+- source_candidate: docs/B1-docs/raw-20261130T135652Z/candidates.md#C-20261130T135652Z-A
+### committed_issues
+1. `I-20261130T135652Z-A`
+- milestone: M-20261130T135652Z-A
+- status: in_dev
+- issue_path: docs/B2-docs/gate/checkpoint-commit-and-multi-worktree-supervision-governance/raw-20261130T135652Z/issues/I-20261130T135652Z-A.md
+
+### completed_issues
+
 ## M-20261206T080153Z-A
 - title: fix — dev-loop progress 路径与 governance gate 单一契约
 - status: active
