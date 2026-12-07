@@ -9,6 +9,11 @@
 - promoted_issue_path: docs/B2-docs/ibm/issue-lifecycle-disposition-guidance/raw-20261205T062047Z/issues/I-20261205T062047Z-A.md
 - source_candidate: docs/B1-docs/raw-20261205T062047Z/candidates.md#C-20261205T062047Z-A
 ### committed_issues
+1. `I-20261205T062047Z-A`
+- milestone: M-20261205T062047Z-A
+- status: completed
+- completed_at: 2026-12-07T10:07:00Z
+- issue_path: docs/B2-docs/ibm/issue-lifecycle-disposition-guidance/raw-20261205T062047Z/issues/I-20261205T062047Z-A.md
 
 ### completed_issues
 
