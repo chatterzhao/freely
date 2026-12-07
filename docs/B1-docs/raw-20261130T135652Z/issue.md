@@ -9,13 +9,17 @@ platform_ids:
     issue_id: IKZ4H2
     url: https://gitee.com/zhaoquan/freely/issues/IKZ4H2
     synced_at: ''
+  github:
+    issue_id: '4909'
+    url: https://github.com/chatterzhao/freely/issues/4909
+    synced_at: '2026-12-07T03:15:44Z'
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/gate/checkpoint-commit-and-multi-worktree-supervision-governance/raw-20261130T135652Z/issues/I-20261130T135652Z-A.md
 last_synced_comment_at:
   gitee: '2026-12-07T03:11:10Z'
 hash: ''
 created_at: '2026-11-30T13:56:56Z'
-updated_at: '2026-12-07T03:12:06Z'
+updated_at: '2026-12-07T03:15:52Z'
 intake_id: ''
 author: platform
 channel: gitee
