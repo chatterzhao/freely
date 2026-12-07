@@ -20,12 +20,12 @@ intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261204T130216Z-A
 source_candidate: docs/B1-docs/raw-20261204T130216Z/candidates.md#C-20261204T130216Z-A
 completed_at: '2026-12-07T05:13:07Z'
-closeout_note: 'promote-finalize 完成：本地 absorbed 并已评论 Gitee IL0H4D；双平台 close 因 handler unavailable 失败，已记 sync-debt（github/gitee 各 1 条），待凭证恢复后对账关闭。'
+closeout_note: 'promote-finalize 完成：本地 absorbed；Gitee IL0H4D 已评论并关闭（经 gitee-issue CLI）；无 GitHub 副本。'
 severity: P1
 ---
 
