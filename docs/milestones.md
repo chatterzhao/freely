@@ -1,3 +1,21 @@
+## M-20261130T150738Z-A
+- title: fix — freely-package 缺 tool-boundary-bootstrap 时补齐占位并告警
+- status: active
+### candidate_issues
+1. `C-20261130T150738Z-A`
+- milestone: M-20261130T150738Z-A
+- status: promoted
+- promoted_issue_id: `I-20261130T150738Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/package-bootstrap-guidance/raw-20261130T150738Z/issues/I-20261130T150738Z-A.md
+- source_candidate: docs/B1-docs/raw-20261130T150738Z/candidates.md#C-20261130T150738Z-A
+### committed_issues
+1. `I-20261130T150738Z-A`
+- milestone: M-20261130T150738Z-A
+- status: in_dev
+- issue_path: docs/B2-docs/runtime/package-bootstrap-guidance/raw-20261130T150738Z/issues/I-20261130T150738Z-A.md
+
+### completed_issues
+
 ## M-20261130T135652Z-A
 - title: fix — checkpoint-guard 回归测试修复与 bad substitution 锁定
 - status: active
