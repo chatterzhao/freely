@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261207T070858Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261207T070858Z-A
 platform_ids:
   github:
     issue_id: '4952'
@@ -14,19 +14,22 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IL10FT
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/platform/doing-claim-lifecycle/raw-20261207T070858Z/issues/I-20261207T070858Z-A.md
+last_synced_comment_at:
+  github: '2026-12-07T11:37:33Z'
+  gitee: '2026-12-07T11:37:33Z'
 hash: ''
 created_at: '2026-12-07T07:08:58Z'
-updated_at: '2026-12-07T19:30:41+08:00'
+updated_at: '2026-12-07T11:37:49Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: []
-source_candidate: ''
-completed_at: ''
+platform_state: closed
+promoted_children:
+- I-20261207T070858Z-A
+source_candidate: docs/B1-docs/raw-20261207T070858Z/candidates.md#C-20261207T070858Z-A
+completed_at: '2026-12-07T11:45:00Z'
 closeout_note: ''
 severity: P2
 ---
@@ -110,3 +113,11 @@ lib-platform.sh 的 _gitee_update() 只写 title/body，不写 labels；cmd-upda
 ### 4. 与「一主多从」的关系
 认领状态属于「任务归属真相」，应该由 primary 平台承担权威读；mirror 仅作为交叉校验与尽力同步。详见新登记的「一主多从多平台」raw issue。
 
+
+### comment-20261207T113733Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261207T070858Z-A"]
+
+拆解为以下任务:
+1. [I-20261207T070858Z-A](will-be-updated)
