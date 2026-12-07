@@ -1,0 +1,2 @@
+PASS at-001: dispatch exposes test-lane and check-epics-map
+PASS at-002: test-lane and check-epics-map callable from other cwd

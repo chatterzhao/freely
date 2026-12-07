@@ -514,6 +514,10 @@ _review_session_id=""
 if [[ -f "$REVIEW_SESSION_FILE" ]]; then
   _review_session_id=$(grep "SESSION_ID=" "$REVIEW_SESSION_FILE" 2>/dev/null | cut -d= -f2 || true)
   _review_round=$(grep "ROUND=" "$REVIEW_SESSION_FILE" 2>/dev/null | cut -d= -f2 || echo "1")
+fi
+# ACP round accounting applies only when an independent ACP reviewer actually
+# runs. Manual review must not consume the ACP round budget (raw-20261129T083825Z).
+if [[ "$_acp_available" == "1" ]]; then
   _review_round=$((_review_round + 1))
 fi
 
@@ -521,8 +525,8 @@ echo "Review round: $_review_round / $MAX_ROUNDS"
 echo "Reviewer slot: $REVIEWER_SLOT"
 echo ""
 
-# Check if we've exceeded max rounds
-if [[ "$_review_round" -gt "$MAX_ROUNDS" ]]; then
+# Check if we've exceeded max rounds (ACP reviewer only; manual review is not ACP)
+if [[ "$_acp_available" == "1" ]] && [[ "$_review_round" -gt "$MAX_ROUNDS" ]]; then
   cat >&2 <<ESCALATE
 ╔══════════════════════════════════════════════════════════════╗
 ║  ⚠️  TDD Review 超过 $MAX_ROUNDS 轮仍未通过                        ║
@@ -666,10 +670,12 @@ fi  # End _acp_used guard
 echo ""
 echo "Reviewer verdict: $_review_verdict"
 
-# Save session state
-echo "ROUND=$_review_round" > "$REVIEW_SESSION_FILE"
-echo "SESSION_ID=$_review_session_id" >> "$REVIEW_SESSION_FILE"
-echo "LAST_VERDICT=$_review_verdict" >> "$REVIEW_SESSION_FILE"
+# Save session state (ACP session only; manual review must not create/advance it)
+if [[ "${_acp_used:-1}" != "0" ]]; then
+  echo "ROUND=$_review_round" > "$REVIEW_SESSION_FILE"
+  echo "SESSION_ID=$_review_session_id" >> "$REVIEW_SESSION_FILE"
+  echo "LAST_VERDICT=$_review_verdict" >> "$REVIEW_SESSION_FILE"
+fi
 
 # ── Step 4: Handle result ──
 if [[ "$_review_verdict" == "pass" ]]; then

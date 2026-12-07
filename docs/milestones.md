@@ -3507,3 +3507,122 @@
 - phase_state: completed
 - completed_at: 2026-12-06T05:30:00Z
 - issue_path: docs/B2-docs/git-worktree/wt-create/raw-20261206T003924Z/issues/I-20261206T003924Z-A.md
+
+## M-20261201T072440Z-A
+- title: fix — 生成的 docs/B1-docs/ISSUES.md 未忽略
+- status: active
+### candidate_issues
+1. `C-20261201T072440Z-A`
+- milestone: M-20261201T072440Z-A
+- status: promoted
+- promoted_issue_id: `I-20261201T072440Z-A`
+- promoted_issue_path: docs/B2-docs/gate/generated-cache-ignore/raw-20261201T072440Z/issues/I-20261201T072440Z-A.md
+- source_candidate: docs/B1-docs/raw-20261201T072440Z/candidates.md#C-20261201T072440Z-A
+### completed_issues
+1. `I-20261201T072440Z-A`
+- milestone: M-20261201T072440Z-A
+- phase_state: completed
+- completed_at: 2026-12-06T14:50:00Z
+- issue_path: docs/B2-docs/gate/generated-cache-ignore/raw-20261201T072440Z/issues/I-20261201T072440Z-A.md
+
+## M-20261129T083846Z-A
+- title: fix — expose the documented wt-fleet-status command
+- status: active
+### candidate_issues
+1. `C-20261129T083846Z-A`
+- milestone: M-20261129T083846Z-A
+- status: promoted
+- promoted_issue_id: `I-20261129T083846Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/wt-fleet-status-dispatch/raw-20261129T083846Z/issues/I-20261129T083846Z-A.md
+- source_candidate: docs/B1-docs/raw-20261129T083846Z/candidates.md#C-20261129T083846Z-A
+### completed_issues
+1. `I-20261129T083846Z-A`
+- milestone: M-20261129T083846Z-A
+- phase_state: completed
+- completed_at: 2026-12-06T23:50:00Z
+- issue_path: docs/B2-docs/command-wrapper/wt-fleet-status-dispatch/raw-20261129T083846Z/issues/I-20261129T083846Z-A.md
+
+## M-20261129T085408Z-A
+- title: fix — expose documented test-lane and check-epics-map commands
+- status: active
+### candidate_issues
+1. `C-20261129T085408Z-A`
+- milestone: M-20261129T085408Z-A
+- status: promoted
+- promoted_issue_id: `I-20261129T085408Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/test-lane-check-epics-map-dispatch/raw-20261129T085408Z/issues/I-20261129T085408Z-A.md
+- source_candidate: docs/B1-docs/raw-20261129T085408Z/candidates.md#C-20261129T085408Z-A
+### completed_issues
+1. `I-20261129T085408Z-A`
+- milestone: M-20261129T085408Z-A
+- phase_state: completed
+- completed_at: 2026-12-07T00:20:00Z
+- issue_path: docs/B2-docs/command-wrapper/test-lane-check-epics-map-dispatch/raw-20261129T085408Z/issues/I-20261129T085408Z-A.md
+
+## M-20261201T094858Z-A
+- title: fix — wt-close 读取派生目录而非真实工位路径
+- status: active
+### candidate_issues
+1. `C-20261201T094858Z-A`
+- milestone: M-20261201T094858Z-A
+- status: promoted
+- promoted_issue_id: `I-20261201T094858Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/wt-close-suffixed-path/raw-20261201T094858Z/issues/I-20261201T094858Z-A.md
+- source_candidate: docs/B1-docs/raw-20261201T094858Z/candidates.md#C-20261201T094858Z-A
+### completed_issues
+1. `I-20261201T094858Z-A`
+- milestone: M-20261201T094858Z-A
+- phase_state: completed
+- completed_at: 2026-12-07T00:45:00Z
+- issue_path: docs/B2-docs/git-worktree/wt-close-suffixed-path/raw-20261201T094858Z/issues/I-20261201T094858Z-A.md
+
+## M-20261205T103841Z-A
+- title: fix — unit 缓存指纹缺少 Python 解释器/PATH
+- status: active
+### candidate_issues
+1. `C-20261205T103841Z-A`
+- milestone: M-20261205T103841Z-A
+- status: promoted
+- promoted_issue_id: `I-20261205T103841Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/unit-cache-env-fingerprint/raw-20261205T103841Z/issues/I-20261205T103841Z-A.md
+- source_candidate: docs/B1-docs/raw-20261205T103841Z/candidates.md#C-20261205T103841Z-A
+### completed_issues
+1. `I-20261205T103841Z-A`
+- milestone: M-20261205T103841Z-A
+- phase_state: completed
+- completed_at: 2026-12-07T01:00:00Z
+- issue_path: docs/B2-docs/runtime/unit-cache-env-fingerprint/raw-20261205T103841Z/issues/I-20261205T103841Z-A.md
+
+## M-20261129T083825Z-A
+- title: fix — manual review 不应消耗 ACP 轮次预算
+- status: active
+### candidate_issues
+1. `C-20261129T083825Z-A`
+- milestone: M-20261129T083825Z-A
+- status: promoted
+- promoted_issue_id: `I-20261129T083825Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/manual-review-round-budget/raw-20261129T083825Z/issues/I-20261129T083825Z-A.md
+- source_candidate: docs/B1-docs/raw-20261129T083825Z/candidates.md#C-20261129T083825Z-A
+### completed_issues
+1. `I-20261129T083825Z-A`
+- milestone: M-20261129T083825Z-A
+- phase_state: completed
+- completed_at: 2026-12-07T01:15:00Z
+- issue_path: docs/B2-docs/command-wrapper/manual-review-round-budget/raw-20261129T083825Z/issues/I-20261129T083825Z-A.md
+
+## M-20261201T055620Z-A
+- title: fix — 工位平台配置漂移导致 GitHub PR 被静默跳过
+- status: active
+### candidate_issues
+1. `C-20261201T055620Z-A`
+- milestone: M-20261201T055620Z-A
+- status: promoted
+- promoted_issue_id: `I-20261201T055620Z-A`
+- promoted_issue_path: docs/B2-docs/platform-sync/platform-config-drift-guard/raw-20261201T055620Z/issues/I-20261201T055620Z-A.md
+- source_candidate: docs/B1-docs/raw-20261201T055620Z/candidates.md#C-20261201T055620Z-A
+### completed_issues
+1. `I-20261201T055620Z-A`
+- milestone: M-20261201T055620Z-A
+- phase_state: completed
+- completed_at: 2026-12-07T01:30:00Z
+- issue_path: docs/B2-docs/platform-sync/platform-config-drift-guard/raw-20261201T055620Z/issues/I-20261201T055620Z-A.md

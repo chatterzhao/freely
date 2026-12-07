@@ -515,4 +515,18 @@
   <text x="65" y="1223" fill="#333">cross-platform-compat</text>
   <rect id="story-adapter-rest-fallback" x="55" y="3666" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3679" fill="#333">adapter-rest-fallback</text>
+  <rect id="story-generated-cache-ignore" x="55" y="1120" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1133" fill="#333">generated-cache-ignore</text>
+  <rect id="story-wt-fleet-status-dispatch" x="55" y="560" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="573" fill="#333">wt-fleet-status-dispatch</text>
+  <rect id="story-test-lane-check-epics-map-dispatch" x="55" y="578" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="591" fill="#333">test-lane-check-epics-map-dispatch</text>
+  <rect id="story-wt-close-suffixed-path" x="55" y="1300" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1313" fill="#333">wt-close-suffixed-path</text>
+  <rect id="story-unit-cache-env-fingerprint" x="55" y="4000" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="4013" fill="#333">unit-cache-env-fingerprint</text>
+  <rect id="story-manual-review-round-budget" x="55" y="590" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="603" fill="#333">manual-review-round-budget</text>
+  <rect id="story-platform-config-drift-guard" x="55" y="3700" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="3713" fill="#333">platform-config-drift-guard</text>
 </svg>

@@ -1,0 +1,2 @@
+FAIL at-001: dispatch missing wt-fleet-status
+FAIL at-002: freely wt-fleet-status returned unknown command

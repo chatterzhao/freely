@@ -1054,6 +1054,25 @@ def configured_platforms() -> list[str]:
         configured = str(read_config(project).get("FREELY_REPO_PLATFORMS", "")).strip()
     return list(dict.fromkeys(p.strip() for p in configured.split(",") if p.strip()))
 
+
+def detected_git_remote_platforms() -> list[str]:
+    """Platforms visible from `git remote -v` (github.com / gitee.com).
+
+    Used to cross-check a possibly-stale worktree `FREELY_REPO_PLATFORMS`: a
+    worktree config can lag behind the main clone after a platform onboarding
+    (raw-20261201T055620Z). A remote platform that the config omits must never be
+    silently skipped.
+    """
+    out = run_text(["git", "remote", "-v"], capture_output=True, text=True)
+    text = (out.stdout or "") if out.returncode == 0 else ""
+    found: list[str] = []
+    if "github.com" in text:
+        found.append("github")
+    if "gitee.com" in text:
+        found.append("gitee")
+    return found
+
+
 def create_issue(local_id: str, title: str, body: str, labels: str = "") -> dict[str, dict]:
     results = {}
     for platform in configured_platforms():
@@ -1658,6 +1677,19 @@ def guarded_pr_update(
                               plan_platform_updates, recovery_for_plan)
 
     platforms = configured_platforms()
+    detected = detected_git_remote_platforms()
+    missing = [p for p in detected if p not in platforms]
+    if missing:
+        return {
+            "success": False,
+            "stage": "configured_platforms",
+            "error": (
+                "configured platforms %s omit platform(s) present in git remotes: %s; "
+                "refresh .freely/config.toml (FREELY_REPO_PLATFORMS)" % (platforms, missing)
+            ),
+            "platforms": {},
+            "detected_platforms": detected,
+        }
     local = run_text(
         ["git", "rev-parse", branch], capture_output=True, text=True
     )
