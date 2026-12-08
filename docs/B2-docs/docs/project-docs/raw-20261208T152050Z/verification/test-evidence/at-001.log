@@ -1,0 +1,5 @@
+=== RED (baseline) ===
+SUMMARY: 0 ok, 1 failed
+=== GREEN ===
+  [ok] AT-001 capability index
+SUMMARY: 1 ok, 0 failed
