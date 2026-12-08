@@ -62,6 +62,27 @@ class GiteeServerSideSearchTests(unittest.TestCase):
             "`list` full enumeration must be gone from search_raw_issue",
         )
 
+    def test_state_all_is_never_sent_to_gitee_v5(self):
+        """raw-20261208T105122Z: Gitee v5 rejects state=all with HTTP 400.
+
+        Contract: no server-side read may send state='all'; open and closed
+        coverage is achieved either by one plain read (state='') or by two
+        legal reads (state='open' + state='closed'). Both converged fixes are
+        accepted so the gate checks the contract, not a particular strategy.
+        """
+        self.handler._run = self._run
+        found = self.handler.search_raw_issue(TARGET_KEY)
+        matches = (found or {}).get("matches") or []
+        self.assertEqual(len(matches), 1, f"expected one match, got {matches}")
+        self.assertTrue(self.calls, "at least one server-side read is required")
+        self.assertTrue(all(c[0] == "search" for c in self.calls))
+        states = [c[-1] for c in self.calls]
+        self.assertNotIn("all", states, "Gitee v5 rejects state='all' with HTTP 400")
+        self.assertTrue(
+            "" in states or ("open" in states and "closed" in states),
+            f"open+closed coverage required, got states={states}",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -45,6 +45,10 @@ if [[ "${1:-}" == "meta" ]]; then
   shift
   exec python3 "$ROOT_DIR/bin/meta" "$@"
 fi
+if [[ "${1:-}" == "issue-adopt" ]]; then
+  shift
+  exec python3 "$ROOT_DIR/docs/system/workspace/scripts/lifecycle/issue-adopt.py" "$@"
+fi
 
 # thin command: guided platform access-token setup (gitee issue IL0H31)
 if [[ "${1:-}" == "credentials-setup" ]]; then

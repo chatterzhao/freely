@@ -4298,6 +4298,23 @@
 - issue_path: docs/B2-docs/gate/develop-dirty-guard/raw-20261208T083630Z/issues/I-20261208T083630Z-A.md
 ### completed_issues
 
+## M-20261208T105122Z-A
+- title: fix — 平台副本探测归一化（Gitee state + GitHub 机器可读输出）
+- status: active
+### candidate_issues
+1. `C-20261208T105122Z-A`
+- milestone: M-20261208T105122Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T105122Z-A`
+- promoted_issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261208T105122Z/issues/I-20261208T105122Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T105122Z/candidates.md#C-20261208T105122Z-A
+### committed_issues
+### completed_issues
+1. `I-20261208T105122Z-A`
+- milestone: M-20261208T105122Z-A
+- status: completed
+- completed_at: 2026-12-08T11:09:00Z
+- issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261208T105122Z/issues/I-20261208T105122Z-A.md
 ## M-20261208T105104Z-A
 - title: fix — gitee search state=all 修复
 - status: active
@@ -4522,3 +4539,55 @@
 - completed_at: 2026-12-08T13:05:00Z
 - issue_path: docs/B2-docs/ibm/wt-adopt-pr/raw-20261208T124327Z/issues/I-20261208T124327Z-A.md
 
+## M-20261205T063823Z-A
+- title: feat — 外部 issue 收养
+- status: active
+### candidate_issues
+1. `C-20261205T063823Z-A`
+- milestone: M-20261205T063823Z-A
+- status: promoted
+- promoted_issue_id: `I-20261205T063823Z-A`
+- promoted_issue_path: docs/B2-docs/platform/external-issue-adoption/raw-20261205T063823Z/issues/I-20261205T063823Z-A.md
+- source_candidate: docs/B1-docs/raw-20261205T063823Z/candidates.md#C-20261205T063823Z-A
+### committed_issues
+1. `I-20261205T063823Z-A`
+- milestone: M-20261205T063823Z-A
+- status: completed
+- completed_at: 2026-12-08T12:45:00Z
+- issue_path: docs/B2-docs/platform/external-issue-adoption/raw-20261205T063823Z/issues/I-20261205T063823Z-A.md
+### completed_issues
+
+## M-20261204T131307Z-A
+- title: feat — GitHub REST 读回退
+- status: active
+### candidate_issues
+1. `C-20261204T131307Z-A`
+- milestone: M-20261204T131307Z-A
+- status: promoted
+- promoted_issue_id: `I-20261204T131307Z-A`
+- promoted_issue_path: docs/B2-docs/platform/github-adapter/raw-20261204T131307Z/issues/I-20261204T131307Z-A.md
+- source_candidate: docs/B1-docs/raw-20261204T131307Z/candidates.md#C-20261204T131307Z-A
+### committed_issues
+1. `I-20261204T131307Z-A`
+- milestone: M-20261204T131307Z-A
+- status: completed
+- completed_at: 2026-12-08T13:15:00Z
+- issue_path: docs/B2-docs/platform/github-adapter/raw-20261204T131307Z/issues/I-20261204T131307Z-A.md
+### completed_issues
+
+## M-20261202T060135Z-A
+- title: fix — mktemp 字面 /tmp 模板
+- status: active
+### candidate_issues
+1. `C-20261202T060135Z-A`
+- milestone: M-20261202T060135Z-A
+- status: promoted
+- promoted_issue_id: `I-20261202T060135Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/feedback-safe-delete/raw-20261202T060135Z/issues/I-20261202T060135Z-A.md
+- source_candidate: docs/B1-docs/raw-20261202T060135Z/candidates.md#C-20261202T060135Z-A
+### committed_issues
+1. `I-20261202T060135Z-A`
+- milestone: M-20261202T060135Z-A
+- status: completed
+- completed_at: 2026-12-08T13:20:00Z
+- issue_path: docs/B2-docs/command-wrapper/feedback-safe-delete/raw-20261202T060135Z/issues/I-20261202T060135Z-A.md

@@ -390,7 +390,7 @@ fi
 # legacy single-platform raw; the missing replica is created after pull below.
 if [[ "$using_new" -eq 1 && "$resume_mode" -eq 0 && -z "$source_platform" ]]; then
   echo "wt-create: verifying configured raw replicas..." >&2
-  _replica_receipt="$(mktemp -t freely-replica-receipt.XXXXXX)"
+  _replica_receipt="$(mktemp /tmp/freely-replica-receipt.XXXXXX)"
   if ! FREELY_PROJECT_ROOT="$ROOT_DIR" python3 \
     "$ROOT_DIR/docs/system/workspace/scripts/lifecycle/raw-reconciliation-gate.py" \
     --project "$ROOT_DIR" --raw-key "$raw_key" --allow-degraded > "$_replica_receipt"; then
