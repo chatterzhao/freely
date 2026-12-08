@@ -579,6 +579,45 @@ class GitHubHandler(PlatformHandler):
         except Exception:
             return None
 
+    def search_issues(self, keywords, state="open"):
+        """Generic keyword search for B0 broad search (raw-20261208T063451Z).
+
+        Returns the same unified shape as GiteeHandler.search_issues. A read
+        failure is None (unknown), never an empty result (fail-closed).
+        """
+        repo = self._repo()
+        if not repo:
+            return None
+        try:
+            r = run_text(
+                ["gh", "issue", "list", "--repo", repo, "--state", state,
+                 "--search", str(keywords), "--limit", "30",
+                 "--json", "number,title,url,state,labels"],
+                capture_output=True, text=True, timeout=30,
+            )
+            if r.returncode != 0 or not r.stdout.strip():
+                return None
+            payload = json.loads(r.stdout)
+        except Exception:
+            return None
+        if not isinstance(payload, list):
+            return None
+        results = []
+        for issue in payload:
+            if not isinstance(issue, dict):
+                continue
+            labels = issue.get("labels") or []
+            label_names = [str(l.get("name", l)) for l in labels if isinstance(l, (dict, str))]
+            results.append({
+                "number": str(issue.get("number", "") or ""),
+                "title": str(issue.get("title", "") or ""),
+                "url": str(issue.get("url", "") or ""),
+                "state": str(issue.get("state", "") or "").upper(),
+                "repo": repo,
+                "labels": label_names,
+            })
+        return results
+
     def search_raw_issue(self, raw_key):
         repo = self._repo()
         if not repo:
@@ -1835,6 +1874,97 @@ def search_raw_issue(raw_key: str) -> dict[str, dict]:
             }
     return results
 
+
+def compile_search_intent(platform: str, keywords, state: str = "open", repo: str = "") -> str:
+    """Compile a platform-neutral keyword intent into a platform query string.
+
+    raw-20261208T063451Z: GitHub treats spaces as AND and needs explicit OR;
+    Gitee treats spaces as OR and rejects a literal '+' between terms. The
+    caller passes an intent list (or a string with explicit 'OR' tokens);
+    this function never hardcodes a platform list.
+    """
+    if isinstance(keywords, str):
+        terms = [t for t in re.split(r"\s+", keywords.strip()) if t]
+    else:
+        terms = [str(t).strip() for t in (keywords or []) if str(t).strip()]
+    if not terms:
+        return ""
+    upper = [t.upper() for t in terms]
+    if "OR" in upper:
+        parts = []
+        group = []
+        for t in terms:
+            if t.upper() == "OR":
+                if group:
+                    parts.append(" ".join(group))
+                    group = []
+            else:
+                group.append(t)
+        if group:
+            parts.append(" ".join(group))
+        if platform == "github":
+            q = " OR ".join(parts)
+            return f"{q} is:issue is:{state}" + (f" repo:{repo}" if repo else "")
+        # Gitee: comma/space both mean OR; spaces are the canonical form.
+        return " ".join(parts)
+    # No explicit OR: GitHub defaults to AND; Gitee's space is OR but the
+    # intent remains the same term list (documented in B0 §0 table).
+    q = " ".join(terms)
+    if platform == "github":
+        return f"{q} is:issue is:{state}" + (f" repo:{repo}" if repo else "")
+    return q
+
+
+def search_all_platform_open_issue(keywords, state: str = "open", repo: str = "") -> dict:
+    """Search open issues across every configured platform (B0 broad search).
+
+    Returns ``{"results": [...], "platforms": {name: "ok"|"unknown"}}``.
+    Each result carries platform, issue_id, title, url, state, labels and the
+    matched keyword list. Dedup is by (platform, issue_id), raw-key and I-id.
+    A platform read failure is "unknown" — never a fabricated empty result.
+    """
+    results: list[dict] = []
+    statuses: dict[str, str] = {}
+    seen: set[tuple[str, str]] = set()
+    seen_identity: dict[str, str] = {}
+    for platform in configured_platforms():
+        handler = _handler_for(platform)
+        if handler is None:
+            statuses[platform] = "unknown"
+            continue
+        query = compile_search_intent(platform, keywords, state=state, repo=repo)
+        found = _safe(handler.search_issues, query, state) if hasattr(handler, "search_issues") else None
+        if found is None:
+            statuses[platform] = "unknown"
+            continue
+        statuses[platform] = "ok"
+        for issue in found:
+            issue_id = str(issue.get("number", "") or "")
+            if not issue_id:
+                continue
+            key = (platform, issue_id)
+            if key in seen:
+                continue
+            title = str(issue.get("title", "") or "")
+            identity = re.search(r"\[(?:RAW|I)-([^\]]+)\]", title, re.IGNORECASE)
+            if identity:
+                ident = identity.group(1).upper()
+                if ident in seen_identity:
+                    continue
+                seen_identity[ident] = f"{platform}:{issue_id}"
+            seen.add(key)
+            labels = issue.get("labels") or []
+            results.append({
+                "platform": platform,
+                "issue_id": issue_id,
+                "title": title,
+                "url": str(issue.get("url", "") or ""),
+                "state": str(issue.get("state", "") or "").upper() or state.upper(),
+                "labels": [str(x) for x in labels],
+                "matched_keywords": [str(k) for k in (keywords if not isinstance(keywords, str) else keywords.split())],
+            })
+    return {"results": results, "platforms": statuses}
+
 def fetch_issue(platform: str, issue_number: str) -> dict:
     h = _handler_for(platform)
     return h.fetch_issue(issue_number) if h else {}
@@ -2815,6 +2945,9 @@ if __name__ == "__main__":
     a = sys.argv
     if len(a) > 1 and a[1] == "search":
         print(json.dumps(search_raw_issue(a[2]) if len(a) > 2 else {}, indent=2))
+    elif len(a) > 1 and a[1] == "search-all":
+        # B0 broad search: freely platform-adapter search-all <kw> [kw...]
+        print(json.dumps(search_all_platform_open_issue(a[2:]), indent=2))
     elif len(a) > 1 and a[1] == "discover-raw":
         print(json.dumps(discover_raw_replicas(a[2]) if len(a) > 2 else {}, indent=2))
     elif len(a) > 1 and a[1] == "fetch":
