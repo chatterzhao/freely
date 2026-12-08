@@ -4362,3 +4362,20 @@
 - issue_path: docs/B2-docs/gate/closeout-unknown-semantics/raw-20261208T095542Z/issues/I-20261208T095542Z-A.md
 ### completed_issues
 
+## M-20261208T115303Z-A
+- title: fix — gitee search 测试同步
+- status: active
+### candidate_issues
+1. `C-20261208T115303Z-A`
+- milestone: M-20261208T115303Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T115303Z-A`
+- promoted_issue_path: docs/B2-docs/platform/gitee-search-known-id/raw-20261208T115303Z/issues/I-20261208T115303Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T115303Z/candidates.md#C-20261208T115303Z-A
+### committed_issues
+1. `I-20261208T115303Z-A`
+- milestone: M-20261208T115303Z-A
+- status: completed
+- completed_at: 2026-12-08T11:56:00Z
+- issue_path: docs/B2-docs/platform/gitee-search-known-id/raw-20261208T115303Z/issues/I-20261208T115303Z-A.md
+### completed_issues
