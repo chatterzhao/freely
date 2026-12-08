@@ -9,9 +9,8 @@ milestone: M-20261207T100345Z-A
 - candidate_format_version: v2
 - title: 建单一真源契约、修 CP-005、CP-007 契约断言、清理存量、门禁 fail-closed 接线
 - milestone: M-20261207T100345Z-A
-- status: promoted
 - status: absorbed
-absorbed_into: I-20261207T100345Z-A
+- absorbed_into: I-20261207T100345Z-A
 promoted_issue_id: I-20261207T100345Z-A
 - promoted_issue_path: docs/B2-docs/gate/cross-platform-contract-gate/raw-20261207T100345Z/issues/I-20261207T100345Z-A.md
 - design_verdict: 实现不完整（有设计未接线）
