@@ -14,6 +14,17 @@ MSG
 fi
 
 
+# ── Projection integrity: truth/copy drift must not be committed ──
+_PROJ_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+_PROJ_VERIFY="$_PROJ_ROOT/docs/system/workspace/scripts/quality/projection_verify.py"
+if [[ -n "$_PROJ_ROOT" && -f "$_PROJ_VERIFY" ]]; then
+  if ! python3 "$_PROJ_VERIFY" verify --project "$_PROJ_ROOT"; then
+    echo "[HOOK] BLOCKED: projection drift — sync copies then re-run:" >&2
+    echo "  freely projections record --sync" >&2
+    exit 1
+  fi
+fi
+
 # ── Fleet audit: detect orphaned managed branches ──
 _fleet_audit_orphans() {
   local branch worktree_path issue_count=0
