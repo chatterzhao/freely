@@ -5055,3 +5055,21 @@
 - issue_path: docs/B2-docs/runtime/doctor-install-state/raw-20261208T161439Z/issues/I-20261208T161439Z-A.md
 ### completed_issues
 
+
+
+## M-20261208T162331Z-A
+- title: feat — 凭据就绪与 auth 引导
+- status: active
+### candidate_issues
+1. `C-20261208T162331Z-A`
+- milestone: M-20261208T162331Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T162331Z-A`
+- promoted_issue_path: docs/B2-docs/platform/credential-readiness/raw-20261208T162331Z/issues/I-20261208T162331Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T162331Z/candidates.md#C-20261208T162331Z-A
+### committed_issues
+1. `I-20261208T162331Z-A`
+- milestone: M-20261208T162331Z-A
+- status: completed
+- completed_at: '2026-12-08T16:30:00Z'
+- issue_path: docs/B2-docs/platform/credential-readiness/raw-20261208T162331Z/issues/I-20261208T162331Z-A.md
