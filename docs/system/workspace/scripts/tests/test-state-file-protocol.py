@@ -22,6 +22,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import windows_test_support as wbs  # raw-20261207T095011Z: no WSL shim
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[4]
@@ -84,7 +85,7 @@ def behavior_checks(src: Path, tmp: Path) -> None:
     # PoC 1: the legacy `source` path really executes attacker-controlled text.
     legacy = tmp / "legacy.env"
     legacy.write_text(f'LAST_EXIT_REASON="$(touch {marker})"\n', encoding="utf-8")
-    subprocess.run(["bash", "-c", f'source "{legacy}"'], capture_output=True, timeout=60)
+    subprocess.run([wbs.bash(), "-c", f'source "{legacy}"'], capture_output=True, timeout=60)
     expect_plain(marker.exists(),
                  "PoC: sourcing a legacy state file executes an injected command")
 
@@ -133,7 +134,7 @@ def behavior_checks(src: Path, tmp: Path) -> None:
     shell = module.to_shell(state)
     rendered = tmp / "rendered.sh"
     rendered.write_text(shell, encoding="utf-8")
-    r = subprocess.run(["bash", "-c",
+    r = subprocess.run([wbs.bash(), "-c",
                         f'source "{rendered}"; printf "%s" "$LAST_EXIT_REASON"'],
                        capture_output=True, timeout=60)
     expect_plain(not marker.exists() and r.stdout.decode(errors="replace") == value,

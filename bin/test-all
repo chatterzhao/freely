@@ -71,6 +71,7 @@ CORE=(
   test-bin-projection.py
   test-runtime-split.py
   test-cross-process-contract.py
+  test-no-bare-bash-subprocess.py
   test-coordination-contract.py
   test-skill-merge-compat.py
   test-skill-frontmatter-contract.py
@@ -108,6 +109,8 @@ CORE=(
   test-github-label-autocreate.py
   test-wt-create-doing-claim.py
   test-wt-create-claim-exit.py
+  test-cross-platform-gate-rules.py
+  test-wt-claim-decision-exit-code.py
 )
 CI_CORE=(
   test-ci-machine-independence.py
@@ -155,6 +158,7 @@ CI_CORE=(
   test-bin-projection.py
   test-runtime-split.py
   test-cross-process-contract.py
+  test-no-bare-bash-subprocess.py
   test-coordination-contract.py
   test-skill-merge-compat.py
   test-skill-frontmatter-contract.py
@@ -188,6 +192,7 @@ CI_CORE=(
   test-scan-frontmatter-nested.py
   test-wt-create-doing-claim.py
   test-wt-create-claim-exit.py
+  test-wt-claim-decision-exit-code.py
 )
 EXTRA=(
   test-platform-write-channel

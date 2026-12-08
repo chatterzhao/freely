@@ -33,6 +33,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import windows_test_support as wbs  # raw-20261207T095011Z: no WSL shim
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent.parent.parent.parent
@@ -118,7 +119,7 @@ def static_checks() -> None:
     else:
         bad("contract normalize missing severity default")
 
-    r = subprocess.run(["bash", "-n", str(SRC / "bin" / "issue-sync")],
+    r = subprocess.run([wbs.bash(), "-n", str(SRC / "bin" / "issue-sync")],
                        capture_output=True, text=True)
     if r.returncode == 0:
         ok("issue-sync bash -n clean")
@@ -246,7 +247,7 @@ def run_feedback(fix: Path, severity: str) -> tuple[int, str, list]:
         'set +e; cmd_feedback create --title "fix: probe severity" --body ' + f'"{body_text}" '
         f'--kind fix --severity {severity}; echo "RC=$?"'
     )
-    r = subprocess.run(["bash", "-c", script], env=env, capture_output=True,
+    r = subprocess.run([wbs.bash(), "-c", script], env=env, capture_output=True,
                        text=True, timeout=120)
     calls = []
     if log.exists():
@@ -338,7 +339,7 @@ def labels_checks() -> None:
             f'ROOT_DIR="{fix}"; source "$ROOT_DIR/bin/issue-sync"; '
             f'set +e; _labels "{doc0}"; echo "RC=$?"'
         )
-        r = subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=60)
+        r = subprocess.run([wbs.bash(), "-c", script], capture_output=True, text=True, timeout=60)
         if "severity/P0" in r.stdout:
             ok("_labels emits severity/P0 for a P0 doc")
         else:
@@ -346,7 +347,7 @@ def labels_checks() -> None:
         # legacy doc without severity -> default P2 label (存量回填 at label view)
         doc1 = d / "issue.md"
         doc1.write_text("---\nkind: raw\nphase_state: proposed\n---\n\n# probe legacy\n")
-        r2 = subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=60)
+        r2 = subprocess.run([wbs.bash(), "-c", script], capture_output=True, text=True, timeout=60)
         if "severity/P2" in r2.stdout:
             ok("_labels defaults legacy doc to severity/P2")
         else:
@@ -385,7 +386,7 @@ def scan_checks() -> None:
             f'ROOT_DIR="{fix}"; source "$ROOT_DIR/bin/issue-sync"; '
             'set +e; cmd_scan; echo "RC=$?"'
         )
-        r = subprocess.run(["bash", "-c", script], capture_output=True,
+        r = subprocess.run([wbs.bash(), "-c", script], capture_output=True,
                            text=True, timeout=60)
         rows = [line for line in r.stdout.splitlines() if "CREATE " in line]
         import re

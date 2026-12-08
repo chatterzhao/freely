@@ -1,3 +1,56 @@
+## M-20261207T100345Z-A
+- title: feature — 跨平台契约单一真源 + 门禁接线
+- status: completed
+### candidate_issues
+1. `C-20261207T100345Z-A`
+- milestone: M-20261207T100345Z-A
+- status: promoted
+- promoted_issue_id: `I-20261207T100345Z-A`
+- promoted_issue_path: docs/B2-docs/gate/cross-platform-contract-gate/raw-20261207T100345Z/issues/I-20261207T100345Z-A.md
+- source_candidate: docs/B1-docs/raw-20261207T100345Z/candidates.md#C-20261207T100345Z-A
+### committed_issues
+### completed_issues
+1. `I-20261207T100345Z-A`
+- milestone: M-20261207T100345Z-A
+- status: completed
+- completed_at: 2026-12-08T05:00:00Z
+- issue_path: docs/B2-docs/gate/cross-platform-contract-gate/raw-20261207T100345Z/issues/I-20261207T100345Z-A.md
+## M-20261208T052604Z-A
+- title: fix — wt-claim-decision 退出码契约补齐
+- status: active
+### candidate_issues
+1. `C-20261208T052604Z-A`
+- milestone: M-20261208T052604Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T052604Z-A`
+- promoted_issue_path: docs/B2-docs/platform/doing-claim-lifecycle/raw-20261208T052604Z/issues/I-20261208T052604Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T052604Z/candidates.md#C-20261208T052604Z-A
+### committed_issues
+1. `I-20261208T052604Z-A`
+- milestone: M-20261208T052604Z-A
+- status: completed
+- completed_at: 2026-12-08T05:53:21Z
+- issue_path: docs/B2-docs/platform/doing-claim-lifecycle/raw-20261208T052604Z/issues/I-20261208T052604Z-A.md
+### completed_issues
+1. `I-20261208T052604Z-A`
+
+## M-20261207T095011Z-A
+- title: fix — 测试裸 bash 统一走 windows_test_support
+- status: active
+### candidate_issues
+1. `C-20261207T095011Z-A`
+- milestone: M-20261207T095011Z-A
+- status: promoted
+- promoted_issue_id: `I-20261207T095011Z-A`
+- promoted_issue_path: docs/B2-docs/platform/windows-test-lane/raw-20261207T095011Z/issues/I-20261207T095011Z-A.md
+- source_candidate: docs/B1-docs/raw-20261207T095011Z/candidates.md#C-20261207T095011Z-A
+### committed_issues
+1. `I-20261207T095011Z-A`
+- milestone: M-20261207T095011Z-A
+- status: completed
+- completed_at: 2026-12-08T05:00:00Z
+- issue_path: docs/B2-docs/platform/windows-test-lane/raw-20261207T095011Z/issues/I-20261207T095011Z-A.md
+### completed_issues
 ## M-20261208T045902Z-A
 - title: fix — issue-sync 裸 raw key 统一解析（raw- 前缀回退）
 - status: active
