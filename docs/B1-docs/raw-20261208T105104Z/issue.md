@@ -79,3 +79,8 @@ severity: P1
 
 拆解为以下任务:
 1. [I-20261208T105104Z-A](will-be-updated)
+
+#### resolution-20261208T121500Z
+- status: discarded
+- reason: 平台评审建议「不传 state 表示全部」为另一种可行实现；当前实现采用 open+closed 两次 server-side 搜索，已通过契约测试与真实 Gitee API 验证，保留三态 fail-closed 语义。该建议不推翻当前方案，故 discarded。
+- resolved_by: codebuddy
