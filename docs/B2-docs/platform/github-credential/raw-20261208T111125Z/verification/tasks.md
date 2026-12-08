@@ -6,4 +6,4 @@
 - [x] T2 example + credentials-setup.sh + dispatch
 - [x] T3 platform-adapter 探测与 BLOCKING 引导
 ## S3 GREEN
-- [ ] T4 test-pre-merge 全绿与证据
+- [x] T4 test-pre-merge 全绿与证据
