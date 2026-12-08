@@ -6289,7 +6289,7 @@ sync_project_tooling_from_source() {
 	    # Atomic assign via agent_working; use returned agent_id for slot (no second assign).
 	    _next_worker=$(python3 -c "
 import sys
-sys.path.insert(0, '${PROJECT_ROOT}/docs/system/workspace/scripts/runtime')
+sys.path.insert(0, '${PROJECT_ROOT:-$source_project}/docs/system/workspace/scripts/runtime')
 from agent_working import agent_next_free_and_assign, AgentWorkingError
 from raw_key_canon import canonicalize_raw_key
 rk = canonicalize_raw_key('${_worker_raw_key}')
@@ -6311,12 +6311,12 @@ print(r.get('agent_id') or '')
 	        log_error "agent-table: no slot for assigned $_next_worker (fail-closed)"
 	        python3 -c "
 import sys
-sys.path.insert(0, '${PROJECT_ROOT}/docs/system/workspace/scripts/runtime')
+sys.path.insert(0, '${PROJECT_ROOT:-$source_project}/docs/system/workspace/scripts/runtime')
 from agent_working import agent_release_all, AgentWorkingError
 from raw_key_canon import canonicalize_raw_key
 rk = canonicalize_raw_key('${_worker_raw_key}')
 try:
-    agent_release_all('${PROJECT_ROOT}', rk)
+    agent_release_all('${PROJECT_ROOT:-$source_project}', rk)
 except AgentWorkingError as e:
     print(str(e), file=sys.stderr)
     raise SystemExit(1)
@@ -6333,7 +6333,7 @@ except AgentWorkingError as e:
 	      # Enrich worktree/slot — fail-closed (no || true swallow)
 	      if ! python3 -c "
 import sys
-sys.path.insert(0, '${PROJECT_ROOT}/docs/system/workspace/scripts/runtime')
+sys.path.insert(0, '${PROJECT_ROOT:-$source_project}/docs/system/workspace/scripts/runtime')
 from agent_working import agent_assign, agent_release_all, AgentWorkingError
 from raw_key_canon import canonicalize_raw_key
 rk = canonicalize_raw_key('${_worker_raw_key}')
@@ -6341,7 +6341,7 @@ try:
     agent_assign('${PROJECT_ROOT:-$source_project}', rk, 'worker', '$_next_worker', worktree='${target_project}', slot='${_worker_slot}')
 except AgentWorkingError as e:
     try:
-        agent_release_all('${PROJECT_ROOT}', rk)
+        agent_release_all('${PROJECT_ROOT:-$source_project}', rk)
     except Exception:
         pass
     print(f'agent_assign failed: {e}', file=sys.stderr)
