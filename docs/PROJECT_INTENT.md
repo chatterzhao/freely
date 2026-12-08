@@ -218,6 +218,12 @@ Freely 自身产品/系统架构的当前高层拓扑可理解为：
 - `CLI shell`、`TUI shell`、`GUI app` 是承载这些语义面的 host shells
 - Freely 自身的 `CLI-first` 选择，是 Freely 产品架构决策，不自动等于 Freely 通用能力
 
+## Probe 与 GUI / core 的关系（raw-20261104T080124Z）
+
+- `src-tauri/` 与 `src/frontend_probe_v0/` 构成的 Probe 是**诊断/观测用外壳与 GUI 前身**，不是 Freely 核心运行时。核心运行时仍由 `docs/system/workspace/scripts/` 下的 shell/Python 实现承载；宪法 §4 对 Rust 的要求指的是核心运行时的长期演进方向，不与 UI 外壳混为一谈。
+- Probe 的存留决策：保留为调试工具与可选 GUI app 的最小前身；不把它当作已完成的 GUI 产品，也不因它存在而宣称“Rust 核心已完成”。
+- 桥接契约唯一真源：`contracts/bridge/probe-bridge.schema.json`。`public/freely-probe-bridge-manifest.json`、`src-tauri/src/bridge_manifest.rs`、`src/frontend_probe_v0/bridgeManifest.ts` 必须与该 schema 对齐；由 `freely check-probe-bridge` 做一致性校验，避免三份副本漂移。
+
 ## 非目标
 
 - 不是静态待办列表执行器

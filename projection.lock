@@ -99,6 +99,14 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/quality/check_stale_artifacts.sh",
+      "target": "bin/check-stale-artifacts",
+      "sha256": "7024966b9667839985f9eea553773a212d09acca022575c3322b7af02c134517",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/check-supply-chain-baseline",
       "target": "bin/check-supply-chain-baseline",
       "sha256": "c2aded65e2dbc949de121f91635139f6583aca2827e5fd486feb66051e29bf18",

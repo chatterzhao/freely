@@ -45,6 +45,14 @@ if [[ "${1:-}" == "meta" ]]; then
   shift
   exec python3 "$ROOT_DIR/bin/meta" "$@"
 fi
+if [[ "${1:-}" == "check-probe-bridge" ]]; then
+  shift
+  exec python3 "$ROOT_DIR/docs/system/workspace/scripts/commands/check_probe_bridge.py" "$@"
+fi
+if [[ "${1:-}" == "check-stale-artifacts" ]]; then
+  shift
+  exec "$ROOT_DIR/bin/check-stale-artifacts" "$@"
+fi
 if [[ "${1:-}" == "docs" ]]; then
   shift
   if [[ "${1:-}" == "check-usage" ]]; then

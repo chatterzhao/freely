@@ -469,6 +469,8 @@
   <text x="65" y="3719" fill="#333">close-merged</text>
   <rect id="epic-runtime" x="35" y="3732" width="730" height="746" fill="#e0f2f1" stroke="#00695c" stroke-width="2" rx="4"/>
   <text x="50" y="3748" font-size="14" font-weight="bold" fill="#00695c">runtime</text>
+  <rect id="story-tauri-probe" x="55" y="4460" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
+  <text x="65" y="4473" fill="#333">tauri-probe</text>
   <rect id="story-agent-identity-single-truth" x="55" y="3758" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="3771" fill="#333">agent-identity-single-truth</text>
   <rect id="story-application-native-runtime-observation-contract-and-observability-planes" x="55" y="3776" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
@@ -588,6 +590,8 @@
   <text x="65" y="4753" fill="#333">implementation-in-bin</text>
   <rect id="epic-tooling" x="35" y="4734" width="730" height="44" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2" rx="4"/>
   <text x="50" y="4750" font-size="14" font-weight="bold" fill="#6a1b9a">tooling</text>
+  <rect id="story-stale-artifact-cleanup" x="55" y="4776" width="690" height="18" fill="#fff" stroke="#6a1b9a" stroke-width="1" rx="2"/>
+  <text x="65" y="4789" fill="#333">stale-artifact-cleanup</text>
   <rect id="story-command-usage" x="55" y="4772" width="690" height="18" fill="#fff" stroke="#6a1b9a" stroke-width="1" rx="2"/>
   <text x="65" y="4785" fill="#333">command-usage</text>
   <rect id="story-doc-schema" x="55" y="4764" width="690" height="18" fill="#fff" stroke="#6a1b9a" stroke-width="1" rx="2"/>
