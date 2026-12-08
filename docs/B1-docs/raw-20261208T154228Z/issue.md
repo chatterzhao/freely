@@ -22,7 +22,7 @@ intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 ---
 
 # fix: [其他项目] init 未把 agents/agent-roles.toml 同步进项目，A2A 报 skills empty / AgentC
