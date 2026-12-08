@@ -1,0 +1,11 @@
+test_edit_platform_body_uses_html_comments (__main__.MetadataFidelityTests.test_edit_platform_body_uses_html_comments) ... ok
+test_parse_platform_metadata (__main__.MetadataFidelityTests.test_parse_platform_metadata) ... ok
+test_render_defaults_to_raw_when_no_metadata (__main__.MetadataFidelityTests.test_render_defaults_to_raw_when_no_metadata) ... ok
+test_render_keeps_full_metadata_and_real_workflow_kind (__main__.MetadataFidelityTests.test_render_keeps_full_metadata_and_real_workflow_kind) ... ok
+test_discovery_fetches_real_body (__main__.RuntimeWiringTests.test_discovery_fetches_real_body) ... ok
+test_edit_uses_shared_contract_not_inline_yaml (__main__.RuntimeWiringTests.test_edit_uses_shared_contract_not_inline_yaml) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.009s
+
+OK
