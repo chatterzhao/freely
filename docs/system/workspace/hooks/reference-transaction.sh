@@ -113,7 +113,7 @@ while read -r old_oid new_oid refname; do
   fix/feature/hotfix/test-pre-merge 分支禁止手动创建。
   完整开发流程（详见 AGENTS.md §核心开发流程）：
 
-  阶段2: 创建 raw issue → freely feedback --repo <user/repo> --title '...' --body '...'
+  阶段2: 创建 raw issue → freely feedback --title '...' --body '...'
   阶段3: 创建工位   → freely wt-create --raw-key <key> --source <platform|chat-inbox|local> \\
                           --kind <fix|feature|hotfix> --slug <slug>
 
@@ -150,7 +150,7 @@ NAME_BLOCK
   fix/feature/hotfix/test-pre-merge 分支禁止手动删除。
   必须通过 wt-close 收口（验 phase_state → 关平台 issue → 删 worktree → 删分支）。
 
-  Usage: freely wt-close <branch>
+  Usage: freely wt-close --raw-key <key>
 
 DELETE_BLOCK
       exit 1

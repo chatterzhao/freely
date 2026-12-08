@@ -47,6 +47,10 @@ if [[ "${1:-}" == "meta" ]]; then
 fi
 if [[ "${1:-}" == "docs" ]]; then
   shift
+  if [[ "${1:-}" == "check-usage" ]]; then
+    shift
+    exec python3 "$ROOT_DIR/docs/system/workspace/scripts/commands/usage_check.py" "$@"
+  fi
   if [[ "${1:-}" == "validate" ]]; then
     shift
     exec "$ROOT_DIR/bin/docs-validate" "$@"

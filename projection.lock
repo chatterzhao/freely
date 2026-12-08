@@ -69,7 +69,7 @@
       "kind": "hooks",
       "source": "docs/system/workspace/hooks/reference-transaction.sh",
       "target": ".githooks/reference-transaction",
-      "sha256": "33a6f462a22f8e3685ef9d27b0f2063f9a227ef924add11097df9556e37a03a8",
+      "sha256": "f733b1a88047f5c72aed3abff07a3a3878f0a3ceda8e545fdcd38fa0ee63e80a",
       "mode": "delegate",
       "note": "wrapper must exec this truth script"
     },
