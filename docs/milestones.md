@@ -4784,10 +4784,8 @@
 - status: completed
 - completed_at: 2026-12-08T14:50:00Z
 - issue_path: docs/B2-docs/tooling/stale-artifact-cleanup/raw-20261104T080040Z/issues/I-20261104T080040Z-A.md
-<<<<<<< HEAD
 ### completed_issues
-=======
-### completed_issues
+
 
 ## M-20261104T080124Z-A
 - title: feat — Probe 定位与桥接契约
