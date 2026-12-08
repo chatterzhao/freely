@@ -20,11 +20,11 @@
 - test_command: python3 docs/system/workspace/scripts/tests/test-workcell-state-atomic.py -v
 - expected_output: OK (3 tests)
 - expected_RED_output: AssertionError (mktemp/schema_version missing)
-- actual_RED_output: (RED 阶段执行后填写)
-- actual_output: (GREEN 阶段执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
-- status: pending
+- actual_RED_output: FAILED (failures=3) — helper/corrupt/atomic writer 均缺失
+- actual_output: OK — 3 tests passed
+- evidence_file: docs/B2-docs/runtime/state-atomic/raw-20261104T080132Z/verification/test-evidence/at-001.log
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""
@@ -48,11 +48,11 @@
 - test_command: python3 docs/system/workspace/scripts/tests/test-workcell-state-atomic.py -v
 - expected_output: OK (3 tests)
 - expected_RED_output: AssertionError (corrupt helper missing)
-- actual_RED_output: (RED 阶段执行后填写)
-- actual_output: (GREEN 阶段执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
-- status: pending
+- actual_RED_output: FAILED (failures=3) — helper/corrupt/atomic writer 均缺失
+- actual_output: OK — 3 tests passed
+- evidence_file: docs/B2-docs/runtime/state-atomic/raw-20261104T080132Z/verification/test-evidence/at-001.log
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""
@@ -76,11 +76,11 @@
 - test_command: python3 docs/system/workspace/scripts/tests/test-workcell-state-atomic.py -v
 - expected_output: OK (3 tests)
 - expected_RED_output: AssertionError (guard missing)
-- actual_RED_output: (RED 阶段执行后填写)
-- actual_output: (GREEN 阶段执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
-- status: pending
+- actual_RED_output: FAILED (failures=3) — helper/corrupt/atomic writer 均缺失
+- actual_output: OK — 3 tests passed
+- evidence_file: docs/B2-docs/runtime/state-atomic/raw-20261104T080132Z/verification/test-evidence/at-001.log
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""
