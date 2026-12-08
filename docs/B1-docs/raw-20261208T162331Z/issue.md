@@ -23,7 +23,7 @@ intake_id: null
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261208T162331Z-A
 source_candidate: null
