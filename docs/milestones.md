@@ -11,8 +11,10 @@
 ### committed_issues
 1. `I-20261207T095011Z-A`
 - milestone: M-20261207T095011Z-A
-- status: in_dev
+- status: completed
+- completed_at: 2026-12-08T05:00:00Z
 - issue_path: docs/B2-docs/platform/windows-test-lane/raw-20261207T095011Z/issues/I-20261207T095011Z-A.md
+### completed_issues
 ## M-20261207T125145Z-A
 - title: fix — feedback edit 平台元数据保真
 - status: active

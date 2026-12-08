@@ -70,6 +70,11 @@
 - required_evidence: pr-merge-guarded receipts
 - blocker_taxonomy: execution_pending_or_failed
 
+
+- blocker_taxonomy: execution_pending_or_failed
+1. `bin/test-all --ci` 全量：74 ok / 3 failed，3 失败均为 develop 既有 `t-runtime-unbound-locals-01.sh`（raw-20261204T130216Z），非本 issue 引入。
+2. `freely test-gate run` 在 test-pre-merge 工位绑定 HEAD 执行 `test-wt-create-claim-exit.py`：3/3 OK，TEST_STATUS=completed。
+
 ## Real-Environment
 - real_environment_status: pass
 - real_environment_reason: Git Bash 全路径执行，已实测 3 项断言从 RED 转 GREEN

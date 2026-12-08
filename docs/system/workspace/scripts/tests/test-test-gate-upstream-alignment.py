@@ -6,6 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import windows_test_support as wbs  # raw-20261207T095011Z: no WSL shim
+
 ROOT = Path(__file__).resolve().parents[5]
 SRC = ROOT / "bin/test-gate"
 
@@ -45,14 +47,14 @@ class UpstreamAlignmentTests(unittest.TestCase):
             git("push", "origin", "develop", cwd=upstream)
 
             script = f'set -u\n{helper}\n_assert_upstream_aligned "{work}"\n'
-            stale = subprocess.run(["bash", "-c", script], capture_output=True, text=True)
+            stale = subprocess.run([wbs.bash(), "-c", script], capture_output=True, text=True)
             self.assertNotEqual(stale.returncode, 0, stale.stderr)
             self.assertIn("UPSTREAM ALIGNMENT GATE FAILED", stale.stderr)
             self.assertIn("merge --no-edit", stale.stderr)
 
             merged = git("merge", "--no-edit", "origin/develop", cwd=work)
             self.assertEqual(merged.returncode, 0, merged.stderr)
-            aligned = subprocess.run(["bash", "-c", script], capture_output=True, text=True)
+            aligned = subprocess.run([wbs.bash(), "-c", script], capture_output=True, text=True)
             self.assertEqual(aligned.returncode, 0, aligned.stderr)
 
     def test_gate_invoked_before_test_command(self):
