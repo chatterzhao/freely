@@ -43,6 +43,12 @@ if [[ ! -f "$RUNTIME_COMMON_LIB" ]]; then
 fi
 source "$RUNTIME_COMMON_LIB"
 
+# ── Atomic env state writer (raw-20261104T080132Z) ──
+ATOMIC_ENV_LIB="$SELF_ROOT/docs/system/workspace/scripts/runtime/atomic-env.sh"
+if [[ -f "$ATOMIC_ENV_LIB" ]]; then
+  source "$ATOMIC_ENV_LIB"
+fi
+
 # Record a library-load failure without an `exit` literal in the load section.
 # Direct execution runs under `set -e`, so the trailing `false` ends the process
 # with status 1 exactly like the old `exit 1`; a sourced caller instead gets
@@ -8798,15 +8804,16 @@ write_workcell_state() {
   # workcell-state.env records daemon runtime status only.
   # Worker closeout context lives in worker-verification-contract.env
   # (written by manager on worker launch) and is read directly from there.
-  cat >"$state_file" <<EOF
-DESIRED_RUNTIME_STATE="$desired_state"
-LAST_SUPERVISOR_STATE="$supervisor_state"
-LAST_AI_STATE="$ai_state"
-LAST_EXIT_REASON="$exit_reason"
-LAST_ENTRYPOINT_MODE="$entrypoint_mode"
-LAST_ROLE_HINT="$role_hint"
-LAST_STATE_UPDATED_AT="$updated_at"
-EOF
+  # raw-20261104T080132Z: bare `cat >` could leave a half-written state file
+  # on crash. Use the shared atomic writer with provenance fields.
+  atomic_write_env "$state_file" \
+    "DESIRED_RUNTIME_STATE=\"$desired_state\"" \
+    "LAST_SUPERVISOR_STATE=\"$supervisor_state\"" \
+    "LAST_AI_STATE=\"$ai_state\"" \
+    "LAST_EXIT_REASON=\"$exit_reason\"" \
+    "LAST_ENTRYPOINT_MODE=\"$entrypoint_mode\"" \
+    "LAST_ROLE_HINT=\"$role_hint\"" \
+    "LAST_STATE_UPDATED_AT=\"$updated_at\""
 }
 
 # ── test-gate: single writer for test evidence ───────────────────────────

@@ -1,0 +1,11 @@
+=== RED (develop baseline) ===
+Traceback (most recent call last):
+  File "/tmp/agentschema-red/docs/system/workspace/scripts/tests/test-agent-roles-schema.py", line 9, in <module>
+    from agent_roles_validate import validate  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'agent_roles_validate'
+=== GREEN ===
+  [ok] schema exists
+  [ok] current config valid
+  [ok] missing field rejected
+SUMMARY: 3 ok, 0 failed
