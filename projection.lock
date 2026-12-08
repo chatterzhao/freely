@@ -501,7 +501,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-close",
       "target": "bin/wt-close",
-      "sha256": "d742627aa6124e88bb63494960f0861a3d9f9e9812f366bddc923c72b4c63cc7",
+      "sha256": "3456fed47f7ce53b73815ed07fc1a2cf389309440daa7417c5c123e60cef4800",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -509,7 +509,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-create",
       "target": "bin/wt-create",
-      "sha256": "fcae12e739fa54b79790e20ab582b9f2f44d142163d3955ea2be8a5d5243638b",
+      "sha256": "e8fdf81615194003d78c80807e3c84b3ce047e1f604818f6c5f485f4f5c302a9",
       "mode": "delegate",
       "note": "exec projection"
     },
