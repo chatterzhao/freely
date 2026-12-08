@@ -4070,3 +4070,21 @@
 - completed_at: 2026-12-08T05:10:00Z
 - issue_path: docs/B2-docs/platform/deploy-skills-msys-path/raw-20261204T115635Z/issues/I-20261204T115635Z-A.md
 
+## M-20261208T050226Z-A
+- title: fix — merge 前 ff 本地 develop + push 成功后关 PR
+- status: active
+### candidate_issues
+1. `C-20261208T050226Z-A`
+- milestone: M-20261208T050226Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T050226Z-A`
+- promoted_issue_path: docs/B2-docs/gate/develop-ff-before-merge/raw-20261208T050226Z/issues/I-20261208T050226Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T050226Z/candidates.md#C-20261208T050226Z-A
+### committed_issues
+1. `I-20261208T050226Z-A`
+- milestone: M-20261208T050226Z-A
+- status: completed
+- completed_at: 2026-12-08T06:45:00Z
+- issue_path: docs/B2-docs/gate/develop-ff-before-merge/raw-20261208T050226Z/issues/I-20261208T050226Z-A.md
+### completed_issues
+

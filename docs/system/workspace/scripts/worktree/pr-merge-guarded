@@ -498,7 +498,7 @@ NEXTSTEP
 
 GATE_BLOCKED
     # Record state for develop-push attempt tracking
-    freely develop-push attempt --project "$PWD" || true
+    "$ROOT_DIR/bin/freely" develop-push attempt --project "$PWD" || true
     exit 1
   fi
 
@@ -740,6 +740,18 @@ do_initial_merge() {
   fi
   echo "[MERGE-GUARD] fetching latest $target from origin..."
   git fetch origin "$target" 2>/dev/null || echo "[MERGE-GUARD] warning: fetch failed" >&2
+  # Fast-forward the LOCAL target ref to the just-fetched origin ref so the
+  # merge commit is based on the latest upstream, not a stale local ref
+  # (raw-20261208T050226Z). Controlled sync: fast-forward only, no rewrite.
+  _origin_ref="refs/remotes/origin/$target"
+  if git rev-parse --verify --quiet "$_origin_ref" >/dev/null 2>&1; then
+    _local_head="$(git rev-parse "$target" 2>/dev/null || true)"
+    _origin_head="$(git rev-parse "$_origin_ref")"
+    if [[ -n "$_local_head" ]] && git merge-base --is-ancestor "$_local_head" "$_origin_head" 2>/dev/null; then
+      git update-ref "refs/heads/$target" "$_origin_head"
+      echo "[MERGE-GUARD] local $target fast-forwarded to ${_origin_head:0:8}"
+    fi
+  fi
   if [[ "$dry_run" != "1" ]]; then check_branch_context "$target"; fi
   validate_merge_direction "$target" "$source_branch"
   blocked_merge_branch "$target" && fail "blocked_merge: target"
@@ -941,14 +953,16 @@ MERGE_DIRTY
       echo "[MERGE-GUARD] receipt integrity verified ✓"
     fi
 
-    # ── Close PR via platform-adapter (#3340) ──
-    if [[ -n "$_raw_key" ]]; then
-      echo "[MERGE-GUARD] merge committed. Closing PR #$_pr_number via platform-adapter..."
+    cleanup_guarded_state
+    # ── Push develop FIRST, close PR only AFTER all remotes synced ──
+    # Previously PR was closed before push; a non-fast-forward rejection left
+    # "PR CLOSED + develop unpushed + dangling merge commit" (raw-20261208T050226Z).
+    attempt_develop_push_followthrough_if_needed "$target" "$source_branch"
+    if [[ -n "$_raw_key" && "$target" == "develop" ]]; then
+      echo "[MERGE-GUARD] develop pushed; closing PR #$_pr_number via platform-adapter..."
       _adapter="${PROJECT_ROOT:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}/docs/system/workspace/scripts/sync/platform-adapter.py"
       python3 "$_adapter" close-pr github "$_pr_number" 2>/dev/null || true
     fi
-    cleanup_guarded_state
-    attempt_develop_push_followthrough_if_needed "$target" "$source_branch"
     [[ "$continue_rc" -ne 0 ]] && echo "[MERGE-GUARD] warning: merge continue returned $continue_rc" >&2
     return 0
   fi
