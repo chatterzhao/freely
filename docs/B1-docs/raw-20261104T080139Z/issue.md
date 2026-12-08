@@ -23,7 +23,7 @@ intake_id: null
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261104T080139Z-A
 source_candidate: null
