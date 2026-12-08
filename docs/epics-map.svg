@@ -575,6 +575,8 @@
   <text x="65" y="4383" fill="#333">stale-prebrainstorm-truth-reconcile-governance</text>
   <rect id="story-stale-start-lock-cleanup" x="55" y="4388" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4401" fill="#333">stale-start-lock-cleanup</text>
+  <rect id="story-state-atomic" x="55" y="4410" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4423" fill="#333">state-atomic</text>
   <rect id="story-tdd-evidence" x="55" y="4406" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4419" fill="#333">tdd-evidence</text>
   <rect id="story-timeout" x="55" y="4424" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
