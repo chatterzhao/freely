@@ -4946,3 +4946,21 @@
 - issue_path: docs/B2-docs/runtime/init-agent-roles/raw-20261208T154228Z/issues/I-20261208T154228Z-A.md
 ### completed_issues
 
+
+
+## M-20261208T155539Z-A
+- title: fix — doctor 源码模式豁免
+- status: active
+### candidate_issues
+1. `C-20261208T155539Z-A`
+- milestone: M-20261208T155539Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T155539Z-A`
+- promoted_issue_path: docs/B2-docs/gate/doctor-source-mode/raw-20261208T155539Z/issues/I-20261208T155539Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T155539Z/candidates.md#C-20261208T155539Z-A
+### committed_issues
+1. `I-20261208T155539Z-A`
+- milestone: M-20261208T155539Z-A
+- status: completed
+- completed_at: '2026-12-08T16:00:00Z'
+- issue_path: docs/B2-docs/gate/doctor-source-mode/raw-20261208T155539Z/issues/I-20261208T155539Z-A.md
