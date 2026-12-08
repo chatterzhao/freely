@@ -18,7 +18,7 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-04T11:52:08Z'
-updated_at: '2026-12-08T11:51:08Z'
+updated_at: '2026-12-08T11:56:24Z'
 intake_id: ''
 author: platform
 channel: github
