@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/runtime/sync-tooling-windows/raw-20261201T084
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-01T08:47:09Z'
-updated_at: '2026-12-09T00:50:15+08:00'
+updated_at: '2026-12-08T17:24:58Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261201T084708Z-A
 source_candidate: ''
