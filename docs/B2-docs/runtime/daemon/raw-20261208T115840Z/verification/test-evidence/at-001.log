@@ -1,6 +1,6 @@
-=== RED ===
-  [ok] AT-001 candidate pids initialized
-SUMMARY: 1 ok, 0 failed
+=== RED (fix reverted) ===
+  [FAIL] AT-001 candidate pids initialized
+SUMMARY: 0 ok, 1 failed
 === GREEN ===
   [ok] AT-001 candidate pids initialized
 SUMMARY: 1 ok, 0 failed
