@@ -89,9 +89,43 @@ def _assert_raw_close_legal(raw_key: str) -> None:
 # command for minutes with no diagnostic. Keep this in one place; do not
 # sprinkle literals across the three git calls in fetch_branch_head().
 GIT_FETCH_TIMEOUT_SECS = 30
+# raw-20261208T061941Z: enumeration reads must be time-bounded and configurable.
+# They are a bounded degradation, never an unbounded retry loop.
+GITEE_ENUM_TIMEOUT_SECS = 5.0
+
+
+def gitee_enum_timeout_secs() -> float:
+    raw = os.environ.get("GITEE_ENUM_TIMEOUT_SECS")
+    if not raw:
+        return GITEE_ENUM_TIMEOUT_SECS
+    try:
+        return float(raw)
+    except ValueError as exc:
+        raise ValueError(f"invalid GITEE_ENUM_TIMEOUT_SECS: {raw}") from exc
+
+
 sys.path.insert(0, str(_ADAPTER_DIR))
 sys.path.insert(0, str(_RUNTIME_DIR))
 sys.path.insert(0, str(_LIFECYCLE_DIR))
+_GITEE_RUNTIME_MODULE = None
+
+
+def gitee_runtime():
+    """Load gitee-issue.py once — the single source for auth/timeout policy.
+
+    GiteeHandler._api is the PR-only transport; it must share the same Bearer
+    header and `request_timeout_secs()` policy as `api_request` instead of
+    keeping a divergent token-in-URL + hardcoded-20s implementation.
+    """
+    global _GITEE_RUNTIME_MODULE
+    if _GITEE_RUNTIME_MODULE is None:
+        spec = importlib.util.spec_from_file_location(
+            "gitee_issue_runtime", _RUNTIME_DIR / "gitee-issue.py"
+        )
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _GITEE_RUNTIME_MODULE = module
+    return _GITEE_RUNTIME_MODULE
 from freely_user_env import value as freely_env_value
 from freely_config import read_config
 from raw_title_contract import (canonical_raw_title, find_local_heading,
@@ -861,9 +895,12 @@ class GiteeHandler(PlatformHandler):
         # back to git detection.
         return os.environ.get("FREELY_PLATFORM_REPO") or self.detect_repo()
 
-    def _run(self, *args):
+    def _run(self, *args, timeout=None):
+        kwargs = {"capture_output": True, "text": True}
+        if timeout is not None:
+            kwargs["timeout"] = timeout
         return run_text([sys.executable, str(_RUNTIME_DIR / "gitee-issue.py"),
-                               "--repo", self._repo(), *args], capture_output=True, text=True)
+                               "--repo", self._repo(), *args], **kwargs)
 
     def create_issue(self, title, body, labels=""):
         args = ["create", "--title", title, "--body", body]
@@ -897,35 +934,21 @@ class GiteeHandler(PlatformHandler):
         r = self._run(*args)
         return {"status": "updated" if r.returncode == 0 else "error"}
 
-    def _current_labels(self, issue_number):
-        """Read current label names via the tested get path, or None if unreadable."""
-        r = self._run("get", issue_number)
-        if r.returncode != 0 or not r.stdout.strip():
-            return None
-        try:
-            data = json.loads(r.stdout)
-        except Exception:
-            return None
-        return [str(l.get("name", "")) for l in (data.get("labels") or []) if l.get("name")]
-
     def add_label(self, issue_number, label):
-        labels = self._current_labels(issue_number)
-        if labels is None:
-            return {"status": "error", "error": "could not read issue labels"}
-        if label in labels:
-            return {"status": "labelled", "already": True}
-        r = self._run("update", issue_number, "--labels", ",".join(labels + [label]))
+        """Atomic POST /issues/{n}/labels (raw-20261208T061941Z).
+
+        The former read-then-full-update lost concurrent label changes (doing
+        claim/release and issue-sync backfill). A single atomic write removes
+        the race; adding an already-present label is idempotent on Gitee.
+        """
+        r = self._run("label", "add", str(issue_number), "--labels", label)
         if r.returncode != 0:
             return {"status": "error", "error": r.stderr.strip()[:200]}
         return {"status": "labelled"}
 
     def remove_label(self, issue_number, label):
-        labels = self._current_labels(issue_number)
-        if labels is None:
-            return {"status": "error", "error": "could not read issue labels"}
-        if label not in labels:
-            return {"status": "unlabelled", "already": True}
-        r = self._run("update", issue_number, "--labels", ",".join([x for x in labels if x != label]))
+        """Atomic DELETE /issues/{n}/labels/{name} (raw-20261208T061941Z)."""
+        r = self._run("label", "remove", str(issue_number), "--labels", label)
         if r.returncode != 0:
             return {"status": "error", "error": r.stderr.strip()[:200]}
         return {"status": "unlabelled"}
@@ -939,37 +962,62 @@ class GiteeHandler(PlatformHandler):
             pass
         return None
 
+    def search_issues(self, keywords, state="open"):
+        """Server-side keyword search via `gitee-issue.py search`.
+
+        Returns normalized entries ``{number, title, url, state, repo}`` aligned
+        with the GitHub handler.  A read failure/timeout returns None so the
+        caller can report `unknown` instead of a false "no hit" (fail-closed).
+        No pagination loop: the endpoint narrows server-side in a single read.
+        """
+        repo = self._repo()
+        if not repo:
+            return None
+        r = self._run("search", "--q", keywords, "--state", state)
+        if r.returncode != 0 or not r.stdout.strip():
+            return None
+        try:
+            payload = json.loads(r.stdout)
+        except Exception:
+            return None
+        if not isinstance(payload, list):
+            return None
+        results = []
+        for issue in payload:
+            if not isinstance(issue, dict):
+                continue
+            number = str(issue.get("number", issue.get("id", "")) or "")
+            item_repo = issue.get("repo") or issue.get("repository") or repo
+            if isinstance(item_repo, dict):
+                item_repo = item_repo.get("full_name", "")
+            results.append({
+                "number": number,
+                "title": str(issue.get("title", "") or ""),
+                "url": str(issue.get("html_url", issue.get("url", "")) or ""),
+                "state": str(issue.get("state", "") or "").upper(),
+                "repo": str(item_repo),
+            })
+        return results
+
     def search_raw_issue(self, raw_key):
-        # Gitee has no server-side raw-key search: enumerate every page and
-        # match locally.  A single page silently hides older replicas, which
-        # breaks identity resolution and platform parity for historical issues.
-        needle = f"raw-{raw_key}".lower()
+        # raw-20261208T060346Z: server-side keyword search replaces the former
+        # 20-page full enumeration (#4976 root cause). `state=all` keeps the
+        # historical-replica coverage; identity validation stays local.
+        issues = self.search_issues(f"raw-{raw_key}", state="all")
+        if issues is None:
+            return None  # read failure != confirmed no-hit
         matches = {}
-        page = 1
-        while page <= 20:
-            r = self._run("list", "--state", "all", "--per-page", "100", "--page", str(page))
-            if r.returncode != 0:
-                return None
-            try:
-                issues = json.loads(r.stdout)
-            except Exception:
-                return None
-            if not isinstance(issues, list):
-                return None
-            for issue in issues:
-                title = issue.get("title", "") or ""
-                if not is_identity_title(title, raw_key):
-                    continue
-                issue_id = str(issue.get("number", issue.get("id", "")) or "")
-                if issue_id:
-                    matches[issue_id] = {
-                        "issue_number": issue_id,
-                        "title": title,
-                        "url": issue.get("html_url", issue.get("url", "")),
-                    }
-            if len(issues) < 100:
-                break
-            page += 1
+        for issue in issues:
+            title = issue.get("title", "")
+            if not is_identity_title(title, raw_key):
+                continue
+            issue_id = issue.get("number", "")
+            if issue_id:
+                matches[issue_id] = {
+                    "issue_number": issue_id,
+                    "title": title,
+                    "url": issue.get("url", ""),
+                }
         candidates = list(matches.values())
         if len(candidates) == 1:
             return {**candidates[0], "matches": candidates}
@@ -990,18 +1038,30 @@ class GiteeHandler(PlatformHandler):
             except Exception: pass
         return {}
 
-    def _api(self, method, path, payload=None):
+    def _api(self, method, path, payload=None, timeout=None):
+        """PR-only transport, unified with gitee-issue.py:api_request policy.
+
+        Token goes in the Bearer header (never the URL) and the timeout comes
+        from the shared `request_timeout_secs()` unless a caller passes an
+        explicit short timeout for an enumeration read.
+        """
         token = freely_env_value("GITEE_ACCESS_TOKEN", "GITEE_TOKEN")
         url = f"https://gitee.com/api/v5/repos/{self._repo()}{path}"
         values = dict(payload or {})
-        values["access_token"] = token
-        data = urllib.parse.urlencode(values).encode("utf-8") if method != "GET" else None
+        data = None
+        headers = {"Accept": "application/json"}
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
         if method == "GET":
-            url = f"{url}?{urllib.parse.urlencode(values)}"
-        request = urllib.request.Request(url, data=data, method=method)
-        request.add_header("Content-Type", "application/x-www-form-urlencoded")
+            if values:
+                url = f"{url}?{urllib.parse.urlencode(values, doseq=True)}"
+        else:
+            data = urllib.parse.urlencode(values, doseq=True).encode("utf-8")
+            headers["Content-Type"] = "application/x-www-form-urlencoded"
+        request = urllib.request.Request(url, data=data, headers=headers, method=method)
+        effective_timeout = timeout if timeout is not None else gitee_runtime().request_timeout_secs()
         try:
-            with urllib.request.urlopen(request, timeout=20) as response:
+            with urllib.request.urlopen(request, timeout=effective_timeout) as response:
                 return response.status, json.loads(response.read().decode("utf-8") or "{}")
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", errors="replace")[:300]
@@ -1031,7 +1091,12 @@ class GiteeHandler(PlatformHandler):
 
     def ensure_pr(self, branch, base, title, body):
         try:
-            _, pulls = self._api("GET", "/pulls", {"state": "open", "per_page": "100"})
+            # Bounded, configurable enumeration. A read failure is an error
+            # (never a silent create that would duplicate an existing PR).
+            _, pulls = self._api(
+                "GET", "/pulls", {"state": "open", "per_page": "100"},
+                timeout=gitee_enum_timeout_secs(),
+            )
             owner = self._repo().split("/", 1)[0]
             matches = [
                 pull for pull in pulls
@@ -1079,7 +1144,8 @@ class GiteeHandler(PlatformHandler):
 
     def list_open_issues(self):
         try:
-            r = self._run("list", "--state", "open", "--per-page", "50")
+            r = self._run("list", "--state", "open", "--per-page", "50",
+                          timeout=gitee_enum_timeout_secs())
             if r.returncode == 0 and r.stdout.strip():
                 return {str(i.get("number", i.get("id", ""))): i.get("state", "OPEN") for i in json.loads(r.stdout)}
         except Exception: pass
@@ -1093,7 +1159,8 @@ class GiteeHandler(PlatformHandler):
         records: dict[str, dict] = {}
         try:
             for page in range(1, 21):
-                r = self._run("list", "--state", "open", "--per-page", "100", "--page", str(page))
+                r = self._run("list", "--state", "open", "--per-page", "100", "--page", str(page),
+                              timeout=gitee_enum_timeout_secs())
                 if r.returncode != 0:
                     self.read_health = {"ok": False, "partial": True,
                                         "error": f"gitee CLI list failed: {(r.stderr or 'empty response')[:200]}"}
