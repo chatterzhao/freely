@@ -1,3 +1,22 @@
+## M-20261208T061941Z-A
+- title: fix — 全面梳理并正确使用 Gitee v5 API（统一通道/原子 label/消除全量枚举）
+- status: active
+### candidate_issues
+1. `C-20261208T061941Z-A`
+- milestone: M-20261208T061941Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T061941Z-A`
+- promoted_issue_path: docs/B2-docs/platform/gitee-v5-api-governance/raw-20261208T061941Z/issues/I-20261208T061941Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T061941Z/candidates.md#C-20261208T061941Z-A
+### committed_issues
+1. `I-20261208T061941Z-A`
+- milestone: M-20261208T061941Z-A
+- status: completed
+- completed_at: 2026-12-08T07:30:00Z
+- issue_path: docs/B2-docs/platform/gitee-v5-api-governance/raw-20261208T061941Z/issues/I-20261208T061941Z-A.md
+### completed_issues
+1. `I-20261208T061941Z-A`
+
 ## M-20261207T100345Z-A
 - title: feature — 跨平台契约单一真源 + 门禁接线
 - status: completed

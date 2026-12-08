@@ -21,7 +21,7 @@ from utf8_text_io import configure_stdio, run_text
 
 DEFAULT_API_BASE = "https://gitee.com/api/v5"
 COMMAND_NAMES = {"list", "get", "search", "create", "update", "comment", "close", "reopen",
-                 "delete-comment", "delete-branch"}
+                 "delete-comment", "delete-branch", "label"}
 DEFAULT_API_TIMEOUT_SECS = 15.0
 
 
@@ -115,6 +115,7 @@ def api_request(
     path: str,
     query: dict[str, object] | None = None,
     body: dict[str, object] | None = None,
+    json_body: object | None = None,
     auth_required: bool,
 ) -> object:
     api_base = (os.environ.get("GITEE_API_BASE") or DEFAULT_API_BASE).rstrip("/")
@@ -129,7 +130,11 @@ def api_request(
     if token:
         # #4281: keep the token out of the URL (proxy logs, Referer, crash dumps).
         headers["Authorization"] = f"Bearer {token}"
-    if body:
+    if json_body is not None:
+        # Gitee v5 atomic label endpoints take a JSON array of label names.
+        payload = json.dumps(json_body, ensure_ascii=False).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    elif body:
         payload = encode_query(body, include_empty=True).encode("utf-8")
         headers["Content-Type"] = "application/x-www-form-urlencoded"
     request = urllib.request.Request(url, data=payload, headers=headers, method=method)
@@ -183,6 +188,55 @@ def repo_path_branch(repo: str, branch: str) -> str:
     """
     owner, name = repo.split("/", 1)
     return f"/repos/{owner}/{name}/branches/{branch}"
+
+
+def repo_path_labels(repo: str, number: str, label_name: str = "") -> str:
+    """Atomic issue-label endpoints (raw-20261208T061941Z).
+
+    Unlike the owner-level issue PATCH path, Gitee v5's label endpoints carry
+    the repo name in the URL: `/repos/{owner}/{repo}/issues/{number}/labels`.
+    """
+    owner, name = repo.split("/", 1)
+    base = f"/repos/{owner}/{name}/issues/{number}/labels"
+    return f"{base}/{label_name}" if label_name else base
+
+
+def cmd_label(args: argparse.Namespace) -> object:
+    """Atomic label operations via Gitee v5 /issues/{n}/labels.
+
+    add/replace send a JSON array of names (POST/PUT); remove uses the
+    comma-batch DELETE path so no read-then-full-update race is possible.
+    """
+    repo = detect_repo(args.repo)
+    action, number = args.action, args.number
+    if action == "list":
+        return api_request(
+            method="GET",
+            path=repo_path_labels(repo, number),
+            auth_required=False,
+        )
+    if not args.labels:
+        raise SystemExit("label add/remove/replace requires --labels <name[,name...]>")
+    if action in ("add", "replace"):
+        names = [part.strip() for part in str(args.labels).split(",") if part.strip()]
+        if not names:
+            raise SystemExit("--labels must contain at least one non-empty label name")
+        return api_request(
+            method="POST" if action == "add" else "PUT",
+            path=repo_path_labels(repo, number),
+            json_body=names,
+            auth_required=True,
+        )
+    if action == "remove":
+        # Slash-bearing names (e.g. kind/raw) must stay in one path segment;
+        # commas are kept literal to preserve Gitee's batch-delete contract.
+        encoded = urllib.parse.quote(args.labels, safe=",")
+        return api_request(
+            method="DELETE",
+            path=repo_path_labels(repo, number, encoded),
+            auth_required=True,
+        )
+    raise SystemExit(f"unknown label action: {action}")
 
 
 def cmd_delete_branch(args: argparse.Namespace) -> object:
@@ -433,6 +487,12 @@ def build_parser() -> argparse.ArgumentParser:
     delete_branch_parser = subparsers.add_parser("delete-branch")
     delete_branch_parser.add_argument("branch", help="Branch name to delete (e.g. feature/raw-20260514T103532Z-foo)")
     delete_branch_parser.set_defaults(func=cmd_delete_branch)
+
+    label_parser = subparsers.add_parser("label")
+    label_parser.add_argument("action", choices=["add", "remove", "list", "replace"])
+    label_parser.add_argument("number", type=str)
+    label_parser.add_argument("--labels", help="comma-separated label names (add/remove/replace)")
+    label_parser.set_defaults(func=cmd_label)
     return parser
 
 
