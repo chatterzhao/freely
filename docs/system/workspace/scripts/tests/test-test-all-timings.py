@@ -20,6 +20,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import windows_test_support as wbs  # raw-20261207T095011Z: no WSL shim
 
 
 def find_root(start: Path) -> Path:
@@ -91,7 +92,7 @@ def _env() -> dict:
 
 def _run_once(corpus: Path, cache: Path) -> subprocess.CompletedProcess:
     runner = _patched_runner(corpus, cache)
-    return subprocess.run(["bash", str(runner), "--ci"], capture_output=True,
+    return subprocess.run(wbs.bash_args(runner,  "--ci"), capture_output=True,
                           text=True, errors="replace", timeout=300, env=_env())
 
 

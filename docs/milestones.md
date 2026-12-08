@@ -17,6 +17,23 @@
 ### completed_issues
 1. `I-20261208T052604Z-A`
 
+## M-20261207T095011Z-A
+- title: fix — 测试裸 bash 统一走 windows_test_support
+- status: active
+### candidate_issues
+1. `C-20261207T095011Z-A`
+- milestone: M-20261207T095011Z-A
+- status: promoted
+- promoted_issue_id: `I-20261207T095011Z-A`
+- promoted_issue_path: docs/B2-docs/platform/windows-test-lane/raw-20261207T095011Z/issues/I-20261207T095011Z-A.md
+- source_candidate: docs/B1-docs/raw-20261207T095011Z/candidates.md#C-20261207T095011Z-A
+### committed_issues
+1. `I-20261207T095011Z-A`
+- milestone: M-20261207T095011Z-A
+- status: completed
+- completed_at: 2026-12-08T05:00:00Z
+- issue_path: docs/B2-docs/platform/windows-test-lane/raw-20261207T095011Z/issues/I-20261207T095011Z-A.md
+### completed_issues
 ## M-20261208T045902Z-A
 - title: fix — issue-sync 裸 raw key 统一解析（raw- 前缀回退）
 - status: active

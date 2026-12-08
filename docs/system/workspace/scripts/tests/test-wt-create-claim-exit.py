@@ -25,6 +25,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import windows_test_support as wbs  # raw-20261207T095011Z: never spawn the WSL shim
+
 ROOT = Path(__file__).resolve().parents[5]
 WT_CREATE = ROOT / "docs/system/workspace/scripts/worktree/wt-create"
 
@@ -105,7 +107,7 @@ class WtCreateClaimExitTests(unittest.TestCase):
         env["STUB_MODE"] = mode
         env.update(extra_env or {})
         proc = subprocess.run(
-            ["bash", str(harness)],
+            wbs.bash_args(harness),
             capture_output=True, text=True, errors="replace", timeout=60, env=env,
         )
         return proc.returncode, proc.stdout + proc.stderr

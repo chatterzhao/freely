@@ -12,6 +12,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+import windows_test_support as wbs  # raw-20261207T095011Z: no WSL shim
 
 DISPATCH_RE = re.compile(r'^    ([a-z][a-z0-9-]*)\)\s', re.M)
 MAIN_BLOCK_RE = re.compile(
@@ -49,7 +50,7 @@ def at002() -> int:
     pybin = "/workspace/.bin"
     if os.path.isdir(pybin):
         env["PATH"] = pybin + os.pathsep + env.get("PATH", "")
-    cmd = ["bash", str(ROOT / "bin/freely"), "wt-fleet-status", "--project", str(ROOT)]
+    cmd = [wbs.bash(), str(ROOT / "bin/freely"), "wt-fleet-status", "--project", str(ROOT)]
     try:
         r = subprocess.run(cmd, cwd="/tmp", capture_output=True, text=True, timeout=180, env=env)
     except subprocess.TimeoutExpired:
