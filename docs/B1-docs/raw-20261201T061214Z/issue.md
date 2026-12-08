@@ -3,11 +3,12 @@ schema_version: '1'
 local_id: raw-20261201T061214Z
 kind: raw
 phase_state: absorbed
-platform_state: open
 absorbed_into: I-20261201T061214Z-A
+platform_state: open
 promoted_children:
 - I-20261201T061214Z-A
 completed_at: '2026-12-08T13:30:00Z'
+canonical_issue_path: ''
 platform_ids:
   github:
     issue_id: '4788'
