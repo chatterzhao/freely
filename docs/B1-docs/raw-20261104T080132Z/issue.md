@@ -15,10 +15,12 @@ platform_ids:
     synced_at: ''
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/runtime/state-atomic/raw-20261104T080132Z/issues/I-20261104T080132Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-08T16:17:43Z'
+  gitee: '2026-12-08T16:17:43Z'
 hash: ''
 created_at: '2026-11-04T08:01:32Z'
-updated_at: '2026-12-09T00:09:38+08:00'
+updated_at: '2026-12-08T16:17:43Z'
 intake_id: ''
 author: platform
 channel: github
@@ -58,3 +60,11 @@ session 状态以文件为真相（`.freely/run/*.env`、state 文件），写�
 - GREEN：所有状态写入走同一原子写函数，无裸重定向写状态文件。
 - GREEN：状态文件含 `schema_version`/`writer_pid`/`updated_at`。
 - GREEN：非法状态转移有测试断言报错。
+
+### comment-20261208T161743Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261104T080132Z-A"]
+
+拆解为以下任务:
+1. [I-20261104T080132Z-A](will-be-updated)
