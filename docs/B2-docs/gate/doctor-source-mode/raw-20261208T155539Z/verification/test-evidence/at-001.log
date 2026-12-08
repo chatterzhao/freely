@@ -1,0 +1,8 @@
+=== RED (develop baseline) ===
+  [FAIL] source mode ok
+  [FAIL] installed mode still strict
+SUMMARY: 0 ok, 2 failed
+=== GREEN ===
+  [ok] source mode ok
+  [ok] installed mode still strict
+SUMMARY: 2 ok, 0 failed

@@ -126,6 +126,17 @@ def check_state(home: Path, project: Path, bin_path: Path) -> dict:
     details: dict[str, str] = {}
     home, project, bin_path = Path(home), Path(project), Path(bin_path)
 
+    # Source mode: the `freely` command runs straight from this source tree's
+    # bin/ (not a symlink into ~/.freely/versions/). There is no installed
+    # artifact to compare against, so a dangling/stale `versions/latest` is
+    # irrelevant — fail-closed here would be a false alarm (IL03NV).
+    if not bin_path.is_symlink() and str(bin_path.resolve()).startswith(str(project.resolve())):
+        details["mode"] = "source"
+        details["command_path"] = str(bin_path.resolve())
+        return {"ok": True, "errors": [], "details": details}
+
+    details["mode"] = "installed"
+
     head = head_of(project)
     if not head:
         errors.append("cannot resolve project HEAD (not a git tree?)")
