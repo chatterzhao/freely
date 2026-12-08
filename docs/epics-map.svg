@@ -475,6 +475,8 @@
   <text x="65" y="3719" fill="#333">close-merged</text>
   <rect id="epic-runtime" x="35" y="3732" width="730" height="746" fill="#e0f2f1" stroke="#00695c" stroke-width="2" rx="4"/>
   <text x="50" y="3748" font-size="14" font-weight="bold" fill="#00695c">runtime</text>
+  <rect id="story-selfhost-init" x="55" y="4466" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4479" fill="#333">selfhost-init</text>
   <rect id="story-init-agent-roles" x="55" y="4470" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4483" fill="#333">init-agent-roles</text>
   <rect id="story-doctor-ux" x="55" y="4478" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
