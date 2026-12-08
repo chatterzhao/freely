@@ -87,5 +87,15 @@ class GithubPlainOutputTests(unittest.TestCase):
         self.assertEqual(env.get("CLICOLOR_FORCE"), "0")
 
 
+    def test_github_credential_write_env_disables_color(self):
+        gc_path = ROOT / "docs/system/workspace/scripts/sync/github_credential.py"
+        spec = importlib.util.spec_from_file_location("github_credential", gc_path)
+        gc = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(gc)
+        env = gc._env_for(gc.Candidate(source="test", env={}))
+        self.assertEqual(env.get("NO_COLOR"), "1")
+        self.assertEqual(env.get("CLICOLOR_FORCE"), "0")
+
+
 if __name__ == "__main__":
     unittest.main()
