@@ -131,6 +131,14 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/quality/docs_validate.py",
+      "target": "bin/docs-validate",
+      "sha256": "8fb2d4ac4215a02cf41ff16fab4d210671258f8aff6123c68d801d66ff08bb02",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/runtime/gitee-issue.py",
       "target": "bin/gitee-issue",
       "sha256": "0590ac90a44e13db74f267aaca5ab6423a413cb9ca017ceeeac812cccb28e358",
@@ -245,7 +253,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/pretests-gate",
       "target": "bin/pretests-gate",
-      "sha256": "6b75782ef16c2fcd28a06237740adfbd192716a6e3977d8097d56f3e9970a75b",
+      "sha256": "033e035189ac91849bfc8320a05e9974e637a0351900d58e2e4201f7d77e7b2b",
       "mode": "delegate",
       "note": "exec projection"
     },

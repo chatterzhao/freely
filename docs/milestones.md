@@ -4710,3 +4710,21 @@
 - completed_at: 2026-12-08T14:20:00Z
 - issue_path: docs/B2-docs/tooling/command-manifest/raw-20261104T080251Z/issues/I-20261104T080251Z-A.md
 ### completed_issues
+
+## M-20261104T080236Z-A
+- title: feat — doc schema 真源
+- status: active
+### candidate_issues
+1. `C-20261104T080236Z-A`
+- milestone: M-20261104T080236Z-A
+- status: promoted
+- promoted_issue_id: `I-20261104T080236Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/doc-schema/raw-20261104T080236Z/issues/I-20261104T080236Z-A.md
+- source_candidate: docs/B1-docs/raw-20261104T080236Z/candidates.md#C-20261104T080236Z-A
+### committed_issues
+1. `I-20261104T080236Z-A`
+- milestone: M-20261104T080236Z-A
+- status: completed
+- completed_at: 2026-12-08T14:30:00Z
+- issue_path: docs/B2-docs/tooling/doc-schema/raw-20261104T080236Z/issues/I-20261104T080236Z-A.md
+### completed_issues
