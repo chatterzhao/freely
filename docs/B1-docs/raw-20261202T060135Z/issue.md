@@ -2,6 +2,7 @@
 local_id: raw-20261202T060135Z
 kind: raw
 phase_state: absorbed
+platform_state: open
 platform_ids:
   github:
     issue_id: '4807'
