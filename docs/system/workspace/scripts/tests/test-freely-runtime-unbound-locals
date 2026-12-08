@@ -1,0 +1,131 @@
+#!/usr/bin/env bash
+# Regression: runtime start/stop paths must not crash on set -u unbound locals.
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../../.." && pwd -P)"
+CASE="${1:---all}"
+TMP_DIR="$(mktemp -d /tmp/freely-unbound-locals.XXXXXX)"
+trap 'rm -rf "$TMP_DIR"' EXIT
+
+fail() { printf '%s\n' "$*"; exit 1; }
+
+case_recovered() {
+  local out rc
+  bash -lc '
+    set -euo pipefail
+    source "'"$ROOT_DIR"'/docs/system/workspace/scripts/runtime/freely"
+
+    project="'"$TMP_DIR"'/project"
+    worker="'"$TMP_DIR"'/worker"
+    mkdir -p "$project/.freely/run" "$worker/.freely/run"
+    : >"$project/.freely/config.env"
+    : >"$worker/.freely/config.env"
+    cat >"$worker/.freely/run/workcell-state.env" <<EOF
+DESIRED_RUNTIME_STATE="running"
+LAST_ROLE_HINT="worker"
+LAST_EXIT_REASON=""
+EOF
+
+    git() {
+      if [[ "$1" == "-C" && "$3" == "rev-parse" && "$4" == "--show-toplevel" ]]; then
+        printf "%s\n" "$project"; return 0
+      fi
+      if [[ "$1" == "-C" && "$3" == "worktree" && "$4" == "list" && "$5" == "--porcelain" ]]; then
+        printf "worktree %s\nbranch refs/heads/develop\n\nworktree %s\nbranch refs/heads/fix-test\n" "$project" "$worker"
+        return 0
+      fi
+      command git "$@"
+    }
+    effective_runtime_role_for_project() { printf "manager\n"; }
+    normalize_runtime_worktree_path() { printf "%s\n" "$1"; }
+    config_file() { printf "%s/.freely/config.env\n" "$1"; }
+    workcell_state_file() { printf "%s/.freely/run/workcell-state.env\n" "$1"; }
+    run_dir_for_project() { printf "%s/.freely/run\n" "$1"; }
+    reconcile_delegated_runtime_handoff_state_if_needed() { :; }
+    worker_project_has_terminal_exit_contract() { return 1; }
+    manager_continuity_explicitly_freezes_worker_project() { return 1; }
+    authoritative_worker_prompt_file_for_project() { printf ""; }
+    worker_project_is_absorbed_merged_lane() { return 1; }
+    worker_project_is_retire_ready_merged_followthrough() { return 1; }
+    worker_prompt_targets_retire_ready_merged_worktree() { return 1; }
+    project_current_blocking_intent_signature() { printf ""; }
+    manager_other_worker_holds_blocking_intent_signature() { return 1; }
+    worker_project_has_launchable_verification_contract() { return 0; }
+    start_workcell_supervisor_async() { :; }
+    write_workcell_state() { :; }
+    append_runtime_event() { :; }
+    log_info() { :; }
+    log_warn() { :; }
+    reset_project_runtime_discovery_cache() { :; }
+    latest_generated_manager_continuity_file_for_project() { printf ""; }
+    manager_runtime_launch_workers_from_latest_task() { printf "0\n"; }
+
+    recovered="$(manager_runtime_recover_workers_if_needed "$project" true)"
+    rc=$?
+    printf "recovered=%s no-unbound rc=%s\n" "$recovered" "$rc"
+    [[ "$recovered" =~ ^[0-9]+$ ]] && [[ "$rc" -eq 0 ]]
+  ' 2>&1
+  rc=$?
+  if [[ "$rc" -ne 0 ]] || printf '%s\n' "$out" | grep -q 'unbound variable'; then
+    printf 'FAIL: AT-001\n%s\n' "$out"
+    return 1
+  fi
+  printf '%s\n' "$out"
+  printf 'PASS: AT-001\n'
+}
+
+case_stop_candidates() {
+  local out rc
+  bash -lc '
+    set -euo pipefail
+    source "'"$ROOT_DIR"'/docs/system/workspace/scripts/runtime/freely"
+
+    project="'"$TMP_DIR"'/stop-project"
+    mkdir -p "$project/.freely/run"
+
+    state_dir() { printf "%s/.freely\n" "$1"; }
+    run_dir_for_project() { printf "%s/.freely/run\n" "$1"; }
+    stop_marker_file() { printf "%s/.freely/run/stop.marker\n" "$1"; }
+    cleanup_project_start_lock_if_stale_for_runtime() { :; }
+    acquire_project_start_lock_or_wait() { return 0; }
+    ensure_manager_watchdog_pid_file() { printf "%s/.freely/run/no-watchdog.pid\n" "$1"; }
+    interruption_dispatcher_pid_file() { printf "%s/.freely/run/no-dispatcher.pid\n" "$1"; }
+    discover_manager_watchdog_pids() { return 0; }
+    discover_interruption_dispatcher_pids() { return 0; }
+    discover_supervisor_pids() { return 0; }
+    valid_ai_pid_for_project() { return 1; }
+    valid_supervisor_pid_for_project() { return 1; }
+    valid_discovered_supervisor_pid_for_project() { return 1; }
+    project_owned_manager_watchdog_pid_for_project() { return 1; }
+    project_owned_interruption_dispatcher_pid_for_project() { return 1; }
+    pid_hint_from_file_without_process_inspection() { printf ""; }
+    terminate_pid_with_graceful_wait() { :; }
+    _stop_acp_bridge() { :; }
+    role_hint_for_project() { printf "worker\n"; }
+    _acp_bridge_short_hash() { printf "fixture\n"; }
+    pkill() { :; }
+    log_info() { :; }
+    log_warn() { :; }
+
+    stop_project_runtime "$project" unit_fixture_stop
+    printf "stop-candidates-initialized no-unbound rc=0\n"
+  ' 2>&1
+  rc=$?
+  if [[ "$rc" -ne 0 ]] || printf '%s\n' "$out" | grep -q 'unbound variable'; then
+    printf 'FAIL: AT-002\n%s\n' "$out"
+    return 1
+  fi
+  printf '%s\n' "$out"
+  printf 'PASS: AT-002\n'
+}
+
+status=0
+if [[ "$CASE" == "--case" && "${2:-}" == "recovered" ]] || [[ "$CASE" == "--all" ]] || [[ "$CASE" == "--case=recovered" ]]; then
+  case_recovered || status=1
+fi
+if [[ "$CASE" == "--case" && "${2:-}" == "stop-candidates" ]] || [[ "$CASE" == "--all" ]] || [[ "$CASE" == "--case=stop-candidates" ]]; then
+  case_stop_candidates || status=1
+fi
+
+[[ "$status" -eq 0 ]] || exit 1
+printf '[PASS] runtime start/stop unbound locals regression\n'

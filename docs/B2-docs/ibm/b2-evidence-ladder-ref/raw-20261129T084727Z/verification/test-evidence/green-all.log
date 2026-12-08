@@ -1,0 +1,2 @@
+PASS at-001: all B2 ladder references resolve
+PASS at-002: target PRD preserves five-level ladder

@@ -1,0 +1,13 @@
+ok   helper defined
+ok   helper invoked after test worktree merge
+ok   delegates to attest-meta
+ok   prints stale retry guidance
+ok   no write channel bypass
+ok   rc=0 propagates
+ok   attest-meta called with gate
+ok   stored sensitive paths reused
+ok   success receipt printed
+ok   rc=1 propagates
+ok   retry guidance on failure
+ok   missing gate fails closed
+SUMMARY: 12 ok, 0 failed

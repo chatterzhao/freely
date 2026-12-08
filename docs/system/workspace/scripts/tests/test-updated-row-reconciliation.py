@@ -77,7 +77,12 @@ def main() -> int:
 
     phase = BASE_BODY.format(updated="2026-11-26T04:58:57Z").replace("| phase_state | `absorbed` |", "| phase_state | `proposed` |")
     phase_rec = mod.canonical_projection(record("20261125T122804Z", phase))
-    check("lifecycle table row still diverges", phase_rec["fingerprint"] != new["fingerprint"])
+    check("phase_state projection row does not diverge (raw-20261201T064305Z)",
+          phase_rec["fingerprint"] == new["fingerprint"], f"{phase_rec['fingerprint'][:12]} vs {new['fingerprint'][:12]}")
+
+    open_rec = mod.canonical_projection(record("20261125T122804Z", phase, state="open"))
+    check("true state divergence (open vs closed) still detected",
+          open_rec["fingerprint"] != new["fingerprint"])
 
     key = "20261125T122804Z"
     replicas = {

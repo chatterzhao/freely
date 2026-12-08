@@ -1,0 +1,23 @@
+AT source: /Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/fix-raw-20261206T064906Z-b1
+=== AT-001 / AT-002: suggested_command on content_diverged ===
+  [ok] platform scope content_diverged present
+  [FAIL] AT-001 platform suggests issue-sync update — ''
+  [ok] local scope content_diverged present
+  [FAIL] AT-002 local suggests sync/promote-finalize recovery — ''
+=== AT-004: decision unchanged ===
+  [ok] AT-004 diverged replicas remain not-ok
+  [ok] AT-004 diverged replicas remain block
+=== AT-003: pr-create failure block is actionable ===
+  [FAIL] AT-003 pr-create names promote-finalize
+  [FAIL] AT-003 pr-create names issue-sync update
+  [FAIL] AT-003 pr-create names issue-sync close
+  [FAIL] AT-003 pr-create states absorbed+open criterion
+  [ok] AT-003 fail-closed block retained
+=== AT-004: canonical guidance covers promote-finalize ===
+  [FAIL] AT-004 workflow SKILL names promote-finalize
+  [FAIL] AT-004 B1 SKILL names promote-finalize
+  [FAIL] AT-004 B2 SKILL names promote-finalize
+  [ok] AT-004 commands names promote-finalize
+  [FAIL] AT-004 ibm-framework names promote-finalize
+  [ok] existing suggested_command renderer intact
+SUMMARY: 7 ok, 10 failed

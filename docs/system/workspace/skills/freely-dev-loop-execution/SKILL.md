@@ -56,14 +56,18 @@ supersedes: []
 ### 情景 B：回写执行进度
 
 这样做：
-1. 仅把执行态写入 `docs/B2-docs/{epic-name}/p-{issue}.md`（`{epic-name}` 由 `freely-doc-B2_IBM-execution` skill 确定——与 I-* issue 所在的 epic 一致）：
+1. 仅把执行态写入 owner I-* issue 共置的 canonical progress：
+   `docs/B2-docs/{epic-name}/{story-name}/raw-{raw-key}/progress/p-I-{raw-key}-{suffix}.md`
+   （`{epic-name}` / `{story-name}` 与 I-* issue 所在的 B2 能力域/故事包一致，由 `freely-doc-B2_IBM-execution` skill 确定）。
+   progress 文件必须显式声明 `- issue_id: I-{raw-key}-{suffix}` 与 `- issue_path: docs/B2-docs/{epic-name}/{story-name}/raw-{raw-key}/issues/I-{raw-key}-{suffix}.md`。
    - 当前实现进度
    - 测试结果
    - blocker
    - 恢复上下文
    - 当前活跃 `session_refs`
-2. 不把 candidate 收敛或纯 IBM 状态写进 `progress`。
+2. 不把 candidate 收敛或纯 IBM 状态写进 `progress`。`docs/B2-docs/ibm/_legacy-progress/**` 只做历史只读兼容，不是新 lane 的规范落点。
 3. 同步更新 milestone 与 issue 状态，并把 `phase_state` 置为 `in_dev`。
+4. 该路径与 `governance-merge-gate` 的 `is_progress_path()` 由同一契约绑定：测试会从本段示例抽取路径并交给 gate 谓词校验；不要把 progress 写到旧的 epic 级 `p-{issue}.md` 或任意 `docs/progress/**`。
 
 ### 情景 C：实现中发现边界外新问题
 

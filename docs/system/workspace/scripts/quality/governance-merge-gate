@@ -72,6 +72,20 @@ IMPLEMENTATION_DECISION_NOTE_FIELDS = (
     "boundary_non_goals",
     "residual_risk",
 )
+# Single executable contract for progress artifact paths. New lanes colocate
+# progress with their owner I-* issue; the legacy migration directory stays
+# readable for historical lanes. Owner binding is validated separately and is
+# intentionally unchanged.
+CANONICAL_PROGRESS_PATH_RE = re.compile(
+    r"^docs/B2-docs/.+/raw-[^/]+/progress/p-I-[^/]+\.md$"
+)
+LEGACY_PROGRESS_PATH_RE = re.compile(r"^docs/B2-docs/ibm/_legacy-progress/.+\.md$")
+
+
+def is_progress_path(path: str) -> bool:
+    return bool(CANONICAL_PROGRESS_PATH_RE.match(path) or LEGACY_PROGRESS_PATH_RE.match(path))
+
+
 _ENV_IMPL_PREFIXES = os.environ.get("FREELY_IMPLEMENTATION_PATH_PREFIXES", "")
 IMPLEMENTATION_PATH_PREFIXES = (
     tuple(_ENV_IMPL_PREFIXES.split(":")) if _ENV_IMPL_PREFIXES
@@ -1221,7 +1235,7 @@ def main() -> int:
     candidate_paths: Set[str] = {p for p in changed_paths if p.startswith("docs/B1-docs/") and p.endswith("/candidates.md")}
     touched_candidate_paths: Set[str] = set(candidate_paths)
     issue_paths: Set[str] = {p for p in changed_paths if re.match(r"docs/B2-docs/.+/issues/.+\.md$", p) or re.match(r"docs/B1-docs/(raw-|I-).+/issue\.md$", p)}
-    progress_paths: Set[str] = {p for p in changed_paths if re.match(r"docs/B2-docs/ibm/_legacy-progress/.+\.md$", p)}
+    progress_paths: Set[str] = {p for p in changed_paths if is_progress_path(p)}
     review_paths: Set[str] = {p for p in changed_paths if re.match(r"docs/B2-docs/.+/code-reviews/.+\.md$", p)}
     milestones_changed = "docs/milestones.md" in changed_paths
 
@@ -2009,7 +2023,9 @@ def main() -> int:
             if phase in {"in_dev", "blocked_dev"} and not has_progress:
                 errors.append(
                     f"{issue.issue_id} in {issue.path} touches capability/implementation changes while still in phase '{phase}', but the same develop-bound diff carries no same-line progress artifact. "
-                    f"Runtime or product-surface changes must bring the concrete progress owner into the same diff, not just the bare issue document."
+                    f"Runtime or product-surface changes must bring the concrete progress owner into the same diff, not just the bare issue document. "
+                    f"Accepted paths: docs/B2-docs/<epic>/<story>/raw-<key>/progress/p-I-<key>-<suffix>.md (preferred) or docs/B2-docs/ibm/_legacy-progress/** (legacy only). "
+                    f"The progress file must still declare - issue_id / - issue_path bound to this issue."
                 )
             if phase == "in_verification" and not (has_progress or has_review):
                 errors.append(

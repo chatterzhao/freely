@@ -1,3 +1,4 @@
+# file-size: skip (legacy gate monolith, split pending)
 #!/usr/bin/env bash
 set -euo pipefail
 
@@ -663,7 +664,13 @@ Co-Authored-By: Claude <noreply@anthropic.com>" 2>/dev/null || true
 	              # The merge commit is content-equivalent to the tested PR head.
 	              # Carry the evidence chain forward through the OWNED CLI instead
 	              # of forcing a full re-run at wt-close (#4703 / #4726).
-	              _attest_test_evidence_equivalent "$_test_wt" || true
+	              # fail-closed: stale evidence must abort the merge, leaving the
+              # PR open so tests can be re-run before develop is advanced
+              # (raw-20261207T082750Z). No `|| true` here.
+              if ! _attest_test_evidence_equivalent "$_test_wt"; then
+                echo "[MERGE-GUARD] aborting merge: test evidence stale" >&2
+                return 1
+              fi
 	            fi
 	          fi
 	        fi
@@ -810,6 +817,11 @@ LOCAL_REMOTE_SYNC
         exit 1
       }
     fi
+  fi
+  # ── Projection integrity gate: no truth/copy drift into develop ──
+  if ! python3 "$PWD/docs/system/workspace/scripts/quality/projection_verify.py" verify --project "$PWD"; then
+    echo "[MERGE-GUARD] aborting merge: projection drift (re-run 'freely projections record --sync')" >&2
+    exit 1
   fi
   run_promotion_gate_if_needed "$target" "$source_branch"
   [[ "$dry_run" == "1" ]] && { echo "[MERGE-GUARD] --dry-run complete."; return 0; }

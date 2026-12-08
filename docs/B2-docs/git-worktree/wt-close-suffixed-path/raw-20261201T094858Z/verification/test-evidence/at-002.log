@@ -1,0 +1,1 @@
+PASS at-002: wt-close reads raw issue from suffixed worktree path

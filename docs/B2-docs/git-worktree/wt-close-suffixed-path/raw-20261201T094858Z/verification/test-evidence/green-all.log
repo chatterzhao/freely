@@ -1,0 +1,2 @@
+PASS at-001: wt-close resolve block overrides path with wt_path
+PASS at-002: wt-close reads raw issue from suffixed worktree path

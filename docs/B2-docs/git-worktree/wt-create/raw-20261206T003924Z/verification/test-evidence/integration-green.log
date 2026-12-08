@@ -1,0 +1,47 @@
+== test-wt-create-doing-claim
+test_any_doing_blocks_and_writes_nothing (__main__.DoingClaimTests.test_any_doing_blocks_and_writes_nothing) ... ok
+test_no_doing_acquires_on_all_platforms (__main__.DoingClaimTests.test_no_doing_acquires_on_all_platforms) ... ok
+test_release_removes_doing (__main__.DoingClaimTests.test_release_removes_doing) ... ok
+test_unreadable_only_platform_does_not_claim (__main__.DoingClaimTests.test_unreadable_only_platform_does_not_claim) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+rc=0
+== test-command-lifecycle-wt-create
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+rc=0
+== test-contract-single-source
+AT-001 source: /workspace/codespace/freely-worktrees/test-pre-merge-20261206T003924Z-claim-doing-rc3-recovery
+=== STATIC: single source wiring ===
+  [ok] deploy-skills uses the shared registry path and has no claude fallback
+  [ok] ACP tool setup reuses $TOOL_REGISTRY instead of a wrong local path
+  [ok] runtime/paths.sh owns the registry path constant
+  [ok] no production reference to the wrong registry path ([])
+  [ok] wt-create normalizes raw keys through the single owner
+  [ok] raw_key_canon.py understands legacy keys and is callable
+=== BEHAVIOR: registry present/missing ===
+  [ok] registry present: registry tools are read (cline detected)
+  [ok] registry missing: deploy-skills fails closed
+  [ok] explicit --tools still works
+=== BEHAVIOR: legacy raw-key normalization ===
+  [ok] legacy YYYYMMDD-HHMM pads seconds
+  [ok] legacy YYYYMMDD-HHMMSS keeps seconds
+  [ok] canonical key is unchanged
+  [ok] branch name yields canonical key
+SUMMARY: 13 ok, 0 failed
+rc=0
+== test-fullwidth-variable-boundary
+ok   wt-create source readable
+ok   no full-width punctuation glued to a variable
+ok   failure receipt uses explicit boundary
+ok   nonzero wrapper fails closed
+ok   no unbound variable in stderr
+ok   actionable refusal printed
+SUMMARY: 6 ok, 0 failed
+rc=0

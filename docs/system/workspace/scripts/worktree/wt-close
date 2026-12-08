@@ -44,7 +44,8 @@ Options (按场景选择):
 
   ── 正常关闭 (PR 已 merge，无需 bypass) ──
   (no flags)         Standard close.  Requires clean worktree, synced test worktree,
-                      passed pretests, completed phase_state.
+                      completed phase_state. Pretests are verified here as a
+                      post-merge retirement check (pr-merge already gates them).
 
   ── 彻底丢弃（不可恢复）──
   --force            永久丢弃。必须配合 --raw-key 和 --reason。绕过自治门禁的拒绝判定
@@ -598,6 +599,11 @@ if [[ -z "$wt_path" ]]; then
   fi
 else
   echo "wt-close: worktree = $wt_path"
+  # The resolved worktree path (git worktree list) is the single source of truth.
+  # The directory name derived from the branch lacks wt-create's uniqueness suffix
+  # (raw-20261201T094858Z), so downstream phases must read the real path.
+  PROJECT_WORKTREE_PATH="$wt_path"
+  ISSUES_DIR="$PROJECT_WORKTREE_PATH/docs/B1-docs"
 fi
 
 # ── Extract issue id ──

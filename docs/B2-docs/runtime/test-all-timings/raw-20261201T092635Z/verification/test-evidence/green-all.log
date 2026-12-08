@@ -1,0 +1,2 @@
+PASS at-001: timings file written with all cases (4)
+PASS at-002: SUMMARY contract intact and slow tests printed
