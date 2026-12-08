@@ -1,3 +1,37 @@
+## M-20261208T045902Z-A
+- title: fix — issue-sync 裸 raw key 统一解析（raw- 前缀回退）
+- status: active
+### candidate_issues
+1. `C-20261208T045902Z-A`
+- milestone: M-20261208T045902Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T045902Z-A`
+- promoted_issue_path: docs/B2-docs/platform/issue-sync-modules/raw-20261208T045902Z/issues/I-20261208T045902Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T045902Z/candidates.md#C-20261208T045902Z-A
+### committed_issues
+1. `I-20261208T045902Z-A`
+- milestone: M-20261208T045902Z-A
+- status: completed
+- completed_at: 2026-12-08T05:12:00Z
+- issue_path: docs/B2-docs/platform/issue-sync-modules/raw-20261208T045902Z/issues/I-20261208T045902Z-A.md
+### completed_issues
+
+## M-20261207T095916Z-A
+- title: feat — 并发 merge 排队 + dry-run 前置引导
+- status: active
+### candidate_issues
+1. `C-20261207T095916Z-A`
+- milestone: M-20261207T095916Z-A
+- status: promoted
+- promoted_issue_id: `I-20261207T095916Z-A`
+- promoted_issue_path: docs/B2-docs/worktree-lifecycle/merge-lock-queue/raw-20261207T095916Z/issues/I-20261207T095916Z-A.md
+- source_candidate: docs/B1-docs/raw-20261207T095916Z/candidates.md#C-20261207T095916Z-A
+### committed_issues
+1. `I-20261207T095916Z-A`
+- milestone: M-20261207T095916Z-A
+- status: completed
+- completed_at: 2026-12-08T04:45:00Z
+- issue_path: docs/B2-docs/worktree-lifecycle/merge-lock-queue/raw-20261207T095916Z/issues/I-20261207T095916Z-A.md
 ## M-20261104T080152Z-A
 - title: fix — 生成 AGENTS 合并链与 LAWS 对齐 + 一致性守卫
 - status: active
