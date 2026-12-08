@@ -4,23 +4,31 @@ local_id: raw-20261104T080139Z
 kind: raw
 phase_state: absorbed
 absorbed_into: I-20261104T080139Z-A
-platform_ids: {"github": {"issue_id": "4172", "url": "https://github.com/chatterzhao/freely/issues/4172", "synced_at": ""}}
+platform_ids:
+  github:
+    issue_id: '4172'
+    url: https://github.com/chatterzhao/freely/issues/4172
+    synced_at: ''
+  gitee:
+    issue_id: IKSWBW
+    url: https://gitee.com/zhaoquan/freely/issues/IKSWBW
+    synced_at: '2026-12-08T16:48:04Z'
 primary_platform: github
-canonical_issue_path: 
+canonical_issue_path: null
 last_synced_comment_at: {}
-hash: 
+hash: null
 created_at: '2026-11-04T08:01:39Z'
-updated_at: '2026-12-08T16:45:03Z'
-intake_id: 
+updated_at: '2026-12-08T16:48:04Z'
+intake_id: null
 author: platform
 channel: github
 session_refs: []
 platform_state: open
 promoted_children:
 - I-20261104T080139Z-A
-source_candidate: 
+source_candidate: null
 completed_at: '2026-12-08T16:50:00Z'
-closeout_note: 
+closeout_note: null
 ---
 
 
