@@ -1063,7 +1063,25 @@ if [[ -n "$_github_head" ]] && [[ -n "$_origin_head" ]] && [[ "$_github_head" !=
 fi
 _sync_head="${_github_head:-$_origin_head}"
 if [[ -n "$_sync_head" ]]; then
-  if git update-ref refs/heads/develop "$_sync_head" 2>/dev/null; then
+  # raw-20261130T114703Z: update-ref moves only the ref. When develop is the
+  # checked-out branch in the primary worktree, HEAD moves while index/worktree
+  # stay put -> a fake reverse staged diff that blocks every later commit.
+  _checked_out="$(git -C "$ROOT_DIR" rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+  _synced=0
+  if [[ "$_checked_out" == "develop" ]]; then
+    if ! git -C "$ROOT_DIR" diff --quiet HEAD -- 2>/dev/null || ! git -C "$ROOT_DIR" diff --cached --quiet 2>/dev/null; then
+      echo "ERROR: primary develop worktree is dirty; refusing to sync develop" >&2
+      exit 1
+    fi
+    if git -C "$ROOT_DIR" merge --ff-only "$_sync_head" >/dev/null 2>&1; then
+      _synced=1
+    fi
+  else
+    if git update-ref refs/heads/develop "$_sync_head" 2>/dev/null; then
+      _synced=1
+    fi
+  fi
+  if [[ "$_synced" -eq 1 ]]; then
     echo "  develop updated to $(git rev-parse --short develop)"
   else
     echo "  warning: sync failed, proceeding with local develop"

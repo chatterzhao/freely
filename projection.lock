@@ -525,7 +525,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-create",
       "target": "bin/wt-create",
-      "sha256": "3014c1eddb559acb199f413fc6b18995fba121fb3f0a059c137daadb6a74c85f",
+      "sha256": "8c39f157b19e00029dc7b976c745f8d39faac4b7db7abcc33982e45b47b12d03",
       "mode": "delegate",
       "note": "exec projection"
     },
