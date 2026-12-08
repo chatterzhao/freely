@@ -18,7 +18,7 @@ canonical_issue_path: docs/B2-docs/gate/closeout-deadlock/raw-20261208T113006Z/i
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-08T11:30:06Z'
-updated_at: '2026-12-08T11:58:30Z'
+updated_at: '2026-12-08T12:02:05Z'
 intake_id: ''
 author: platform
 channel: gitee
