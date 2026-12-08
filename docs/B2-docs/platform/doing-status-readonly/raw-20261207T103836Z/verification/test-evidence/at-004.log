@@ -1,0 +1,9 @@
+test_claim_reuses_status (__main__.CheckpointTests.test_claim_reuses_status) ... ok
+test_runtime_exposes_doing_commands (__main__.CheckpointTests.test_runtime_exposes_doing_commands) ... ok
+test_wt_close_clears_local_ownership (__main__.CheckpointTests.test_wt_close_clears_local_ownership) ... ok
+test_wt_create_uses_decision_not_claim_as_query (__main__.CheckpointTests.test_wt_create_uses_decision_not_claim_as_query) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK

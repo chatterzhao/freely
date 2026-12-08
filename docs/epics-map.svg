@@ -165,6 +165,8 @@
   <text x="65" y="3483" fill="#333">feedback-edit-metadata-fidelity</text>
   <rect id="story-gitee-search-known-id" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3673" fill="#333">gitee-search-known-id</text>
+  <rect id="story-doing-status-readonly" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#6a1b9a" stroke-width="1" rx="2"/>
+  <text x="65" y="3673" fill="#333">doing-status-readonly</text>
   <rect id="epic-human" x="35" y="1418" width="730" height="224" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2" rx="4"/>
   <text x="50" y="1434" font-size="14" font-weight="bold" fill="#7b1fa2">human</text>
   <rect id="story-chat-inbox-sqlite" x="55" y="1444" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
