@@ -20,12 +20,12 @@ last_synced_comment_at:
   gitee: '2026-12-08T08:26:23Z'
 hash: ''
 created_at: '2026-12-08T07:40:51Z'
-updated_at: '2026-12-08T08:26:23Z'
+updated_at: '2026-12-08T08:40:17Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261208T074051Z-A
 source_candidate: docs/B1-docs/raw-20261208T074051Z/candidates.md#C-20261208T074051Z-A
