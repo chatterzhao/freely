@@ -22,7 +22,7 @@ intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 ---
 
 # fix: [新项目 bootstrap] freely init 未同步 bin/ 与 docs/system/workspace/scripts/，项目
