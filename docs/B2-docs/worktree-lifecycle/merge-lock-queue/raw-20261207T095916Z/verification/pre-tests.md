@@ -85,6 +85,9 @@
 - target_environment: feature-raw-20261207T095916Z-merge-lock-queue
 - required_evidence: AT-001/AT-004 断言通过
 - blocker_taxonomy: execution_pending_or_failed
+- test_tasks:
+1. AT-004 dead-config 消除：`bash -c 'grep -q "waited=$((waited" docs/system/workspace/scripts/worktree/pr-merge-guarded && [[ $(grep -c test-pr-merge-lock-queue bin/test-all) -eq 2 ]] && echo registration OK'`
+2. AT-001 waited 自增：`bash docs/system/workspace/scripts/tests/test-pr-merge-lock-queue`（断言 waited>=1s）
 
 ## Integration
 - acceptance_target: 真实调用 pr-merge-guarded 在活跃锁下排队（AT-001）、dry-run 无锁（AT-003）
@@ -92,6 +95,9 @@
 - target_environment: test-pre-merge-20261207T095916Z-merge-lock-queue
 - required_evidence: AT-001/AT-003 断言通过
 - blocker_taxonomy: execution_pending_or_failed
+- test_tasks:
+1. AT-001 活跃锁下真实 pr-merge-guarded 排队并获取：`bash docs/system/workspace/scripts/tests/test-pr-merge-lock-queue`
+2. AT-003 dry-run 不拿锁无副作用：`bash docs/system/workspace/scripts/tests/test-pr-merge-lock-queue`
 
 ## End-to-End
 - acceptance_target: 真实 pr-merge-guarded 调用在活跃锁超时后干净中止并给出 --dry-run 引导（AT-002）
@@ -99,6 +105,8 @@
 - target_environment: test-pre-merge-20261207T095916Z-merge-lock-queue → develop merge chain
 - required_evidence: AT-002 断言通过
 - blocker_taxonomy: execution_pending_or_failed
+- test_tasks:
+1. AT-002 真实 guard 在活跃锁超时后中止并给出 --dry-run 引导：`bash docs/system/workspace/scripts/tests/test-pr-merge-lock-queue`
 
 ## Real-Environment
 - real_environment_status: pass
