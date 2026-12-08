@@ -1,0 +1,9 @@
+test_claim_is_expired (__main__.ClaimLeaseTests.test_claim_is_expired) ... ok
+test_expired_foreign_claim_can_be_taken_over (__main__.ClaimLeaseTests.test_expired_foreign_claim_can_be_taken_over) ... ok
+test_fresh_foreign_claim_still_blocks (__main__.ClaimLeaseTests.test_fresh_foreign_claim_still_blocks) ... ok
+test_write_ownership_records_lease_fields (__main__.ClaimLeaseTests.test_write_ownership_records_lease_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK
