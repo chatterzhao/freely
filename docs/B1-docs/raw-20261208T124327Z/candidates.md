@@ -1,13 +1,13 @@
 ---
 candidate_id: C-20261208T124327Z-A
-status: proposed
+status: promoted
 source_raw: raw-20261208T124327Z
 created_at: 2026-12-08
 ---
 ## C-20261208T124327Z-A: wt-adopt-pr 中途接手能力
 - candidate_format_version: v2
 - title: 封装"接手已有 PR"的工位叙事，解除逆向场景的结构性死角
-- status: proposed
+- status: promoted
 - design_verdict: 门禁缺口（非实现 bug）
 - anchor_refs: wt-create, pr-create-guarded, pr-merge-guarded, pre-push.sh:160/186, GATE 1 branch-key
 - decision_reason: 现有生命周期单向，接手 PR 无合规入口，导致临时改名/绕过；开源项目外部用户只能提 PR，主人/主人 agent 必须能接手合并。
