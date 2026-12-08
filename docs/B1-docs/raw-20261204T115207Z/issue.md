@@ -18,12 +18,12 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-04T11:52:08Z'
-updated_at: '2026-12-08T11:42:23Z'
+updated_at: '2026-12-08T11:51:08Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261204T115207Z-A
 source_candidate: ''
