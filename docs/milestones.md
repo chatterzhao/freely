@@ -1,3 +1,21 @@
+## M-20261104T080152Z-A
+- title: fix — 生成 AGENTS 合并链与 LAWS 对齐 + 一致性守卫
+- status: active
+### candidate_issues
+1. `C-20261104T080152Z-A`
+- milestone: M-20261104T080152Z-A
+- status: promoted
+- promoted_issue_id: `I-20261104T080152Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/guidance-text-single-source/raw-20261104T080152Z/issues/I-20261104T080152Z-A.md
+- source_candidate: docs/B1-docs/raw-20261104T080152Z/candidates.md#C-20261104T080152Z-A
+### committed_issues
+1. `I-20261104T080152Z-A`
+- milestone: M-20261104T080152Z-A
+- status: completed
+- completed_at: 2026-12-08T04:45:00Z
+- issue_path: docs/B2-docs/command-wrapper/guidance-text-single-source/raw-20261104T080152Z/issues/I-20261104T080152Z-A.md
+### completed_issues
+
 ## M-20261207T212131Z-A
 - title: fix — 用已知 platform_ids 直查替代全量枚举
 - status: active

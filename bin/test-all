@@ -29,6 +29,7 @@ CORE=(
   test-ci-machine-independence.py
   test-example-runtime-parity.py
   test-guidance-text-single-source.py
+  test-agents-md-merge-chain.py
   test-replica-metadata-decision.py
   test-install-state-cli.py
   test-b1-design-intent-audit.py
@@ -111,6 +112,7 @@ CI_CORE=(
   test-ci-machine-independence.py
   test-example-runtime-parity.py
   test-guidance-text-single-source.py
+  test-agents-md-merge-chain.py
   test-replica-metadata-decision.py
   test-install-state-cli.py
   test-b1-design-intent-audit.py
