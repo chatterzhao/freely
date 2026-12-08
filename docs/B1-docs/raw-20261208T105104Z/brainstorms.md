@@ -21,7 +21,7 @@ created_at: 2026-12-08
   - 历史局部文档: `test-platform-adapter-gitee-search.py` 注释中「state=all keeps historical-replica coverage」（权重：仅背景，已被 Gitee API 事实推翻）
   - 当前权威恢复点: `gitee-issue.py search` 子命令契约 + Gitee v5 API 实际行为（权重：当前真相）
 - 矛盾清单: `platform-adapter.py:1004` 注释称 `state=all` 覆盖历史副本，`gitee-issue.py:465` 帮助称 all 合法；但 Gitee v5 `GET /search/issues` 实际返回 HTTP 400 `state does not have a valid value`。实现与测试（`test-gitee-issue-search.py:232` 断言 all）共同固化了错误假设。
-- 二元决策: 继续——Gitee 无 `all` 语义，必须由调用方用 open+closed 两次读取实现等价覆盖；不是 dropped（无覆盖者）。
+- 二元决策: 继续——Gitee 无 `all` 语义，必须由调用方用 open+closed 两次读取实现等价覆盖；不是 dropped（无覆盖者）。平台副本 https://github.com/chatterzhao/freely/issues/5033 与 https://gitee.com/zhaoquan/freely/issues/IL1ECA 均 open，证伪结论：raw-20261208T060346Z 的 state=all 假设在 Gitee 被 API 400 证伪。
 
 ### 外部锚点（引用原文，至少两类）:
 - 门禁源码注释/理由: `platform-adapter.py:970`「A read failure/timeout returns None so the caller can report `unknown` instead of a false 'no hit' (fail-closed).」
