@@ -9,6 +9,10 @@ platform_ids:
     issue_id: IKSWCL
     url: https://gitee.com/zhaoquan/freely/issues/IKSWCL
     synced_at: ''
+  github:
+    issue_id: '4180'
+    url: https://github.com/chatterzhao/freely/issues/4180
+    synced_at: ''
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/tooling/docs-migration/raw-20261104T080305Z/issues/I-20261104T080305Z-A.md
 last_synced_comment_at: {}
