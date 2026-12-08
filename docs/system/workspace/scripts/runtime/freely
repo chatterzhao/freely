@@ -27138,6 +27138,36 @@ cmd_pretests_retirement_gate() {
   exec bash "$SELF_ROOT/bin/pretests-retirement-gate" "$@"
 }
 
+# Platform credential readiness + auth guidance (raw-20261208T162331Z).
+# Read-only: prints each configured platform's credential state and the
+# canonical BLOCKING hint when missing. Does not implement OAuth browser flow.
+cmd_auth() {
+  local _platform="${1:-}"
+  python3 - "$_platform" <<'PY'
+import os, sys
+import importlib.util
+_root = os.environ.get("FREELY_PROJECT_ROOT") or os.getcwd()
+_p = os.path.join(_root, "docs/system/workspace/scripts/sync/platform-adapter.py")
+sys.path.insert(0, os.path.dirname(_p))
+_spec = importlib.util.spec_from_file_location("platform_adapter", _p)
+pa = importlib.util.module_from_spec(_spec)
+sys.modules["platform_adapter"] = pa
+_spec.loader.exec_module(pa)
+credential_readiness, credentials_doctor = pa.credential_readiness, pa.credentials_doctor
+platform = sys.argv[1]
+if platform:
+    r = credentials_doctor(platform)
+    print(f"{platform}: {'READY' if r['ok'] else 'BLOCKING'} ({r['source'] or 'no credential'})")
+    if r['hint']:
+        print(r['hint'])
+else:
+    for p, r in credential_readiness().items():
+        print(f"{p}: {'READY' if r['ok'] else 'BLOCKING'} ({r['source'] or 'no credential'})")
+        if r['hint']:
+            print(r['hint'])
+PY
+}
+
 main() {
   local cmd="${1:-}"
   if [[ "$cmd" == "--help" || "$cmd" == "-h" ]]; then
@@ -27151,6 +27181,7 @@ main() {
     set-tool) cmd_set_tool "$@" ;;
     sync-tooling) cmd_sync_tooling "$@" ;;
     doctor) cmd_doctor "$@" ;;
+    auth) cmd_auth "$@" ;;
     security-review-brief) cmd_security_review_brief "$@" ;;
     chat) cmd_chat "$@" ;;
     comment) cmd_comment "$@" ;;
