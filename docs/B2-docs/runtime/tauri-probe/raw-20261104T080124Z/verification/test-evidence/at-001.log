@@ -1,0 +1,8 @@
+test_AT001_intent_positions_probe (__main__.ProbeBridgeTests.test_AT001_intent_positions_probe) ... ok
+test_AT002_canonical_schema_exists (__main__.ProbeBridgeTests.test_AT002_canonical_schema_exists) ... ok
+test_AT003_all_sources_aligned (__main__.ProbeBridgeTests.test_AT003_all_sources_aligned) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
