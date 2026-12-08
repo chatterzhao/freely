@@ -4197,3 +4197,20 @@
 - issue_path: docs/B2-docs/gate/develop-dirty-guard/raw-20261208T083630Z/issues/I-20261208T083630Z-A.md
 ### completed_issues
 
+## M-20261208T105122Z-A
+- title: fix — 平台副本探测归一化（Gitee state + GitHub 机器可读输出）
+- status: active
+### candidate_issues
+1. `C-20261208T105122Z-A`
+- milestone: M-20261208T105122Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T105122Z-A`
+- promoted_issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261208T105122Z/issues/I-20261208T105122Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T105122Z/candidates.md#C-20261208T105122Z-A
+### committed_issues
+1. `I-20261208T105122Z-A`
+- milestone: M-20261208T105122Z-A
+- status: in_dev
+- issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261208T105122Z/issues/I-20261208T105122Z-A.md
+### completed_issues
+

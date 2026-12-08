@@ -62,6 +62,19 @@ class GiteeServerSideSearchTests(unittest.TestCase):
             "`list` full enumeration must be gone from search_raw_issue",
         )
 
+    def test_state_all_is_normalized_to_single_plain_read(self):
+        """raw-20261208T105122Z: Gitee v5 rejects state=all with HTTP 400."""
+        self.handler._run = self._run
+        found = self.handler.search_raw_issue(TARGET_KEY)
+        matches = (found or {}).get("matches") or []
+        self.assertEqual(len(matches), 1, f"expected one match, got {matches}")
+        self.assertEqual(len(self.calls), 1, "state normalization must stay one server-side read")
+        self.assertEqual(self.calls[0][0], "search")
+        self.assertEqual(
+            self.calls[0][-1], "",
+            "Gitee state='all' must be normalized to plain state (open+closed)",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
