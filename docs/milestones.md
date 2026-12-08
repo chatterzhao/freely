@@ -1,3 +1,18 @@
+## M-20261204T120324Z-A
+- title: fix — GATE 1b 跨 raw 治理修复通道
+- status: active
+### candidate_issues
+1. `C-20261204T120324Z-A`
+- milestone: M-20261204T120324Z-A
+- status: promoted
+- promoted_issue_id: `I-20261204T120324Z-A`
+- promoted_issue_path: docs/B2-docs/gate/cross-raw-governance/raw-20261204T120324Z/issues/I-20261204T120324Z-A.md
+- source_candidate: docs/B1-docs/raw-20261204T120324Z/candidates.md#C-20261204T120324Z-A
+### completed_issues
+1. `I-20261204T120324Z-A`
+- milestone: M-20261204T120324Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/gate/cross-raw-governance/raw-20261204T120324Z/issues/I-20261204T120324Z-A.md
 ## M-20261208T080623Z-A
 - title: fix — issue-sync 更新路径 preserve doing 标签
 - status: active
@@ -4308,5 +4323,23 @@
 - status: completed
 - completed_at: 2026-12-08T11:35:00Z
 - issue_path: docs/B2-docs/worktree-lifecycle/merge-guard-issue-sync-scope/raw-20261208T095516Z/issues/I-20261208T095516Z-A.md
+### completed_issues
+
+## M-20261208T095542Z-A
+- title: fix — closeout unknown + evidence 路径修复
+- status: active
+### candidate_issues
+1. `C-20261208T095542Z-A`
+- milestone: M-20261208T095542Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T095542Z-A`
+- promoted_issue_path: docs/B2-docs/gate/closeout-unknown-semantics/raw-20261208T095542Z/issues/I-20261208T095542Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T095542Z/candidates.md#C-20261208T095542Z-A
+### committed_issues
+1. `I-20261208T095542Z-A`
+- milestone: M-20261208T095542Z-A
+- status: completed
+- completed_at: 2026-12-08T11:50:00Z
+- issue_path: docs/B2-docs/gate/closeout-unknown-semantics/raw-20261208T095542Z/issues/I-20261208T095542Z-A.md
 ### completed_issues
 

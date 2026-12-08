@@ -179,6 +179,8 @@
   <text x="65" y="1243" fill="#333">ci-core-red-lights</text>
   <rect id="story-raw-closeout-b1-gate" x="55" y="1230" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1243" fill="#333">raw-closeout-b1-gate</text>
+  <rect id="story-closeout-unknown-semantics" x="55" y="1248" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1261" fill="#333">closeout-unknown-semantics</text>
   <rect id="story-develop-dirty-guard" x="55" y="1230" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1243" fill="#333">develop-dirty-guard</text>
   <rect id="story-doing-label-preserve-reap" x="55" y="3450" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>
@@ -591,4 +593,6 @@
   <rect id="story-gh-search-transport-not-missing" x="55" y="3620" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="3633" fill="#333">gh-search-transport-not-missing</text>
 
+  <rect id="story-cross-raw-governance" x="55" y="1236" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1249" fill="#333">cross-raw-governance</text>
 </svg>
