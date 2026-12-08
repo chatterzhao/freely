@@ -4510,10 +4510,11 @@
 1. `C-20261208T124327Z-A`
 - status: promoted
 ### committed_issues
+
+### completed_issues
 1. `I-20261208T124327Z-A`
 - milestone: M-20261208T124327Z-A
 - status: completed
 - completed_at: 2026-12-08T13:05:00Z
 - issue_path: docs/B2-docs/ibm/wt-adopt-pr/raw-20261208T124327Z/issues/I-20261208T124327Z-A.md
-### completed_issues
 
