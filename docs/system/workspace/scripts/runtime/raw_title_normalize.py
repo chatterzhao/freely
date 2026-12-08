@@ -87,7 +87,12 @@ def normalize_open_raw_titles(
     """
     adapter = adapter_module or _load_adapter()
     try:
-        records = adapter.list_open_issue_records() or {}
+        if raw_key and hasattr(adapter, "fetch_known_replica_records"):
+            # Only the replicas this raw already knows about; full enumeration
+            # is both slow and fragile under network jitter (raw-20261207T212131Z).
+            records = adapter.fetch_known_replica_records(raw_key) or {}
+        else:
+            records = adapter.list_open_issue_records() or {}
     except Exception as exc:  # a read failure is debt, not a fabricated absence
         return {"ok": False, "changes": [], "errors": [f"open issue read failed: {exc}"], "skipped": []}
 
