@@ -51,7 +51,10 @@ cmd_promote_finalize() {
   fi
 
   # Build closing comment listing all children
-  children_text=$(python3 -c "
+  # raw-20261204T115207Z: the closing comment is appended to a strict UTF-8
+  # raw document. Force UTF-8 on the child Python process so a GBK console
+  # cannot turn the Chinese heading into GBK bytes and corrupt issue.md.
+  children_text=$(PYTHONIOENCODING=utf-8 python3 -c "
 import json
 children = json.loads('$promoted_json')
 lines = ['拆解为以下任务:']
