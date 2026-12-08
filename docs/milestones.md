@@ -5018,3 +5018,21 @@
 - completed_at: 2026-12-08T16:20:00Z
 - issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261208T160811Z/issues/I-20261208T160811Z-A.md
 ### completed_issues
+
+## M-20261208T161439Z-A
+- title: fix — doctor install_state 源码模式
+- status: active
+### candidate_issues
+1. `C-20261208T161439Z-A`
+- milestone: M-20261208T161439Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T161439Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/doctor-install-state/raw-20261208T161439Z/issues/I-20261208T161439Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T161439Z/candidates.md#C-20261208T161439Z-A
+### committed_issues
+1. `I-20261208T161439Z-A`
+- milestone: M-20261208T161439Z-A
+- status: completed
+- completed_at: 2026-12-08T16:30:00Z
+- issue_path: docs/B2-docs/runtime/doctor-install-state/raw-20261208T161439Z/issues/I-20261208T161439Z-A.md
+### completed_issues
