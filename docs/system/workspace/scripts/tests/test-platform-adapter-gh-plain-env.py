@@ -55,6 +55,25 @@ class GithubPlainOutputTests(unittest.TestCase):
         self.assertEqual(env.get("CLICOLOR_FORCE"), "0")
         self.assertEqual(env.get("GH_FORCE_TTY"), "0")
 
+    def _run_text_dict(self, args, **kwargs):
+        self.captured.append((args, kwargs))
+        return FakeResult({"title": TARGET_TITLE, "body": "", "createdAt": "",
+                           "updatedAt": "", "labels": [], "state": "OPEN",
+                           "comments": []})
+
+    def test_gh_fetch_issue_disables_color_env(self):
+        original = pa.run_text
+        pa.run_text = self._run_text_dict
+        try:
+            data = self.handler.fetch_issue("5034")
+        finally:
+            pa.run_text = original
+        self.assertEqual(data.get("title"), TARGET_TITLE)
+        self.assertTrue(self.captured, "gh issue view must be called")
+        env = self.captured[0][1].get("env") or {}
+        self.assertEqual(env.get("NO_COLOR"), "1")
+        self.assertEqual(env.get("CLICOLOR_FORCE"), "0")
+
     def test_gh_rest_fallback_disables_color_env(self):
         original = pa.run_text
         pa.run_text = self._run_text

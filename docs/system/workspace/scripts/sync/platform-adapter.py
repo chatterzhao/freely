@@ -331,6 +331,25 @@ def _ensure_handler(platform: str):
 # GitHub Handler
 # ══════════════════════════════════════════════
 
+def _plain_cli_env() -> dict[str, str]:
+    """Force machine-readable CLI output for JSON-parsing subprocess reads.
+
+    raw-20261208T105122Z: FORCE_COLOR/CLICOLOR_FORCE make `gh --json` emit
+    ANSI escapes, which json.loads rejects. The failure used to be swallowed
+    as None ("transport unavailable"), i.e. a read failure was reported as
+    an absence. Disabling colour at the subprocess boundary keeps the
+    unknown/debt semantics intact for genuine transport failures.
+    """
+    env = os.environ.copy()
+    env.update({
+        "NO_COLOR": "1",
+        "CLICOLOR": "0",
+        "CLICOLOR_FORCE": "0",
+        "GH_FORCE_TTY": "0",
+    })
+    return env
+
+
 class GitHubHandler(PlatformHandler):
     name = "github"
 
@@ -538,6 +557,7 @@ class GitHubHandler(PlatformHandler):
                  "--search", f"raw-{raw_key} in:title", "--limit", "20",
                  "--json", "number,title,url"],
                 capture_output=True, text=True, timeout=15,
+                env=_plain_cli_env(),
             )
             # A transport failure is NOT an observation of absence. Fall back
             # to REST; only a confirmed REST result may be read as presence or
@@ -572,6 +592,7 @@ class GitHubHandler(PlatformHandler):
                 ["gh", "api", "--paginate", "--slurp",
                  f"search/issues?q={query}&per_page=100"],
                 capture_output=True, text=True, timeout=30,
+                env=_plain_cli_env(),
             )
             if r.returncode != 0 or not r.stdout.strip():
                 return None
@@ -605,7 +626,8 @@ class GitHubHandler(PlatformHandler):
         try:
             r = run_text(["gh", "issue", "view", issue_number, "--repo", self._repo(),
                                "--json", "title,body,createdAt,updatedAt,labels,state,comments"],
-                              capture_output=True, text=True, timeout=15)
+                              capture_output=True, text=True, timeout=15,
+                              env=_plain_cli_env())
             if r.returncode == 0 and r.stdout.strip():
                 data = json.loads(r.stdout)
                 return {"title": data.get("title", ""), "body": data.get("body", ""),
@@ -973,6 +995,12 @@ class GiteeHandler(PlatformHandler):
         repo = self._repo()
         if not repo:
             return None
+        # raw-20261208T105122Z: Gitee v5 rejects state="all" with HTTP 400.
+        # An empty state is a single plain read covering open AND closed
+        # (verified against IL1A4W closed / IL1AFO open), preserving the
+        # "one server-side read" contract instead of two paged queries.
+        if state == "all":
+            state = ""
         r = self._run("search", "--q", keywords, "--state", state)
         if r.returncode != 0 or not r.stdout.strip():
             return None
@@ -1001,8 +1029,9 @@ class GiteeHandler(PlatformHandler):
 
     def search_raw_issue(self, raw_key):
         # raw-20261208T060346Z: server-side keyword search replaces the former
-        # 20-page full enumeration (#4976 root cause). `state=all` keeps the
-        # historical-replica coverage; identity validation stays local.
+        # 20-page full enumeration (#4976 root cause). Gitee's plain state
+        # (see search_issues) keeps historical-replica coverage; identity
+        # validation stays local.
         issues = self.search_issues(f"raw-{raw_key}", state="all")
         if issues is None:
             return None  # read failure != confirmed no-hit
