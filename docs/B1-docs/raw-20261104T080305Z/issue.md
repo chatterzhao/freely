@@ -2,15 +2,15 @@
 schema_version: '1'
 local_id: raw-20261104T080305Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261104T080305Z-A
 platform_ids:
   gitee:
     issue_id: IKSWCL
     url: https://gitee.com/zhaoquan/freely/issues/IKSWCL
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
+canonical_issue_path: docs/B2-docs/tooling/docs-migration/raw-20261104T080305Z/issues/I-20261104T080305Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-11-04T08:03:05Z'
@@ -20,7 +20,8 @@ author: platform
 channel: github
 session_refs: []
 platform_state: open
-promoted_children: []
+promoted_children:
+  - I-20261104T080305Z-A
 source_candidate: ''
 completed_at: ''
 closeout_note: ''

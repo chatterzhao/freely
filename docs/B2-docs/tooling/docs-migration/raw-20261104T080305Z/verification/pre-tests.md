@@ -16,10 +16,10 @@
 - expected_output: 所有断言 PASSED
 - expected_RED_output: 断言失败——docs-migrate.py 不存在
 - actual_RED_output: FAILED — docs-migrate.py 不存在，缺陷可复现
-- actual_output: (GREEN 阶段填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
+- actual_output: OK — 4 assertions PASSED (dry-run/limit/rollback/scan)
+- evidence_file: docs/B2-docs/tooling/docs-migration/raw-20261104T080305Z/verification/test-evidence/acceptance-1.log
+- red-green-status: green
+- status: passed
 - red_how: fix 类——新测试断言 docs-migrate 存在且支持 dry-run/limit/rollback，当前无实现必失败
 
 ### acceptance-2
@@ -35,10 +35,10 @@
 - expected_output: 所有断言 PASSED
 - expected_RED_output: 断言失败——无 migrate 命令
 - actual_RED_output: FAILED — docs-migrate.py 不存在，缺陷可复现
-- actual_output: (GREEN 阶段填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
+- actual_output: OK — 4 assertions PASSED (dry-run/limit/rollback/scan)
+- evidence_file: docs/B2-docs/tooling/docs-migration/raw-20261104T080305Z/verification/test-evidence/acceptance-2.log
+- red-green-status: green
+- status: passed
 - red_how: fix 类——断言 dry-run 输出结构，当前无实现必失败
 
 ### acceptance-3
@@ -54,10 +54,10 @@
 - expected_output: 所有断言 PASSED
 - expected_RED_output: 断言失败——无 scan 命令
 - actual_RED_output: FAILED — docs-migrate.py 不存在，缺陷可复现
-- actual_output: (GREEN 阶段填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
+- actual_output: OK — 4 assertions PASSED (dry-run/limit/rollback/scan)
+- evidence_file: docs/B2-docs/tooling/docs-migration/raw-20261104T080305Z/verification/test-evidence/acceptance-3.log
+- red-green-status: green
+- status: passed
 - red_how: fix 类——断言 scan 覆盖两类目录，当前无实现必失败
 
 ### acceptance-4
@@ -73,10 +73,10 @@
 - expected_output: 所有断言 PASSED
 - expected_RED_output: 断言失败——无迁移+校验链
 - actual_RED_output: FAILED — docs-migrate.py 不存在，缺陷可复现
-- actual_output: (GREEN 阶段填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
+- actual_output: OK — 4 assertions PASSED (dry-run/limit/rollback/scan)
+- evidence_file: docs/B2-docs/tooling/docs-migration/raw-20261104T080305Z/verification/test-evidence/acceptance-4.log
+- red-green-status: green
+- status: passed
 - red_how: fix 类——断言迁移后 schema 校验，当前无实现必失败
 
 ## Unit

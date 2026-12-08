@@ -1,0 +1,9 @@
+test_dry_run_does_not_write (__main__.TestDocsMigrate.test_dry_run_does_not_write) ... ok
+test_limit_and_rollback (__main__.TestDocsMigrate.test_limit_and_rollback) ... ok
+test_migrate_script_exists (__main__.TestDocsMigrate.test_migrate_script_exists) ... ok
+test_scan_covers_b1_b2 (__main__.TestDocsMigrate.test_scan_covers_b1_b2) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
