@@ -5073,3 +5073,21 @@
 - status: completed
 - completed_at: '2026-12-08T16:30:00Z'
 - issue_path: docs/B2-docs/platform/credential-readiness/raw-20261208T162331Z/issues/I-20261208T162331Z-A.md
+## M-20261208T162158Z-A
+- title: fix — db daemon 会话脱离
+- status: active
+### candidate_issues
+1. `C-20261208T162158Z-A`
+- milestone: M-20261208T162158Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T162158Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/db-daemon-detach/raw-20261208T162158Z/issues/I-20261208T162158Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T162158Z/candidates.md#C-20261208T162158Z-A
+### committed_issues
+1. `I-20261208T162158Z-A`
+- milestone: M-20261208T162158Z-A
+- status: completed
+- completed_at: 2026-12-08T16:40:00Z
+- issue_path: docs/B2-docs/runtime/db-daemon-detach/raw-20261208T162158Z/issues/I-20261208T162158Z-A.md
+### completed_issues
+
