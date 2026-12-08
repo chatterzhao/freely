@@ -5000,3 +5000,17 @@
 - completed_at: '2026-12-08T15:30:00Z'
 - issue_path: docs/B2-docs/worktree/develop-ref-sync/raw-20261208T145938Z/issues/I-20261208T145938Z-A.md
 
+## M-20261104T080132Z-A
+- title: fix — session 状态原子写与 corrupt 判定
+- status: active
+### candidate_issues
+1. `C-20261104T080132Z-A`
+- milestone: M-20261104T080132Z-A
+- status: promoted
+- promoted_issue_id: `I-20261104T080132Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/state-atomic/raw-20261104T080132Z/issues/I-20261104T080132Z-A.md
+- source_candidate: docs/B1-docs/raw-20261104T080132Z/candidates.md#C-20261104T080132Z-A
+### committed_issues
+
+### completed_issues
+
