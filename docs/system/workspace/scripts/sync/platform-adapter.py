@@ -894,37 +894,62 @@ class GiteeHandler(PlatformHandler):
             pass
         return None
 
+    def search_issues(self, keywords, state="open"):
+        """Server-side keyword search via `gitee-issue.py search`.
+
+        Returns normalized entries ``{number, title, url, state, repo}`` aligned
+        with the GitHub handler.  A read failure/timeout returns None so the
+        caller can report `unknown` instead of a false "no hit" (fail-closed).
+        No pagination loop: the endpoint narrows server-side in a single read.
+        """
+        repo = self._repo()
+        if not repo:
+            return None
+        r = self._run("search", "--q", keywords, "--state", state)
+        if r.returncode != 0 or not r.stdout.strip():
+            return None
+        try:
+            payload = json.loads(r.stdout)
+        except Exception:
+            return None
+        if not isinstance(payload, list):
+            return None
+        results = []
+        for issue in payload:
+            if not isinstance(issue, dict):
+                continue
+            number = str(issue.get("number", issue.get("id", "")) or "")
+            item_repo = issue.get("repo") or issue.get("repository") or repo
+            if isinstance(item_repo, dict):
+                item_repo = item_repo.get("full_name", "")
+            results.append({
+                "number": number,
+                "title": str(issue.get("title", "") or ""),
+                "url": str(issue.get("html_url", issue.get("url", "")) or ""),
+                "state": str(issue.get("state", "") or "").upper(),
+                "repo": str(item_repo),
+            })
+        return results
+
     def search_raw_issue(self, raw_key):
-        # Gitee has no server-side raw-key search: enumerate every page and
-        # match locally.  A single page silently hides older replicas, which
-        # breaks identity resolution and platform parity for historical issues.
-        needle = f"raw-{raw_key}".lower()
+        # raw-20261208T060346Z: server-side keyword search replaces the former
+        # 20-page full enumeration (#4976 root cause). `state=all` keeps the
+        # historical-replica coverage; identity validation stays local.
+        issues = self.search_issues(f"raw-{raw_key}", state="all")
+        if issues is None:
+            return None  # read failure != confirmed no-hit
         matches = {}
-        page = 1
-        while page <= 20:
-            r = self._run("list", "--state", "all", "--per-page", "100", "--page", str(page))
-            if r.returncode != 0:
-                return None
-            try:
-                issues = json.loads(r.stdout)
-            except Exception:
-                return None
-            if not isinstance(issues, list):
-                return None
-            for issue in issues:
-                title = issue.get("title", "") or ""
-                if not is_identity_title(title, raw_key):
-                    continue
-                issue_id = str(issue.get("number", issue.get("id", "")) or "")
-                if issue_id:
-                    matches[issue_id] = {
-                        "issue_number": issue_id,
-                        "title": title,
-                        "url": issue.get("html_url", issue.get("url", "")),
-                    }
-            if len(issues) < 100:
-                break
-            page += 1
+        for issue in issues:
+            title = issue.get("title", "")
+            if not is_identity_title(title, raw_key):
+                continue
+            issue_id = issue.get("number", "")
+            if issue_id:
+                matches[issue_id] = {
+                    "issue_number": issue_id,
+                    "title": title,
+                    "url": issue.get("url", ""),
+                }
         candidates = list(matches.values())
         if len(candidates) == 1:
             return {**candidates[0], "matches": candidates}

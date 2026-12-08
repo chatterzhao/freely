@@ -125,7 +125,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/runtime/gitee-issue.py",
       "target": "bin/gitee-issue",
-      "sha256": "1dbdb6b89ab7555588f099260e9eb5f6ee086aac0ea8c4bbcd0bce11c710c213",
+      "sha256": "737e081042b6e491a1c0c4a0775b6eb501be22c019cf8177f1163127531096e1",
       "mode": "delegate",
       "note": "exec projection"
     },

@@ -20,7 +20,7 @@ from utf8_text_io import configure_stdio, run_text
 
 
 DEFAULT_API_BASE = "https://gitee.com/api/v5"
-COMMAND_NAMES = {"list", "get", "create", "update", "comment", "close", "reopen",
+COMMAND_NAMES = {"list", "get", "search", "create", "update", "comment", "close", "reopen",
                  "delete-comment", "delete-branch"}
 DEFAULT_API_TIMEOUT_SECS = 15.0
 
@@ -207,6 +207,35 @@ def cmd_list(args: argparse.Namespace) -> object:
     return api_request(method="GET", path=repo_path(repo), query=query, auth_required=False)
 
 
+def cmd_search(args: argparse.Namespace) -> object:
+    """Server-side keyword search via GET /search/issues.
+
+    Gitee's search endpoint returns a BARE list (no GitHub-style
+    ``{items, total_count}`` wrapper). `repo` and `state` are SEPARATE query
+    params: putting `is:open` in `q` does not filter on Gitee, and `repo:` in
+    `q` is wider than the dedicated `repo` param (raw-20261208T060346Z).
+    A non-list payload is a read failure, not an empty result (fail-closed).
+    """
+    repo = detect_repo(args.repo)
+    pieces = [args.q]
+    if args.labels:
+        for label in str(args.labels).split(","):
+            label = label.strip()
+            if label:
+                pieces.append(f'label:"{label}"')
+    query = {
+        "q": " ".join(pieces),
+        "repo": repo,
+        "state": args.state,
+        "page": args.page,
+        "per_page": args.per_page,
+    }
+    payload = api_request(method="GET", path="/search/issues", query=query, auth_required=False)
+    if not isinstance(payload, list):
+        raise SystemExit("search/issues returned unexpected payload: expected a bare list")
+    return payload
+
+
 def cmd_get(args: argparse.Namespace) -> object:
     repo = detect_repo(args.repo)
     issue = api_request(
@@ -345,6 +374,14 @@ def build_parser() -> argparse.ArgumentParser:
     list_parser.add_argument("--sort")
     list_parser.add_argument("--direction")
     list_parser.set_defaults(func=cmd_list)
+
+    search_parser = subparsers.add_parser("search")
+    search_parser.add_argument("--q", required=True, help="search keyword (repo/state are separate params)")
+    search_parser.add_argument("--state", default="open", help="open (default), all or closed")
+    search_parser.add_argument("--per-page", type=str, default=20)
+    search_parser.add_argument("--page", type=str, default=1)
+    search_parser.add_argument("--labels", help="optional comma-separated label qualifiers added to q")
+    search_parser.set_defaults(func=cmd_search)
 
     get_parser = subparsers.add_parser("get")
     get_parser.add_argument("number", type=str)
