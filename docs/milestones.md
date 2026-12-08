@@ -4508,7 +4508,11 @@
 - status: active
 ### candidate_issues
 1. `C-20261208T124327Z-A`
+- milestone: M-20261208T124327Z-A
 - status: promoted
+- promoted_issue_id: `I-20261208T124327Z-A`
+- promoted_issue_path: docs/B2-docs/ibm/wt-adopt-pr/raw-20261208T124327Z/issues/I-20261208T124327Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T124327Z/candidates.md#C-20261208T124327Z-A
 ### committed_issues
 
 ### completed_issues
