@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/worktree-lifecycle/wt-create-develop-sync/raw
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-11-30T11:47:07Z'
-updated_at: '2026-12-08T14:05:13Z'
+updated_at: '2026-12-08T14:08:32Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261130T114703Z-A
 source_candidate: ''
