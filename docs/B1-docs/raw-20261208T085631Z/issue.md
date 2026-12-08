@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/ibm/doing-label-preserve-reap/raw-20261208T08
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-08T08:56:31Z'
-updated_at: '2026-12-08T10:21:26Z'
+updated_at: '2026-12-08T10:52:14Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261208T085631Z-A
 source_candidate: docs/B1-docs/raw-20261208T085631Z/candidates.md#C-20261208T085631Z-A
