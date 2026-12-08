@@ -29,6 +29,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import windows_test_support as wbs  # raw-20261207T095011Z: no WSL shim
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent.parent.parent.parent
@@ -225,7 +226,7 @@ def run_sync(fix: Path, env: dict, call: str) -> tuple[int, str]:
         f'ROOT_DIR="{fix}"; source "$ROOT_DIR/bin/issue-sync"; '
         f'set +e; {call}; echo "RC=$?"'
     )
-    r = subprocess.run(["bash", "-c", script], env=env,
+    r = subprocess.run([wbs.bash(), "-c", script], env=env,
                        capture_output=True, text=True, timeout=90)
     return r.returncode, (r.stdout + "\n" + r.stderr)
 
@@ -295,7 +296,7 @@ def static_checks() -> None:
         else:
             bad(f"issue-sync missing: {label}")
 
-    r = subprocess.run(["bash", "-n", str(SRC / "bin" / "issue-sync")],
+    r = subprocess.run([wbs.bash(), "-n", str(SRC / "bin" / "issue-sync")],
                        capture_output=True, text=True)
     if r.returncode == 0:
         ok("issue-sync bash -n clean")

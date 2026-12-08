@@ -1,0 +1,13 @@
+﻿python.exe : test_merge_and_close_pr_remain_documented_gaps (__main__.GiteeDocumentedGapTests.test_merge_and_close_pr_r
+emain_documented_gaps) ... ok
+所在位置 行:1 字符: 1021
++ ... oding utf8; & $py "$t/test-platform-adapter-gitee-api-unified.py" Git ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_merge_and_...ed_gaps) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

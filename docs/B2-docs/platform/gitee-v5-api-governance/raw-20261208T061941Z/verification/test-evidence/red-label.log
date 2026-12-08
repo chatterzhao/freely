@@ -1,0 +1,20 @@
+RED evidence — captured BEFORE implementation (raw-20261208T061941Z).
+Command: python3 docs/system/workspace/scripts/tests/test-gitee-issue-label.py
+
+ERROR: test_remove_deletes_comma_separated_batch
+AttributeError: module 'gitee_issue_label_under_test' has no attribute 'cmd_label'
+ERROR: test_remove_deletes_single_label_with_encoded_slash
+AttributeError: module 'gitee_issue_label_under_test' has no attribute 'cmd_label'
+ERROR: test_replace_puts_json_array_to_atomic_endpoint
+AttributeError: module 'gitee_issue_label_under_test' has no attribute 'cmd_label'
+ERROR: test_add_posts_json_array_to_atomic_endpoint
+AttributeError: module 'gitee_issue_label_under_test' has no attribute 'cmd_label'
+ERROR: test_list_gets_labels_collection
+AttributeError: module 'gitee_issue_label_under_test' has no attribute 'cmd_label'
+ERROR: test_json_body_uses_json_content_type_and_bearer_header
+TypeError: api_request() got an unexpected keyword argument 'json_body'
+ERROR: test_json_body_honours_configurable_timeout
+TypeError: api_request() got an unexpected keyword argument 'json_body'
+
+Ran 11 tests
+FAILED (errors=9)

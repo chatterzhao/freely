@@ -1,0 +1,9 @@
+test_no_bare_freely_calls (__main__.DevelopFfTests.test_no_bare_freely_calls) ... ok
+test_pr_closed_only_after_push_success (__main__.DevelopFfTests.test_pr_closed_only_after_push_success) ... ok
+test_pr_create_syncs_local_develop_before_gate (__main__.DevelopFfTests.test_pr_create_syncs_local_develop_before_gate) ... ok
+test_pr_merge_ffs_local_develop_after_fetch (__main__.DevelopFfTests.test_pr_merge_ffs_local_develop_after_fetch) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

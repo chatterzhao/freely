@@ -1,0 +1,8 @@
+test_acquired_rc0_continues (__main__.WtCreateClaimExitTests.test_acquired_rc0_continues) ... ok
+test_claimed_rc3_prints_actionable_block_and_refuses (__main__.WtCreateClaimExitTests.test_claimed_rc3_prints_actionable_block_and_refuses) ... ok
+test_degraded_rc1_reports_and_continues (__main__.WtCreateClaimExitTests.test_degraded_rc1_reports_and_continues) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.297s
+
+OK

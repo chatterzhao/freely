@@ -1,0 +1,43 @@
+﻿python.exe : test_search_issues_delegates_once_and_normalizes_fields (__main__.GiteeHandlerSearchTests.test_search_issu
+es_delegates_once_and_normalizes_fields) ... ok
+所在位置 行:1 字符: 766
++ ... g" -Encoding utf8; & $py "$t/test-gitee-issue-search.py" 2>&1 | Out-F ...
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_search_iss..._fields) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_search_issues_does_not_paginate_unbounded (__main__.GiteeHandlerSearchTests.test_search_issues_does_not_paginate_u
+nbounded) ... ok
+test_search_issues_fail_closed_on_invalid_json (__main__.GiteeHandlerSearchTests.test_search_issues_fail_closed_on_inva
+lid_json) ... ok
+test_search_issues_fail_closed_on_subprocess_error (__main__.GiteeHandlerSearchTests.test_search_issues_fail_closed_on_
+subprocess_error) ... ok
+test_search_issues_fail_closed_on_timeout_empty_stdout (__main__.GiteeHandlerSearchTests.test_search_issues_fail_closed
+_on_timeout_empty_stdout) ... ok
+test_search_issues_fail_closed_on_wrapped_payload (__main__.GiteeHandlerSearchTests.test_search_issues_fail_closed_on_w
+rapped_payload) ... ok
+test_search_raw_issue_confirmed_no_hit_is_empty_matches (__main__.GiteeHandlerSearchTests.test_search_raw_issue_confirm
+ed_no_hit_is_empty_matches) ... ok
+test_search_raw_issue_fail_closed_is_not_empty_matches (__main__.GiteeHandlerSearchTests.test_search_raw_issue_fail_clo
+sed_is_not_empty_matches) ... ok
+test_search_raw_issue_uses_server_search_not_enumeration (__main__.GiteeHandlerSearchTests.test_search_raw_issue_uses_s
+erver_search_not_enumeration) ... ok
+test_list_and_get_contract_does_not_regress (__main__.GiteeIssueSearchCliTests.test_list_and_get_contract_does_not_regr
+ess) ... ok
+test_parser_exposes_search_and_global_repo_normalization (__main__.GiteeIssueSearchCliTests.test_parser_exposes_search_
+and_global_repo_normalization) ... ok
+test_search_accepts_closed_state (__main__.GiteeIssueSearchCliTests.test_search_accepts_closed_state) ... ok
+test_search_calls_search_endpoint_with_separate_repo_and_state (__main__.GiteeIssueSearchCliTests.test_search_calls_sea
+rch_endpoint_with_separate_repo_and_state) ... ok
+test_search_forwards_pagination_params (__main__.GiteeIssueSearchCliTests.test_search_forwards_pagination_params) ... o
+k
+test_search_keeps_keyword_and_optional_label_qualifier_in_q (__main__.GiteeIssueSearchCliTests.test_search_keeps_keywor
+d_and_optional_label_qualifier_in_q) ... ok
+test_search_passes_through_bare_list (__main__.GiteeIssueSearchCliTests.test_search_passes_through_bare_list) ... ok
+test_search_rejects_wrapped_payload_fail_closed (__main__.GiteeIssueSearchCliTests.test_search_rejects_wrapped_payload_
+fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.137s
+
+OK

@@ -20,6 +20,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import windows_test_support as wbs  # raw-20261207T095011Z: no WSL shim
 
 OK = 0
 FAIL = 0
@@ -91,7 +92,7 @@ def run_block(block: str, merge_present: bool) -> bool:
         sp = Path(td) / "sim.sh"
         sp.write_text(script, encoding="utf-8")
         sp.chmod(0o755)
-        subprocess.run(["bash", str(sp)], capture_output=True, text=True, timeout=60)
+        subprocess.run(wbs.bash_args(sp), capture_output=True, text=True, timeout=60)
         return Path(marker).is_file()
 
 
