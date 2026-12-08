@@ -28,6 +28,13 @@ _issue_file_for() {
     printf '%s\n' "$direct"
     return 0
   fi
+  # B1 issue dirs are `raw-<key>`; callers (raw-reconciliation hints, docs) may
+  # pass the BARE key. Fall back to the `raw-` prefixed dir before B2 lookup
+  # (raw-20261208T045902Z).
+  if [[ "$local_id" != raw-* && -f "$ISSUES_DIR/raw-$local_id/issue.md" ]]; then
+    printf '%s\n' "$ISSUES_DIR/raw-$local_id/issue.md"
+    return 0
+  fi
   local -a matches=()
   local found
   while IFS= read -r found; do
