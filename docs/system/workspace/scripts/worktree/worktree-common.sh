@@ -368,6 +368,10 @@ freely_wt_assert_raw_reconciled_readonly() {
     _gate_args+=(--dropped-docs-only)
   elif freely_wt_raw_absorbed_pending_close_lane "$_raw_key" "$_project"; then
     _gate_args+=(--absorbed-pending-close)
+    # Platform reads during a transport blip are unknown (debt), not a verdict.
+    # raw-20261208T112238Z: absorbed+pending-close already skips LOCAL; allowing
+    # degraded keeps unreadable platforms as debt instead of a false block.
+    _gate_args+=(--allow-degraded)
   fi
   # A transport blip is not a verdict.  Retry only while the receipt carries no
   # fact-level diagnostic: `missing`/`diverged`/`ambiguous` never improve with
