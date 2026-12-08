@@ -4822,3 +4822,21 @@
 - completed_at: 2026-12-08T15:10:00Z
 - issue_path: docs/B2-docs/docs/entry-doc/raw-20261104T080047Z/issues/I-20261104T080047Z-A.md
 ### completed_issues
+
+## M-20261128T123607Z-A
+- title: feat — 批次② bin 投影迁移
+- status: active
+### candidate_issues
+1. `C-20261128T123607Z-A`
+- milestone: M-20261128T123607Z-A
+- status: promoted
+- promoted_issue_id: `I-20261128T123607Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/impl-in-bin-batch2/raw-20261128T123607Z/issues/I-20261128T123607Z-A.md
+- source_candidate: docs/B1-docs/raw-20261128T123607Z/candidates.md#C-20261128T123607Z-A
+### committed_issues
+1. `I-20261128T123607Z-A`
+- milestone: M-20261128T123607Z-A
+- status: completed
+- completed_at: 2026-12-08T15:20:00Z
+- issue_path: docs/B2-docs/tooling/impl-in-bin-batch2/raw-20261128T123607Z/issues/I-20261128T123607Z-A.md
+### completed_issues
