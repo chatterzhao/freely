@@ -19,7 +19,7 @@
   <text x="65" y="197" fill="#333">task-lifecycle</text>
   <rect id="story-task-role-required" x="55" y="202" width="690" height="18" fill="#fff" stroke="#2e7d32" stroke-width="1" rx="2"/>
   <text x="65" y="215" fill="#333">task-role-required</text>
-  <rect id="epic-acp" x="35" y="228" width="730" height="134" fill="#fce4ec" stroke="#c62828" stroke-width="2" rx="4"/>
+  <rect id="epic-acp" x="35" y="228" width="730" height="152" fill="#fce4ec" stroke="#c62828" stroke-width="2" rx="4"/>
   <text x="50" y="244" font-size="14" font-weight="bold" fill="#c62828">acp</text>
   <rect id="story-acp-bridge-crash-resilience" x="55" y="254" width="690" height="18" fill="#fff" stroke="#c62828" stroke-width="1" rx="2"/>
   <text x="65" y="267" fill="#333">acp-bridge-crash-resilience</text>
@@ -33,6 +33,8 @@
   <text x="65" y="339" fill="#333">cross-tool-session</text>
   <rect id="story-multi-bridge" x="55" y="344" width="690" height="18" fill="#fff" stroke="#c62828" stroke-width="1" rx="2"/>
   <text x="65" y="357" fill="#333">multi-bridge</text>
+  <rect id="story-acp-bridge-fallback-observability" x="55" y="362" width="690" height="18" fill="#fff" stroke="#c62828" stroke-width="1" rx="2"/>
+  <text x="65" y="375" fill="#333">acp-bridge-fallback-observability</text>
   <rect id="epic-agent-orchestration" x="35" y="370" width="730" height="98" fill="#e8eaf6" stroke="#283593" stroke-width="2" rx="4"/>
   <text x="50" y="386" font-size="14" font-weight="bold" fill="#283593">agent-orchestration</text>
   <rect id="story-agent-dispatch-fix" x="55" y="396" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>

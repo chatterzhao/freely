@@ -5037,6 +5037,29 @@
 - issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261208T160811Z/issues/I-20261208T160811Z-A.md
 ### completed_issues
 
+## M-20261104T080145Z-A
+- title: fix — ACP bridge 实现标识与 fallback 失败暴露
+- status: active
+### candidate_issues
+1. `C-20261104T080145Z-A`
+- milestone: M-20261104T080145Z-A
+- status: promoted
+- promoted_issue_id: `I-20261104T080145Z-A`
+- promoted_issue_path: docs/B2-docs/acp/acp-bridge-fallback-observability/raw-20261104T080145Z/issues/I-20261104T080145Z-A.md
+- source_candidate: docs/B1-docs/raw-20261104T080145Z/candidates.md#C-20261104T080145Z-A
+### committed_issues
+1. `I-20261104T080145Z-A`
+- milestone: M-20261104T080145Z-A
+- status: completed
+- completed_at: 2026-12-08T16:20:00Z
+- issue_path: docs/B2-docs/acp/acp-bridge-fallback-observability/raw-20261104T080145Z/issues/I-20261104T080145Z-A.md
+### completed_issues
+1. `I-20261104T080145Z-A`
+- milestone: M-20261104T080145Z-A
+- status: completed
+- completed_at: 2026-12-08T16:20:00Z
+- issue_path: docs/B2-docs/acp/acp-bridge-fallback-observability/raw-20261104T080145Z/issues/I-20261104T080145Z-A.md
+
 ## M-20261208T161439Z-A
 - title: fix — doctor install_state 源码模式
 - status: active
@@ -5054,9 +5077,6 @@
 - completed_at: 2026-12-08T16:30:00Z
 - issue_path: docs/B2-docs/runtime/doctor-install-state/raw-20261208T161439Z/issues/I-20261208T161439Z-A.md
 ### completed_issues
-
-
-
 ## M-20261208T162331Z-A
 - title: feat — 凭据就绪与 auth 引导
 - status: active
