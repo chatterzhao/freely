@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/platform/github-adapter/raw-20261204T131307Z/
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-04T13:13:07Z'
-updated_at: '2026-12-08T13:12:41Z'
+updated_at: '2026-12-08T13:17:30Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261204T131307Z-A
 source_candidate: ''
