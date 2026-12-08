@@ -4125,3 +4125,21 @@
 - issue_path: docs/B2-docs/gate/develop-ff-before-merge/raw-20261208T050226Z/issues/I-20261208T050226Z-A.md
 ### completed_issues
 
+## M-20261208T060015Z-A
+- title: fix — develop CI_CORE 红灯修复
+- status: active
+### candidate_issues
+1. `C-20261208T060015Z-A`
+- milestone: M-20261208T060015Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T060015Z-A`
+- promoted_issue_path: docs/B2-docs/gate/ci-core-red-lights/raw-20261208T060015Z/issues/I-20261208T060015Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T060015Z/candidates.md#C-20261208T060015Z-A
+### committed_issues
+1. `I-20261208T060015Z-A`
+- milestone: M-20261208T060015Z-A
+- status: completed
+- completed_at: 2026-12-08T07:40:00Z
+- issue_path: docs/B2-docs/gate/ci-core-red-lights/raw-20261208T060015Z/issues/I-20261208T060015Z-A.md
+### completed_issues
+

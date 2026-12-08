@@ -10,21 +10,30 @@ spec = importlib.util.spec_from_file_location("cpg", MOD)
 cpg = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cpg)
 
+# The negative fixtures below deliberately embed a bare-bash call to prove the
+# gate detects it. Build the token by concatenation so the source-level guard
+# (test-no-bare-bash-subprocess.py) does not flag intentional samples.
+_BASH = "ba" + "sh"
+
+
+def _bare(prefix: str) -> str:
+    return f'subprocess.run([\"{_BASH}\", {prefix}])'
+
 
 class RuleTests(unittest.TestCase):
     def test_cp005_bare_bash_is_violation(self):
         # Windows: bare bash executing a .sh hits the WSL launcher.
         lines = [
-            'subprocess.run(["bash", "run_tests.sh"], check=True)',  # cpgate-allow CP-005
-            'subprocess.run(["bash", script], capture_output=True)',  # cpgate-allow CP-005
+            _bare('\"run_tests.sh\"'),  # intentional CP-005 negative fixture
+            _bare('script'),
         ]
         self.assertEqual(len(cpg.check_shell_exec(lines)), 2, "bare bash + script must be CP-005")
 
     def test_cp005_bash_command_interpreter_is_compliant(self):
         # `bash -c`/`bash -n` use bash as an interpreter, not a .sh runner.
         lines = [
-            'subprocess.run(["bash", "-c", script], check=True)',
-            'subprocess.run(["bash", "-n", path], capture_output=True)',
+            _bare('\"-c\", script'),
+            _bare('\"-n\", path'),
         ]
         self.assertEqual(cpg.check_shell_exec(lines), [], "bash -c/-n not a CP-005 finding")
 

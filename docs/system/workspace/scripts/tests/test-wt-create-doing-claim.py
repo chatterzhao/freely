@@ -97,10 +97,19 @@ class DoingClaimTests(unittest.TestCase):
 
     def test_unreadable_only_platform_does_not_claim(self):
         # No readable handler resolves the issue -> cannot claim, must not write.
+        # `doing_status` prefers locally-recorded platform ids; isolate that
+        # dimension so this test exercises only the resolution-failure path
+        # (the real raw-20261205T084654Z doc exists in the repo and would
+        # otherwise bypass the mocked `_unique_raw_issue`).
+        _orig_read = pa.read_local_platform_ids
         h = FakeHandler("github", "4843", [])
         self._wire([h])
+        pa.read_local_platform_ids = lambda k: {}
         pa._unique_raw_issue = lambda handler, k: ("", "raw key not found")
-        result = pa.claim_doing("20261205T084654Z")
+        try:
+            result = pa.claim_doing("20261205T084654Z")
+        finally:
+            pa.read_local_platform_ids = _orig_read
         self.assertFalse(result.get("claimed"), result)
         self.assertFalse(result.get("acquired"), result)
         self.assertEqual(h.added, [])
