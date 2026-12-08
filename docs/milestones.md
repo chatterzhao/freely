@@ -1,3 +1,17 @@
+## M-20261207T125145Z-A
+- title: fix — feedback edit 平台元数据保真
+- status: active
+### candidate_issues
+1. `C-20261207T125145Z-A`
+- milestone: M-20261207T125145Z-A
+- status: promoted
+- promoted_issue_id: `I-20261207T125145Z-A`
+- promoted_issue_path: docs/B2-docs/ibm/feedback-edit-metadata-fidelity/raw-20261207T125145Z/issues/I-20261207T125145Z-A.md
+- source_candidate: docs/B1-docs/raw-20261207T125145Z/candidates.md#C-20261207T125145Z-A
+### committed_issues
+
+### completed_issues
+
 ## M-20261207T094311Z-A
 - title: fix — 投影 record 自愈与 verify 门禁
 - status: active

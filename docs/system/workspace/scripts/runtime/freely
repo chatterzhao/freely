@@ -25200,21 +25200,13 @@ HELP
     }
 
     # Keep strict metadata intact when replacing the human-readable body.
+    # Project through the shared platform_body contract so the platform copy
+    # keeps its invisible HTML-comment header and real workflow_kind instead
+    # of a YAML frontmatter regression (raw-20261207T125145Z).
     local _platform_body=""
     if [[ -n "$has_body" ]]; then
-      _platform_body=$("$_py" - "$_issue_file" "$edit_body" <<'PYEOF'
-import re
-import sys
-
-file_path, new_body = sys.argv[1:]
-content = open(file_path, encoding="utf-8").read()
-parts = content.split("---\n", 2)
-if len(parts) < 3:
-    raise SystemExit("local issue has no frontmatter")
-match = re.search(r"^workflow_kind:\s*(fix|feature)\s*$", parts[2], re.MULTILINE)
-workflow_kind = match.group(1) if match else "unknown"
-print(f"---\n{parts[1]}---\n\nworkflow_kind: {workflow_kind}\n\n{new_body}")
-PYEOF
+      _platform_body=$("$_py" "$SELF_ROOT/docs/system/workspace/scripts/sync/feedback_edit_discovery.py" \
+        --build-platform-body "$_issue_file" "$local_id" "${edit_title:-}" "$edit_body" \
       ) || { log_error "failed to preserve raw metadata for edit"; return 1; }
     fi
 
