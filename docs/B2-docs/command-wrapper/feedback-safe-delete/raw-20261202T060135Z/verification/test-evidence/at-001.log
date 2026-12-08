@@ -1,0 +1,10 @@
+=== RED ===
+  [FAIL] wt-create: non-literal /tmp template
+  [FAIL] freely: non-literal /tmp template
+  [FAIL] pr-merge-guarded: non-literal /tmp template
+SUMMARY: 0 ok, 1 failed
+=== GREEN ===
+  [ok] wt-create: literal /tmp template
+  [ok] freely: literal /tmp template
+  [ok] pr-merge-guarded: literal /tmp template
+SUMMARY: 1 ok, 0 failed

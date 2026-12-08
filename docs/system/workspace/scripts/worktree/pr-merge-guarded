@@ -38,7 +38,7 @@ _freely_load_verdict_helper() {
     return 0
   fi
   [[ -n "${source_branch:-}" ]] || return 1
-  _verdict_tmpdir="$(mktemp -d "${TMPDIR:-/tmp}/freely-verdict.XXXXXX" 2>/dev/null || true)"
+  _verdict_tmpdir="$(mktemp -d /tmp/freely-verdict.XXXXXX 2>/dev/null || true)"
   [[ -n "$_verdict_tmpdir" ]] || return 1
   if git show "$source_branch:$_VERDICT_SCRIPTS_DIR/review-verdict.sh" > "$_verdict_tmpdir/review-verdict.sh" 2>/dev/null \
      && git show "$source_branch:$_VERDICT_SCRIPTS_DIR/review_verdict.py" > "$_verdict_tmpdir/review_verdict.py" 2>/dev/null; then
