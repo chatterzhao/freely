@@ -463,6 +463,37 @@ class GitHubHandler(PlatformHandler):
                 or os.environ.get("GH_REPO")
                 or self.detect_repo())
 
+
+    def _gh_available(self) -> bool:
+        return shutil.which("gh") is not None
+
+    def _rest_read(self, method, path, params=None):
+        """GitHub REST over HTTPS with a bearer token (no gh binary needed).
+
+        raw-20261204T131307Z: credentials without gh used to make every GitHub
+        read fail even when GITHUB_ACCESS_TOKEN was configured. A read failure
+        returns None (unknown), never an empty result (fail-closed).
+        """
+        token = freely_env_value("GITHUB_ACCESS_TOKEN", "GH_TOKEN", "GITHUB_TOKEN")
+        if not token:
+            return None
+        url = "https://api.github.com" + path
+        data = None
+        if method == "GET" and params:
+            url += "?" + urllib.parse.urlencode(params)
+        elif method != "GET":
+            data = json.dumps(params or {}).encode("utf-8")
+        req = urllib.request.Request(url, data=data, method=method, headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "freely",
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return json.loads(resp.read().decode("utf-8") or "{}")
+        except Exception:
+            return None
+
     @staticmethod
     def _label_names(labels: str) -> list[str]:
         return [name.strip() for name in labels.split(",") if name.strip()]
@@ -621,18 +652,29 @@ class GitHubHandler(PlatformHandler):
         repo = self._repo()
         if not repo:
             return None
-        try:
-            r = run_text(
-                ["gh", "issue", "list", "--repo", repo, "--state", state,
-                 "--search", str(keywords), "--limit", "30",
-                 "--json", "number,title,url,state,labels"],
-                capture_output=True, text=True, timeout=30,
-            )
-            if r.returncode != 0 or not r.stdout.strip():
+        if not self._gh_available():
+            payload = self._rest_read("GET", "/search/issues", {
+                "q": f"{keywords} repo:{repo} is:issue is:{state}",
+                "per_page": 30,
+            })
+            if not isinstance(payload, dict):
                 return None
-            payload = json.loads(r.stdout)
-        except Exception:
-            return None
+            payload = payload.get("items", [])
+        else:
+            try:
+                r = run_text(
+                    ["gh", "issue", "list", "--repo", repo, "--state", state,
+                     "--search", str(keywords), "--limit", "30",
+                     "--json", "number,title,url,state,labels",
+                     "-q", "."],
+                    capture_output=True, text=True, timeout=30,
+                    env=_plain_cli_env(),
+                )
+                if r.returncode != 0 or not r.stdout.strip():
+                    return None
+                payload = json.loads(r.stdout)
+            except Exception:
+                return None
         if not isinstance(payload, list):
             return None
         results = []
@@ -693,21 +735,29 @@ class GitHubHandler(PlatformHandler):
 
     def _search_raw_issue_via_rest(self, raw_key, repo):
         """REST fallback for raw-key title search (GraphQL is unreliable)."""
-        query = f"raw-{raw_key}+in:title+repo:{repo}"
-        try:
-            r = run_text(
-                ["gh", "api", "--paginate", "--slurp",
-                 f"search/issues?q={query}&per_page=100"],
-                capture_output=True, text=True, timeout=30,
-                env=_plain_cli_env(),
-            )
-            if r.returncode != 0 or not r.stdout.strip():
+        query = f"raw-{raw_key} in:title repo:{repo}"
+        if not self._gh_available():
+            # raw-20261204T131307Z: no gh binary -> drive REST directly.
+            payload = self._rest_read("GET", "/search/issues",
+                                      {"q": query, "per_page": 100})
+            if not isinstance(payload, dict):
+                return None  # unreadable -> unknown, never absence
+            page_list = [payload]
+        else:
+            try:
+                r = run_text(
+                    ["gh", "api", "--paginate", "--slurp",
+                     f"search/issues?q={urllib.parse.quote(query)}&per_page=100"],
+                    capture_output=True, text=True, timeout=30,
+                    env=_plain_cli_env(),
+                )
+                if r.returncode != 0 or not r.stdout.strip():
+                    return None
+                pages = json.loads(r.stdout)
+            except Exception:
                 return None
-            pages = json.loads(r.stdout)
-        except Exception:
-            return None
+            page_list = pages if isinstance(pages, list) else [pages]
         matches = {}
-        page_list = pages if isinstance(pages, list) else [pages]
         for page in page_list:
             items = page.get("items", []) if isinstance(page, dict) else page
             if not isinstance(items, list):
