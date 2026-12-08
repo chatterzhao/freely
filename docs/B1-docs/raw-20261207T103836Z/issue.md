@@ -17,17 +17,19 @@ source_candidate: docs/B1-docs/raw-20261207T103836Z/candidates.md#C-20261207T103
 promoted_children:
 - I-20261207T103836Z-A
 canonical_issue_path: docs/B2-docs/platform/doing-status-readonly/raw-20261207T103836Z/issues/I-20261207T103836Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-08T04:38:48Z'
+  gitee: '2026-12-08T04:38:48Z'
 hash: ''
 created_at: '2026-12-07T18:38:55+08:00'
-updated_at: '2026-12-08T12:28:40+08:00'
+updated_at: '2026-12-08T04:38:48Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
 severity: P1
 completed_at: '2026-12-08T04:40:00Z'
-platform_state: open
+platform_state: closed
 ---
 
 # fix: doing 认领检查与写入解耦（只读 doing-status + 本地 session 归属）
@@ -107,3 +109,11 @@ platform_state: open
 - raw-20261205T084654Z（doing 认领，已合并）：本 raw 补齐其有意未做的本地归属 + 解耦查询，不是推翻。
 - raw-20261206T003924Z（claim rc 可达，已合并）：其裁决"特例手工 release"保留不变，本 raw 不重复。
 - raw-20261207T095011Z / T100345Z：独立，不阻塞。
+
+### comment-20261208T043847Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261207T103836Z-A"]
+
+拆解为以下任务:
+1. [I-20261207T103836Z-A](will-be-updated)
