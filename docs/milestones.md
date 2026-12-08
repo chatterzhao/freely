@@ -5184,4 +5184,9 @@
 - promoted_issue_path: docs/B2-docs/tooling/docs-migration/raw-20261104T080305Z/issues/I-20261104T080305Z-A.md
 - source_candidate: docs/B1-docs/raw-20261104T080305Z/candidates.md#C-20261104T080305Z-A
 ### committed_issues
+1. `I-20261104T080305Z-A`
+- milestone: M-20261104T080305Z-A
+- status: completed
+- completed_at: 2026-12-08T17:10:00Z
+- issue_path: docs/B2-docs/tooling/docs-migration/raw-20261104T080305Z/issues/I-20261104T080305Z-A.md
 ### completed_issues
