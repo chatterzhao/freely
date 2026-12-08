@@ -556,8 +556,8 @@
 
   <rect id="epic-tooling" x="35" y="4734" width="730" height="44" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2" rx="4"/>
   <text x="50" y="4750" font-size="14" font-weight="bold" fill="#6a1b9a">tooling</text>
-  <rect id="story-acp-tool-config" x="55" y="4752" width="690" height="18" fill="#fff" stroke="#6a1b9a" stroke-width="1" rx="2"/>
-  <text x="65" y="4765" fill="#333">acp-tool-config</text>
+  <rect id="story-acp-tool-config" x="55" y="4760" width="690" height="18" fill="#fff" stroke="#6a1b9a" stroke-width="1" rx="2"/>
+  <text x="65" y="4773" fill="#333">acp-tool-config</text>
   <rect id="story-generated-cache-ignore" x="55" y="1120" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1133" fill="#333">generated-cache-ignore</text>
   <rect id="story-wt-fleet-status-dispatch" x="55" y="560" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
