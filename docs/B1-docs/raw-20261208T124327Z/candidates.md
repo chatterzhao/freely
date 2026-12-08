@@ -7,6 +7,15 @@ created_at: 2026-12-08
 ---
 ## C-20261208T124327Z-A: wt-adopt-pr 中途接手能力
 - candidate_format_version: v2
+- title: 封装接手已有 PR 的工位叙事
+- status: promoted
+- milestone: M-20261208T124327Z-A
+- promoted_issue_id: I-20261208T124327Z-A
+- promoted_issue_path: docs/B2-docs/ibm/wt-adopt-pr/raw-20261208T124327Z/issues/I-20261208T124327Z-A.md
+- decision_reason: 现有生命周期单向，接手 PR 无合规入口；开源项目外部用户只能提 PR。
+- next_action: 标准 PR 合并。
+- revisit_trigger: wt-create 支持 --pr 时重新评估。
+- candidate_format_version: v2
 - title: 封装"接手已有 PR"的工位叙事，解除逆向场景的结构性死角
 - status: promoted
 - design_verdict: 门禁缺口（非实现 bug）
