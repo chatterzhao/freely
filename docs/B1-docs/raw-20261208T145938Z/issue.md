@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/worktree/develop-ref-sync/raw-20261208T145938
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-08T14:59:39Z'
-updated_at: '2026-12-08T23:14:14+08:00'
+updated_at: '2026-12-08T15:33:58Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261208T145938Z-A
 source_candidate: docs/B1-docs/raw-20261208T145938Z/candidates.md#C-20261208T145938Z-A
