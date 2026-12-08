@@ -1,9 +1,29 @@
-test_claim_is_expired (__main__.ClaimLeaseTests.test_claim_is_expired) ... ok
-test_expired_foreign_claim_can_be_taken_over (__main__.ClaimLeaseTests.test_expired_foreign_claim_can_be_taken_over) ... ok
-test_fresh_foreign_claim_still_blocks (__main__.ClaimLeaseTests.test_fresh_foreign_claim_still_blocks) ... ok
-test_write_ownership_records_lease_fields (__main__.ClaimLeaseTests.test_write_ownership_records_lease_fields) ... ok
+=== test-gitee-update-preserve-doing ===
+ok   AT-002 no duplicate
+ok   AT-002 absent doing -> noop
+ok   AT-003 cmd_update preserves doing on PATCH
+ok   AT-003 no preserve flag -> labels unchanged
 
+7 ok, 0 failed
+rc=0
+=== test-doing-label-consistency ===
+..
 ----------------------------------------------------------------------
-Ran 4 tests in 0.005s
+Ran 2 tests in 0.000s
 
 OK
+rc=0
+=== test-doing-status-checkpoints ===
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+OK
+rc=0
+=== test-doing-status-readonly ===
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.010s
+
+OK
+rc=0

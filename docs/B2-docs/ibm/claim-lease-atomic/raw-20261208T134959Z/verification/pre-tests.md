@@ -8,7 +8,7 @@
 - requirement: claim 记录含 harness/heartbeat_at/lease_expires_at
 - acceptance_target: raw 期望 1
 - testing_layer: unit
-- target_environment: test-pre-merge-20261208T134959Z-claim-lease-atomic
+- target_environment: test-pre-merge-20261208T134959Z-claim-lease-clean
 - required_evidence: unittest ok
 - evidence_level: integration
 - surface_kind: unit
@@ -36,7 +36,7 @@
 - requirement: 过期 foreign claim 可接管并留审计，未过期仍拒绝
 - acceptance_target: raw 期望 2
 - testing_layer: integration
-- target_environment: test-pre-merge-20261208T134959Z-claim-lease-atomic
+- target_environment: test-pre-merge-20261208T134959Z-claim-lease-clean
 - required_evidence: unittest ok
 - evidence_level: integration
 - surface_kind: integration
@@ -64,7 +64,7 @@
 - requirement: 既有 doing/claim 测试不回归
 - acceptance_target: raw 期望 3
 - testing_layer: end-to-end
-- target_environment: test-pre-merge-20261208T134959Z-claim-lease-atomic
+- target_environment: test-pre-merge-20261208T134959Z-claim-lease-clean
 - required_evidence: 7 ok + 4 ok
 - evidence_level: integration
 - surface_kind: end_to_end
@@ -102,14 +102,14 @@
 1. AT-002: 过期接管决策。
 - acceptance_target: wt-create 决策链
 - testing_layer: integration
-- target_environment: test-pre-merge-20261208T134959Z-claim-lease-atomic
+- target_environment: test-pre-merge-20261208T134959Z-claim-lease-clean
 - required_evidence: OK
 - blocker_taxonomy: execution_pending_or_failed
 ## End-to-End
 1. AT-003: doing 能力不回归。
 - acceptance_target: 既有能力
 - testing_layer: end-to-end
-- target_environment: test-pre-merge-20261208T134959Z-claim-lease-atomic
+- target_environment: test-pre-merge-20261208T134959Z-claim-lease-clean
 - required_evidence: OK
 - blocker_taxonomy: execution_pending_or_failed
 ## Real-Environment
