@@ -1,0 +1,4 @@
+[example] ok — guarded merge chain correct, no test-pre-merge→develop
+[example-retired] ok — no retired skill names / --skill
+[skills] ok — 8 referenced skill(s) exist under docs/system/workspace/skills
+SUMMARY: all checks passed (3 ok)

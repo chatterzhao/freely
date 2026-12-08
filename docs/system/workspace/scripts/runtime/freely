@@ -8839,8 +8839,8 @@ EOF
 ### 工位与分支
 - 创建工位: `wt-create --raw-key <key> --source <source> --kind fix|feature --slug <slug>`
 - 分支命名: `fix/raw-{ts}-{slug}` 或 `feature/raw-{ts}-{slug}`
-- 合并链: `fix/feature → test-pre-merge-* → develop`
-- test-pre-merge-* 是临时测试面，用完即删
+- 合并链: `pr-create-guarded → pr-review-guarded → pr-merge-guarded`（fix/feature → develop）
+- test-pre-merge-* 是临时测试面，仅提供测试证据，不作为 develop 的 merge source，用完即删
 
 ### 门禁
 - `merge-guarded` — 保护分支合并

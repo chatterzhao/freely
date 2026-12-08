@@ -1,0 +1,7 @@
+[inline] ok — guarded merge chain correct, no test-pre-merge→develop
+[inline-retired] ok — no retired skill names / --skill
+[example] ok — guarded merge chain correct, no test-pre-merge→develop
+[example-retired] ok — no retired skill names / --skill
+[skills] ok — 8 referenced skill(s) exist under docs/system/workspace/skills
+[testall] ok — registered in bin/test-all (2 entries)
+SUMMARY: all checks passed (6 ok)
