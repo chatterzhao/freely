@@ -253,7 +253,10 @@ def derive_tasks_path(issue_text: str, pre_tests_path: str) -> str:
     present, value = _metadata_value(issue_text, "tasks_path")
     if present and value:
         return value
-    return str(Path(pre_tests_path).with_name("tasks.md"))
+    # raw-20261201T050323Z: staged mode reads this path via `git show :<path>`,
+    # which always uses POSIX separators. WindowsPath.__str__ emits backslashes
+    # and made an existing tasks.md look missing. Always return POSIX form.
+    return Path(pre_tests_path).with_name("tasks.md").as_posix()
 
 
 def staged_paths() -> list[str]:

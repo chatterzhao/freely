@@ -1,0 +1,8 @@
+must provide --issue or --staged-only
+test_AT001_derived_path_is_posix_on_windows (__main__.DeriveTasksPathTests.test_AT001_derived_path_is_posix_on_windows) ... ok
+test_AT002_explicit_tasks_path_unchanged (__main__.DeriveTasksPathTests.test_AT002_explicit_tasks_path_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
