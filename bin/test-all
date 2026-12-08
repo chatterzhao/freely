@@ -44,6 +44,7 @@ CORE=(
   test-feedback-edit-platform-discovery.py
   test-evidence-equivalence.py
   test-merge-followthrough-evidence.py
+  test-pr-merge-lock-queue
   test-retirement-gate-equivalence.py
   test-updated-row-reconciliation.py
   test-close-orphans-command.py
@@ -126,6 +127,7 @@ CI_CORE=(
   test-feedback-edit-platform-discovery.py
   test-evidence-equivalence.py
   test-merge-followthrough-evidence.py
+  test-pr-merge-lock-queue
   test-retirement-gate-equivalence.py
   test-updated-row-reconciliation.py
   test-close-orphans-command.py

@@ -1,3 +1,20 @@
+## M-20261207T095916Z-A
+- title: feat — 并发 merge 排队 + dry-run 前置引导
+- status: active
+### candidate_issues
+1. `C-20261207T095916Z-A`
+- milestone: M-20261207T095916Z-A
+- status: promoted
+- promoted_issue_id: `I-20261207T095916Z-A`
+- promoted_issue_path: docs/B2-docs/worktree-lifecycle/merge-lock-queue/raw-20261207T095916Z/issues/I-20261207T095916Z-A.md
+- source_candidate: docs/B1-docs/raw-20261207T095916Z/candidates.md#C-20261207T095916Z-A
+### committed_issues
+1. `I-20261207T095916Z-A`
+- milestone: M-20261207T095916Z-A
+- status: active
+- issue_path: docs/B2-docs/worktree-lifecycle/merge-lock-queue/raw-20261207T095916Z/issues/I-20261207T095916Z-A.md
+### completed_issues
+
 ## M-20261207T212131Z-A
 - title: fix — 用已知 platform_ids 直查替代全量枚举
 - status: active
