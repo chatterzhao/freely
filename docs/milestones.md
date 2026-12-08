@@ -4675,6 +4675,8 @@
 - issue_path: docs/B2-docs/command-wrapper/sync-tooling-project-root/raw-20261130T153553Z/issues/I-20261130T153553Z-A.md
 ### completed_issues
 
+
+
 ## M-20261130T114703Z-A
 - title: fix — wt-create develop 同步修复
 - status: active
@@ -4692,6 +4694,25 @@
 - completed_at: 2026-12-08T14:10:00Z
 - issue_path: docs/B2-docs/worktree-lifecycle/wt-create-develop-sync/raw-20261130T114703Z/issues/I-20261130T114703Z-A.md
 ### completed_issues
+
+## M-20261208T134959Z-A
+- title: fix — claim 租约 TTL + 过期接管（干净重做）
+- status: active
+### candidate_issues
+1. `C-20261208T134959Z-A`
+- milestone: M-20261208T134959Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T134959Z-A`
+- promoted_issue_path: docs/B2-docs/ibm/claim-lease-atomic/raw-20261208T134959Z/issues/I-20261208T134959Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T134959Z/candidates.md#C-20261208T134959Z-A
+### committed_issues
+
+### completed_issues
+1. `I-20261208T134959Z-A`
+- milestone: M-20261208T134959Z-A
+- status: completed
+- completed_at: '2026-12-08T14:10:00Z'
+- issue_path: docs/B2-docs/ibm/claim-lease-atomic/raw-20261208T134959Z/issues/I-20261208T134959Z-A.md
 
 ## M-20261104T080251Z-A
 - title: feat — 命令 manifest 与副作用声明
@@ -4781,6 +4802,7 @@
 - completed_at: 2026-12-08T14:50:00Z
 - issue_path: docs/B2-docs/tooling/stale-artifact-cleanup/raw-20261104T080040Z/issues/I-20261104T080040Z-A.md
 ### completed_issues
+
 
 ## M-20261104T080124Z-A
 - title: feat — Probe 定位与桥接契约
