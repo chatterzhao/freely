@@ -1,0 +1,53 @@
+---
+schema_version: '1'
+local_id: raw-20261208T105104Z
+kind: raw
+phase_state: proposed
+absorbed_into: ''
+platform_ids:
+  github:
+    issue_id: '5033'
+    url: https://github.com/chatterzhao/freely/issues/5033
+    synced_at: ''
+primary_platform: github
+canonical_issue_path: ''
+last_synced_comment_at: {}
+hash: ''
+created_at: '2026-12-08T10:51:04Z'
+updated_at: '2026-12-08T10:53:57Z'
+intake_id: ''
+author: platform
+channel: gitee
+session_refs: []
+platform_state: open
+promoted_children: []
+source_candidate: ''
+completed_at: ''
+closeout_note: ''
+severity: P1
+---
+
+# fix: gitee search state=all 触发 400 阻断 wt-create
+
+## 现象
+吃狗粮执行 `freely wt-create --raw-key 20261208T095516Z --source platform --kind fix --source-platform gitee` 被拒：'raw-20261208T095516Z not found on platform or local'。但 gitee issue IL1DX3 确实存在且标题为 `[RAW-20261208T095516Z] fix: ...`。
+
+## 根因
+`platform-adapter.py` 的 GiteeHandler.search_raw_issue 硬编码 `state="all"` 传给 `gitee-issue.py search`。Gitee v5 `GET /search/issues` 不接受 `state=all`，返回 HTTP 400：`{"messages":["state does not have a valid value"]}`。search_issues 返回 None → search_raw_issue 返回 {}。GitHub GraphQL 当前不可读，于是所有平台 raw issue 都发现不了，wt-create 永远失败。
+
+## 证据
+- `gitee-issue.py search --q raw-20261208T095516Z --state all` → HTTP 400。
+- 同命令 `--state open` → 正确返回 IL1DX3。
+- `platform-adapter.py search raw-20261208T095516Z` → `{}`。
+- curl Gitee API 用 open 状态可搜到该 issue。
+
+## 期望
+1. GiteeHandler.search_raw_issue 不再传 state=all：改为 open/closed 两次 server-side 搜索并合并（保持 fail-closed：读取失败不得伪造 absence，保留 unknown 语义）。
+2. 或在 gitee-issue.py cmd_search 层把 all 规范化为 open+closed 两次请求。
+3. 补契约测试：state=all 不再产生；open/closed 合并覆盖历史 closed 副本；单平台读失败按 unknown 上报而非空命中。
+4. 回归：能成功 wt-create 一个 gitee 平台 raw issue。
+
+## 研究边界（不实现）
+本 issue 只记录发现。修复需在专属 fix 工位执行。
+
+> **Freely 治理**：这是 raw issue `raw-20261208T105104Z`。实现前请用 `wt-create --raw-key 20261208T105104Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
