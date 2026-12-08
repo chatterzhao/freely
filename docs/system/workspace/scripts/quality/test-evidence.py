@@ -14,6 +14,7 @@ is the only writer the gate trusts:
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import hashlib
 import json
 import os
@@ -39,6 +40,38 @@ HARD_EXCLUDED = (
     "pre-tests.md", "tasks.md", "bin/", "runtime/", "docs/system/",
     "tests/", "contracts/", ".githooks/", "projection.lock",
 )
+
+
+def hard_excluded_hit(path: str) -> bool:
+    """Segment-boundary match for HARD_EXCLUDED (raw-20261208T095542Z).
+
+    Substring matching used to treat `docs/B2-docs/runtime/.../I-*.md` as a
+    runtime change because the epic name contains `runtime/`. Compare on
+    path segments instead: a directory entry only matches a full segment.
+    """
+    p = str(path).replace("\\", "/")
+    for entry in HARD_EXCLUDED:
+        if entry.endswith("/"):
+            seg = entry.rstrip("/")
+            if p == seg or p.startswith(seg + "/"):
+                return True
+        elif p == entry or p.startswith(entry + "/") or p.endswith("/" + entry):
+            return True
+    return False
+
+
+def sensitive_path_match(path: str, pattern: str) -> bool:
+    """Match a sensitive-path glob with ``**`` directory wildcards.
+
+    The old ``pattern[:-2] if endswith('/**')`` never fired for patterns like
+    ``docs/B2-docs/**/verification/``; the leftover ``**`` was taken literally
+    and the match degenerated into a near-miss. fnmatch's ``*`` already spans
+    slashes, so normalising a trailing directory separator to ``*`` restores
+    the intended behaviour.
+    """
+    p = str(path).replace("\\", "/")
+    pat = str(pattern).replace("\\", "/").rstrip("/")
+    return fnmatch.fnmatch(p, pat + "*")
 
 
 def sha256(path: Path) -> str:
@@ -197,12 +230,11 @@ def attest_meta(gate: Path, worktree: Path, sensitive_paths: str,
     changed = _diff_paths(worktree, tested, head)
     hits = []
     for path in changed:
-        if any(x in path for x in HARD_EXCLUDED):
+        if hard_excluded_hit(path):
             hits.append(path)
             continue
         for pattern in sensitive:
-            p = pattern[:-2] if pattern.endswith("/**") else pattern.rstrip("*").rstrip("/")
-            if path == p or path.startswith(p + "/") or path.startswith(p):
+            if sensitive_path_match(path, pattern):
                 hits.append(path)
                 break
     # The fingerprint must be persisted by `write` (or a previous attestation)

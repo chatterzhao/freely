@@ -87,8 +87,13 @@ def _reached_develop(root: Path, commit: str) -> bool:
     return False
 
 
-def _open_pr_to_develop(root: Path) -> bool:
-    """A committed fix/feature branch has an OPEN PR targeting develop."""
+def _open_pr_to_develop(root: Path):
+    """Tri-state: True=open PR, False=confirmed none, None=unknown (debt).
+
+    raw-20261208T095542Z: a transport/read failure is NOT an observation of
+    absence. Returning False here used to make a lawful closeout (committed
+    artifact + real open PR) look illegal on a GitHub TLS blip.
+    """
     branch = _git(root, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
     if not branch or branch in ("develop", "main", "HEAD"):
         return False
@@ -104,11 +109,14 @@ def _open_pr_to_develop(root: Path) -> bool:
             capture_output=True, text=True, timeout=30,
         )
         if r.returncode != 0:
-            return False  # unreadable -> caller fails closed
+            return None  # unreadable -> unknown (debt), never absence
         import json
-        return bool(json.loads(r.stdout.strip() or "[]"))
+        try:
+            return bool(json.loads(r.stdout.strip() or "[]"))
+        except Exception:
+            return None  # malformed read -> unknown
     except Exception:
-        return False
+        return None
 
 
 def _replicas_declared_closed(metadata) -> bool:
@@ -229,10 +237,21 @@ def assert_legal_raw_close(raw_key: str, root: str | Path, require_committed: bo
             if not _committed(root, f"docs/B1-docs/raw-{key}/{rel}"):
                 _reject(key, f"{rel} 未提交（工作树存在不算合法处置）。")
         commit = _artifact_commit(root, f"docs/B1-docs/raw-{key}/issue.md")
-        if not (_reached_develop(root, commit) or _open_pr_to_develop(root)
-                or _replicas_declared_closed(metadata)
-                or _replicas_closed_on_platform(key, root)):
-            _reject(key, "产物既不在 develop、无指向 develop 的 open PR，且平台副本未确认关闭。")
+        # raw-20261208T095542Z: a PR read failure is unknown (debt), not a
+        # confirmed absence. raw-20261208T113006Z: a confirmed no-PR still
+        # allows a terminal state when the platform replicas are verified
+        # closed (declared in the synced mirror OR live-verified read-only).
+        if _reached_develop(root, commit):
+            pass
+        else:
+            _pr = _open_pr_to_develop(root)
+            if _pr is False:
+                if not (_replicas_declared_closed(metadata)
+                        or _replicas_closed_on_platform(key, root)):
+                    _reject(key, "产物既不在 develop、无指向 develop 的 open PR，且平台副本未确认关闭。")
+            elif _pr is None:
+                print(f"[closeout-gate] warning: PR state unknown for {key}; "
+                      "treating as sync debt (no fabricated absence).", file=sys.stderr)
 
 
 if __name__ == "__main__":

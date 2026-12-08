@@ -28,6 +28,8 @@ class CloseoutDeadlockTests(unittest.TestCase):
     def setUp(self):
         self._orig_verify = gate._replicas_closed_on_platform
         gate._replicas_closed_on_platform = lambda *a, **k: False
+        self._orig_pr = gate._open_pr_to_develop
+        gate._open_pr_to_develop = lambda *a, **k: False
         self.td = tempfile.TemporaryDirectory(prefix="freely-deadlock-")
         self.root = Path(self.td.name)
         _git(self.root, "init", "-q")
@@ -44,6 +46,7 @@ class CloseoutDeadlockTests(unittest.TestCase):
 
     def tearDown(self):
         gate._replicas_closed_on_platform = self._orig_verify
+        gate._open_pr_to_develop = self._orig_pr
         self.td.cleanup()
 
     def _write_issue(self, platform_state, platform_ids):
