@@ -114,31 +114,6 @@
       "followup": "raw-20261111T125724Z"
     },
     {
-      "path": "bin/freely-review",
-      "lines": 202,
-      "class": "implementation-in-bin",
-      "reason": "business implementation still in bin/; migrate to scripts/worktree in a later batch",
-      "followup": "raw-20261111T125724Z"
-    },
-    {
-      "path": "bin/git-worktree-guard",
-      "lines": 111,
-      "class": "implementation-in-bin",
-      "reason": "business implementation still in bin/; migrate to scripts/worktree in a later batch",
-      "followup": "raw-20261111T125724Z"
-    },
-    {
-      "path": "bin/issue-index",
-      "lines": 137,
-      "class": "implementation-in-bin",
-      "reason": "business implementation still in bin/; migrate to scripts/lifecycle in a later batch",
-      "path": "bin/freely-watchdog",
-      "lines": 88,
-      "class": "implementation-in-bin",
-      "reason": "business implementation still in bin/; migrate to scripts/runtime in a later batch",
-      "followup": "raw-20261111T125724Z"
-    },
-    {
       "path": "bin/issue-migrate-intake",
       "lines": 58,
       "class": "standalone-tool",
