@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 ## M-20261207T100345Z-A
 - title: feature — 跨平台契约单一真源 + 门禁接线
 - status: active
@@ -15,7 +14,6 @@
 - status: completed
 - completed_at: 2026-12-08T05:00:00Z
 - issue_path: docs/B2-docs/gate/cross-platform-contract-gate/raw-20261207T100345Z/issues/I-20261207T100345Z-A.md
-=======
 ## M-20261104T080152Z-A
 - title: fix — 生成 AGENTS 合并链与 LAWS 对齐 + 一致性守卫
 - status: active
@@ -32,7 +30,6 @@
 - status: completed
 - completed_at: 2026-12-08T04:45:00Z
 - issue_path: docs/B2-docs/command-wrapper/guidance-text-single-source/raw-20261104T080152Z/issues/I-20261104T080152Z-A.md
->>>>>>> origin/develop
 ### completed_issues
 
 ## M-20261207T125145Z-A
