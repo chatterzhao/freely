@@ -25,7 +25,7 @@
 - expected_RED_output: SUMMARY: 5 ok, 11 failed
 - actual_RED_output: SUMMARY: 5 ok, 11 failed（`FREELY_TRQ_PATH=develop 版 query.py`：分层覆盖能力缺失，项目/home overlay 未合并，故覆盖/层级/发现类用例全红；仅 TC5/TC6/TC7/TC8/TC9 兼容或静态守卫通过）
 - actual_output: SUMMARY: 16 ok, 0 failed（分层优先级 / 整块覆盖非深合并 / 嵌套子表 / legacy 兼容 / 坏文件降级 / 无覆盖不回归 / `--keys` / `_` 前缀跳过 / cwd 祖先发现 / example / gitignore 全通过）
-- evidence_file: docs/B2-docs/tooling/acp-tool-config/raw-20261205T071215Z/verification/test-evidence/AT-001-RED.log,AT-001-GREEN.log
+- evidence_file: docs/B2-docs/tooling/acp-tool-config/raw-20261205T071215Z/verification/test-evidence/AT-001-RED.log,docs/B2-docs/tooling/acp-tool-config/raw-20261205T071215Z/verification/test-evidence/AT-001-GREEN.log
 - red-green-status: green
 - status: passed
 - blocker: ''
