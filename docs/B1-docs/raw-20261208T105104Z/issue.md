@@ -65,3 +65,8 @@ severity: P1
 
 拆解为以下任务:
 1. [I-20261208T105104Z-A](will-be-updated)
+
+### comment-20261208T112500Z
+- source: platform-reviewer
+- event: gitee_state_values
+- body: "应该是不传 state 意思是全部。传接受的参数是：筛选指定状态的 issues, open(开启)、closed(完成)、rejected(拒绝)"
