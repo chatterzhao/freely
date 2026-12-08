@@ -52,6 +52,7 @@ CORE=(
   test-close-orphans-batch.py
   test-wt-close-boundary.py
   test-gitee-delete-branch-path.py
+  test-gitee-update-preserve-doing.py
   test-single-platform-materialize.py
   test-fullwidth-variable-boundary.py
   test-actionable-comment-error.py
@@ -139,6 +140,7 @@ CI_CORE=(
   test-close-orphans-batch.py
   test-wt-close-boundary.py
   test-gitee-delete-branch-path.py
+  test-gitee-update-preserve-doing.py
   test-single-platform-materialize.py
   test-fullwidth-variable-boundary.py
   test-actionable-comment-error.py
