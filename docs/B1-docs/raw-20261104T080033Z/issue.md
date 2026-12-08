@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261104T080033Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261104T080033Z-A
 platform_ids:
   gitee:
     issue_id: IKSWAQ
@@ -14,11 +14,13 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/4167
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/a2a/protocol-health/raw-20261104T080033Z/issues/I-20261104T080033Z-A.md
+last_synced_comment_at:
+  github: '2026-12-08T13:24:57Z'
+  gitee: '2026-12-08T13:24:57Z'
 hash: ''
 created_at: '2026-11-04T08:00:33Z'
-updated_at: '2026-12-08T21:22:03+08:00'
+updated_at: '2026-12-08T13:24:57Z'
 intake_id: ''
 author: platform
 channel: github
@@ -27,7 +29,7 @@ platform_state: open
 promoted_children:
 - I-20261104T080033Z-A
 source_candidate: docs/B1-docs/raw-20261104T080033Z/candidates.md#C-20261104T080033Z-A
-completed_at: ''
+completed_at: '2026-12-08T13:24:57Z'
 closeout_note: ''
 ---
 
@@ -58,3 +60,11 @@ A2A 相关设计文档的「实现状态」清单与代码实际进度不一致�
 - GREEN：`agent-card-schema` 有独立 schema 文件并通过校验。
 - GREEN：`grep -rn "exit_kind"` 与文档声明一致，不存在「文档说废弃、代码仍在读」。
 - GREEN：不存在指向已删除 CSV 的文档引用。
+
+### comment-20261208T132457Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261104T080033Z-A"]
+
+拆解为以下任务:
+1. [I-20261104T080033Z-A](will-be-updated)
