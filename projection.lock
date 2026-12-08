@@ -149,7 +149,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/governance-merge-gate",
       "target": "bin/governance-merge-gate",
-      "sha256": "b69ee4794f8a28bf69842b1a8b00414dc6e287a5c557a55c5ada38fa2faab171",
+      "sha256": "ce19256fb9ebdd19f6ee7914589430b37233434e8d877b9b4fba8fe65c1e9dd6",
       "mode": "delegate",
       "note": "exec projection"
     },

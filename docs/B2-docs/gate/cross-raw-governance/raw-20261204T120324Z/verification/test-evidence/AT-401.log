@@ -1,0 +1,10 @@
+AT-401 — terminal dropped raw is exempted
+test_command: python3 docs/system/workspace/scripts/tests/test-cross-raw-governance-repair.py
+
+RED (GATE_SOURCE_ROOT=test-pre-merge-20261204T120324Z-cross-raw-governance-repair):
+  [FAIL] AT-401 terminal dropped raw is exempted (got None)
+SUMMARY: 6 ok, 3 failed
+
+GREEN (this worktree):
+  [ok] AT-401 terminal dropped raw is exempted (got 'cross-raw governance repair: historical terminal raw (dropped, platform_state: closed) stays terminal')
+SUMMARY: 9 ok, 0 failed
