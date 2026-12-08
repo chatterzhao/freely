@@ -1,0 +1,7 @@
+test_AT001_sync_includes_agent_roles (__main__.AgentRolesSyncTests.test_AT001_sync_includes_agent_roles) ... ok
+test_AT002_source_exists (__main__.AgentRolesSyncTests.test_AT002_source_exists) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+OK
