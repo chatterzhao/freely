@@ -18,10 +18,10 @@
 - case_design: 临时 git 仓库构造合法 B1 终态 + closed 副本声明，gate 不抛
 - artifact_ref: docs/B2-docs/gate/closeout-deadlock/raw-20261208T113006Z/verification/test-evidence/at-001.log
 - test_command: python3 docs/system/workspace/scripts/tests/test-closeout-deadlock.py -v
-- expected_output: OK (4 tests)
+- expected_output: OK (5 tests)
 - expected_RED_output: MetadataValidationError / gate reject
 - actual_RED_output: RED confirmed
-- actual_output: GREEN — 4 ok
+- actual_output: GREEN — 5 ok
 - evidence_file: docs/B2-docs/gate/closeout-deadlock/raw-20261208T113006Z/verification/test-evidence/at-001.log
 - red-green-status: green
 - status: pass
@@ -49,7 +49,7 @@
 - expected_output: OK
 - expected_RED_output: 基线通过
 - actual_RED_output: 基线通过
-- actual_output: GREEN — 4 ok
+- actual_output: GREEN — 5 ok
 - evidence_file: docs/B2-docs/gate/closeout-deadlock/raw-20261208T113006Z/verification/test-evidence/at-002.log
 - red-green-status: green
 - status: pass
@@ -80,7 +80,7 @@
 - expected_output: OK + syntax ok
 - expected_RED_output: AssertionError (no skip)
 - actual_RED_output: RED confirmed
-- actual_output: GREEN — 4 ok
+- actual_output: GREEN — 5 ok
 - evidence_file: docs/B2-docs/gate/closeout-deadlock/raw-20261208T113006Z/verification/test-evidence/at-003.log
 - red-green-status: green
 - status: pass

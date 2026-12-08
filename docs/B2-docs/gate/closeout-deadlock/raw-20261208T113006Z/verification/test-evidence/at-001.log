@@ -4,10 +4,12 @@ test_committed_with_closed_replicas_passes (__main__.CloseoutDeadlockTests.test_
 Committed B1 + platform replicas declared closed is a legal terminal state. ... ok
 test_committed_with_open_replicas_still_blocks (__main__.CloseoutDeadlockTests.test_committed_with_open_replicas_still_blocks)
 Open platform replicas must not be treated as a legal terminal state. ... ok
+test_platform_verified_closed_passes (__main__.CloseoutDeadlockTests.test_platform_verified_closed_passes)
+Live platform verification (no OPEN replica, all readable) is legal. ... ok
 test_unknown_replica_state_still_blocks (__main__.CloseoutDeadlockTests.test_unknown_replica_state_still_blocks)
 Unreadable/unknown replica state is debt, never a confirmed absence. ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 12.414s
+Ran 5 tests in 10.137s
 
 OK
