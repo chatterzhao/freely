@@ -13,10 +13,11 @@ platform_ids:
     synced_at: '2026-12-08T15:32:51Z'
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/runtime/doctor-ux/raw-20261208T153138Z/issues/I-20261208T153138Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-08T15:35:12Z'
 hash: ''
 created_at: '2026-12-03T15:58:40+08:00'
-updated_at: '2026-12-08T15:32:51Z'
+updated_at: '2026-12-08T15:35:12Z'
 intake_id: ''
 author: platform
 channel: gitee
@@ -44,3 +45,8 @@ platform_state: open
 
 收养为 raw-20261208T153138Z，已进入 B1 生命周期：docs/B1-docs/raw-20261208T153138Z/issue.md
 
+
+#### resolution-20261208T154500Z
+- status: adopted
+- reason: 平台收养镜像评论，仅记录 raw-key 铸造与 B1 归属；无待决内容。
+- resolved_by: codebuddy
