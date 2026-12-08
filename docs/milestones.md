@@ -4764,3 +4764,21 @@
 - completed_at: 2026-12-08T14:50:00Z
 - issue_path: docs/B2-docs/tooling/stale-artifact-cleanup/raw-20261104T080040Z/issues/I-20261104T080040Z-A.md
 ### completed_issues
+
+## M-20261104T080124Z-A
+- title: feat — Probe 定位与桥接契约
+- status: active
+### candidate_issues
+1. `C-20261104T080124Z-A`
+- milestone: M-20261104T080124Z-A
+- status: promoted
+- promoted_issue_id: `I-20261104T080124Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/tauri-probe/raw-20261104T080124Z/issues/I-20261104T080124Z-A.md
+- source_candidate: docs/B1-docs/raw-20261104T080124Z/candidates.md#C-20261104T080124Z-A
+### committed_issues
+1. `I-20261104T080124Z-A`
+- milestone: M-20261104T080124Z-A
+- status: completed
+- completed_at: 2026-12-08T15:00:00Z
+- issue_path: docs/B2-docs/runtime/tauri-probe/raw-20261104T080124Z/issues/I-20261104T080124Z-A.md
+### completed_issues
