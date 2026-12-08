@@ -4875,3 +4875,21 @@
 - completed_at: 2026-12-08T15:30:00Z
 - issue_path: docs/B2-docs/runtime/python-deps/raw-20261208T152209Z/issues/I-20261208T152209Z-A.md
 ### completed_issues
+
+## M-20261208T153138Z-A
+- title: fix — doctor UX
+- status: active
+### candidate_issues
+1. `C-20261208T153138Z-A`
+- milestone: M-20261208T153138Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T153138Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/doctor-ux/raw-20261208T153138Z/issues/I-20261208T153138Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T153138Z/candidates.md#C-20261208T153138Z-A
+### committed_issues
+1. `I-20261208T153138Z-A`
+- milestone: M-20261208T153138Z-A
+- status: completed
+- completed_at: 2026-12-08T15:40:00Z
+- issue_path: docs/B2-docs/runtime/doctor-ux/raw-20261208T153138Z/issues/I-20261208T153138Z-A.md
+### completed_issues
