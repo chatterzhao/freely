@@ -18,7 +18,7 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-05T07:12:15Z'
-updated_at: '2026-12-05T08:14:12Z'
+updated_at: '2026-12-08T11:08:32Z'
 intake_id: ''
 author: platform
 channel: gitee
