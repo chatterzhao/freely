@@ -501,7 +501,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-close",
       "target": "bin/wt-close",
-      "sha256": "3456fed47f7ce53b73815ed07fc1a2cf389309440daa7417c5c123e60cef4800",
+      "sha256": "ffaad71d44cd6a1f1e4b5313ef93c5a7930480cfa60572e77dff99122cb2c65a",
       "mode": "delegate",
       "note": "exec projection"
     },

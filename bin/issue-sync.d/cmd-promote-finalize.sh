@@ -29,6 +29,15 @@ for i, cid in enumerate(children, 1):
 print('\n'.join(lines))
 " 2>/dev/null || echo "Promoted to: $promoted_json")
 
+  # B1 closeout gate (raw-20261208T074051Z): no local state mutation and no
+  # platform close without a B1 terminal record. promote-finalize produces the
+  # absorbed state, so --promote-finalize accepts proposed + promoted_children;
+  # the full strict gate still runs at platform close (close_platforms).
+  if ! python3 "$ROOT_DIR/docs/system/workspace/scripts/lifecycle/raw_closeout_gate.py" \
+       "${raw_id#raw-}" "$ROOT_DIR" --promote-finalize --require-committed=0; then
+    return 1
+  fi
+
   # Strict metadata derives the first verifiable canonical relation from registered children.
   local finalized_at; finalized_at=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
   if [[ "$(_fm_get "$raw_file" "schema_version")" == "1" ]]; then
