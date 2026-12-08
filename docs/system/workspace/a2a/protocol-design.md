@@ -249,13 +249,13 @@ AGENT_URL = "http://worker-host:7890"
 
 ## 实现状态
 
-- [x] 协议设计文档
-- [ ] Freely Agent Card JSON Schema
-- [ ] exit_kind → A2A Task 映射表
-- [ ] A2A Server 实现 (Worker 端)
-- [ ] A2A Client 实现 (Manager 端)
-- [ ] Handoff fallback
-- [ ] 集成测试
+- [x] 协议设计文档 — `docs/system/workspace/a2a/protocol-design.md`
+- [x] Freely Agent Card JSON Schema — `docs/system/workspace/a2a/agent-card.schema.json`
+- [x] exit_kind → A2A Task 映射表 — `docs/system/workspace/a2a/exit-kind-mapping.md`
+- [x] A2A Server 实现 (Worker 端) — `docs/system/workspace/scripts/runtime/a2a/a2a_server.py`
+- [x] A2A Client 实现 (Manager 端) — `docs/system/workspace/scripts/runtime/a2a/a2a_client.py`
+- [x] Handoff fallback — `docs/system/workspace/scripts/runtime/a2a/a2a_registry.py`
+- [x] 集成测试 — `docs/system/workspace/scripts/runtime/a2a/test_a2a.py`
 
 ## 参考
 

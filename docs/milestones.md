@@ -4557,23 +4557,6 @@
 - issue_path: docs/B2-docs/platform/external-issue-adoption/raw-20261205T063823Z/issues/I-20261205T063823Z-A.md
 ### completed_issues
 
-## M-20261204T131307Z-A
-- title: feat — GitHub REST 读回退
-- status: active
-### candidate_issues
-1. `C-20261204T131307Z-A`
-- milestone: M-20261204T131307Z-A
-- status: promoted
-- promoted_issue_id: `I-20261204T131307Z-A`
-- promoted_issue_path: docs/B2-docs/platform/github-adapter/raw-20261204T131307Z/issues/I-20261204T131307Z-A.md
-- source_candidate: docs/B1-docs/raw-20261204T131307Z/candidates.md#C-20261204T131307Z-A
-### committed_issues
-1. `I-20261204T131307Z-A`
-- milestone: M-20261204T131307Z-A
-- status: completed
-- completed_at: 2026-12-08T13:15:00Z
-- issue_path: docs/B2-docs/platform/github-adapter/raw-20261204T131307Z/issues/I-20261204T131307Z-A.md
-### completed_issues
 
 ## M-20261202T060135Z-A
 - title: fix — mktemp 字面 /tmp 模板
@@ -4592,6 +4575,23 @@
 - completed_at: 2026-12-08T13:20:00Z
 - issue_path: docs/B2-docs/command-wrapper/feedback-safe-delete/raw-20261202T060135Z/issues/I-20261202T060135Z-A.md
 
+## M-20261104T080033Z-A
+- title: docs — A2A 设计文档与实现状态对齐
+- status: active
+### candidate_issues
+1. `C-20261104T080033Z-A`
+- milestone: M-20261104T080033Z-A
+- status: promoted
+- promoted_issue_id: `I-20261104T080033Z-A`
+- promoted_issue_path: docs/B2-docs/a2a/protocol-health/raw-20261104T080033Z/issues/I-20261104T080033Z-A.md
+- source_candidate: docs/B1-docs/raw-20261104T080033Z/candidates.md#C-20261104T080033Z-A
+### committed_issues
+### completed_issues
+1. `I-20261104T080033Z-A`
+- milestone: M-20261104T080033Z-A
+- status: completed
+- completed_at: 2026-12-08T13:27:00Z
+- issue_path: docs/B2-docs/a2a/protocol-health/raw-20261104T080033Z/issues/I-20261104T080033Z-A.md
 ## M-20261130T130823Z-A
 - title: fix — pre-commit orphan audit（已修复，dropped）
 - status: active

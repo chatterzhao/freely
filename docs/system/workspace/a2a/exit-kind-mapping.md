@@ -2,7 +2,9 @@
 
 > Google A2A 标准状态机: submitted → working → input-required → completed / failed / canceled
 > Freely 使用标准状态名。`a2a-exit --state <value>` 直接写入 A2A Task.state。
-> 旧 `exit_kind` 已废弃（worker_blocked, worker_done 等）。
+> 旧 `exit_kind` 作为 A2A Task 状态已废弃（worker_blocked, worker_done 等）。
+>
+> 注意：`docs/system/workspace/scripts/runtime/freely` 中的 `exit_kind` 是 Manager loop-guard 的**内部参数**（语言/信号分类），不是 A2A Task state；两者同名但语义不同，不要据此判定文档与实现冲突。
 
 ## A2A 标准状态
 
