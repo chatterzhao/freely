@@ -1,0 +1,13 @@
+=== RED ===
+Traceback (most recent call last):
+  File "/tmp/drift-red-root/docs/system/workspace/scripts/tests/test-platform-drift-close.py", line 16, in <module>
+    spec.loader.exec_module(mod)
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/tmp/drift-red-root/docs/system/workspace/scripts/sync/platform-adapter.py", line 129, in <module>
+    from freely_user_env import value as freely_env_value
+ModuleNotFoundError: No module named 'freely_user_env'
+=== GREEN ===
+  [ok] source uses drift detection
+  [ok] fail-closed on unconfigured platform
+SUMMARY: 2 ok, 0 failed

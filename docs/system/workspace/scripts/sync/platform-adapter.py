@@ -2313,6 +2313,19 @@ def find_open_replicas_by_local_id(local_id: str, kind: str = "linked") -> dict:
             {"platform": platform, "error": "configured but handler unavailable"}
             for platform in missing
         ]
+    # raw-20261201T061313Z: a platform visible in git remotes but absent from
+    # FREELY_REPO_PLATFORMS was never scanned. Reporting closure while an
+    # unconfigured twin may still be OPEN is self-certification; report it as
+    # uncovered (fail-closed) instead of silently skipping it.
+    remote_platforms = detected_git_remote_platforms()
+    uncovered = [p for p in remote_platforms if p not in configured]
+    if uncovered:
+        summary["ok"] = False
+        summary["degraded"] = list(summary.get("degraded") or []) + [
+            {"platform": p,
+             "error": "present in git remotes but not configured (FREELY_REPO_PLATFORMS)"}
+            for p in uncovered
+        ]
     return summary
 
 

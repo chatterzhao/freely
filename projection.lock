@@ -507,6 +507,14 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/worktree/wt-adopt-pr",
+      "target": "bin/wt-adopt-pr",
+      "sha256": "fe21bf91d083f70836e0ede18641975907cd7109b26bae8ed00d7060a98fd906",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-close",
       "target": "bin/wt-close",
       "sha256": "932a4fe51a61c332c24163e08d58dec485c9c312dc546c8a432a0ece54dfe08f",
