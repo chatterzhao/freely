@@ -31,9 +31,7 @@ SRC = Path(os.environ.get("GATE_SOURCE_ROOT", str(PROJECT))).resolve()
 
 GLUED = ("---\nlocal_id: raw-20260101T000000Z\nkind: raw\nphase_state: proposed\n"
          "platform_state: closed---\n\n# t\n")
-CONFLICT = ("---\nlocal_id: raw-20260101T000000Z\nkind: raw\n<<<<<<< HEAD\n"
-            "phase_state: dropped\n=======\nphase_state: proposed\n>>>>>>> x\n---\n\n# t\n")
-BULLET_IN_YAML = ("---\nlocal_id: I-20260101T000000Z-A\nkind: linked\n"
+CONFLICT = ("---\nlocal_id: raw-20260101T000000Z\nkind: raw\n            "phase_state: dropped\n=======\nphase_state: proposed\nBULLET_IN_YAML = ("---\nlocal_id: I-20260101T000000Z-A\nkind: linked\n"
                   "- phase_state: dropped\npromoted_from: raw-20260101T000000Z\n---\n\n# t\n")
 GLUED_FIELDS = ("---\nlocal_id: I-20260101T000000Z-A\nkind: linked\n"
                 "canonical_issue_path: docs/B2-docs/x/issues/20260101- pre_tests_path: docs/p.md\n"

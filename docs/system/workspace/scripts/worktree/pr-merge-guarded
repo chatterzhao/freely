@@ -573,6 +573,55 @@ _attest_test_evidence_equivalent() {
 # _sync_issues_changed_in_merge: BEFORE merge, update issue phase_state
 # in the fix|feature worktree, then commit + push so the worktree stays clean.
 # Mirrors pr-review-guarded: review → commit → push → merge.
+# ── Develop dirty guard (raw-20261208T083630Z) ──────────────────────────
+# pr-merge runs in the PRIMARY worktree where develop is CHECKED OUT. Any
+# orphan staged changes there (from an interrupted closeout/cleanup commit)
+# would be dragged into the merge or silently lost. Assert clean BEFORE any
+# issue-sync write, and guide with freely wrapper commands — never raw git.
+_assert_develop_clean() {
+  local dirty untracked
+  dirty="$(git status --porcelain 2>/dev/null | grep -v '^?' | head -20 || true)"
+  untracked="$(git ls-files --others --exclude-standard 2>/dev/null | head -20 || true)"
+  [[ -z "$dirty" && -z "$untracked" ]] && return 0
+  cat >&2 <<DEVELOP_DIRTY
+[MERGE-GUARD] develop 主仓有未提交/孤儿 staged 变更，拒绝合并（raw-20261208T083630Z）。
+  这通常是之前 closeout/cleanup 的 add+commit 被中断遗留。请用正确封装命令处理：
+
+  查状态：      git -C "$PROJECT_ROOT" status --short
+  确认要保留：  freely develop-push attempt --project "$PROJECT_ROOT"（受控同步 develop）
+  确认要丢弃：  freely wt-close --raw-key <key> --force --reason "违规绕过门禁中，理由充分，是：<理由>"
+  重新对齐后：  freely pr-create-guarded（重推分支并重新对齐 develop）
+
+  孤儿 staged（tracked）:
+$(printf "%s\n" "$dirty" | sed 's/^/    /')
+  未跟踪:
+$(printf "%s\n" "$untracked" | sed 's/^/    /')
+DEVELOP_DIRTY
+  return 1
+}
+
+# Atomic issue-sync commit: `git add` + `git commit` must either fully succeed
+# or roll back, so an interrupted commit leaves no orphan staged (the exact
+# state that blocked every later pr-merge in raw-20261208T083630Z).
+_atomic_issue_sync_commit() {
+  local wt="$1"; shift
+  local -a files=("$@")
+  [[ ${#files[@]} -gt 0 ]] || return 0
+  if ! git -C "$wt" add -- "${files[@]}" 2>/dev/null; then
+    git -C "$wt" reset --quiet HEAD -- "${files[@]}" 2>/dev/null || true
+    return 1
+  fi
+  if git -C "$wt" diff --cached --quiet 2>/dev/null; then
+    return 0  # nothing staged
+  fi
+  if ! git -C "$wt" commit -m "chore: issue-sync before merge" 2>/dev/null; then
+    git -C "$wt" reset --quiet HEAD -- "${files[@]}" 2>/dev/null || true
+    echo "[MERGE-GUARD] issue-sync commit failed; staged changes rolled back" >&2
+    return 1
+  fi
+  return 0
+}
+
 _sync_issues_changed_in_merge() {
   local _src_branch="${1:-}" _target="${2:-develop}"
   local _wt_path _raw_key _dev_branch
@@ -665,11 +714,10 @@ BATCH_FAILED
       # Only the documents this hook actually touched.  A blanket
       # `git add docs/B2-docs/` would drag in every other raw's replica updates
       # (daemon batch noise) and fail GATE 1 (raw-20261114T033013Z).
-      git -C "$_wt_path" add -- "${_touched[@]}" 2>/dev/null || true
-      if ! git -C "$_wt_path" diff --cached --quiet 2>/dev/null; then
-	        git -C "$_wt_path" commit -m "chore: issue-sync before merge
-
-Co-Authored-By: Claude <noreply@anthropic.com>" 2>/dev/null || true
+      if ! _atomic_issue_sync_commit "$_wt_path" "${_touched[@]}"; then
+        return 1  # rolled back; never leave orphan staged
+      fi
+      if ! git -C "$_wt_path" diff --quiet 2>/dev/null || ! git -C "$_wt_path" diff --cached --quiet 2>/dev/null; then
 	        # ── Auto-sync test worktree ──
 	        # After committing in fix worktree, merge to test so dev↔test stays consistent.
 	        _raw_key=$(echo "$_src_branch" | grep -oE '[0-9]{8}T[0-9]{6}Z' | head -1 || true)
@@ -734,6 +782,10 @@ do_initial_merge() {
     cleanup_merge_residue
     acquire_merge_lock || return 1
     trap 'release_merge_lock; cleanup_merge_residue' EXIT
+  fi
+  # Refuse to merge with a dirty develop worktree BEFORE any write (issue 1).
+  if [[ "$target" == "develop" && "$dry_run" != "1" ]]; then
+    _assert_develop_clean || return 1
   fi
   echo "[MERGE-GUARD] fetching latest $target from origin..."
   git fetch origin "$target" 2>/dev/null || echo "[MERGE-GUARD] warning: fetch failed" >&2
@@ -893,10 +945,10 @@ $(printf "%s\n" "$_dirty_files" | sed 's/^/║    /')
 ║  未跟踪的文件 (untracked):                                     ║
 $(printf "%s\n" "$_untracked" | sed 's/^/║    /')
 ║                                                              ║
-║  请检查以上文件，判断是遗漏提交还是无需提交:                     ║
-║    遗漏了 → git add <files> && git commit -m "review: ..."   ║
-║    暂不用 → git stash                                         ║
-║    不追踪 → echo <pattern> >> .gitignore                       ║
+║  请用 freely 封装命令处理（禁止裸 git，见 AGENTS.md 速查表）:  ║
+║    要保留这些改动 → freely pr-create-guarded（重新对齐后重推）║
+║    是孤儿 staged → 确认后 freely wt-close --raw-key <key>    ║
+║    是 develop 落后 → freely develop-push attempt             ║
 ║                                                              ║
 ║  处理完成后重新运行:                                            ║
 ║    freely pr-merge-guarded $target $source_branch            ║
