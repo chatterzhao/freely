@@ -4536,6 +4536,7 @@ load_config() {
     _my_id="$(_resolve_current_agent_id "$PROJECT_ROOT" || true)"
     if [[ -z "$_my_id" && "${FREELY_READONLY_VIEW:-0}" != "1" ]]; then
       log_error "agent-table: unable to resolve agent identity (agent_working empty) — fail-closed"
+      log_error "下一步：在 $PROJECT_ROOT/.freely/agent-table.toml 配置 manager/worker/reviewer 的 AI slot，并在 ~/.ai-auth/<slot> 放置凭据；然后运行 'freely doctor --project $PROJECT_ROOT' 复查。"
       return 1
     fi
 
@@ -21188,6 +21189,18 @@ cmd_init() {
   local project="" intent="" constitution="" tool_adapter_arg="" tool_adapter_policy_arg="" reasoning_effort="" force="false" accept_default_autonomy="false" auto_mode="false" reset_mode="false"
   while [[ $# -gt 0 ]]; do
     case "$1" in
+      --help|-h)
+        cat <<'INIT_HELP'
+freely init — 初始化项目（受保护操作，需 --force+--reason 才写已存在项目）
+  --project <abs_path>     目标项目根
+  --intent <abs_file>      PROJECT_INTENT.md 路径
+  --constitution <abs_file> CONSTITUTION.md 路径
+  --tool-adapter <name>     AI CLI 适配器
+  --auto                    跳过交互确认
+  --force --reason <text>   受控覆盖（需业务理由）
+  --help                    显示本帮助
+INIT_HELP
+        return 0 ;;
       --reset) reset_mode="true"; shift ;;
       --project) project="$(abs_path_or_fail "${2:-}")"; shift 2 ;;
       --intent) intent="$(abs_path_or_fail "${2:-}")"; shift 2 ;;
@@ -24776,6 +24789,14 @@ cmd_doctor() {
   local cfg=""
   while [[ $# -gt 0 ]]; do
     case "$1" in
+      --help|-h)
+        cat <<'DOCTOR_HELP'
+freely doctor — 只读诊断项目运行时状态
+  --project <abs_path>   目标项目根（默认当前目录）
+  --help                 显示本帮助
+失败时先看 .freely/run/ 下日志；AI slot 未配置属预期 fail-closed，不是 bug。
+DOCTOR_HELP
+        return 0 ;;
       --project) project="$(abs_path_or_fail "${2:-}")"; shift 2 ;;
       *) log_error "unknown arg: $1"; usage; exit 1 ;;
     esac
