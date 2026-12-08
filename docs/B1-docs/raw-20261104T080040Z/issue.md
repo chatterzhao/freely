@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/tooling/stale-artifact-cleanup/raw-20261104T0
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-11-04T08:00:40Z'
-updated_at: '2026-12-08T22:39:30+08:00'
+updated_at: '2026-12-08T14:43:44Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261104T080040Z-A
 source_candidate: ''
