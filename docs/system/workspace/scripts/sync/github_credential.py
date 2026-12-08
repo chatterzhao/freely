@@ -87,6 +87,11 @@ def _candidates() -> list[Candidate]:
 def _env_for(candidate: Candidate) -> dict[str, str]:
     env = dict(os.environ)
     env.update(candidate.env)
+    # raw-20261208T105122Z: gh --json must not emit ANSI escapes when the
+    # caller environment forces colour; a parse failure here was reported as
+    # "platform unreadable" during issue retirement.
+    env.update({"NO_COLOR": "1", "CLICOLOR": "0",
+                "CLICOLOR_FORCE": "0", "GH_FORCE_TTY": "0"})
     return env
 
 

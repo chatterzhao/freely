@@ -131,7 +131,7 @@ from freely_config import read_config
 from platform_roles import resolve_roles
 from raw_title_contract import (canonical_raw_title, find_local_heading,
                                is_canonical_raw_title, local_heading_title)
-from utf8_text_io import configure_stdio, run_text
+from utf8_text_io import configure_stdio, run_text as _run_text_raw
 import github_credential
 
 # ── Credential guidance (raw-20261208T111125Z / Gitee IL0H31) ──────────────
@@ -378,6 +378,39 @@ def _ensure_handler(platform: str):
 # ══════════════════════════════════════════════
 # GitHub Handler
 # ══════════════════════════════════════════════
+
+def run_text(args, **kwargs):
+    """Run a subprocess; force plain output for every ``gh`` JSON call.
+
+    raw-20261208T105122Z: gh colour output is not JSON. Centralising the
+    normalization here covers every current and future gh read path, so a
+    new call site cannot silently reintroduce the "read failure = absence"
+    misclassification.
+    """
+    if (args and isinstance(args[0], str)
+            and os.path.basename(args[0]) == "gh"):
+        kwargs["env"] = _plain_cli_env(kwargs.get("env"))
+    return _run_text_raw(args, **kwargs)
+
+
+def _plain_cli_env(base: dict | None = None) -> dict[str, str]:
+    """Force machine-readable CLI output for JSON-parsing subprocess reads.
+
+    raw-20261208T105122Z: FORCE_COLOR/CLICOLOR_FORCE make `gh --json` emit
+    ANSI escapes, which json.loads rejects. The failure used to be swallowed
+    as None ("transport unavailable"), i.e. a read failure was reported as
+    an absence. Disabling colour at the subprocess boundary keeps the
+    unknown/debt semantics intact for genuine transport failures.
+    """
+    env = dict(base or os.environ)
+    env.update({
+        "NO_COLOR": "1",
+        "CLICOLOR": "0",
+        "CLICOLOR_FORCE": "0",
+        "GH_FORCE_TTY": "0",
+    })
+    return env
+
 
 class GitHubHandler(PlatformHandler):
     name = "github"
@@ -631,6 +664,7 @@ class GitHubHandler(PlatformHandler):
                  "--search", f"raw-{raw_key} in:title", "--limit", "20",
                  "--json", "number,title,url"],
                 capture_output=True, text=True, timeout=15,
+                env=_plain_cli_env(),
             )
             # A transport failure is NOT an observation of absence. Fall back
             # to REST; only a confirmed REST result may be read as presence or
@@ -665,6 +699,7 @@ class GitHubHandler(PlatformHandler):
                 ["gh", "api", "--paginate", "--slurp",
                  f"search/issues?q={query}&per_page=100"],
                 capture_output=True, text=True, timeout=30,
+                env=_plain_cli_env(),
             )
             if r.returncode != 0 or not r.stdout.strip():
                 return None
@@ -698,7 +733,8 @@ class GitHubHandler(PlatformHandler):
         try:
             r = run_text(["gh", "issue", "view", issue_number, "--repo", self._repo(),
                                "--json", "title,body,createdAt,updatedAt,labels,state,comments"],
-                              capture_output=True, text=True, timeout=15)
+                              capture_output=True, text=True, timeout=15,
+                              env=_plain_cli_env())
             if r.returncode == 0 and r.stdout.strip():
                 data = json.loads(r.stdout)
                 return {"title": data.get("title", ""), "body": data.get("body", ""),
@@ -738,7 +774,8 @@ class GitHubHandler(PlatformHandler):
         try:
             out = run_text(
                 ["gh", "pr", "view", pr_number, "--repo", self._repo(),
-                 "--json", "labels"], capture_output=True, text=True)
+                 "--json", "labels"], capture_output=True, text=True,
+                env=_plain_cli_env())
             if out.returncode != 0:
                 return None
             data = json.loads(out.stdout.strip() or "{}")
@@ -750,7 +787,7 @@ class GitHubHandler(PlatformHandler):
         listed = run_text(
             ["gh", "pr", "list", "--repo", self._repo(), "--head", branch,
              "--base", base, "--state", "open", "--json", "number,url,title,body"],
-            capture_output=True, text=True,
+            capture_output=True, text=True, env=_plain_cli_env(),
         )
         if listed.returncode != 0:
             return {"status": "error", "error": listed.stderr.strip()[:200]}
@@ -1067,6 +1104,12 @@ class GiteeHandler(PlatformHandler):
         repo = self._repo()
         if not repo:
             return None
+        # raw-20261208T105122Z: Gitee v5 rejects state="all" with HTTP 400.
+        # An empty state is a single plain read covering open AND closed
+        # (verified against IL1A4W closed / IL1AFO open), preserving the
+        # "one server-side read" contract instead of two paged queries.
+        if state == "all":
+            state = ""
         r = self._run("search", "--q", keywords, "--state", state)
         if r.returncode != 0 or not r.stdout.strip():
             return None
