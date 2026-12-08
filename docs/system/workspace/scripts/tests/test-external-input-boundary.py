@@ -27,6 +27,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import windows_test_support as wbs  # raw-20261207T095011Z: no WSL shim
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[4]
@@ -97,7 +98,7 @@ def injection_checks(tmp: Path) -> None:
 
     # PoC 1: the old shape really is exploitable — this keeps the check honest.
     vuln = subprocess.run(
-        ["bash", "-c", f"""python3 -c "print('{PAYLOAD}')" """],
+        [wbs.bash(), "-c", f"""python3 -c "print('{PAYLOAD}')" """],
         capture_output=True, text=True, timeout=60)
     expect("PWNED" in vuln.stdout or vuln.returncode != 0,
            f"PoC: interpolated branch name executes attacker code (out={vuln.stdout.strip()[:40]!r})")
@@ -119,7 +120,7 @@ def sed_checks(tmp: Path) -> None:
     target = tmp / "sample.txt"
     target.write_text("phase_state: done_b2_ibm\n", encoding="utf-8")
     r = subprocess.run(
-        ["bash", "-c",
+        [wbs.bash(), "-c",
          f"""sed -i.bak 's/phase_state: done_b2_ibm/phase_state: completed/' "{target}"; rm -f "{target}.bak" """],
         capture_output=True, text=True, timeout=60)
     body = target.read_text(encoding="utf-8")

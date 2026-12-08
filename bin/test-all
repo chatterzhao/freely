@@ -71,6 +71,7 @@ CORE=(
   test-bin-projection.py
   test-runtime-split.py
   test-cross-process-contract.py
+  test-no-bare-bash-subprocess.py
   test-coordination-contract.py
   test-skill-merge-compat.py
   test-skill-frontmatter-contract.py
@@ -156,6 +157,7 @@ CI_CORE=(
   test-bin-projection.py
   test-runtime-split.py
   test-cross-process-contract.py
+  test-no-bare-bash-subprocess.py
   test-coordination-contract.py
   test-skill-merge-compat.py
   test-skill-frontmatter-contract.py
