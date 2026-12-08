@@ -9,8 +9,8 @@ primary_platform: github
 canonical_issue_path: 
 last_synced_comment_at: {}
 hash: 
-created_at: 2026-12-01T06:12:19Z
-updated_at: 2026-12-08T13:29:08Z
+created_at: '2026-12-01T06:12:19Z'
+updated_at: '2026-12-08T13:29:08Z'
 intake_id: 
 author: platform
 channel: github
@@ -19,7 +19,7 @@ platform_state: open
 promoted_children:
 - I-20261201T061214Z-A
 source_candidate: 
-completed_at: 2026-12-08T13:30:00Z
+completed_at: '2026-12-08T13:30:00Z'
 closeout_note: 
 ---
 
