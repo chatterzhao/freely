@@ -16,11 +16,11 @@ platform_ids:
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/platform/deploy-skills-msys-path/raw-20261204T115635Z/issues/I-20261204T115635Z-A.md
 last_synced_comment_at:
-  github: '2026-12-08T05:03:55Z'
+  github: '2026-12-08T05:23:23Z'
   gitee: '2026-12-08T05:03:55Z'
 hash: ''
 created_at: '2026-12-04T11:56:36Z'
-updated_at: '2026-12-08T05:04:05Z'
+updated_at: '2026-12-08T05:23:23Z'
 intake_id: ''
 author: platform
 channel: github
@@ -124,3 +124,8 @@ python3 -c "open('/d/code/my-freely/freely/docs/system/workspace/skills/freely-d
 
 拆解为以下任务:
 1. [I-20261204T115635Z-A](will-be-updated)
+
+#### resolution-20261208T052300Z
+- status: adopted
+- reason: 平台补充证据（MSYS 大环境 xargs 失败）已纳入本 lane 修复——去掉 xargs 批量调用、argv 传路径、错误可见、失败非零退出；不放宽测试断言。
+- resolved_by: codebuddy
