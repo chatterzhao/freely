@@ -167,8 +167,6 @@
   <text x="65" y="3673" fill="#333">gitee-search-known-id</text>
   <rect id="story-cross-platform-contract-gate" x="55" y="1230" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1243" fill="#333">cross-platform-contract-gate</text>
-  <rect id="story-gitee-search-issue-endpoint" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
-  <text x="65" y="3673" fill="#333">gitee-search-issue-endpoint</text>
   <rect id="story-doing-status-readonly" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#6a1b9a" stroke-width="1" rx="2"/>
   <text x="65" y="3673" fill="#333">doing-status-readonly</text>
   <rect id="story-deploy-skills-msys-path" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
