@@ -16,11 +16,11 @@ platform_ids:
 primary_platform: github
 canonical_issue_path: docs/B2-docs/gate/test-performance/raw-20261206T055410Z/issues/I-20261206T055410Z-A.md
 last_synced_comment_at:
-  github: '2026-12-06T09:25:21Z'
+  github: '2026-12-08T09:56:41Z'
   gitee: '2026-12-06T09:25:21Z'
 hash: ''
 created_at: '2026-12-06T05:54:15Z'
-updated_at: '2026-12-06T09:33:09Z'
+updated_at: '2026-12-08T09:56:41Z'
 intake_id: ''
 author: platform
 channel: github
