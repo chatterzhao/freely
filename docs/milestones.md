@@ -4840,3 +4840,16 @@
 - issue_path: docs/B2-docs/docs/entry-doc/raw-20261104T080047Z/issues/I-20261104T080047Z-A.md
 ### completed_issues
 
+
+## M-20261208T145938Z-A
+- title: fix — develop ref 同步根因修复与残留冲突标记检测
+- status: active
+### candidate_issues
+1. `C-20261208T145938Z-A`
+- milestone: M-20261208T145938Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T145938Z-A`
+- promoted_issue_path: docs/B2-docs/worktree/develop-ref-sync/raw-20261208T145938Z/issues/I-20261208T145938Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T145938Z/candidates.md#C-20261208T145938Z-A
+### committed_issues
+### completed_issues
