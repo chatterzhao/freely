@@ -4303,10 +4303,11 @@
 - promoted_issue_path: docs/B2-docs/gate/closeout-deadlock/raw-20261208T113006Z/issues/I-20261208T113006Z-A.md
 - source_candidate: docs/B1-docs/raw-20261208T113006Z/candidates.md#C-20261208T113006Z-A
 ### committed_issues
+
+### completed_issues
 1. `I-20261208T113006Z-A`
 - milestone: M-20261208T113006Z-A
 - status: completed
 - completed_at: 2026-12-08T11:50:00Z
 - issue_path: docs/B2-docs/gate/closeout-deadlock/raw-20261208T113006Z/issues/I-20261208T113006Z-A.md
-### completed_issues
 
