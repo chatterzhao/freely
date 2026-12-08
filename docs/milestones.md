@@ -1,3 +1,22 @@
+## M-20261208T052604Z-A
+- title: fix — wt-claim-decision 退出码契约补齐
+- status: active
+### candidate_issues
+1. `C-20261208T052604Z-A`
+- milestone: M-20261208T052604Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T052604Z-A`
+- promoted_issue_path: docs/B2-docs/platform/doing-claim-lifecycle/raw-20261208T052604Z/issues/I-20261208T052604Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T052604Z/candidates.md#C-20261208T052604Z-A
+### committed_issues
+1. `I-20261208T052604Z-A`
+- milestone: M-20261208T052604Z-A
+- status: completed
+- completed_at: 2026-12-08T05:53:21Z
+- issue_path: docs/B2-docs/platform/doing-claim-lifecycle/raw-20261208T052604Z/issues/I-20261208T052604Z-A.md
+### completed_issues
+1. `I-20261208T052604Z-A`
+
 ## M-20261207T095011Z-A
 - title: fix — 测试裸 bash 统一走 windows_test_support
 - status: active

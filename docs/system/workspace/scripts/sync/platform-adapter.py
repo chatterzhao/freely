@@ -1332,15 +1332,15 @@ def wt_claim_decision(raw_key: str) -> tuple[dict, int]:
                 "message": "locally owned by session " + local_session}, 3
     if local_session and local_session == current_session and current_session:
         # same session re-run: idempotent resume, no new writes
-        return {**status, "decision": "resume", "message": "same session; resuming"}
+        return {**status, "decision": "resume", "message": "same session; resuming"}, 0
     claim = claim_doing(raw_key)
     if claim.get("claimed"):
         return {**status, "decision": "platform_claimed", "claim": claim,
                 "message": "platform doing holder(s): " + ", ".join(claim.get("holders", []))}, 3
     if claim.get("acquired"):
-        return {**status, "decision": "acquired", "claim": claim}
+        return {**status, "decision": "acquired", "claim": claim}, 0
     return {**status, "decision": "degraded", "claim": claim,
-            "message": "claim incomplete (degraded); proceeding with sync-debt"}
+            "message": "claim incomplete (degraded); proceeding with sync-debt"}, 1
 
 
 def release_doing(raw_key: str) -> dict:
