@@ -1,5 +1,10 @@
 # Implementation Decision Note — I-20261104T080145Z-A
 
+- owner_issue: I-20261104T080145Z-A
+- source_candidate: C-20261104T080145Z-A
+- verdict: pass
+- review_scope: acp-bridge.py entry routing, failure classification, acp_impl observability
+
 - decision: 入口记录 acp_impl + 错误分类 + 结构化告警 + 双实现契约测试
 - rationale: 根因在 acp-bridge.py 入口只做 SDK import 可用性检查，缺实现标识与失败分类；移除 legacy 会破坏 FREELY_ACP_USE_SDK=0 兼容；仅加日志不满足"调用失败有错误码"验收。
 - alternatives_rejected:
