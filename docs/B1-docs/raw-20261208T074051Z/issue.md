@@ -15,16 +15,19 @@ platform_ids:
     synced_at: ''
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/gate/raw-closeout-b1-gate/raw-20261208T074051Z/issues/I-20261208T074051Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-08T08:26:23Z'
+  gitee: '2026-12-08T08:26:23Z'
 hash: ''
 created_at: '2026-12-08T07:40:51Z'
-updated_at: '2026-12-08T16:13:32+08:00'
+updated_at: '2026-12-08T08:26:23Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
 platform_state: open
-promoted_children: ['I-20261208T074051Z-A']
+promoted_children:
+- I-20261208T074051Z-A
 source_candidate: docs/B1-docs/raw-20261208T074051Z/candidates.md#C-20261208T074051Z-A
 completed_at: '2026-12-08T08:30:00Z'
 closeout_note: ''
@@ -107,3 +110,11 @@ freely 只允许两种关单理由：① 推进完成（completed/absorbed）；
 - 相邻能力：`raw-20261205T063823Z`（外部 issue 收养）、`raw-20261205T062047Z`（B1 §0 dropped 引导）、`raw-20261125T071429Z`（平台副本 truth 门禁）。
 
 > **Freely 治理**：这是 raw issue `raw-20261208T074051Z`。实现前请用 `wt-create --raw-key 20261208T074051Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+
+### comment-20261208T082623Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261208T074051Z-A"]
+
+拆解为以下任务:
+1. [I-20261208T074051Z-A](will-be-updated)
