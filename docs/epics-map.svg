@@ -181,6 +181,8 @@
   <text x="65" y="1243" fill="#333">develop-dirty-guard</text>
   <rect id="story-doing-label-preserve-reap" x="55" y="3450" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>
   <text x="65" y="3463" fill="#333">doing-label-preserve-reap</text>
+  <rect id="story-closeout-deadlock" x="55" y="1226" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1239" fill="#333">closeout-deadlock</text>
   <rect id="epic-human" x="35" y="1418" width="730" height="224" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2" rx="4"/>
   <text x="50" y="1434" font-size="14" font-weight="bold" fill="#7b1fa2">human</text>
   <rect id="story-chat-inbox-sqlite" x="55" y="1444" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>

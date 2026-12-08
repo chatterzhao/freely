@@ -111,6 +111,21 @@ def _open_pr_to_develop(root: Path) -> bool:
         return False
 
 
+def _replicas_declared_closed(metadata) -> bool:
+    """True only when the local mirror records configured replicas as closed.
+
+    raw-20261208T113006Z: `platform_state: closed` is a SYNCED fact written by
+    issue-sync after it verified the platform. It is never inferred from an
+    unreadable platform (that stays unknown/debt), and an empty `platform_ids`
+    is not evidence of closure. Callers that write platform state must still
+    re-check live replicas before certifying closure.
+    """
+    if str(metadata.get("platform_state", "")).strip().lower() != "closed":
+        return False
+    ids = metadata.get("platform_ids")
+    return isinstance(ids, dict) and bool(ids)
+
+
 def assert_legal_raw_close(raw_key: str, root: str | Path, require_committed: bool = True,
                            expect_absorbing: bool = False) -> None:
     """Fail closed unless ``raw-<key>`` has a legal, committed B1 terminal record.
@@ -189,8 +204,9 @@ def assert_legal_raw_close(raw_key: str, root: str | Path, require_committed: bo
             if not _committed(root, f"docs/B1-docs/raw-{key}/{rel}"):
                 _reject(key, f"{rel} 未提交（工作树存在不算合法处置）。")
         commit = _artifact_commit(root, f"docs/B1-docs/raw-{key}/issue.md")
-        if not (_reached_develop(root, commit) or _open_pr_to_develop(root)):
-            _reject(key, "产物既不在 develop，也无指向 develop 的 open PR。")
+        if not (_reached_develop(root, commit) or _open_pr_to_develop(root)
+                or _replicas_declared_closed(metadata)):
+            _reject(key, "产物既不在 develop、无指向 develop 的 open PR，且平台副本未确认关闭。")
 
 
 if __name__ == "__main__":

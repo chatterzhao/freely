@@ -1,0 +1,13 @@
+test_batch_skips_already_closed_raw (__main__.CloseoutDeadlockTests.test_batch_skips_already_closed_raw)
+batch must skip close for absorbed raw whose replicas are already closed. ... ok
+test_committed_with_closed_replicas_passes (__main__.CloseoutDeadlockTests.test_committed_with_closed_replicas_passes)
+Committed B1 + platform replicas declared closed is a legal terminal state. ... ok
+test_committed_with_open_replicas_still_blocks (__main__.CloseoutDeadlockTests.test_committed_with_open_replicas_still_blocks)
+Open platform replicas must not be treated as a legal terminal state. ... ok
+test_unknown_replica_state_still_blocks (__main__.CloseoutDeadlockTests.test_unknown_replica_state_still_blocks)
+Unreadable/unknown replica state is debt, never a confirmed absence. ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 13.247s
+
+OK
