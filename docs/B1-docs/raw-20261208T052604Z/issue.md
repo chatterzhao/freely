@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261208T052604Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261208T052604Z-A
 platform_ids:
   gitee:
     issue_id: IL19GU
@@ -14,20 +14,22 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/4999
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/platform/doing-claim-lifecycle/raw-20261208T052604Z/issues/I-20261208T052604Z-A.md
+last_synced_comment_at:
+  github: '2026-12-08T05:53:42Z'
+  gitee: '2026-12-08T05:53:42Z'
 hash: ''
 created_at: '2026-12-08T05:26:04Z'
-updated_at: '2026-12-08T13:38:27+08:00'
+updated_at: '2026-12-08T05:53:48Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261208T052604Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-08T05:53:41Z'
 closeout_note: ''
 severity: P1
 ---
@@ -66,3 +68,11 @@ wt-create 的认领检查调用 `platform-adapter.py wt-claim-decision <raw_key>
 - 实测：本会话 wt-create 两次均打印 ValueError traceback（resume 场景）。
 
 > **Freely 治理**：这是 raw issue `raw-20261208T052604Z`。实现前请用 `wt-create --raw-key 20261208T052604Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+
+### comment-20261208T055341Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261208T052604Z-A"]
+
+拆解为以下任务:
+1. [I-20261208T052604Z-A](will-be-updated)
