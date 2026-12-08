@@ -121,11 +121,3 @@ claim 被挡（rc=3）时读本机归属记录：
 
 拆解为以下任务:
 1. [I-20261206T015117Z-A](will-be-updated)
-
-
-## 终态：absorbed into I-20261207T103836Z-A（执行中发现的覆盖证据）
-
-- 覆盖者：`I-20261207T103836Z-A`（`docs/B2-docs/platform/doing-status-readonly/raw-20261207T103836Z/issues/I-20261207T103836Z-A.md`）。
-- 实现证据：develop 提交 `5dc1f8f05 feat(claim): decouple doing status query from claim writes`（merge `9b489edf6`）在 `platform-adapter.py` 引入 `wt-claim-decision` / `doing-status` / `doing-handoff` / `doing-abandon` 与本地认领归属记录；`wt-create` 认领块改为“只读 doing-status → 决策（local_owned→resume 幂等放行 / holder→拒绝 / degraded→不阻塞）”。
-- 结论：本 raw 的诉求（认领检查与写入解耦、避免重跑被自身残留挡、同机多 session 归属、交接/放弃）已被 I-20261207T103836Z-A 承接；本工位原拟的 `claim_record.py + EXIT 清理` 方案与其重复，故不再落地，改为 absorbed 收口，避免双实现冲突。
-- 后续（可选增强，不在本 raw）：在 upstream 认领生命周期之上补充“失败即释放 doing”的 EXIT 兜底，可作为新 candidate 评估；当前 upstream 已用 resume 语义解决“重跑被挡”的用户问题。
