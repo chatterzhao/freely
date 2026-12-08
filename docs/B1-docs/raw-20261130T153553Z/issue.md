@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/command-wrapper/sync-tooling-project-root/raw
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-11-30T15:35:54Z'
-updated_at: '2026-12-08T13:52:24Z'
+updated_at: '2026-12-08T13:57:08Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261130T153553Z-A
 source_candidate: ''
