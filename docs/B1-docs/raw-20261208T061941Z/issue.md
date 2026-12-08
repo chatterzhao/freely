@@ -31,7 +31,8 @@ closeout_note: ''
 severity: P1
 ---
 
-[RAW-20261208T061941Z] refactor: 全面梳理并正确使用 Gitee v5 API（统一通道/原子 label/搜索原语/消除全量枚举）
+# [RAW-20261208T061941Z] refactor: 全面梳理并正确使用 Gitee v5 API（统一通道/原子 label/搜索原语/消除全量枚举）
+
 
 <!-- freely-raw-meta: {"schema_version": "1", "local_id": "raw-20261208T061941Z", "kind": "raw", "phase_state": "proposed", "absorbed_into": "", "platform_ids": {}, "primary_platform": "gitee", "canonical_issue_path": "", "last_synced_comment_at": {}, "hash": "", "created_at": "2026-12-08T06:19:41Z", "updated_at": "2026-12-08T06:19:41Z", "intake_id": "", "author": "platform", "channel": "gitee", "session_refs": [], "platform_state": "open", "promoted_children": [], "source_candidate": "", "completed_at": "", "closeout_note": "", "severity": "P1"} -->
 <!-- workflow_kind: fix -->
