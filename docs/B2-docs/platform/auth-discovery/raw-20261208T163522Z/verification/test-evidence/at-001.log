@@ -1,0 +1,8 @@
+test_AT001_discovers_configured_platforms (__main__.CredentialDiscoveryTests.test_AT001_discovers_configured_platforms) ... ok
+test_AT002_unknown_platform_gets_hint (__main__.CredentialDiscoveryTests.test_AT002_unknown_platform_gets_hint) ... ok
+test_AT003_config_template_documents_platforms (__main__.CredentialDiscoveryTests.test_AT003_config_template_documents_platforms) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

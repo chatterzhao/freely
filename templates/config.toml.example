@@ -223,6 +223,9 @@ FREELY_NO_PROXY = ""            # 不走代理的地址 (逗号分隔)
 # 示例: "github,gitee" 或 "github"
 # 需要对应 CLI: github→gh, gitee→gitee
 # ⚠️ 留空 = 不扫描任何平台，Manager 不会自动发现 Issues/PRs
+# 平台清单（raw-20261208T163522Z）：仅可配置代码已支持的平台，当前为 gitee,github。
+# 配置多个平台会让 issue/PR 双平台强一致，但会增加写操作耗时；建议最多两个。
+# 凭据就绪状态用 `freely auth` 查看；token 只放凭据文件/环境变量，绝不提交到 git。
 FREELY_REPO_PLATFORMS = ""
 
 # [可选] 平台能力角色（raw-20261207T072749Z）。
