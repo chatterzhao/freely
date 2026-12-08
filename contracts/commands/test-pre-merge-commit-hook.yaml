@@ -1,0 +1,11 @@
+# Manifest for bin/test-pre-merge-commit-hook (scaffolded; set audit_status=audited after review)
+name: test-pre-merge-commit-hook
+inputs: []
+exit_codes: []
+platform_writes: []
+file_writes: []
+issues_closed: false
+gates: []
+dry_run: false
+idempotency: unknown
+audit_status: scaffolded

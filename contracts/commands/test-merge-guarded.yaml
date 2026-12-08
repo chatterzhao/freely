@@ -1,0 +1,11 @@
+# Manifest for bin/test-merge-guarded (scaffolded; set audit_status=audited after review)
+name: test-merge-guarded
+inputs: []
+exit_codes: []
+platform_writes: []
+file_writes: []
+issues_closed: false
+gates: []
+dry_run: false
+idempotency: unknown
+audit_status: scaffolded

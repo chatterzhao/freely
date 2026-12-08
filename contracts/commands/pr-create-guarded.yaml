@@ -1,0 +1,11 @@
+# Audited side-effect contract for pr-create-guarded (raw-20261104T080251Z)
+name: pr-create-guarded
+inputs: ["--title", "--body", "--base"]
+exit_codes: ["0=success", "1=gate blocked", "2=usage"]
+platform_writes: ["github:pull-request:create", "gitee:pull-request:create", "github:branch:push", "gitee:branch:push"]
+file_writes: ["docs/B1-docs", "docs/B2-docs", "docs/milestones.md"]
+issues_closed: false
+gates: ["governance-merge-gate", "pretests-gate", "raw-reconciliation", "check-epics-map", "check-cross-platform"]
+dry_run: true
+idempotency: idempotent-on-existing-pr
+audit_status: audited

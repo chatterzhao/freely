@@ -1,0 +1,11 @@
+# Manifest for bin/skill-route (scaffolded; set audit_status=audited after review)
+name: skill-route
+inputs: []
+exit_codes: []
+platform_writes: []
+file_writes: []
+issues_closed: false
+gates: []
+dry_run: false
+idempotency: unknown
+audit_status: scaffolded

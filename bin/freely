@@ -45,6 +45,27 @@ if [[ "${1:-}" == "meta" ]]; then
   shift
   exec python3 "$ROOT_DIR/bin/meta" "$@"
 fi
+if [[ "${1:-}" == "check-stale-artifacts" ]]; then
+  shift
+  exec "$ROOT_DIR/bin/check-stale-artifacts" "$@"
+fi
+if [[ "${1:-}" == "docs" ]]; then
+  shift
+  if [[ "${1:-}" == "check-usage" ]]; then
+    shift
+    exec python3 "$ROOT_DIR/docs/system/workspace/scripts/commands/usage_check.py" "$@"
+  fi
+  if [[ "${1:-}" == "validate" ]]; then
+    shift
+    exec "$ROOT_DIR/bin/docs-validate" "$@"
+  fi
+  echo "usage: freely docs validate [--json]" >&2
+  exit 2
+fi
+if [[ "${1:-}" == "commands" ]]; then
+  shift
+  exec "$ROOT_DIR/bin/commands" "$@"
+fi
 if [[ "${1:-}" == "issue-adopt" ]]; then
   shift
   exec python3 "$ROOT_DIR/docs/system/workspace/scripts/lifecycle/issue-adopt.py" "$@"

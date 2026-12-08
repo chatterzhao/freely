@@ -1,0 +1,11 @@
+# Audited side-effect contract for issue-sync (raw-20261104T080251Z)
+name: issue-sync
+inputs: ["action", "local_id"]
+exit_codes: ["0=success", "1=platform failure", "3=partial"]
+platform_writes: ["github:issue:create|update|close|comment", "gitee:issue:create|update|close|comment"]
+file_writes: ["docs/B1-docs", "docs/B2-docs"]
+issues_closed: true
+gates: ["branch-context", "raw-closeout-gate"]
+dry_run: false
+idempotency: idempotent-on-platform-state
+audit_status: audited

@@ -171,7 +171,7 @@ Freely 开发 Freely 时，默认先问四件事：
 | 6. 提 PR | `freely pr-create-guarded` → pull develop → 冲突处理 → dry-run gate → push → platform-adapter | [命令] | Worker/Manager |
 | 7. PR review + CI | CI check → Approval | [命令] freely pr-review-guarded | Manager |
 | 8. 门禁合并 | `freely pr-merge-guarded develop <pr-branch>` → PR gate → promotion gate → merge → platform-adapter | [命令] | Worker/Manager |
-| 9. 关工位 | `freely wt-close <branch>` 清理工位+分支 | [命令] | Worker/Manager |
+| 9. 关工位 | `freely wt-close --raw-key <key>` 清理工位+分支 | [命令] | Worker/Manager |
 
 - Manager 负责入口路由（feedback/scan 判定）和步骤 0-1，Worker 负责步骤 2-9 执行
 - 步骤 2-9 由 Worker 在 skill 约束下完成，完成后通过 a2a-exit --state completed 更新 A2A Task 状态
