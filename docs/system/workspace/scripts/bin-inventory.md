@@ -24,21 +24,17 @@
 | `bin/agent-table-query` | 336 | implementation-in-bin | business implementation still in bin/; migrate to scripts/agents or scripts/runtime in a later batch |
 | `bin/freely-package` | 270 | implementation-in-bin | business implementation still in bin/; migrate to scripts/packaging in a later batch |
 | `bin/deploy-skills` | 216 | implementation-in-bin | business implementation still in bin/; migrate to scripts/skills in a later batch |
-| `bin/freely-review` | 202 | implementation-in-bin | business implementation still in bin/; migrate to scripts/worktree in a later batch |
-| `bin/test-pre-merge-selfhost` | 170 | implementation-in-bin | business implementation still in bin/; migrate to scripts/tests in a later batch |
 | `bin/check-state-file-keys` | 168 | standalone-tool | self-contained lint for the state-key contract |
 | `bin/raw-issue-backfill-h1` | 165 | standalone-tool | one-shot dry-run-first H1 backfill utility |
 | `bin/raw-issue-pull` | 145 | implementation-in-bin | business implementation still in bin/; migrate to scripts/sync in a later batch |
 | `bin/issue-sync-batch.py` | 144 | standalone-tool | DEPRECATED reference copy with no callers; not a runtime entry |
 | `bin/check-epics-map` | 143 | standalone-tool | self-contained lint validating epics-map.svg against docs/B2-docs |
-| `bin/issue-index` | 137 | implementation-in-bin | business implementation still in bin/; migrate to scripts/lifecycle in a later batch |
 | `bin/test-all` | 135 | standalone-tool | aggregate test runner; explicitly kept in bin/ by the raw's repair plan |
 | `bin/freely-cycle` | 129 | implementation-in-bin | business implementation still in bin/; migrate to scripts/runtime in a later batch |
 | `bin/cache-baseline` | 125 | implementation-in-bin | business implementation still in bin/; migrate to scripts/runtime in a later batch |
 | `bin/check-cross-process-contract` | 123 | standalone-tool | self-contained lint for the Bash-Python data contract |
 | `bin/check-skill-frontmatter` | 117 | standalone-tool | self-contained fail-closed lint over the skill corpus |
 | `bin/check-file-size` | 114 | standalone-tool | self-contained generic line-count lint |
-| `bin/git-worktree-guard` | 111 | implementation-in-bin | business implementation still in bin/; migrate to scripts/worktree in a later batch |
 | `bin/check-db-writers` | 102 | standalone-tool | self-contained boundary lint for DB write ownership |
 | `bin/check-bin-projection` | 93 | standalone-tool | self-contained lint for the projection registry itself; no business logic |
 | `bin/freely-watchdog` | 88 | implementation-in-bin | business implementation still in bin/; migrate to scripts/runtime in a later batch |
