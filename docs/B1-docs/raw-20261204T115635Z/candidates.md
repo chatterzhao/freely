@@ -1,6 +1,6 @@
 ---
 candidate_id: C-20261204T115635Z-A
-status: promoted
+status: absorbed
 source_raw: raw-20261204T115635Z
 created_at: 2026-12-04
 milestone: M-20261204T115635Z-A

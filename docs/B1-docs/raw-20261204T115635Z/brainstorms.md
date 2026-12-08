@@ -17,5 +17,5 @@ Q1 工具链健壮性；Q2 与 projection 机制共享（bin/deploy-skills 是�
 ## Decision: argv 传路径 + bash 展开 trim + 不吞错 + 失败累计非零退出。
 ## Candidate
 - candidate_id: C-20261204T115635Z-A
-- status: promoted
+- status: absorbed
 - milestone: M-20261204T115635Z-A
