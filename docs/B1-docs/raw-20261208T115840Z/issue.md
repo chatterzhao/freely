@@ -9,12 +9,16 @@ platform_ids:
     issue_id: '5058'
     url: https://github.com/chatterzhao/freely/issues/5058
     synced_at: ''
+  gitee:
+    issue_id: IL1ESI
+    url: https://gitee.com/zhaoquan/freely/issues/IL1ESI
+    synced_at: '2026-12-08T12:02:01Z'
 primary_platform: github
 canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-08T11:58:40Z'
-updated_at: '2026-12-08T11:59:14Z'
+updated_at: '2026-12-08T12:02:01Z'
 intake_id: ''
 author: platform
 channel: gitee
