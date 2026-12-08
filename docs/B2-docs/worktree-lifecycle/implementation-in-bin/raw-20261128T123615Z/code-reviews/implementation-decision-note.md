@@ -4,6 +4,9 @@ issue_path: docs/B2-docs/worktree-lifecycle/implementation-in-bin/raw-20261128T1
 phase_state: completed
 ---
 
+- issue_id: I-20261128T123615Z-A
+- issue_path: docs/B2-docs/worktree-lifecycle/implementation-in-bin/raw-20261128T123615Z/issues/I-20261128T123615Z-A.md
+
 # Implementation Decision Note
 
 - decision: 把 `freely-review`/`git-worktree-guard`/`issue-index`/`test-pre-merge-selfhost` 从 bin/ 移到 scripts/ 对应目录，bin/ 改为 exec delegate wrapper；更新 projection.lock、bin-projections.yaml、bin-inventory.md。
