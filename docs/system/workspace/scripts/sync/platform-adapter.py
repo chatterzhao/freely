@@ -1457,12 +1457,95 @@ def _retry_read(operation, attempts: int | None = None):
     return None, last or "unreadable"
 
 
+def read_local_platform_ids(raw_key: str) -> dict[str, str]:
+    """Read known replica ids from the local raw document (no network).
+
+    Reconciliation only needs to confirm the replicas it already knows about.
+    Full server-side enumeration (Gitee has none, so it pages every issue) is
+    both slow and fragile under network jitter; a recorded id turns that into
+    one direct fetch (raw-20261207T212131Z). Missing/unreadable records simply
+    yield an empty dict so callers fall back to the original search path.
+    """
+    root = Path(os.environ.get("FREELY_PROJECT_ROOT", os.getcwd()))
+    issue_file = root / "docs" / "B1-docs" / f"raw-{raw_key}" / "issue.md"
+    ids: dict[str, str] = {}
+    if not issue_file.is_file():
+        return ids
+    try:
+        text = issue_file.read_text(encoding="utf-8")
+    except OSError:
+        return ids
+    # Parse the frontmatter block the same way the rest of the lifecycle does.
+    parts = text.split("---", 2)
+    if len(parts) < 3:
+        return ids
+    try:
+        import yaml
+        meta = yaml.safe_load(parts[1]) or {}
+    except Exception:
+        return ids
+    pid = meta.get("platform_ids") if isinstance(meta, dict) else None
+    if not isinstance(pid, dict):
+        return ids
+    # Walk the recorded keys directly: this helper must also work when called
+    # with a project root that has no local config (e.g. a test fixture), where
+    # configured_platforms() would be empty.
+    for platform, info in pid.items():
+        if isinstance(info, dict):
+            value = str(info.get("issue_id", "") or "").strip()
+        else:
+            value = str(info or "").strip()
+        if value and value.lower() != "none":
+            ids[str(platform)] = value
+    return ids
+
+
+def fetch_known_replica_records(raw_key: str) -> dict[str, dict]:
+    """Fetch only the replicas recorded in the local raw document.
+
+    Same record shape as ``list_open_issue_records`` so consumers that filter
+    by title identity can reuse it without change. Uses one direct fetch per
+    platform instead of paging every issue (raw-20261207T212131Z).
+    """
+    records: dict[str, dict] = {}
+    ids = read_local_platform_ids(raw_key)
+    for platform, issue_id in ids.items():
+        handler = _handler_for(platform)
+        if handler is None:
+            continue
+        details, error = _retry_read(lambda: handler.fetch_issue(issue_id))
+        if not isinstance(details, dict) or not details:
+            continue
+        records[f"{platform}:{issue_id}"] = {
+            "platform": platform,
+            "issue_id": issue_id,
+            "title": details.get("title", ""),
+            "body": details.get("body", ""),
+            "state": details.get("state", "OPEN"),
+        }
+    return records
+
+
 def _discover_one(platform: str, raw_key: str) -> dict:
     """Read a single platform replica. Uncertainty is `unknown`, never `missing`."""
     handler = _handler_for(platform)
     if handler is None:
         return {"status": "unknown", "reason": "transport_unavailable",
                 "error": "configured platform unavailable"}
+
+    # Fast path: if the local raw already records this platform's replica id,
+    # confirm it directly instead of enumerating every platform issue. One
+    # fetch is enough; the identity check below still decides ok/missing.
+    known = read_local_platform_ids(raw_key).get(platform, "")
+    if known:
+        details, error = _retry_read(lambda: handler.fetch_issue(known))
+        if isinstance(details, dict) and details and is_identity_title(details.get("title", ""), raw_key):
+            return {
+                "status": "ok", "raw_key": f"raw-{raw_key}", "issue_id": known,
+                "url": details.get("url", ""), **details,
+            }
+        # Known id stale or unreadable -> fall through to real search. Never
+        # turn a failed direct read into `missing` (absence must be verified).
 
     found, error = _retry_read(lambda: handler.search_raw_issue(raw_key))
     if not isinstance(found, dict):

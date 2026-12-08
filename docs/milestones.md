@@ -1,3 +1,21 @@
+## M-20261207T212131Z-A
+- title: fix — 用已知 platform_ids 直查替代全量枚举
+- status: active
+### candidate_issues
+1. `C-20261207T212131Z-A`
+- milestone: M-20261207T212131Z-A
+- status: promoted
+- promoted_issue_id: `I-20261207T212131Z-A`
+- promoted_issue_path: docs/B2-docs/platform/gitee-search-known-id/raw-20261207T212131Z/issues/I-20261207T212131Z-A.md
+- source_candidate: docs/B1-docs/raw-20261207T212131Z/candidates.md#C-20261207T212131Z-A
+### committed_issues
+1. `I-20261207T212131Z-A`
+- milestone: M-20261207T212131Z-A
+- status: completed
+- completed_at: 2026-12-08T04:20:00Z
+- issue_path: docs/B2-docs/platform/gitee-search-known-id/raw-20261207T212131Z/issues/I-20261207T212131Z-A.md
+### completed_issues
+
 ## M-20261207T094311Z-A
 - title: fix — 投影 record 自愈与 verify 门禁
 - status: active

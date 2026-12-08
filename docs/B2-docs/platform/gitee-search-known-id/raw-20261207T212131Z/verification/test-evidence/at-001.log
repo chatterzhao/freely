@@ -1,0 +1,8 @@
+test_discover_uses_known_id_without_full_search (__main__.KnownIdTests.test_discover_uses_known_id_without_full_search) ... ok
+test_falls_back_to_search_when_no_known_id (__main__.KnownIdTests.test_falls_back_to_search_when_no_known_id) ... ok
+test_read_local_platform_ids (__main__.KnownIdTests.test_read_local_platform_ids) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.014s
+
+OK
