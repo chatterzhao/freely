@@ -14,6 +14,29 @@ MSG
 fi
 
 
+# ── Residual conflict markers: fail-closed on staged content ──
+# raw-20261208T145938Z: mechanical conflict resolution used to leave
+# `<<<<<<<`/`>>>>>>>` in committed files, needing事后 cleanup commits.
+_PROJECT_ROOT_HOOKS="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+_CM_GUARD=""
+if [[ -n "$_PROJECT_ROOT_HOOKS" ]]; then
+  _CM_GUARD="$_PROJECT_ROOT_HOOKS/docs/system/workspace/hooks/conflict-marker-guard.sh"
+fi
+if [[ -n "${_CM_GUARD:-}" && -f "$_CM_GUARD" ]]; then
+  _cm_files="$(git diff --cached --name-only --diff-filter=ACM 2>/dev/null || true)"
+  if [[ -n "$_cm_files" ]]; then
+    # Avoid mapfile (bash 4+) — macOS ships bash 3.2.
+    while IFS= read -r _cm_file; do
+      [[ -n "$_cm_file" ]] || continue
+      [[ -f "$_cm_file" ]] || continue
+      if ! bash "$_CM_GUARD" "$_cm_file"; then
+        echo "[HOOK] Resolve conflict markers before committing." >&2
+        exit 1
+      fi
+    done <<< "$_cm_files"
+  fi
+fi
+
 # ── Projection integrity: truth/copy drift must not be committed ──
 _PROJ_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
 _PROJ_VERIFY="$_PROJ_ROOT/docs/system/workspace/scripts/quality/projection_verify.py"
