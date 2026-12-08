@@ -23,7 +23,7 @@ intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261208T124327Z-A
 source_candidate: docs/B1-docs/raw-20261208T124327Z/candidates.md#C-20261208T124327Z-A
