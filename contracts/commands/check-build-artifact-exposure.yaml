@@ -1,0 +1,11 @@
+# Manifest for bin/check-build-artifact-exposure (scaffolded; set audit_status=audited after review)
+name: check-build-artifact-exposure
+inputs: []
+exit_codes: []
+platform_writes: []
+file_writes: []
+issues_closed: false
+gates: []
+dry_run: false
+idempotency: unknown
+audit_status: scaffolded

@@ -115,6 +115,14 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/commands/command_manifest.py",
+      "target": "bin/commands",
+      "sha256": "b67f247f9ade0044a2c8820aeb1fe6d7e4e919ad2099b83ec7555d09ea614159",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/skills/deploy-skills",
       "target": "bin/deploy-skills",
       "sha256": "9a4c3a35e41f5bd99a3affaf6fe88998ad54b241d3ef5d504e43a833999db505",

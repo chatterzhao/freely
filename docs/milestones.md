@@ -4674,3 +4674,21 @@
 - completed_at: 2026-12-08T14:10:00Z
 - issue_path: docs/B2-docs/worktree-lifecycle/wt-create-develop-sync/raw-20261130T114703Z/issues/I-20261130T114703Z-A.md
 ### completed_issues
+
+## M-20261104T080251Z-A
+- title: feat — 命令 manifest 与副作用声明
+- status: active
+### candidate_issues
+1. `C-20261104T080251Z-A`
+- milestone: M-20261104T080251Z-A
+- status: promoted
+- promoted_issue_id: `I-20261104T080251Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/command-manifest/raw-20261104T080251Z/issues/I-20261104T080251Z-A.md
+- source_candidate: docs/B1-docs/raw-20261104T080251Z/candidates.md#C-20261104T080251Z-A
+### committed_issues
+1. `I-20261104T080251Z-A`
+- milestone: M-20261104T080251Z-A
+- status: completed
+- completed_at: 2026-12-08T14:20:00Z
+- issue_path: docs/B2-docs/tooling/command-manifest/raw-20261104T080251Z/issues/I-20261104T080251Z-A.md
+### completed_issues
