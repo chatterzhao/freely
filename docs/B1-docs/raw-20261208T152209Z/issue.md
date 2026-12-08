@@ -14,11 +14,11 @@ platform_ids:
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/runtime/python-deps/raw-20261208T152209Z/issues/I-20261208T152209Z-A.md
 last_synced_comment_at:
-  github: '2026-12-08T15:25:10Z'
+  github: '2026-12-08T15:26:03Z'
   gitee: '2026-12-08T15:25:10Z'
 hash: ''
 created_at: '2026-12-03T15:58:05+08:00'
-updated_at: '2026-12-08T15:25:10Z'
+updated_at: '2026-12-08T15:26:03Z'
 intake_id: ''
 author: platform
 channel: gitee
