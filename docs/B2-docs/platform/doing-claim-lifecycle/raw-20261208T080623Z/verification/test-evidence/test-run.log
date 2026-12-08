@@ -1,0 +1,9 @@
+ok   preserve_doing implemented
+ok   AT-001 preserve merges doing
+ok   AT-001 preserve is case-insensitive
+ok   AT-002 no duplicate
+ok   AT-002 absent doing -> noop
+ok   AT-003 cmd_update preserves doing on PATCH
+ok   AT-003 no preserve flag -> labels unchanged
+
+7 ok, 0 failed

@@ -1,3 +1,22 @@
+## M-20261208T080623Z-A
+- title: fix — issue-sync 更新路径 preserve doing 标签
+- status: active
+### candidate_issues
+1. `C-20261208T080623Z-A`
+- milestone: M-20261208T080623Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T080623Z-A`
+- promoted_issue_path: docs/B2-docs/platform/doing-claim-lifecycle/raw-20261208T080623Z/issues/I-20261208T080623Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T080623Z/candidates.md#C-20261208T080623Z-A
+### committed_issues
+1. `I-20261208T080623Z-A`
+- milestone: M-20261208T080623Z-A
+- status: completed
+- completed_at: 2026-12-08T08:49:11Z
+- issue_path: docs/B2-docs/platform/doing-claim-lifecycle/raw-20261208T080623Z/issues/I-20261208T080623Z-A.md
+### completed_issues
+1. `I-20261208T080623Z-A`
+
 ## M-20261208T073734Z-A
 - title: feature — PR 认领协调（pr_create_with_claim + 适配层参数 + 二次确认）
 - status: active
