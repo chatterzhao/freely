@@ -31,7 +31,8 @@ class DocSchemaTests(unittest.TestCase):
 
     def test_AT004_batch_validate_runs(self):
         import subprocess
-        r = subprocess.run([str(ROOT / "bin/freely"), "docs", "validate", "--json"],
+        import sys
+        r = subprocess.run([sys.executable, str(ROOT / "docs/system/workspace/scripts/quality/docs_validate.py"), "--json"],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0)
         import json

@@ -133,7 +133,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/docs_validate.py",
       "target": "bin/docs-validate",
-      "sha256": "8fb2d4ac4215a02cf41ff16fab4d210671258f8aff6123c68d801d66ff08bb02",
+      "sha256": "d6b9951fbc9b5b0ff4834d90a03404a2acef3eecf84398c919257ba943d27476",
       "mode": "delegate",
       "note": "exec projection"
     },
