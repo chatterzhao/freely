@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/tooling/impl-in-bin-batch2/raw-20261128T12360
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-11-28T12:36:07Z'
-updated_at: '2026-12-08T23:09:34+08:00'
+updated_at: '2026-12-08T15:14:47Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261128T123607Z-A
 source_candidate: ''
