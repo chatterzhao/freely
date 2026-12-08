@@ -16,10 +16,11 @@ platform_ids:
 primary_platform: github
 canonical_issue_path: docs/B2-docs/platform/gitee-search-known-id/raw-20261208T105104Z/issues/I-20261208T105104Z-A.md
 last_synced_comment_at:
-  github: '2026-12-08T11:00:11Z'
+  github: '2026-12-08T12:10:59Z'
+  gitee: '2026-12-08T12:10:59Z'
 hash: ''
 created_at: '2026-12-08T10:51:04Z'
-updated_at: '2026-12-08T11:27:39Z'
+updated_at: '2026-12-08T12:10:59Z'
 intake_id: ''
 author: platform
 channel: gitee
@@ -58,6 +59,12 @@ severity: P1
 
 > **Freely 治理**：这是 raw issue `raw-20261208T105104Z`。实现前请用 `wt-create --raw-key 20261208T105104Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
 
+### comment-20261208T112500Z
+- source: platform-reviewer
+- event: gitee_state_values
+
+应该是不传 state 意思是全部。传接受的参数是：筛选指定状态的 issues, open(开启)、closed(完成)、rejected(拒绝)
+
 ### comment-20261208T110008Z
 - source: system
 - event: promote_finalized
@@ -65,8 +72,3 @@ severity: P1
 
 拆解为以下任务:
 1. [I-20261208T105104Z-A](will-be-updated)
-
-### comment-20261208T112500Z
-- source: platform-reviewer
-- event: gitee_state_values
-- body: "应该是不传 state 意思是全部。传接受的参数是：筛选指定状态的 issues, open(开启)、closed(完成)、rejected(拒绝)"
