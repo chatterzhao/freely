@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261104T080132Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261104T080132Z-A
 platform_ids:
   gitee:
     issue_id: IKSWBR
@@ -14,7 +14,7 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/4171
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
+canonical_issue_path: docs/B2-docs/runtime/state-atomic/raw-20261104T080132Z/issues/I-20261104T080132Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-11-04T08:01:32Z'
@@ -24,9 +24,10 @@ author: platform
 channel: github
 session_refs: []
 platform_state: open
-promoted_children: []
-source_candidate: ''
-completed_at: ''
+promoted_children:
+- I-20261104T080132Z-A
+source_candidate: docs/B1-docs/raw-20261104T080132Z/candidates.md#C-20261104T080132Z-A
+completed_at: '2026-12-08T16:20:00Z'
 closeout_note: ''
 ---
 
