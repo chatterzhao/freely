@@ -1148,7 +1148,6 @@ class GiteeHandler(PlatformHandler):
             if batch is None:
                 return None  # read failure != confirmed no-hit
             issues.extend(batch)
->>>>>>> origin/develop
         matches = {}
         for issue in issues:
             title = issue.get("title", "")
