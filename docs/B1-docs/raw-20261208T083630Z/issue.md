@@ -9,18 +9,23 @@ platform_ids:
     issue_id: '5020'
     url: https://github.com/chatterzhao/freely/issues/5020
     synced_at: ''
+  gitee:
+    issue_id: IL1COM
+    url: https://gitee.com/zhaoquan/freely/issues/IL1COM
+    synced_at: '2026-12-08T10:04:42Z'
 primary_platform: github
 canonical_issue_path: docs/B2-docs/gate/develop-dirty-guard/raw-20261208T083630Z/issues/I-20261208T083630Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-08T08:36:30Z'
-updated_at: '2026-12-08T09:58:13Z'
+updated_at: '2026-12-08T10:04:42Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
 platform_state: open
-promoted_children: ['I-20261208T083630Z-A']
+promoted_children:
+- I-20261208T083630Z-A
 source_candidate: docs/B1-docs/raw-20261208T083630Z/candidates.md#C-20261208T083630Z-A
 completed_at: '2026-12-08T10:10:00Z'
 closeout_note: ''
