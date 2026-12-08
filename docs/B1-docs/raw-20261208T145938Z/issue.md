@@ -70,6 +70,11 @@ develop 反复出现"脏东西"：同一 raw issue 产生大量 merge commit，�
 - source: platform
 - event: mirrored
 
+#### resolution-20261208T152900Z
+- status: adopted
+- reason: 补充根因分析（update-ref 只改 ref 不改工作区、hook 无冲突标记检测）被采纳；已落实到 pr-create Step 1b 的 checked-out ff-only 同步、conflict-marker guard 与 pr-merge 幂等保护。
+- resolved_by: codebuddy-agent
+
 ## 补充根因分析（2026-12-08 深挖）
 
 ### 直接原因：`git update-ref refs/heads/develop` 只改 ref 不改工作区
