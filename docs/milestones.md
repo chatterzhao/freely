@@ -4555,3 +4555,20 @@
 - completed_at: 2026-12-08T13:15:00Z
 - issue_path: docs/B2-docs/platform/github-adapter/raw-20261204T131307Z/issues/I-20261204T131307Z-A.md
 ### completed_issues
+
+## M-20261202T060135Z-A
+- title: fix — mktemp 字面 /tmp 模板
+- status: active
+### candidate_issues
+1. `C-20261202T060135Z-A`
+- milestone: M-20261202T060135Z-A
+- status: promoted
+- promoted_issue_id: `I-20261202T060135Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/feedback-safe-delete/raw-20261202T060135Z/issues/I-20261202T060135Z-A.md
+- source_candidate: docs/B1-docs/raw-20261202T060135Z/candidates.md#C-20261202T060135Z-A
+### committed_issues
+1. `I-20261202T060135Z-A`
+- milestone: M-20261202T060135Z-A
+- status: completed
+- completed_at: 2026-12-08T13:20:00Z
+- issue_path: docs/B2-docs/command-wrapper/feedback-safe-delete/raw-20261202T060135Z/issues/I-20261202T060135Z-A.md
