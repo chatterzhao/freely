@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+# Contract test: pr-merge-guarded merge-lock queue (raw-20261207T095916Z).
+# AT-001: a second session WAITS behind a live lock and acquires after it frees
+#         (waited > 0), instead of fail-fast.
+# AT-002: waiting past MERGE_LOCK_TIMEOUT aborts with an explicit timeout
+#         message + dry-run guidance, and does not clobber the live lock.
+# AT-003: --dry-run never acquires the lock (no side effect, no waiting).
+set -uo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../../.." && pwd -P)"
+GUARD="$ROOT_DIR/docs/system/workspace/scripts/worktree/pr-merge-guarded"
+[[ -f "$GUARD" ]] || { echo "[FAIL] missing $GUARD" >&2; exit 1; }
+
+TMP="$(mktemp -d /tmp/freely-merge-lock-queue.XXXXXX)"
+HOLDER_PIDS=()
+cleanup() {
+  set +e
+  for p in "${HOLDER_PIDS[@]:-}"; do kill "$p" 2>/dev/null; done
+  rm -rf "$TMP"
+}
+trap cleanup EXIT
+
+REPO="$TMP/repo"
+git init -q "$REPO"
+git -C "$REPO" config user.email t@t.t
+git -C "$REPO" config user.name t
+git -C "$REPO" checkout -q -b develop 2>/dev/null || git -C "$REPO" branch -M develop
+printf 'x\n' >"$REPO/f"
+git -C "$REPO" add f
+git -C "$REPO" commit -qm init
+LOCK="$REPO/.git/freely-merge-lock"
+
+fail=0
+note() { printf '%s\n' "$*"; }
+
+# ── AT-001: queue then acquire ────────────────────────────────────────────
+sleep 5 & HPID=$!; HOLDER_PIDS+=("$HPID")
+mkdir -p "$LOCK"; printf '%s\n' "$HPID" >"$LOCK/pid"
+# release the lock after ~1s
+( sleep 1; kill "$HPID" 2>/dev/null; rm -f "$LOCK/pid"; rmdir "$LOCK" 2>/dev/null ) &
+RELEASER=$!
+t001_start=$(date +%s)
+t001_out="$(PROJECT_ROOT="$REPO" MERGE_LOCK_TIMEOUT=10 MERGE_LOCK_INTERVAL=1 \
+  bash "$GUARD" develop feature/raw-20261207T095916Z-x 2>&1 || true)"
+t001_elapsed=$(( $(date +%s) - t001_start ))
+wait "$RELEASER" 2>/dev/null || true
+if grep -q 'merge lock acquired (waited ' <<<"$t001_out" && [[ "$t001_elapsed" -ge 1 ]]; then
+  waited_val="$(grep -o 'waited [0-9]\+s' <<<"$t001_out" | grep -o '[0-9]\+' | head -1)"
+  if [[ "${waited_val:-0}" -ge 1 ]]; then
+    note "[PASS] AT-001 second session waited ${waited_val}s then acquired the merge lock"
+  else
+    note "[FAIL] AT-001 acquired but waited did not accumulate (waited=${waited_val:-0})"; fail=1
+  fi
+else
+  note "[FAIL] AT-001 second session did not queue/acquire behind a live lock (elapsed=${t001_elapsed}s)"; fail=1
+  printf '%s\n' "$t001_out" | sed 's/^/    /' >&2
+fi
+
+# ── AT-002: timeout aborts cleanly with dry-run guidance ───────────────────
+sleep 30 & HPID2=$!; HOLDER_PIDS+=("$HPID2")
+mkdir -p "$LOCK"; printf '%s\n' "$HPID2" >"$LOCK/pid"
+t002_start=$(date +%s)
+t002_out="$(PROJECT_ROOT="$REPO" MERGE_LOCK_TIMEOUT=2 MERGE_LOCK_INTERVAL=1 \
+  bash "$GUARD" develop feature/raw-20261207T095916Z-x 2>&1 || true)"
+t002_elapsed=$(( $(date +%s) - t002_start ))
+if grep -qiE 'timeout|超时|timed? out' <<<"$t002_out" \
+   && grep -q -- '--dry-run' <<<"$t002_out" \
+   && [[ "$t002_elapsed" -ge 2 ]]; then
+  note "[PASS] AT-002 timed out after ${t002_elapsed}s with explicit message + dry-run guidance"
+else
+  note "[FAIL] AT-002 timeout path missing message/dry-run guidance or did not wait (elapsed=${t002_elapsed}s)"; fail=1
+  printf '%s\n' "$t002_out" | sed 's/^/    /' >&2
+fi
+if [[ -f "$LOCK/pid" ]] && [[ "$(cat "$LOCK/pid" 2>/dev/null)" == "$HPID2" ]]; then
+  note "[PASS] AT-002 live lock untouched by timing-out second session"
+else
+  note "[FAIL] AT-002 timing-out session clobbered the live lock"; fail=1
+fi
+rm -f "$LOCK/pid"; rmdir "$LOCK" 2>/dev/null || true
+
+# ── AT-003: --dry-run never acquires the lock ─────────────────────────────
+sleep 30 & HPID3=$!; HOLDER_PIDS+=("$HPID3")
+mkdir -p "$LOCK"; printf '%s\n' "$HPID3" >"$LOCK/pid"
+t003_start=$(date +%s)
+t003_out="$(PROJECT_ROOT="$REPO" MERGE_LOCK_TIMEOUT=2 MERGE_LOCK_INTERVAL=1 \
+  bash "$GUARD" --dry-run develop feature/raw-20261207T095916Z-x 2>&1 || true)"
+t003_elapsed=$(( $(date +%s) - t003_start ))
+if grep -q 'merge lock acquired' <<<"$t003_out" || grep -q 'another merge is in progress' <<<"$t003_out"; then
+  note "[FAIL] AT-003 --dry-run touched the merge lock"; fail=1
+elif [[ "$t003_elapsed" -ge 2 ]]; then
+  note "[FAIL] AT-003 --dry-run waited on the lock (elapsed=${t003_elapsed}s)"; fail=1
+elif [[ -f "$LOCK/pid" ]] && [[ "$(cat "$LOCK/pid" 2>/dev/null)" == "$HPID3" ]]; then
+  note "[PASS] AT-003 --dry-run acquired no lock and produced no lock side effect"
+else
+  note "[FAIL] AT-003 --dry-run mutated/removed the holder lock"; fail=1
+fi
+rm -f "$LOCK/pid"; rmdir "$LOCK" 2>/dev/null || true
+
+exit "$fail"
