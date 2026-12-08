@@ -4280,6 +4280,24 @@
 - issue_path: docs/B2-docs/gate/develop-dirty-guard/raw-20261208T083630Z/issues/I-20261208T083630Z-A.md
 ### completed_issues
 
+## M-20261208T105104Z-A
+- title: fix — gitee search state=all 修复
+- status: active
+### candidate_issues
+1. `C-20261208T105104Z-A`
+- milestone: M-20261208T105104Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T105104Z-A`
+- promoted_issue_path: docs/B2-docs/platform/gitee-search-known-id/raw-20261208T105104Z/issues/I-20261208T105104Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T105104Z/candidates.md#C-20261208T105104Z-A
+### committed_issues
+1. `I-20261208T105104Z-A`
+- milestone: M-20261208T105104Z-A
+- status: completed
+- completed_at: 2026-12-08T11:05:00Z
+- issue_path: docs/B2-docs/platform/gitee-search-known-id/raw-20261208T105104Z/issues/I-20261208T105104Z-A.md
+### completed_issues
+
 ## M-20261208T085631Z-A
 - title: fix — 假闭环门禁（I-* 存在性）
 - status: active
