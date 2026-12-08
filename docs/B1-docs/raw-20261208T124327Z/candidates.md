@@ -2,6 +2,7 @@
 candidate_id: C-20261208T124327Z-A
 status: promoted
 source_raw: raw-20261208T124327Z
+milestone: M-20261208T124327Z-A
 created_at: 2026-12-08
 ---
 ## C-20261208T124327Z-A: wt-adopt-pr 中途接手能力
