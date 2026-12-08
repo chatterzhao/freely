@@ -199,6 +199,8 @@
   <text x="65" y="1239" fill="#333">closeout-deadlock</text>
   <rect id="story-wt-adopt-pr" x="55" y="3468" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>
   <text x="65" y="3481" fill="#333">wt-adopt-pr</text>
+  <rect id="story-claim-lease-atomic" x="55" y="3450" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>
+  <text x="65" y="3463" fill="#333">claim-lease-atomic</text>
   <rect id="epic-human" x="35" y="1418" width="730" height="224" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2" rx="4"/>
   <text x="50" y="1434" font-size="14" font-weight="bold" fill="#7b1fa2">human</text>
   <rect id="story-chat-inbox-sqlite" x="55" y="1444" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
