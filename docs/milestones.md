@@ -4572,3 +4572,14 @@
 - status: completed
 - completed_at: 2026-12-08T13:20:00Z
 - issue_path: docs/B2-docs/command-wrapper/feedback-safe-delete/raw-20261202T060135Z/issues/I-20261202T060135Z-A.md
+
+## M-20261130T130823Z-A
+- title: fix — pre-commit orphan audit（已修复，dropped）
+- status: active
+### candidate_issues
+1. `C-20261130T130823Z-A`
+- milestone: M-20261130T130823Z-A
+- status: dropped
+- source_candidate: docs/B1-docs/raw-20261130T130823Z/candidates.md#C-20261130T130823Z-A
+### committed_issues
+### completed_issues
