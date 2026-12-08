@@ -4305,3 +4305,59 @@
 - completed_at: 2026-12-08T11:20:00Z
 - issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261208T110554Z/issues/I-20261208T110554Z-A.md
 ### completed_issues
+
+
+
+## M-20261204T115207Z-A
+- title: fix — promote-finalize UTF-8 输出
+- status: active
+### candidate_issues
+1. `C-20261204T115207Z-A`
+- milestone: M-20261204T115207Z-A
+- status: promoted
+- promoted_issue_id: `I-20261204T115207Z-A`
+- promoted_issue_path: docs/B2-docs/gate/promote-finalize-utf8/raw-20261204T115207Z/issues/I-20261204T115207Z-A.md
+- source_candidate: docs/B1-docs/raw-20261204T115207Z/candidates.md#C-20261204T115207Z-A
+### committed_issues
+1. `I-20261204T115207Z-A`
+- milestone: M-20261204T115207Z-A
+- status: completed
+- completed_at: 2026-12-08T11:45:00Z
+- issue_path: docs/B2-docs/gate/promote-finalize-utf8/raw-20261204T115207Z/issues/I-20261204T115207Z-A.md
+## M-20261208T095516Z-A
+- title: fix — pr-merge 受保护 ref 同步修复
+- status: active
+### candidate_issues
+1. `C-20261208T095516Z-A`
+- milestone: M-20261208T095516Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T095516Z-A`
+- promoted_issue_path: docs/B2-docs/worktree-lifecycle/merge-guard-issue-sync-scope/raw-20261208T095516Z/issues/I-20261208T095516Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T095516Z/candidates.md#C-20261208T095516Z-A
+### committed_issues
+1. `I-20261208T095516Z-A`
+- milestone: M-20261208T095516Z-A
+- status: completed
+- completed_at: 2026-12-08T11:35:00Z
+- issue_path: docs/B2-docs/worktree-lifecycle/merge-guard-issue-sync-scope/raw-20261208T095516Z/issues/I-20261208T095516Z-A.md
+### completed_issues
+
+## M-20261208T095542Z-A
+- title: fix — closeout unknown + evidence 路径修复
+- status: active
+### candidate_issues
+1. `C-20261208T095542Z-A`
+- milestone: M-20261208T095542Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T095542Z-A`
+- promoted_issue_path: docs/B2-docs/gate/closeout-unknown-semantics/raw-20261208T095542Z/issues/I-20261208T095542Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T095542Z/candidates.md#C-20261208T095542Z-A
+### committed_issues
+1. `I-20261208T095542Z-A`
+- milestone: M-20261208T095542Z-A
+- status: completed
+- completed_at: 2026-12-08T11:50:00Z
+- issue_path: docs/B2-docs/gate/closeout-unknown-semantics/raw-20261208T095542Z/issues/I-20261208T095542Z-A.md
+### completed_issues
+
+>>>>>>> origin/develop
