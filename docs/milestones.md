@@ -4522,4 +4522,24 @@
 - issue_path: docs/B2-docs/platform/b0-platform-issue-broad-search/raw-20261208T063451Z/issues/I-20261208T063451Z-A.md
 ### completed_issues
 
+<<<<<<< HEAD
 >>>>>>> origin/develop
+=======
+## M-20261205T063823Z-A
+- title: feat — 外部 issue 收养
+- status: active
+### candidate_issues
+1. `C-20261205T063823Z-A`
+- milestone: M-20261205T063823Z-A
+- status: promoted
+- promoted_issue_id: `I-20261205T063823Z-A`
+- promoted_issue_path: docs/B2-docs/platform/external-issue-adoption/raw-20261205T063823Z/issues/I-20261205T063823Z-A.md
+- source_candidate: docs/B1-docs/raw-20261205T063823Z/candidates.md#C-20261205T063823Z-A
+### committed_issues
+1. `I-20261205T063823Z-A`
+- milestone: M-20261205T063823Z-A
+- status: completed
+- completed_at: 2026-12-08T12:45:00Z
+- issue_path: docs/B2-docs/platform/external-issue-adoption/raw-20261205T063823Z/issues/I-20261205T063823Z-A.md
+### completed_issues
+>>>>>>> 04830bb08cb34559411f278caf4c4b6afd0f4d1b
