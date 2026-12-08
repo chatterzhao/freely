@@ -15,10 +15,10 @@
 - test_command: python3 docs/system/workspace/scripts/tests/unit/test-docs-migrate.py -v
 - expected_output: 所有断言 PASSED
 - expected_RED_output: 断言失败——docs-migrate.py 不存在
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: FAILED — docs-migrate.py 不存在，缺陷可复现
 - actual_output: (GREEN 阶段填写)
 - evidence_file: (执行后填写)
-- red-green-status: pending
+- red-green-status: red
 - status: pending
 - red_how: fix 类——新测试断言 docs-migrate 存在且支持 dry-run/limit/rollback，当前无实现必失败
 
@@ -34,10 +34,10 @@
 - test_command: python3 docs/system/workspace/scripts/tests/unit/test-docs-migrate.py -v
 - expected_output: 所有断言 PASSED
 - expected_RED_output: 断言失败——无 migrate 命令
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: FAILED — docs-migrate.py 不存在，缺陷可复现
 - actual_output: (GREEN 阶段填写)
 - evidence_file: (执行后填写)
-- red-green-status: pending
+- red-green-status: red
 - status: pending
 - red_how: fix 类——断言 dry-run 输出结构，当前无实现必失败
 
@@ -53,10 +53,10 @@
 - test_command: python3 docs/system/workspace/scripts/tests/unit/test-docs-migrate.py -v
 - expected_output: 所有断言 PASSED
 - expected_RED_output: 断言失败——无 scan 命令
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: FAILED — docs-migrate.py 不存在，缺陷可复现
 - actual_output: (GREEN 阶段填写)
 - evidence_file: (执行后填写)
-- red-green-status: pending
+- red-green-status: red
 - status: pending
 - red_how: fix 类——断言 scan 覆盖两类目录，当前无实现必失败
 
@@ -72,10 +72,10 @@
 - test_command: python3 docs/system/workspace/scripts/tests/unit/test-docs-migrate.py -v
 - expected_output: 所有断言 PASSED
 - expected_RED_output: 断言失败——无迁移+校验链
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: FAILED — docs-migrate.py 不存在，缺陷可复现
 - actual_output: (GREEN 阶段填写)
 - evidence_file: (执行后填写)
-- red-green-status: pending
+- red-green-status: red
 - status: pending
 - red_how: fix 类——断言迁移后 schema 校验，当前无实现必失败
 
