@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261206T015117Z
 kind: raw
-phase_state: absorbed
-absorbed_into: I-20261207T103836Z-A
+phase_state: dropped
+absorbed_into: ''
 platform_ids:
   gitee:
     issue_id: IL0QD4
@@ -14,7 +14,7 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/4856
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: docs/B2-docs/platform/doing-status-readonly/raw-20261207T103836Z/issues/I-20261207T103836Z-A.md
+canonical_issue_path: ''
 last_synced_comment_at:
   github: '2026-12-08T04:51:34Z'
   gitee: '2026-12-08T04:45:56Z'
@@ -26,11 +26,10 @@ author: platform
 channel: gitee
 session_refs: []
 platform_state: closed
-promoted_children:
-- I-20261207T103836Z-A
+promoted_children: []
 source_candidate: ''
 completed_at: '2026-12-08T04:45:00Z'
-closeout_note: ''
+closeout_note: "superseded by I-20261207T103836Z-A (develop 5dc1f8f05 feat(claim): decouple doing status query from claim writes): 本 raw 的认领只读解耦/同机多 session 归属/重跑 resume/交接放弃诉求已被其覆盖；本工位原方案(claim_record.py+EXIT清理)与之重复，故 docs-only closeout，不落地第二套实现。"
 severity: P1
 ---
 
