@@ -1,0 +1,29 @@
+=== test-gitee-update-preserve-doing ===
+ok   AT-002 no duplicate
+ok   AT-002 absent doing -> noop
+ok   AT-003 cmd_update preserves doing on PATCH
+ok   AT-003 no preserve flag -> labels unchanged
+
+7 ok, 0 failed
+rc=0
+=== test-doing-label-consistency ===
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+rc=0
+=== test-doing-status-checkpoints ===
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+OK
+rc=0
+=== test-doing-status-readonly ===
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.010s
+
+OK
+rc=0
