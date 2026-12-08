@@ -130,7 +130,7 @@ from freely_user_env import value as freely_env_value
 from freely_config import read_config
 from raw_title_contract import (canonical_raw_title, find_local_heading,
                                is_canonical_raw_title, local_heading_title)
-from utf8_text_io import configure_stdio, run_text
+from utf8_text_io import configure_stdio, run_text as _run_text_raw
 import github_credential
 
 # ══════════════════════════════════════════════
@@ -331,7 +331,21 @@ def _ensure_handler(platform: str):
 # GitHub Handler
 # ══════════════════════════════════════════════
 
-def _plain_cli_env() -> dict[str, str]:
+def run_text(args, **kwargs):
+    """Run a subprocess; force plain output for every ``gh`` JSON call.
+
+    raw-20261208T105122Z: gh colour output is not JSON. Centralising the
+    normalization here covers every current and future gh read path, so a
+    new call site cannot silently reintroduce the "read failure = absence"
+    misclassification.
+    """
+    if (args and isinstance(args[0], str)
+            and os.path.basename(args[0]) == "gh"):
+        kwargs["env"] = _plain_cli_env(kwargs.get("env"))
+    return _run_text_raw(args, **kwargs)
+
+
+def _plain_cli_env(base: dict | None = None) -> dict[str, str]:
     """Force machine-readable CLI output for JSON-parsing subprocess reads.
 
     raw-20261208T105122Z: FORCE_COLOR/CLICOLOR_FORCE make `gh --json` emit
@@ -340,7 +354,7 @@ def _plain_cli_env() -> dict[str, str]:
     an absence. Disabling colour at the subprocess boundary keeps the
     unknown/debt semantics intact for genuine transport failures.
     """
-    env = os.environ.copy()
+    env = dict(base or os.environ)
     env.update({
         "NO_COLOR": "1",
         "CLICOLOR": "0",
