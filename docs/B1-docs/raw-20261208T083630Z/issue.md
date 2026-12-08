@@ -18,7 +18,7 @@ canonical_issue_path: docs/B2-docs/gate/develop-dirty-guard/raw-20261208T083630Z
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-08T08:36:30Z'
-updated_at: '2026-12-08T10:09:47Z'
+updated_at: '2026-12-08T10:12:11Z'
 intake_id: ''
 author: platform
 channel: gitee
