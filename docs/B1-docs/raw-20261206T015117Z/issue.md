@@ -20,7 +20,7 @@ last_synced_comment_at:
   gitee: '2026-12-08T04:45:56Z'
 hash: ''
 created_at: '2026-12-06T01:51:17Z'
-updated_at: '2026-12-08T04:51:34Z'
+updated_at: '2026-12-08T05:30:40Z'
 intake_id: ''
 author: platform
 channel: gitee
@@ -29,7 +29,9 @@ platform_state: closed
 promoted_children: []
 source_candidate: ''
 completed_at: '2026-12-08T04:45:00Z'
-closeout_note: "superseded by I-20261207T103836Z-A (develop 5dc1f8f05 feat(claim): decouple doing status query from claim writes): 本 raw 的认领只读解耦/同机多 session 归属/重跑 resume/交接放弃诉求已被其覆盖；本工位原方案(claim_record.py+EXIT清理)与之重复，故 docs-only closeout，不落地第二套实现。"
+closeout_note: 'superseded by I-20261207T103836Z-A (develop 5dc1f8f05 feat(claim):
+  decouple doing status query from claim writes): 本 raw 的认领只读解耦/同机多 session 归属/重跑
+  resume/交接放弃诉求已被其覆盖；本工位原方案(claim_record.py+EXIT清理)与之重复，故 docs-only closeout，不落地第二套实现。'
 severity: P1
 ---
 
