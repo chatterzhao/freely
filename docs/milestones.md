@@ -4159,6 +4159,36 @@
 - phase_state: completed
 - completed_at: 2026-12-07T14:40:00Z
 - issue_path: docs/B2-docs/platform/gh-search-transport-not-missing/raw-20261207T055200Z/issues/I-20261207T055200Z-A.md
+## M-20261205T142407Z-A
+- title: fix — guarded merge 失败关闭投影漂移
+- status: active
+### candidate_issues
+1. `C-20261205T142407Z-A`
+- milestone: M-20261205T142407Z-A
+- status: promoted
+- promoted_issue_id: `I-20261205T142407Z-A`
+- promoted_issue_path: docs/B2-docs/gate/projection-refresh/raw-20261205T142407Z/issues/I-20261205T142407Z-A.md
+- source_candidate: docs/B1-docs/raw-20261205T142407Z/candidates.md#C-20261205T142407Z-A
+### completed_issues
+1. `I-20261205T142407Z-A`
+- milestone: M-20261205T142407Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/gate/projection-refresh/raw-20261205T142407Z/issues/I-20261205T142407Z-A.md
+## M-20261206T055410Z-A
+- title: fix — RED probe 用 filter 只跑单个测试
+- status: active
+### candidate_issues
+1. `C-20261206T055410Z-A`
+- milestone: M-20261206T055410Z-A
+- status: promoted
+- promoted_issue_id: `I-20261206T055410Z-A`
+- promoted_issue_path: docs/B2-docs/gate/test-performance/raw-20261206T055410Z/issues/I-20261206T055410Z-A.md
+- source_candidate: docs/B1-docs/raw-20261206T055410Z/candidates.md#C-20261206T055410Z-A
+### completed_issues
+1. `I-20261206T055410Z-A`
+- milestone: M-20261206T055410Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/gate/test-performance/raw-20261206T055410Z/issues/I-20261206T055410Z-A.md
 
 ## M-20261207T103836Z-A
 - title: fix — doing 认领检查与写入解耦
