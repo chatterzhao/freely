@@ -6244,7 +6244,7 @@ from agent_working import agent_next_free_and_assign, AgentWorkingError
 from raw_key_canon import canonicalize_raw_key
 rk = canonicalize_raw_key('${_worker_raw_key}')
 try:
-    r = agent_next_free_and_assign('${PROJECT_ROOT}', 'worker', 10, rk)
+    r = agent_next_free_and_assign('${PROJECT_ROOT:-$source_project}', 'worker', 10, rk)
 except AgentWorkingError as e:
     print(f'ERROR:{e}', file=sys.stderr)
     raise SystemExit(2)
@@ -6288,7 +6288,7 @@ from agent_working import agent_assign, agent_release_all, AgentWorkingError
 from raw_key_canon import canonicalize_raw_key
 rk = canonicalize_raw_key('${_worker_raw_key}')
 try:
-    agent_assign('${PROJECT_ROOT}', rk, 'worker', '$_next_worker', worktree='${target_project}', slot='${_worker_slot}')
+    agent_assign('${PROJECT_ROOT:-$source_project}', rk, 'worker', '$_next_worker', worktree='${target_project}', slot='${_worker_slot}')
 except AgentWorkingError as e:
     try:
         agent_release_all('${PROJECT_ROOT}', rk)
@@ -13535,7 +13535,7 @@ from agent_working import agent_next_free_and_assign, AgentWorkingError
 from raw_key_canon import canonicalize_raw_key
 rk = canonicalize_raw_key('${_worker_raw_key}')
 try:
-    r = agent_next_free_and_assign('${PROJECT_ROOT}', 'worker', int('${_worker_pool:-10}' or 10), rk)
+    r = agent_next_free_and_assign('${PROJECT_ROOT:-$source_project}', 'worker', int('${_worker_pool:-10}' or 10), rk)
 except AgentWorkingError as e:
     print('', end='')
     raise SystemExit(2)
@@ -13571,7 +13571,7 @@ from agent_working import agent_assign, agent_release_all, AgentWorkingError
 from raw_key_canon import canonicalize_raw_key
 rk = canonicalize_raw_key('${_worker_raw_key}')
 try:
-    agent_assign('${PROJECT_ROOT}', rk, 'worker', '${_worker_agent_id}', worktree='${target_project}', slot='${_worker_slot}')
+    agent_assign('${PROJECT_ROOT:-$source_project}', rk, 'worker', '${_worker_agent_id}', worktree='${target_project}', slot='${_worker_slot}')
 except AgentWorkingError as e:
     try:
         agent_release_all('${PROJECT_ROOT}', rk)
@@ -21687,6 +21687,10 @@ cmd_sync_tooling() {
 
   [[ -n "$source_project" ]] || { log_error "missing --source-project"; usage; exit 1; }
   project="$(resolve_project_or_fail "$project" 1)"
+  # raw-20261130T153553Z: worker-assign paths interpolate PROJECT_ROOT under
+  # set -u. The sync-tooling entry is a legitimate non-main-worktree caller,
+  # so bind it to --project before descending into those paths.
+  export PROJECT_ROOT="${PROJECT_ROOT:-$project}"
   sync_project_tooling_from_source "$source_project" "$project"
 }
 
