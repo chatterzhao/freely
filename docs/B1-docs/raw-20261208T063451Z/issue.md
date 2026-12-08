@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/platform/b0-platform-issue-broad-search/raw-2
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-08T06:34:52Z'
-updated_at: '2026-12-08T20:27:13+08:00'
+updated_at: '2026-12-08T12:33:32Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261208T063451Z-A
 source_candidate: ''
