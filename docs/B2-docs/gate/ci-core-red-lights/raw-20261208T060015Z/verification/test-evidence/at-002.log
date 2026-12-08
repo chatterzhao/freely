@@ -1,0 +1,462 @@
+test_any_doing_blocks_and_writes_nothing (__main__.DoingClaimTests.test_any_doing_blocks_and_writes_nothing) ... ok
+test_no_doing_acquires_on_all_platforms (__main__.DoingClaimTests.test_no_doing_acquires_on_all_platforms) ... ok
+test_release_removes_doing (__main__.DoingClaimTests.test_release_removes_doing) ... ok
+test_unreadable_only_platform_does_not_claim (__main__.DoingClaimTests.test_unreadable_only_platform_does_not_claim) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.013s
+
+OK
+ok   cmd-comment source readable
+ok   Gitee closed state checked before comment
+ok   actionable closed-issue guidance printed
+ok   last_synced only records successful platforms
+ok   promote-finalize guards duplicate comment
+ok   Gitee 401 translated with cause
+ok   closed-issue POST is refused
+ok   error names the real cause
+ok   error gives an actionable fix
+ok   promote-finalize comment pushed once on retry
+ok   retry prints skip guidance
+SUMMARY: 11 ok, 0 failed
+AT-001 source: /Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/fix-raw-20261208T060015Z-ci-core-red-lights
+=== STATIC: unit corpus exists and covers the three contracts ===
+  [ok] tests/unit/harness.sh exists
+  [ok] tests/unit/run.sh exists
+  [ok] at least 10 function-level tests (got 49)
+  [ok] every test sources the harness ([])
+  [ok] every shell-runtime test loads the runtime ([])
+  [ok] state contract has >= 3 tests (got 4)
+  [ok] lock contract has >= 3 tests (got 4)
+  [ok] exit contract has >= 3 tests (got 4)
+=== STATIC: RED evidence is wired into PR create + review ===
+  [ok] worktree/pr_body.py exists
+  [ok] quality/runtime_red_gate.py exists
+  [ok] pr-create-guarded composes the body through pr_body.py
+  [ok] the RED-evidence composer runs before the bare-body fallback
+  [ok] pr-review-guarded calls the core-runtime RED gate
+=== BEHAVIOR: unit runner ===
+  [ok] unit runner discovers and passes every test (=== unit: 49 file(s), 284 ok, 0 failed)
+  [ok] unit runner fails when a test fails
+=== BEHAVIOR: PR body carries RED evidence ===
+  [ok] non-runtime diff marks RED as not applicable
+  [ok] runtime diff without evidence refuses the PR
+  [ok] runtime diff with evidence quotes the RED output
+=== BEHAVIOR: review gate refuses runtime changes without RED ===
+  [ok] non-runtime diff is skipped
+  [ok] runtime diff without unit test is refused
+  [ok] runtime diff with unit test + evidence passes
+SUMMARY: 21 ok, 0 failed
+=== t-actionable-comment-error-01.sh
+  [ok] three contract files exist
+  [ok] Gitee 401 translated to closed-issue cause
+  [ok] comment path reads platform state first
+  [ok] promote-finalize retry guard present
+SUMMARY: 4 ok, 0 failed
+=== t-agents-md-merge-chain-01.sh
+  [ok] ensure_project_agents_md ran
+  [ok] generated AGENTS has no test-pre-merge→develop claim
+  [ok] generated AGENTS references pr-create-guarded
+  [ok] generated AGENTS references pr-review-guarded
+  [ok] generated AGENTS references pr-merge-guarded
+  [ok] generated AGENTS has no retired skill name
+  [ok] generated AGENTS has no legacy --skill flag
+  [ok] test-agents-md-merge-chain.py registered in CORE and CI_CORE
+SUMMARY: 8 ok, 0 failed
+=== t-bin-projection-01.sh
+  [ok] standalone / to-migrate classification counts
+  [ok] coverage rule present
+  [ok] staleness rule present
+  [ok] shrink rule present
+  [ok] class whitelist check present
+  [ok] placeholder-reason rejection present
+  [ok] lint passes on the real repository
+SUMMARY: 7 ok, 0 failed
+=== t-bootstrap-contract-01.sh
+  [ok] abs_path_or_fail accepts drive-letter absolute path
+  [ok] abs_path_or_fail accepts MSYS absolute path
+  [ok] abs_path_or_fail still refuses relative path
+  [ok] is_supported_absolute_path accepts both absolute forms
+  [ok] check-output allows a version dir under home/versions
+  [ok] check-output refuses a dir outside home/versions
+  [ok] canonical_path keeps one representation per platform
+  [ok] symlink denial reports a symlink failure
+SUMMARY: 8 ok, 0 failed
+=== t-command-name-contract-01.sh
+  [ok] command name contract checker exists
+  [ok] self-test accepts valid command and rejects synthetic unknown one
+  [ok] live repository has no unresolved command promise
+  [ok] synthetic undocumented command is rejected (fail-closed)
+SUMMARY: 4 ok, 0 failed
+=== t-comment-delete-01.sh
+  [ok] comment-delete contract files exist
+  [ok] both platform handlers own comment deletion
+  [ok] adapter validates mapping before delete
+  [ok] Gitee CLI exposes delete-comment
+SUMMARY: 4 ok, 0 failed
+=== t-comment-root-01.sh
+  [ok] SELF_ROOT is defined globally
+  [ok] cmd_comment() body extracted
+  [ok] cmd_comment() has no PROJECT_ROOT reference
+  [ok] notification block has 4 SELF_ROOT references
+  [ok] agent_working lookup preserved
+  [ok] ACP notification call preserved
+  [ok] runtime passes bash -n
+  [ok] runtime lines 27157 <= budget 27166
+SUMMARY: 8 ok, 0 failed
+=== t-coordination-01-contract.sh
+  [ok] coordination contract file exists
+  [ok] contract is stdlib-parseable
+  [ok] InputRequiredReason exposes 12 values after the move
+  [ok] contract reasons match the runtime enum
+  [ok] watchdog has no agents/ sys.path hack
+  [ok] coordination lint passes on the real corpus
+SUMMARY: 6 ok, 0 failed
+=== t-db-01-schema-version.sh
+  [ok] schema version constant is 1
+  [ok] a fresh database records user_version=1
+  [ok] a newer database is refused
+  [ok] refusal names the version mismatch
+SUMMARY: 4 ok, 0 failed
+=== t-dropped-lane-01.sh
+  [ok] dropped → lane detected
+  [ok] absorbed → not a closeout lane
+  [ok] proposed → not a closeout lane
+  [ok] single-quoted dropped → lane detected
+  [ok] double-quoted dropped → lane detected
+  [ok] missing issue document → not a lane
+  [ok] reconciliation wrapper injects the lane flag
+SUMMARY: 7 ok, 0 failed
+=== t-event-01-severity-trace.sh
+  [ok] runtime events log is created on demand
+  [ok] event name is recorded
+  [ok] failure events are severity=error
+  [ok] warning events are severity=warn
+  [ok] ordinary events are severity=info
+  [ok] every line carries a trace_id
+  [ok] FREELY_TRACE_ID overrides the trace id
+  [ok] caller key/value pairs survive
+SUMMARY: 8 ok, 0 failed
+=== t-exit-01-abs-path-guard.sh
+  [ok] absolute path is accepted
+  [ok] absolute path is echoed unchanged
+  [ok] relative path is refused
+  [ok] empty path is refused
+SUMMARY: 4 ok, 0 failed
+=== t-exit-02-project-resolution.sh
+  [ok] missing project dir is refused
+  [ok] relative project path is refused
+  [ok] uninitialized project is refused
+  [ok] initialized project resolves
+  [ok] resolved path is the project root
+SUMMARY: 5 ok, 0 failed
+=== t-exit-03-rotate-log.sh
+  [ok] below-threshold log is untouched
+  [ok] no rotation happened below the threshold
+  [ok] active log is truncated after rotation
+  [ok] rotated file .0 exists
+  [ok] rotated file keeps the previous bytes
+  [ok] second rotation shifts .0 to .1
+  [ok] newest rotated file is .0
+SUMMARY: 7 ok, 0 failed
+=== t-exit-04-prune-logs-by-count.sh
+  [ok] prune succeeds
+  [ok] only two cycle logs survive
+  [ok] newest log is kept
+  [ok] second newest is kept
+  [ok] oldest log is pruned
+  [ok] non-matching files are untouched
+SUMMARY: 6 ok, 0 failed
+=== t-feedback-edit-01.sh
+  [ok] cmd_feedback() extracted
+  [ok] edit discovers ids via adapter search
+  [ok] discovery uses temp frontmatter (no local doc created)
+  [ok] empty discovery fail-closed
+  [ok] runtime size within budget (   27157/27166)
+=== t-feedback-edit-discovery-01.sh
+  [ok] discovery module exists
+  [ok] module parses ids and rejects partial discovery
+  [ok] edit discovery calls the shared module
+  [ok] edit discovery has no inline python -c
+  [ok] dogfood maps test worktree to raw dev worktree
+  [ok] dogfood verifies real platform closure
+  [ok] runtime size within budget (   27157/27166)
+=== t-feedback-edit-metadata-01.sh
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.008s
+
+OK
+  [ok] feedback edit metadata fidelity
+SUMMARY: 1 ok, 0 failed
+=== t-gitee-delete-branch-01.sh
+  [ok] gitee-issue module exists
+  [ok] canonical Gitee branch endpoint
+  [ok] no GitHub git-ref path remains
+SUMMARY: 3 ok, 0 failed
+=== t-gitee-update-labels-01.sh
+  [ok] gitee update forwards labels
+SUMMARY: 1 ok, 0 failed
+=== t-governance-only-lane-01.sh
+  [ok] governance-merge-gate exists
+  [ok] no second hardcoded allowlist
+  [ok] skip command documented in gate
+  [ok] full lane AT passes
+SUMMARY: 4 ok, 0 failed
+=== t-guidance-01.sh
+  [ok] referenced workflow skill exists on disk
+  [ok] ghost skill is indeed absent: freely-fix-execution
+  [ok] ghost skill is indeed absent: freely-feature-execution
+  [ok] ghost skill is indeed absent: freely-feat-execution
+  [ok] every runtime wt-create hint includes required --kind
+  [ok] runtime quotes no ghost skill name
+  [ok] issue-sync guard quotes no ghost skill name
+  [ok] issue-sync guard references the real workflow skill
+  [ok] issue-sync guard hint includes required --kind
+  [ok] raw-issue-pull passes --project to issue-sync create
+  [ok] caller_root derived from the caller's worktree, not the script path
+  [ok] protected-branch guard still covers main/develop/test-pre-merge
+SUMMARY: 12 ok, 0 failed
+=== t-implementation-in-bin-batch1-01.sh
+  [ok] raw-issue-pull bin projection exists
+  [ok] raw-issue-pull truth exists
+  [ok] raw-issue-pull projection <=8 lines
+  [ok] raw-issue-pull uses exec
+  [ok] issue-sync-bootstrap bin projection exists
+  [ok] issue-sync-bootstrap truth exists
+  [ok] issue-sync-bootstrap projection <=8 lines
+  [ok] issue-sync-bootstrap uses exec
+  [ok] deploy-skills bin projection exists
+  [ok] deploy-skills truth exists
+  [ok] deploy-skills projection <=8 lines
+  [ok] deploy-skills uses exec
+  [ok] full batch-1 AT passes
+SUMMARY: 13 ok, 0 failed
+=== t-issue-sync-id-resolve-01.sh
+  [ok] lib-frontmatter exists
+  [ok] bare key resolves raw-<key>/issue.md
+  [ok] raw-<key> resolves
+  [ok] B2 I-* resolves (no regression)
+  [ok] unknown id fails to resolve
+  [ok] cmd-promote.sh uses _issue_file_for
+  [ok] cmd-promote.sh has no inline $ISSUES_DIR/$raw_id path concat
+  [ok] cmd-promote-finalize.sh uses _issue_file_for
+  [ok] cmd-promote-finalize.sh has no inline $ISSUES_DIR/$raw_id path concat
+SUMMARY: all checks passed
+SUMMARY: 9 ok, 0 failed
+=== t-linked-close-01.sh
+  [ok] direct cmd_close refuses linked documents
+  [ok] batch-only linked close action exists
+  [ok] batch linked branch drives the retirement
+  [ok] close_linked enforces completed phase
+  [ok] retirement writes platform_state
+  [ok] close-linked refuses an in_dev linked issue
+  [ok] refusal performed zero platform writes
+  [ok] completed linked issue is retired
+  [ok] platform_state: closed is written back
+  [ok] no second status semantic
+SUMMARY: 10 ok, 0 failed
+=== t-lock-01-sse-claim-live-owner.sh
+  [ok] first claim takes the pid file
+  [ok] pid file records the owner
+  [ok] a live owner blocks the second claim
+  [ok] a refused claim never rewrites the owner
+  [ok] a dead owner is taken over
+  [ok] pid file records the new owner
+SUMMARY: 6 ok, 0 failed
+=== t-lock-02-sse-claim-stale-takeover.sh
+  [ok] a stale pid is taken over
+  [ok] stale pid is replaced
+SUMMARY: 2 ok, 0 failed
+=== t-lock-03-sse-claim-creates-dir.sh
+  [ok] run dir starts absent
+  [ok] claim creates the run dir
+  [ok] pid file written under the new dir
+SUMMARY: 3 ok, 0 failed
+=== t-lock-04-interruption-triage.sh
+  [ok] first triage acquires the lock
+  [ok] lock state records the owner
+  [ok] second triage is refused while held
+  [ok] release succeeds
+  [ok] lock dir removed on release
+  [ok] intake can be triaged again after release
+SUMMARY: 6 ok, 0 failed
+=== t-native-path-01.sh
+  [ok] frontmatter read through MSYS path (native python3 cannot open it)
+  [ok] second key read from the same file
+  [ok] empty file yields empty value without error
+  [ok] MSYS path under HOME/versions is accepted and canonicalized to native
+  [ok] path outside HOME/versions is refused (no override)
+  [ok] explicit override still allows outside output
+  [ok] filesystem root stays refused
+  [ok] issue-sync ISSUES_DIR passes through on POSIX
+  [ok] issue-sync derived ISSUES_DIR is readable by native python3
+SUMMARY: 9 ok, 0 failed
+=== t-path-01-abs-path-guard.sh
+  [ok] POSIX absolute path is accepted
+  [ok] POSIX path echoed unchanged
+  [ok] drive-letter path is accepted
+  [ok] drive-letter path echoed unchanged
+  [ok] drive-letter path with backslashes is accepted
+  [ok] relative path is refused
+  [ok] empty path is refused
+SUMMARY: 7 ok, 0 failed
+=== t-phase-gate-01.sh
+  [ok] phase_gate module exists
+  [ok] phase_gate module parses
+  [ok] pr-create Step 0b uses phase_gate.py
+  [ok] no new bin command surface
+  [ok] whitelist matches governance-merge-gate (single source)
+  [ok] dropped_lane module exists
+  [ok] phase_gate delegates the lane verdict to dropped_lane
+SUMMARY: 7 ok, 0 failed
+=== t-pr-merge-platform-name-01.sh
+  [ok] pr-merge-guarded exists
+  [ok] platform-adapter exists
+  [ok] adapter exposes configured-platforms once
+  [ok] closeout no longer iterates git remotes
+  [ok] close-pr receives configured platform name
+  [ok] full AT contract passes
+SUMMARY: 6 ok, 0 failed
+=== t-projection-01.sh
+  [ok] verifier exists
+  [ok] projection.lock exists
+  [ok] .githooks carries no dead copies or backups
+  [ok] all eight wrappers exec their truth script
+  [ok] lock declares all four projection kinds
+  [ok] lock records both copy and delegate modes
+  [ok] every delegate entry pins the current truth hash
+  [ok] verify passes on the consistent tree
+  [ok] verify refuses a missing lock with 2
+  [ok] verify refuses a broken delegation with 1
+  [ok] runtime dispatches projections to bin/projections
+  [ok] bin/projections points at the verifier
+  [ok] deploy-skills records projection hashes
+SUMMARY: 13 ok, 0 failed
+=== t-raw-issue-pull-parity-01.sh
+  [ok] pull reads the platform comments field
+  [ok] pull detects an existing terminal raw
+  [ok] pull mirrors platform comments into the local document
+  [ok] re-materialization preserves absorbed / platform_state closed
+SUMMARY: 4 ok, 0 failed
+=== t-raw-title-normalize-01.sh
+  [ok] raw key is derived from title+body, never created_at
+  [ok] linked I-* issue is not a raw identity candidate
+  [ok] expected title comes from the single title contract
+SUMMARY: 3 ok, 0 failed
+=== t-reviewer-raw-key-01.sh
+  [ok] a2a_task.py exists
+  [ok] needs-review field carries raw_key from task record
+  [ok] explicit --raw-key wins over task record
+  [ok] missing raw_key raises ValueError (fail-closed)
+  [ok] non-review transition unchanged
+SUMMARY: 5 ok, 0 failed
+=== t-runtime-split-01.sh
+  [ok] current_timestamp_utc_for_machine keeps the bare ISO shape
+  [ok] state_dir falls back to .freely when STATE_DIR_NAME is unset
+  [ok] run_dir_for_project is state_dir + /run
+  [ok] state_dir still honours an explicit STATE_DIR_NAME
+  [ok] log_error writes nothing to stdout
+  [ok] log_error keeps the [ERROR] prefix on stderr
+  [ok] monolith no longer defines _log_ts
+  [ok] monolith no longer defines log_info
+  [ok] monolith no longer defines log_warn
+  [ok] monolith no longer defines log_error
+  [ok] monolith no longer defines current_timestamp_utc_for_machine
+  [ok] monolith no longer defines state_dir
+  [ok] monolith no longer defines run_dir_for_project
+  [ok] monolith no longer defines _test_gate_file
+  [ok] monolith no longer defines _test_gate_write
+  [ok] monolith sources the shared lib
+  [ok] test-gate record refuses a missing worktree with 2
+  [ok] test-gate record refuses an unknown status with 2
+  [ok] evidence add refuses a missing file with 2
+  [ok] test-gate --help exits 0
+  [ok] test-gate rejects an unknown subcommand
+  [ok] evidence rejects an unknown subcommand
+  [ok] test-gate record accepts a test-pre-merge worktree
+  [ok] record writes the gate env through run_dir_for_project
+SUMMARY: 24 ok, 0 failed
+=== t-runtime-unbound-locals-01.sh
+recovered=1 no-unbound rc=0
+
+PASS: AT-001
+stop-candidates-initialized no-unbound rc=0
+
+PASS: AT-002
+[PASS] runtime start/stop unbound locals regression
+  [ok] runtime start/stop unbound locals
+SUMMARY: 1 ok, 0 failed
+=== t-state-01-paths.sh
+  [ok] workcell state file under .freely/run
+  [ok] stop marker shares the run dir
+  [ok] session state file shares the run dir
+  [ok] logs live under .freely/logs
+  [ok] runtime events log path
+  [ok] run dir is derived from the state dir
+SUMMARY: 6 ok, 0 failed
+=== t-state-02-desired-state.sh
+  [ok] absent state file reads as unknown
+  [ok] running is read back
+  [ok] stopped is read back
+  [ok] state file without DESIRED_RUNTIME_STATE reads as unknown
+SUMMARY: 4 ok, 0 failed
+=== t-state-03-stop-exit-reason.sh
+  [ok] empty reason becomes operator_stop
+  [ok] unknown reason becomes operator_stop
+  [ok] manager exit-contract reason is preserved
+  [ok] worker exit-contract reason is preserved
+SUMMARY: 4 ok, 0 failed
+=== t-state-04-pid-file-per-role.sh
+  [ok] supervisor pid file
+  [ok] ai pid file
+  [ok] unknown role is rejected
+SUMMARY: 3 ok, 0 failed
+=== t-status-readonly-01.sh
+  [ok] runtime exists
+  [ok] readonly marker used by load_config guards and three status views
+  [ok] only read-only status views set the marker (no write command)
+  [ok] full read-only AT passes
+SUMMARY: 4 ok, 0 failed
+=== t-title-only-identity-01.sh
+  [ok] adapter source exists
+  [ok] single canonical identity helper
+  [ok] platform search queries title
+  [ok] body text never defines identity
+SUMMARY: 4 ok, 0 failed
+=== t-utf8-text-io-01.sh
+ok: write_text normalizes newlines, no BOM
+ok: read_text strips one BOM
+ok: read_text rejects undecodable bytes
+ok: dump_json keeps non-ASCII literal
+ok: display_text degrades to U+FFFD
+ok: run_text decodes hostile-env child UTF-8
+SUMMARY: 6 ok, 0 failed
+  [ok] utf8_text_io contract holds under PYTHONUTF8=0 + gbk stdio
+  [ok] no failing contract check
+SUMMARY: 2 ok, 0 failed
+=== t-worktree-preview-01.sh
+  [ok] Phase 6b block extracted
+  [ok] Phase 6b consults DRY_RUN
+  [ok] DRY_RUN=true leaves worktree and branch alone
+  [ok] DRY_RUN=false still performs the cleanup (negative control)
+  [ok] wt-create phase rewrite is confined to the dev worktree copy
+SUMMARY: 5 ok, 0 failed
+=== t-wt-close-count-01.sh
+  [ok] resolver no longer appends a second zero
+  [ok] count capture tolerates grep exit 1
+  [ok] count is validated as a single number
+  [ok] resolver does not resolve test-pre-merge sandboxes
+  [ok] companion-only retirement exists
+  [ok] sandbox-only repo resolves no close target (no syntax error)
+  [ok] single fix branch still resolved
+SUMMARY: 7 ok, 0 failed
+=== t-wt-close-premerge-guard-01.sh
+  [ok] guard has no --force/--discard-unmerged exception
+  [ok] guard still emits the refusal message
+  [ok] companion-only path declares zero platform/develop side effects
+  [ok] test-pre-merge refused even with both flags
+  [ok] develop stays protected
+  [ok] fix branch unaffected by the guard
+SUMMARY: 6 ok, 0 failed
+=== unit: 49 file(s), 284 ok, 0 failed

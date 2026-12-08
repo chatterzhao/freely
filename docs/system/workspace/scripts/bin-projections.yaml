@@ -48,6 +48,12 @@
       "reason": "self-contained lint for the Bash-Python data contract"
     },
     {
+      "path": "bin/check-cross-platform",
+      "lines": 43,
+      "class": "standalone-tool",
+      "reason": "self-contained CLI wrapper over cross-platform-gate.py"
+    },
+    {
       "path": "bin/check-db-writers",
       "lines": 102,
       "class": "standalone-tool",
