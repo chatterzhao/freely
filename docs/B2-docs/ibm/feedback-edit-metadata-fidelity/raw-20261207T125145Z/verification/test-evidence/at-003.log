@@ -1,0 +1,11 @@
+OK: module-contract
+OK: runtime-wiring
+ok   runtime source readable
+ok   edit branch extracted
+ok   missing local file does not hard-fail outright
+ok   platform-adapter search subcommand used in edit
+ok   discovery assembles platform_ids from search result
+ok   discovers both platform ids
+ok   empty discovery -> empty ids (fail-closed candidate)
+ok   multi-match/no-number not fabricated
+SUMMARY: 8 ok, 0 failed
