@@ -9,13 +9,17 @@ platform_ids:
     issue_id: '5033'
     url: https://github.com/chatterzhao/freely/issues/5033
     synced_at: ''
+  gitee:
+    issue_id: IL1ECA
+    url: https://gitee.com/zhaoquan/freely/issues/IL1ECA
+    synced_at: '2026-12-08T11:27:39Z'
 primary_platform: github
 canonical_issue_path: docs/B2-docs/platform/gitee-search-known-id/raw-20261208T105104Z/issues/I-20261208T105104Z-A.md
 last_synced_comment_at:
   github: '2026-12-08T11:00:11Z'
 hash: ''
 created_at: '2026-12-08T10:51:04Z'
-updated_at: '2026-12-08T11:00:11Z'
+updated_at: '2026-12-08T11:27:39Z'
 intake_id: ''
 author: platform
 channel: gitee
