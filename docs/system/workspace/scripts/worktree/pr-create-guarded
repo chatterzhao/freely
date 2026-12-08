@@ -136,6 +136,29 @@ if [[ "$current_branch" == fix/raw-* || "$current_branch" == feature/raw-* ]]; t
   fi
 fi
 
+# ── Step 1b: sync local base ref to origin (concurrency-safe governance baseline) ──
+# The governance gate uses `--range $base..HEAD`. A stale local develop ref
+# makes other sessions' merged raws look like foreign issues in this PR
+# (raw-20261208T050226Z). Fast-forward the LOCAL ref to the just-fetched
+# origin ref under the same principle as pr-merge-guarded. This is a controlled
+# sync of the protected ref, not a rewrite: only fast-forward is allowed.
+echo "Step 1b/4: syncing local $base ref to origin/$base..."
+if git fetch origin "$base" 2>/dev/null; then
+  _origin_ref="refs/remotes/origin/$base"
+  if git rev-parse --verify --quiet "$_origin_ref" >/dev/null; then
+    _local_head="$(git rev-parse "$base" 2>/dev/null || true)"
+    _origin_head="$(git rev-parse "$_origin_ref")"
+    if [[ -n "$_local_head" ]] && git merge-base --is-ancestor "$_local_head" "$_origin_head" 2>/dev/null; then
+      git update-ref "refs/heads/$base" "$_origin_head"
+      echo "  local $base fast-forwarded to ${_origin_head:0:8}"
+    elif [[ "$_local_head" != "$_origin_head" ]]; then
+      echo "  warning: local $base diverged from origin/$base; gate uses local ref" >&2
+    fi
+  fi
+else
+  echo "  warning: fetch origin $base failed; gate uses current local ref" >&2
+fi
+
 # ── Step 2a: epics-map alignment check ──
 echo "Step 2a/4: epics-map alignment..."
 if [[ -x "$ROOT_DIR/bin/check-epics-map" ]]; then
