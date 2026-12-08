@@ -6243,6 +6243,25 @@ sync_project_tooling_from_source() {
 	  mkdir -p "$(dirname "$target_cfg")"
 	  cp "$source_cfg" "$target_cfg"
 	  rewrite_synced_project_config_for_target "$source_project" "$target_project"
+	  # raw-20261208T160811Z: a fresh project needs the runtime tool dirs.
+	  # Identity resolution imports agent_working from the project-local
+	  # scripts tree; without these dirs doctor always fail-closes.
+	  local _src_root _dst_root _tool_rel _tool_src _tool_dst
+	  _src_root="$(cd "$source_project" && pwd -P 2>/dev/null || printf '%s' "$source_project")"
+	  _dst_root="$(cd "$target_project" && pwd -P 2>/dev/null || printf '%s' "$target_project")"
+	  if [[ "$_src_root" != "$_dst_root" ]]; then
+	    for _tool_rel in bin docs/system/workspace/scripts docs/system/workspace/agents; do
+	      _tool_src="$source_project/$_tool_rel"
+	      _tool_dst="$target_project/$_tool_rel"
+	      [[ -d "$_tool_src" ]] || continue
+	      mkdir -p "$(dirname "$_tool_dst")"
+	      rm -rf "$_tool_dst"
+	      cp -R "$_tool_src" "$_tool_dst" || {
+	        log_error "tooling sync failed: $_tool_rel; project may be incomplete"
+	        return 1
+	      }
+	    done
+	  fi
 	  # raw-20261208T154228Z: A2A AgentCard derives skills from agent-roles.toml.
 	  # Without it the target project starts A2A with empty skills and an
 	  # non-compliant AgentCard. Sync it with the rest of the tooling.
