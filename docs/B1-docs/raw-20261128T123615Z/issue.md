@@ -18,12 +18,12 @@ canonical_issue_path: null
 last_synced_comment_at: {}
 hash: null
 created_at: '2026-11-28T12:36:15Z'
-updated_at: '2026-12-08T14:58:07Z'
+updated_at: '2026-12-08T15:06:30Z'
 intake_id: null
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261128T123615Z-A
 source_candidate: null
