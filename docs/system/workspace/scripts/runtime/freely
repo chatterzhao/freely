@@ -1262,6 +1262,12 @@ validate_project_branch_names() {
     log_error ""
     log_error "freely 支持: fix/raw-{ts}-{slug}  feature/raw-{ts}-{slug}  hotfix/*  test-pre-merge-*  develop  main"
     log_error ""
+    if grep -qx "master" <<< "$bad_branches"; then
+      log_error "检测到 git 默认分支 master：freely 主仓只支持 main。最简修复（在终端执行）:"
+      log_error "  git -C "$repo_root" branch -m master main"
+      log_error "确认无影响后再重新运行 freely init。"
+      log_error ""
+    fi
     log_error "修复步骤（将旧分支转为合规工位）:"
     local _ts; _ts=$(date -u +"%Y%m%dT%H%MZ")
     while IFS= read -r branch; do

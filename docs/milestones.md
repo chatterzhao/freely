@@ -4964,6 +4964,23 @@
 - issue_path: docs/B2-docs/runtime/selfhost-init/raw-20261208T155032Z/issues/I-20261208T155032Z-A.md
 ### completed_issues
 
+## M-20261208T155929Z-A
+- title: fix — init master 分支提示
+- status: active
+### candidate_issues
+1. `C-20261208T155929Z-A`
+- milestone: M-20261208T155929Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T155929Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-default-branch/raw-20261208T155929Z/issues/I-20261208T155929Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T155929Z/candidates.md#C-20261208T155929Z-A
+### committed_issues
+1. `I-20261208T155929Z-A`
+- milestone: M-20261208T155929Z-A
+- status: completed
+- completed_at: 2026-12-08T16:10:00Z
+- issue_path: docs/B2-docs/runtime/init-default-branch/raw-20261208T155929Z/issues/I-20261208T155929Z-A.md
+### completed_issues
 ## M-20261208T145938Z-A
 - title: fix — develop ref 同步根因修复与残留冲突标记检测
 - status: active
