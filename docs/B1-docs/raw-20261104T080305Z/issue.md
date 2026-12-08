@@ -60,6 +60,11 @@ closeout_note: ''
 - GREEN：迁移后 464 份 pre-tests 全部通过 schema 校验。
 
 ### comment-platform-1
+
+#### resolution-20261208T171000Z
+- status: adopted
+- reason: 评论即本 raw 的拆解任务，已由 I-20261104T080305Z-A 承接实现
+- resolved_by: codebuddy
 - source: platform
 - event: mirrored
 
