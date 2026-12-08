@@ -55,6 +55,35 @@ def is_identity_title(title: object, raw_key: str) -> bool:
 _SCRIPTS_DIR = _ADAPTER_DIR.parent
 _RUNTIME_DIR = _SCRIPTS_DIR / "runtime"
 _LIFECYCLE_DIR = _SCRIPTS_DIR / "lifecycle"
+
+
+
+def _assert_raw_close_legal(raw_key: str) -> None:
+    """Fail closed before ANY platform close unless a committed B1 record exists.
+
+    raw-20261208T074051Z: platform-adapter close paths used to bypass the
+    lifecycle gate. This is the single choke point for all of them. Gate read
+    failures raise (never silently permit).
+    """
+    import importlib.util
+    gate_path = _LIFECYCLE_DIR / "raw_closeout_gate.py"
+    if not gate_path.is_file():
+        raise RuntimeError(f"[关闭拒绝] 闸门模块缺失：{gate_path}")
+    spec = importlib.util.spec_from_file_location("raw_closeout_gate", gate_path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    root = Path(os.environ.get("FREELY_PROJECT_ROOT", ""))
+    if not root or not root.is_dir():
+        wd = run_text(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+        root = Path(wd.stdout.strip()) if wd.returncode == 0 and wd.stdout.strip() else Path.cwd()
+    try:
+        module.assert_legal_raw_close(raw_key, root)
+    except module.CloseoutGateError as exc:
+        # CloseoutGateError carries the full actionable rejection text. Print
+        # it verbatim (never a bare traceback) and abort before ANY platform
+        # write (raw-20261208T074051Z).
+        print(str(exc), file=sys.stderr)
+        raise SystemExit(1)
 # Single source of truth for git transport timeouts (#4250). A half-open
 # network used to hang `git fetch` indefinitely and stall the whole guarded
 # command for minutes with no diagnostic. Keep this in one place; do not
@@ -1488,6 +1517,8 @@ def close_dropped(raw_key: str, platform_ids: dict = None, comment_body: str = "
     worktree.  The returned mapping carries a ``_dropped`` marker when the
     comment step failed, which the CLI turns into a non-zero exit code.
     """
+    _assert_raw_close_legal(raw_key)  # fail-closed B1 gate (raw-20261208T074051Z)
+
     resolved: dict[str, dict] = {}
     failures: dict[str, dict] = {}
     platforms = configured_platforms()
@@ -1597,6 +1628,8 @@ def close_issue_by_raw_key(raw_key: str, platform_ids: dict = None) -> dict[str,
     entry before any platform close, preventing a partial lookup from becoming a
     single-platform guess.
     """
+    _assert_raw_close_legal(raw_key)  # fail-closed B1 gate (raw-20261208T074051Z)
+
     resolved = {}
     failures = {}
     platforms = configured_platforms()

@@ -125,6 +125,9 @@ _issue_file_for() {{ echo "$ISSUES_DIR/raw-$1.md"; }}
 cmd_comment() {{ echo called >> "{calls}"; _synced_state="{{'github': 'x'}}"; }}
 cmd_close() {{ :; }}
 source "{root / 'bin/issue-sync.d/cmd-promote-finalize.sh'}"
+# Override AFTER source (the script defines it at top level). Isolated harness:
+# the closeout gate is covered by its own unit test.
+_assert_closeout_legal() {{ :; }}
 cmd_promote_finalize raw-20261127T110239Z
 cmd_promote_finalize raw-20261127T110239Z
 '''
