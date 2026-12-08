@@ -17,7 +17,7 @@
 - task_refs: S1
 - case_design: 断言 sync 块内无 '${PROJECT_ROOT}' 且有安全展开
 - artifact_ref: docs/B2-docs/runtime/sync-tooling-windows/raw-20261201T084708Z/verification/test-evidence/at-001.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-sync-tooling-win.py -v
+- test_command: python3 docs/system/workspace/scripts/tests/test-sync-tooling-win.py -v && bash docs/system/workspace/scripts/tests/unit/t-sync-tooling-win-01.sh
 - expected_output: OK
 - expected_RED_output: AssertionError
 - actual_RED_output: RED confirmed
