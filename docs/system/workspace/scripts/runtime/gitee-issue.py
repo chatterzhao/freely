@@ -23,6 +23,24 @@ DEFAULT_API_BASE = "https://gitee.com/api/v5"
 COMMAND_NAMES = {"list", "get", "create", "update", "comment", "close", "reopen",
                  "delete-comment", "delete-branch"}
 DEFAULT_API_TIMEOUT_SECS = 15.0
+DOING_LABEL = "doing"
+
+
+def preserve_doing(labels: str, current_names: list[str]) -> str:
+    """Merge an existing cross-device ``doing`` claim label into a label list.
+
+    ``issue_create_contract.labels_for`` only derives kind/phase/severity, so a
+    whole-sale Gitee PATCH would silently drop an active ``doing`` claim
+    (raw-20261208T080623Z). This returns ``labels`` plus ``doing`` iff the
+    platform already carries it; otherwise it is an exact no-op so
+    ``remove_label``'s explicit list is never re-tainted.
+    """
+    names = [str(n).strip() for n in (labels or "").split(",") if str(n).strip()]
+    lowers = {n.lower() for n in names}
+    has_doing = any(str(n).strip().lower() == DOING_LABEL for n in (current_names or []))
+    if has_doing and DOING_LABEL not in lowers:
+        names.append(DOING_LABEL)
+    return ",".join(names)
 
 
 def detect_repo(explicit_repo: str | None) -> str:
@@ -247,13 +265,26 @@ def cmd_create(args: argparse.Namespace) -> object:
 
 def cmd_update(args: argparse.Namespace) -> object:
     repo = detect_repo(args.repo)
+    labels = args.labels
+    # Preserve the cross-device `doing` claim label before a whole-sale PATCH
+    # replace (raw-20261208T080623Z). `remove_label` does not pass this flag,
+    # so an explicit label removal still drops `doing` when intended.
+    if labels and getattr(args, "preserve_doing", False):
+        current = api_request(
+            method="GET",
+            path=repo_path(repo, f"/{args.number}"),
+            auth_required=False,
+        )
+        current_names = [str(item.get("name", "")) for item in (current.get("labels") or [])
+                         if isinstance(item, dict) and item.get("name")]
+        labels = preserve_doing(labels, current_names)
     body = {
         "title": args.title,
         "body": body_value(args.body, args.body_file),
         "state": args.state,
         "assignee": args.assignee,
         "collaborators": args.collaborators,
-        "labels": args.labels,
+        "labels": labels,
         "priority": args.priority,
     }
     return api_request(
@@ -371,6 +402,8 @@ def build_parser() -> argparse.ArgumentParser:
     update_parser.add_argument("--collaborators")
     update_parser.add_argument("--labels")
     update_parser.add_argument("--priority")
+    update_parser.add_argument("--preserve-doing", action="store_true",
+                               help="preserve an existing doing claim label before replace")
     update_parser.set_defaults(func=cmd_update)
 
     comment_parser = subparsers.add_parser("comment")
