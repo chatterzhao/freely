@@ -25185,7 +25185,7 @@ HELP
     if [[ ! -f "$_issue_file" ]]; then
       # Discovery maps adapter issue_number into platform_ids via the shared module.
       local _discovered; _discovered=$("$_py" "$SELF_ROOT/docs/system/workspace/scripts/sync/platform-adapter.py" search "$raw_key" 2>/dev/null) || { log_error "platform discovery failed for raw-$raw_key"; return 1; }
-      _issue_file=$(mktemp "${TMPDIR:-/tmp}/freely-feedback-edit-issue.XXXXXX") || return 1
+      _issue_file=$(mktemp /tmp/freely-feedback-edit-issue.XXXXXX) || return 1
       printf '%s' "$_discovered" | "$_py" "$SELF_ROOT/docs/system/workspace/scripts/sync/feedback_edit_discovery.py" "$local_id" >"$_issue_file" || { log_error "no platform replica found for raw-$raw_key"; rm -f "$_issue_file"; return 1; }
     fi
 
