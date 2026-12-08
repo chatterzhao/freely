@@ -15,16 +15,19 @@ platform_ids:
     synced_at: ''
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/gate/cross-platform-contract-gate/raw-20261207T100345Z/issues/I-20261207T100345Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-08T04:56:54Z'
+  gitee: '2026-12-08T04:56:54Z'
 hash: ''
 created_at: '2026-12-07T10:03:50Z'
-updated_at: '2026-12-08T12:45:46+08:00'
+updated_at: '2026-12-08T04:57:02Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: ['I-20261207T100345Z-A']
+platform_state: closed
+promoted_children:
+- I-20261207T100345Z-A
 source_candidate: docs/B1-docs/raw-20261207T100345Z/candidates.md#C-20261207T100345Z-A
 completed_at: '2026-12-08T05:00:00Z'
 closeout_note: ''
@@ -98,3 +101,11 @@ CP-005 的实现（146-158 行）把含 `"bash"` 的行**排除**在违规外—
 - `raw-20261207T095011Z`（裸 bash）：本 raw 修机制，那条修具体测试；两者并行但独立验收。
 
 > **Freely 治理**：这是 raw issue `raw-20261207T100345Z`。实现前请用 `wt-create --raw-key 20261207T100345Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+
+### comment-20261208T045654Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261207T100345Z-A"]
+
+拆解为以下任务:
+1. [I-20261207T100345Z-A](will-be-updated)
