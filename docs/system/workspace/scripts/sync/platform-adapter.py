@@ -1530,18 +1530,61 @@ def read_local_ownership(raw_key: str) -> dict | None:
         return None
 
 
+def _claim_lease_minutes() -> int:
+    """Lease TTL in minutes; explicit env override, fail-safe default 60."""
+    try:
+        return max(1, int(os.environ.get("FREELY_CLAIM_LEASE_MINUTES", "60")))
+    except (TypeError, ValueError):
+        return 60
+
+
+def _claim_lease_fields() -> dict:
+    import datetime as _dt
+    now = _dt.datetime.now(_dt.timezone.utc)
+    return {"heartbeat_at": now.isoformat(),
+            "lease_expires_at": (
+                now + _dt.timedelta(minutes=_claim_lease_minutes())).isoformat()}
+
+
+def claim_is_expired(rec: dict | None, now=None) -> bool:
+    """True when a claim has no verifiable live lease (expired or malformed).
+
+    An unreadable timestamp is treated as expired so a stale claim can never
+    lock an issue forever; takeovers remain audited via _audit_log.
+    """
+    if not isinstance(rec, dict):
+        return True
+    import datetime as _dt
+    ref = rec.get("heartbeat_at") or rec.get("updated_at")
+    if not ref:
+        return True
+    try:
+        t = _dt.datetime.fromisoformat(str(ref).replace("Z", "+00:00"))
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=_dt.timezone.utc)
+    except (TypeError, ValueError):
+        return True
+    now = now or _dt.datetime.now(_dt.timezone.utc)
+    return now >= t + _dt.timedelta(minutes=_claim_lease_minutes())
+
+
 def write_local_ownership(raw_key: str, *, session: str = "", agent: str = "",
                           device: str = "", worktree: str = "") -> dict:
     path = _claim_file(raw_key)
     path.parent.mkdir(parents=True, exist_ok=True)
     prev = read_local_ownership(raw_key)
+    lease = _claim_lease_fields()
     rec = {
         "raw_key": raw_key,
         "session": str(session or os.environ.get("CODEBUDDY_SESSION_ID")
                        or os.environ.get("CLAUDE_SESSION_ID") or ""),
         "agent": str(agent or os.environ.get("FREELY_AGENT", "")),
         "device": str(device or os.environ.get("FREELY_DEVICE", "")),
+        "harness": str(os.environ.get("FREELY_HARNESS")
+                       or os.environ.get("AGENT_AI_TOOL") or ""),
         "worktree": str(worktree),
+        "heartbeat_at": lease["heartbeat_at"],
+        "lease_expires_at": lease["lease_expires_at"],
         "claimed_at": (prev or {}).get("claimed_at") or __import__("datetime").datetime.now(
             __import__("datetime").timezone.utc).isoformat(),
         "updated_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
@@ -1684,13 +1727,20 @@ def wt_claim_decision(raw_key: str) -> tuple[dict, int]:
     local = status.get("local") or {}
     current_session = (os.environ.get("CODEBUDDY_SESSION_ID")
                        or os.environ.get("CLAUDE_SESSION_ID") or "")
+    local_session = str(local.get("session", "") or "")
+    expired = claim_is_expired(local)
     if holders:
+        if local_session and local_session == current_session and not expired:
+            return {**status, "decision": "resume",
+                    "message": "same session; live platform doing claim; resuming"}, 0
         return {**status, "decision": "platform_claimed",
                 "message": "platform doing holder(s): " + ", ".join(holders)}, 3
-    local_session = str(local.get("session", "") or "")
-    if local_session and current_session and local_session != current_session:
+    if local_session and current_session and local_session != current_session and not expired:
         return {**status, "decision": "local_owned",
                 "message": "locally owned by session " + local_session}, 3
+    if local_session and current_session and local_session != current_session and expired:
+        _audit_log(raw_key, "takeover", {"from_session": local_session,
+                                         "to_session": current_session})
     if local_session and local_session == current_session and current_session:
         # same session re-run: idempotent resume, no new writes
         return {**status, "decision": "resume", "message": "same session; resuming"}, 0
