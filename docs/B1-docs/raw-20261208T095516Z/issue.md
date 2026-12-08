@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/worktree-lifecycle/merge-guard-issue-sync-sco
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-08T09:55:16Z'
-updated_at: '2026-12-08T19:32:04+08:00'
+updated_at: '2026-12-08T11:36:17Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261208T095516Z-A
 source_candidate: ''
