@@ -4343,3 +4343,21 @@
 - issue_path: docs/B2-docs/gate/closeout-unknown-semantics/raw-20261208T095542Z/issues/I-20261208T095542Z-A.md
 ### completed_issues
 
+
+
+## M-20261208T115840Z-A
+- title: fix — daemon stop 候选变量回归
+- status: active
+### candidate_issues
+1. `C-20261208T115840Z-A`
+- milestone: M-20261208T115840Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T115840Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/daemon/raw-20261208T115840Z/issues/I-20261208T115840Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T115840Z/candidates.md#C-20261208T115840Z-A
+### committed_issues
+1. `I-20261208T115840Z-A`
+- milestone: M-20261208T115840Z-A
+- status: completed
+- completed_at: 2026-12-08T12:00:00Z
+- issue_path: docs/B2-docs/runtime/daemon/raw-20261208T115840Z/issues/I-20261208T115840Z-A.md
