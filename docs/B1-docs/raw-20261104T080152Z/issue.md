@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261104T080152Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261104T080152Z-A
 platform_ids:
   gitee:
     issue_id: IKSWC2
@@ -14,19 +14,22 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/4174
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/command-wrapper/guidance-text-single-source/raw-20261104T080152Z/issues/I-20261104T080152Z-A.md
+last_synced_comment_at:
+  github: '2026-12-08T04:44:50Z'
+  gitee: '2026-12-08T04:44:50Z'
 hash: ''
 created_at: '2026-11-04T08:01:52Z'
-updated_at: '2026-12-08T12:33:03+08:00'
+updated_at: '2026-12-08T04:44:56Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261104T080152Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-08T04:45:00Z'
 closeout_note: ''
 ---
 
@@ -58,3 +61,11 @@ closeout_note: ''
 - GREEN：生成文本里的每个 skill 名都能在 `docs/system/workspace/skills/` 找到。
 - GREEN：merge 链与 LAWS 第 2 章一致，无 `test-pre-merge-*` 作为 merge source。
 - GREEN：`tools.md` 与实际 ACP/agent-table 一致。
+
+### comment-20261208T044449Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261104T080152Z-A"]
+
+拆解为以下任务:
+1. [I-20261104T080152Z-A](will-be-updated)
