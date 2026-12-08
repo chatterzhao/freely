@@ -9,7 +9,11 @@
 - promoted_issue_path: docs/B2-docs/ibm/feedback-edit-metadata-fidelity/raw-20261207T125145Z/issues/I-20261207T125145Z-A.md
 - source_candidate: docs/B1-docs/raw-20261207T125145Z/candidates.md#C-20261207T125145Z-A
 ### committed_issues
-
+1. `I-20261207T125145Z-A`
+- milestone: M-20261207T125145Z-A
+- status: completed
+- completed_at: 2026-12-08T04:30:00Z
+- issue_path: docs/B2-docs/ibm/feedback-edit-metadata-fidelity/raw-20261207T125145Z/issues/I-20261207T125145Z-A.md
 ### completed_issues
 
 ## M-20261207T094311Z-A

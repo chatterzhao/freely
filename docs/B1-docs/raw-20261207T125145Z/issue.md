@@ -15,16 +15,19 @@ platform_ids:
     synced_at: ''
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/ibm/feedback-edit-metadata-fidelity/raw-20261207T125145Z/issues/I-20261207T125145Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-08T04:21:12Z'
+  gitee: '2026-12-08T04:21:12Z'
 hash: ''
 created_at: '2026-12-07T12:51:45Z'
-updated_at: '2026-12-08T12:14:36+08:00'
+updated_at: '2026-12-08T04:21:26Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: ['I-20261207T125145Z-A']
+platform_state: closed
+promoted_children:
+- I-20261207T125145Z-A
 source_candidate: docs/B1-docs/raw-20261207T125145Z/candidates.md#C-20261207T125145Z-A
 completed_at: '2026-12-08T04:30:00Z'
 closeout_note: ''
@@ -94,3 +97,11 @@ severity: P1
 - 不引入显式 waiver / scope-skipping。
 
 > **Freely 治理**：这是 raw issue `raw-20261207T125145Z`。实现前请用 `wt-create --raw-key 20261207T125145Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+
+### comment-20261208T042112Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261207T125145Z-A"]
+
+拆解为以下任务:
+1. [I-20261207T125145Z-A](will-be-updated)
