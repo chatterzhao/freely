@@ -1,0 +1,11 @@
+# Manifest for bin/test-freely-ai-account-switch (scaffolded; set audit_status=audited after review)
+name: test-freely-ai-account-switch
+inputs: []
+exit_codes: []
+platform_writes: []
+file_writes: []
+issues_closed: false
+gates: []
+dry_run: false
+idempotency: unknown
+audit_status: scaffolded

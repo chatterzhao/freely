@@ -94,25 +94,18 @@ FOLLOW_ON_LIVE_SURFACE_PATTERNS = (
     "bin/ai",
     "codex exec",
 )
-ADEQUACY_REQUIRED_FIELDS = ("surface_kind", "target_lane", "promotion_gate")
-ADEQUACY_HINT_FIELDS = ("task_refs", "case_design")
-VALID_SURFACE_KINDS = {
-    "unit",
-    "integration",
-    "end_to_end",
-    "real_environment",
-    "post_merge_followthrough",
-}
-VALID_TARGET_LANES = {
-    "feature-local",
-    "premerge-integration",
-    "post-merge-followthrough",
-}
-VALID_PROMOTION_GATES = {
-    "completion",
-    "develop_merge",
-    "retirement",
-}
+# raw-20261104T080236Z: enums come from the canonical schema, not duplicated
+# literals here. Errors cite schema path + field.
+# __file__ is <stdin> in this embedded heredoc; use the --project argument.
+_project_for_schema = sys.argv[1] if len(sys.argv) > 1 else os.getcwd()
+sys.path.insert(0, os.path.join(_project_for_schema, "docs", "system", "workspace", "scripts", "quality"))
+import doc_schema as _schema
+_SCHEMA = _schema.load_schema("pre-tests")
+ADEQUACY_REQUIRED_FIELDS = tuple(_SCHEMA["adequacy_required_fields"])
+ADEQUACY_HINT_FIELDS = tuple(_SCHEMA["adequacy_hint_fields"])
+VALID_SURFACE_KINDS = set(_SCHEMA["surface_kinds"])
+VALID_TARGET_LANES = set(_SCHEMA["target_lanes"])
+VALID_PROMOTION_GATES = set(_SCHEMA["promotion_gates"])
 
 
 def git_output(*args: str, check: bool = True) -> str:

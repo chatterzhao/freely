@@ -4639,6 +4639,24 @@
 - issue_path: docs/B2-docs/gate/pretests-gate/raw-20261201T050323Z/issues/I-20261201T050323Z-A.md
 ### completed_issues
 
+
+
+## M-20261201T061313Z-A
+- title: fix — 平台配置漂移 fail-closed
+- status: active
+### candidate_issues
+1. `C-20261201T061313Z-A`
+- milestone: M-20261201T061313Z-A
+- status: promoted
+- promoted_issue_id: `I-20261201T061313Z-A`
+- promoted_issue_path: docs/B2-docs/platform/platform-handler-probe/raw-20261201T061313Z/issues/I-20261201T061313Z-A.md
+- source_candidate: docs/B1-docs/raw-20261201T061313Z/candidates.md#C-20261201T061313Z-A
+### committed_issues
+1. `I-20261201T061313Z-A`
+- milestone: M-20261201T061313Z-A
+- status: completed
+- completed_at: '2026-12-08T14:10:00Z'
+- issue_path: docs/B2-docs/platform/platform-handler-probe/raw-20261201T061313Z/issues/I-20261201T061313Z-A.md
 ## M-20261130T153553Z-A
 - title: fix — sync-tooling PROJECT_ROOT 绑定
 - status: active
@@ -4693,3 +4711,75 @@
 - status: completed
 - completed_at: '2026-12-08T14:10:00Z'
 - issue_path: docs/B2-docs/ibm/claim-lease-atomic/raw-20261208T134959Z/issues/I-20261208T134959Z-A.md
+
+## M-20261104T080251Z-A
+- title: feat — 命令 manifest 与副作用声明
+- status: active
+### candidate_issues
+1. `C-20261104T080251Z-A`
+- milestone: M-20261104T080251Z-A
+- status: promoted
+- promoted_issue_id: `I-20261104T080251Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/command-manifest/raw-20261104T080251Z/issues/I-20261104T080251Z-A.md
+- source_candidate: docs/B1-docs/raw-20261104T080251Z/candidates.md#C-20261104T080251Z-A
+### committed_issues
+1. `I-20261104T080251Z-A`
+- milestone: M-20261104T080251Z-A
+- status: completed
+- completed_at: 2026-12-08T14:20:00Z
+- issue_path: docs/B2-docs/tooling/command-manifest/raw-20261104T080251Z/issues/I-20261104T080251Z-A.md
+### completed_issues
+
+## M-20261104T080236Z-A
+- title: feat — doc schema 真源
+- status: active
+### candidate_issues
+1. `C-20261104T080236Z-A`
+- milestone: M-20261104T080236Z-A
+- status: promoted
+- promoted_issue_id: `I-20261104T080236Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/doc-schema/raw-20261104T080236Z/issues/I-20261104T080236Z-A.md
+- source_candidate: docs/B1-docs/raw-20261104T080236Z/candidates.md#C-20261104T080236Z-A
+### committed_issues
+1. `I-20261104T080236Z-A`
+- milestone: M-20261104T080236Z-A
+- status: completed
+- completed_at: 2026-12-08T14:30:00Z
+- issue_path: docs/B2-docs/tooling/doc-schema/raw-20261104T080236Z/issues/I-20261104T080236Z-A.md
+### completed_issues
+
+## M-20261104T080243Z-A
+- title: feat — 命令用法统一
+- status: active
+### candidate_issues
+1. `C-20261104T080243Z-A`
+- milestone: M-20261104T080243Z-A
+- status: promoted
+- promoted_issue_id: `I-20261104T080243Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/command-usage/raw-20261104T080243Z/issues/I-20261104T080243Z-A.md
+- source_candidate: docs/B1-docs/raw-20261104T080243Z/candidates.md#C-20261104T080243Z-A
+### committed_issues
+1. `I-20261104T080243Z-A`
+- milestone: M-20261104T080243Z-A
+- status: completed
+- completed_at: 2026-12-08T14:40:00Z
+- issue_path: docs/B2-docs/tooling/command-usage/raw-20261104T080243Z/issues/I-20261104T080243Z-A.md
+### completed_issues
+
+## M-20261104T080040Z-A
+- title: feat — 清理废弃脚本
+- status: active
+### candidate_issues
+1. `C-20261104T080040Z-A`
+- milestone: M-20261104T080040Z-A
+- status: promoted
+- promoted_issue_id: `I-20261104T080040Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/stale-artifact-cleanup/raw-20261104T080040Z/issues/I-20261104T080040Z-A.md
+- source_candidate: docs/B1-docs/raw-20261104T080040Z/candidates.md#C-20261104T080040Z-A
+### committed_issues
+1. `I-20261104T080040Z-A`
+- milestone: M-20261104T080040Z-A
+- status: completed
+- completed_at: 2026-12-08T14:50:00Z
+- issue_path: docs/B2-docs/tooling/stale-artifact-cleanup/raw-20261104T080040Z/issues/I-20261104T080040Z-A.md
+### completed_issues

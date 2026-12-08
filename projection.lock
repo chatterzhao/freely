@@ -69,7 +69,7 @@
       "kind": "hooks",
       "source": "docs/system/workspace/hooks/reference-transaction.sh",
       "target": ".githooks/reference-transaction",
-      "sha256": "33a6f462a22f8e3685ef9d27b0f2063f9a227ef924add11097df9556e37a03a8",
+      "sha256": "f733b1a88047f5c72aed3abff07a3a3878f0a3ceda8e545fdcd38fa0ee63e80a",
       "mode": "delegate",
       "note": "wrapper must exec this truth script"
     },
@@ -99,6 +99,14 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/quality/check_stale_artifacts.sh",
+      "target": "bin/check-stale-artifacts",
+      "sha256": "7024966b9667839985f9eea553773a212d09acca022575c3322b7af02c134517",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/check-supply-chain-baseline",
       "target": "bin/check-supply-chain-baseline",
       "sha256": "c2aded65e2dbc949de121f91635139f6583aca2827e5fd486feb66051e29bf18",
@@ -115,9 +123,25 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/commands/command_manifest.py",
+      "target": "bin/commands",
+      "sha256": "b67f247f9ade0044a2c8820aeb1fe6d7e4e919ad2099b83ec7555d09ea614159",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/skills/deploy-skills",
       "target": "bin/deploy-skills",
       "sha256": "9a4c3a35e41f5bd99a3affaf6fe88998ad54b241d3ef5d504e43a833999db505",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/quality/docs_validate.py",
+      "target": "bin/docs-validate",
+      "sha256": "03bc5546fdb5f70567010b98a4c8ffc35db4ecffc398b79343f6961709130398",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -237,7 +261,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/pretests-gate",
       "target": "bin/pretests-gate",
-      "sha256": "6b75782ef16c2fcd28a06237740adfbd192716a6e3977d8097d56f3e9970a75b",
+      "sha256": "033e035189ac91849bfc8320a05e9974e637a0351900d58e2e4201f7d77e7b2b",
       "mode": "delegate",
       "note": "exec projection"
     },
