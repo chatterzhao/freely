@@ -1137,6 +1137,138 @@ def create_issue(local_id: str, title: str, body: str, labels: str = "") -> dict
 DOING_LABEL = "doing"
 
 
+# ── doing claim: read-only status + local ownership ──
+# The platform `doing` label is the cross-device truth. A local ownership
+# record (.freely/doing-claims/, gitignored) is only a same-machine aid for
+# multi-session/harness coordination (raw-20261207T103836Z). Reading status
+# must never write: an eager `claim-doing` used as a query used to acquire the
+# task as a side effect and block the real wt-create.
+
+def _doing_claims_dir() -> Path:
+    root = Path(os.environ.get("FREELY_PROJECT_ROOT", os.getcwd()))
+    return root / ".freely" / "doing-claims"
+
+
+def _claim_file(raw_key: str) -> Path:
+    return _doing_claims_dir() / f"{raw_key}.json"
+
+
+def _audit_log(raw_key: str, action: str, detail: dict) -> None:
+    """Append an auditable ownership event (who/when/from->to)."""
+    try:
+        d = _doing_claims_dir()
+        d.mkdir(parents=True, exist_ok=True)
+        rec = {"raw_key": raw_key, "action": action,
+               "at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+               **detail}
+        with (d / "audit.jsonl").open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+
+
+def read_local_ownership(raw_key: str) -> dict | None:
+    path = _claim_file(raw_key)
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else None
+    except (OSError, ValueError):
+        return None
+
+
+def write_local_ownership(raw_key: str, *, session: str = "", agent: str = "",
+                          device: str = "", worktree: str = "") -> dict:
+    path = _claim_file(raw_key)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    prev = read_local_ownership(raw_key)
+    rec = {
+        "raw_key": raw_key,
+        "session": str(session or os.environ.get("CODEBUDDY_SESSION_ID")
+                       or os.environ.get("CLAUDE_SESSION_ID") or ""),
+        "agent": str(agent or os.environ.get("FREELY_AGENT", "")),
+        "device": str(device or os.environ.get("FREELY_DEVICE", "")),
+        "worktree": str(worktree),
+        "claimed_at": (prev or {}).get("claimed_at") or __import__("datetime").datetime.now(
+            __import__("datetime").timezone.utc).isoformat(),
+        "updated_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+    }
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(path)
+    _audit_log(raw_key, "claim", {"session": rec["session"], "agent": rec["agent"]})
+    return rec
+
+
+def handoff_local_ownership(raw_key: str, *, to_session: str = "", to_agent: str = "") -> dict | None:
+    rec = read_local_ownership(raw_key)
+    if rec is None:
+        return None
+    previous = rec.get("session", "")
+    if to_session:
+        rec["session"] = str(to_session)
+    if to_agent:
+        rec["agent"] = str(to_agent)
+    rec["previous_session"] = previous
+    rec["updated_at"] = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()
+    path = _claim_file(raw_key)
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(path)
+    _audit_log(raw_key, "handoff", {"from": previous, "to": rec.get("session"), "agent": rec.get("agent")})
+    return rec
+
+
+def abandon_local_ownership(raw_key: str) -> bool:
+    path = _claim_file(raw_key)
+    rec = read_local_ownership(raw_key)
+    existed = path.is_file()
+    if existed:
+        path.unlink()
+    _audit_log(raw_key, "abandon", {"session": (rec or {}).get("session", "")})
+    return existed
+
+
+def doing_status(raw_key: str) -> dict:
+    """READ-ONLY: report doing-holder state per platform plus local ownership.
+
+    Never writes labels or local records. An unreadable platform is `degraded`
+    (debt), never a fabricated absence. Uses the locally recorded ids when
+    available so this stays fast under network jitter.
+    """
+    platforms = configured_platforms()
+    observations: dict[str, dict] = {}
+    degraded: list[str] = []
+    known = read_local_platform_ids(raw_key)
+    for platform in platforms:
+        handler = _handler_for(platform)
+        if handler is None:
+            degraded.append(platform)
+            continue
+        issue_id = known.get(platform, "")
+        if not issue_id:
+            resolved, error = _unique_raw_issue(handler, raw_key)
+            if error or not resolved:
+                degraded.append(platform)
+                continue
+            issue_id = resolved
+        info = _safe(handler.fetch_issue, issue_id)
+        labels = [str(x) for x in (info.get("labels") or [])] if isinstance(info, dict) else []
+        observations[platform] = {
+            "issue_id": issue_id,
+            "doing": DOING_LABEL in [x.lower() for x in labels],
+        }
+    holders = [p for p, o in observations.items() if o.get("doing")]
+    return {
+        "raw_key": raw_key,
+        "platforms": observations,
+        "holders": holders,
+        "degraded": degraded,
+        "local": read_local_ownership(raw_key),
+    }
+
+
 def claim_doing(raw_key: str) -> dict:
     """Cross-device/session claim via the platform `doing` label.
 
@@ -1149,25 +1281,10 @@ def claim_doing(raw_key: str) -> dict:
     and never fabricates a claim. `holders` lists the platforms that already own
     the label (they may be one, several, or all).
     """
-    platforms = configured_platforms()
-    resolved: dict[str, str] = {}
-    degraded: list[str] = []
-    labels_by_platform: dict[str, list[str]] = {}
-    for platform in platforms:
-        handler = _handler_for(platform)
-        if not handler:
-            degraded.append(platform)
-            continue
-        issue_id, error = _unique_raw_issue(handler, raw_key)
-        if error or not issue_id:
-            degraded.append(platform)
-            continue
-        resolved[platform] = issue_id
-        info = _safe(handler.fetch_issue, issue_id)
-        labels = [str(x) for x in (info.get("labels") or [])] if isinstance(info, dict) else []
-        labels_by_platform[platform] = labels
-    holders = [p for p, labels in labels_by_platform.items()
-               if DOING_LABEL in [x.lower() for x in labels]]
+    status = doing_status(raw_key)
+    holders = status.get("holders", [])
+    degraded = status.get("degraded", [])
+    resolved = {p: o.get("issue_id", "") for p, o in status.get("platforms", {}).items()}
     if holders:
         return {"claimed": True, "acquired": False, "holders": holders,
                 "resolved": resolved, "degraded": degraded}
@@ -1184,8 +1301,46 @@ def claim_doing(raw_key: str) -> dict:
         else:
             failures[platform] = result
     acquired = bool(registered) and not failures
+    if acquired:
+        write_local_ownership(raw_key)
     return {"claimed": False, "acquired": acquired, "registered": registered,
             "failures": failures, "resolved": resolved, "degraded": degraded}
+
+
+def wt_claim_decision(raw_key: str) -> tuple[dict, int]:
+    """Single decision point for wt-create: read status, then claim if free.
+
+    Returns (result, exit_code):
+      0 acquired / resumed     -> safe to create the worktree
+      3 blocked by platform doing holder
+      3 blocked by another session's local ownership
+      1 read degraded (debt, not fact) -> also safe to proceed, reported
+    A status query alone (doing_status) never writes; only the final free-path
+    calls claim_doing (raw-20261207T103836Z).
+    """
+    status = doing_status(raw_key)
+    holders = status.get("holders", [])
+    local = status.get("local") or {}
+    current_session = (os.environ.get("CODEBUDDY_SESSION_ID")
+                       or os.environ.get("CLAUDE_SESSION_ID") or "")
+    if holders:
+        return {**status, "decision": "platform_claimed",
+                "message": "platform doing holder(s): " + ", ".join(holders)}, 3
+    local_session = str(local.get("session", "") or "")
+    if local_session and current_session and local_session != current_session:
+        return {**status, "decision": "local_owned",
+                "message": "locally owned by session " + local_session}, 3
+    if local_session and local_session == current_session and current_session:
+        # same session re-run: idempotent resume, no new writes
+        return {**status, "decision": "resume", "message": "same session; resuming"}
+    claim = claim_doing(raw_key)
+    if claim.get("claimed"):
+        return {**status, "decision": "platform_claimed", "claim": claim,
+                "message": "platform doing holder(s): " + ", ".join(claim.get("holders", []))}, 3
+    if claim.get("acquired"):
+        return {**status, "decision": "acquired", "claim": claim}
+    return {**status, "decision": "degraded", "claim": claim,
+            "message": "claim incomplete (degraded); proceeding with sync-debt"}
 
 
 def release_doing(raw_key: str) -> dict:
@@ -2435,6 +2590,30 @@ if __name__ == "__main__":
         if result and len(created) == len(result):
             raise SystemExit(0)
         raise SystemExit(3 if created else 1)
+    elif len(a) > 1 and a[1] == "wt-claim-decision":
+        result, code = wt_claim_decision(a[2] if len(a) > 2 else "")
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        raise SystemExit(code)
+    elif len(a) > 1 and a[1] == "doing-status":
+        result = doing_status(a[2] if len(a) > 2 else "")
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        # read-only: always 0 on success; 1 only on hard error
+        raise SystemExit(0 if result.get("platforms") is not None else 1)
+    elif len(a) > 1 and a[1] == "doing-handoff":
+        # argv: doing-handoff <raw_key> [--to <session>] [--agent <agent>]
+        key = a[2] if len(a) > 2 else ""
+        to_s = a[4] if len(a) > 4 and a[3] == "--to" else ""
+        agent = a[6] if len(a) > 6 and a[5] == "--agent" else ""
+        rec = handoff_local_ownership(key, to_session=to_s, to_agent=agent)
+        print(json.dumps({"session": to_s, "agent": agent, "record": rec}, indent=2, ensure_ascii=False))
+        raise SystemExit(0 if rec else 1)
+    elif len(a) > 1 and a[1] == "doing-abandon":
+        key = a[2] if len(a) > 2 else ""
+        ok = abandon_local_ownership(key)
+        # also release the platform label so the task returns to the pool
+        rel = release_doing(key)
+        print(json.dumps({"local_removed": ok, "release": rel}, indent=2, ensure_ascii=False))
+        raise SystemExit(0 if not rel.get("failures") else 1)
     elif len(a) > 1 and a[1] == "claim-doing":
         result = claim_doing(a[2] if len(a) > 2 else "")
         print(json.dumps(result, indent=2, ensure_ascii=False))
