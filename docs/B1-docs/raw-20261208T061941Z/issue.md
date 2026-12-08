@@ -5,20 +5,20 @@ kind: raw
 phase_state: proposed
 absorbed_into: ''
 platform_ids:
-  github:
-    issue_id: '5007'
-    url: https://github.com/chatterzhao/freely/issues/5007
-    synced_at: ''
   gitee:
     issue_id: IL1A4W
     url: https://gitee.com/zhaoquan/freely/issues/IL1A4W
+    synced_at: ''
+  github:
+    issue_id: '5007'
+    url: https://github.com/chatterzhao/freely/issues/5007
     synced_at: ''
 primary_platform: gitee
 canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-08T06:19:41Z'
-updated_at: ''
+updated_at: '2026-12-08T06:19:41Z'
 intake_id: ''
 author: platform
 channel: gitee
