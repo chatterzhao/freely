@@ -1,0 +1,13 @@
+raw-20261205T074157Z source: /workspace/freely-worktrees/fix-raw-20261205T074157Z-raw-issue-body-markdown
+=== visible ===
+  [ok] V1 machine metadata carried in an invisible HTML comment
+  [ok] V2 no YAML schema_version in visible body
+  [ok] V3 no duplicate field table
+  [ok] V4 no duplicated title heading
+  [ok] V5 no leaked internal marker 'platform_ids'
+  [ok] V5 no leaked internal marker 'synced_at'
+  [ok] V5 no leaked internal marker 'session_refs'
+  [ok] V5 no leaked internal marker 'promoted_children'
+  [ok] V5 no leaked internal marker 'workflow_kind:'
+  [ok] V6 human content present in visible body
+SUMMARY: 10 ok, 0 failed

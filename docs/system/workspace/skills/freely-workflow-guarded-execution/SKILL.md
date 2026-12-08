@@ -41,6 +41,8 @@ supersedes: []
 
 > 全链路: [skill][here] freely-workflow-guarded-execution → [cmd] freely feedback → [cmd] freely wt-create（创建工位后cd到工位进行工作） → [skill] freely-doc-B1_IBM-execution → [skill] freely-doc-B2_IBM-execution → [skill] freely-test-RED-execution → [skill] freely-dev-loop-execution → [skill] freely-test-execution → [cmd] freely pr-create-guarded → [cmd] freely pr-review-guarded → [cmd] freely pr-merge-guarded → [cmd] freely wt-close
 >
+> **吸收收口**：B1/B2 判定 `absorbed` 后，必须执行 [cmd] `freely issue-sync promote-finalize <raw_id>` 关闭双平台 raw 副本；无平台凭证时显式记 sync-debt 并留下待办，**不得只改 frontmatter**（raw-20261206T064906Z）。
+>
 > 文档中可能用简称指代上述节点。对应关系:
 >
 > | 简称 | 全称 | 类型 |
@@ -347,6 +349,7 @@ GREEN 判定标准和详细步骤见 `skill:freely-test-execution`。
 - **`freely-doc-B1_IBM-execution` skill 必须有根因分析**，不修表面症状。
 - **`freely-doc-B2_IBM-execution` skill 必须有 pre-tests**，覆盖全部改动面的测试方案，端到端优先。
 - **`freely-test-RED-execution` skill 不可跳过**。不通过 RED 不允许写实现代码。
+- **代码交付前必须通过 cross-platform gate**：`freely check-cross-platform`（规则见 `docs/CROSS_PLATFORM_CONTRACT.md`，唯一真源）。违反 CP-001~006 不得提 PR。
 - **原 feature 工位还在就直接在上面修**，不新建工位。
 - `freely pr-create-guarded` 命令和 `freely pr-merge-guarded` 命令是提 PR 和合并的唯一合法入口。
 - `freely pr-merge-guarded` 命令必须在 develop 分支执行。

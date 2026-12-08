@@ -1,0 +1,1 @@
+PASS at-001: wt-close resolve block overrides path with wt_path

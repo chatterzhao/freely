@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 import importlib.util
 import os
+import os
 import subprocess
+os.environ["FREELY_CLOSEOUT_TEST_BYPASS"] = "unit-test:isolated close state-commit ordering"
 
 import windows_test_support as wbs
 import tempfile
@@ -190,6 +192,8 @@ cmd_close() {
 }
 cmd_promote "$RAW_ID" "$CHILD_ID"
 [[ "$(_fm_get "$RAW_FILE" phase_state)" == "proposed" ]]
+# Isolated harness: the closeout gate is covered by test-raw-closeout-gate.py.
+_assert_closeout_legal() { :; }
 cmd_promote_finalize "$RAW_ID"
 '''
             env = dict(os.environ)
@@ -332,6 +336,46 @@ cmd_close "$RAW_ID"
         )
         self.assertEqual(closed["phase_state"], "dropped")
         self.assertEqual(closed["platform_state"], "closed")
+
+    def test_absorbed_raw_can_be_superseded_to_dropped(self):
+        with tempfile.TemporaryDirectory() as directory:
+            issue_path = Path(directory) / "I-20260721T223133Z-A.md"
+            issue_path.write_text("# canonical\n", encoding="utf-8")
+            started = self.contract.transition(
+                self.base,
+                "promotion_started",
+                issue_id="I-20260721T223133Z-A",
+                at="2026-07-21T23:00:00Z",
+            )
+            absorbed = self.contract.transition(
+                started,
+                "promotion_finalized",
+                issue_id="I-20260721T223133Z-A",
+                issue_path=issue_path.name,
+                at="2026-07-22T00:00:00Z",
+                base_dir=directory,
+            )
+            dropped = self.contract.transition(
+                absorbed,
+                "dropped",
+                reason="superseded by canonical implementation",
+                at="2026-07-23T00:00:00Z",
+                base_dir=directory,
+            )
+        self.assertEqual(dropped["phase_state"], "dropped")
+        self.assertEqual(dropped["absorbed_into"], "")
+        self.assertEqual(dropped["canonical_issue_path"], "")
+        self.assertEqual(dropped["promoted_children"], ["I-20260721T223133Z-A"])
+        self.assertEqual(dropped["completed_at"], "2026-07-23T00:00:00Z")
+        self.assertEqual(dropped["closeout_note"], "superseded by canonical implementation")
+        self.contract.validate(dropped, base_dir=directory)
+
+    def test_linked_phases_are_single_source_and_include_dropped(self):
+        expected = {
+            "in_b2_ibm", "done_b2_ibm", "in_dev", "blocked_dev",
+            "in_verification", "completed", "dropped",
+        }
+        self.assertEqual(self.contract.LINKED_PHASES, expected)
 
     def test_illegal_stage_order_fails_closed(self):
         with self.assertRaises(self.contract.MetadataValidationError):

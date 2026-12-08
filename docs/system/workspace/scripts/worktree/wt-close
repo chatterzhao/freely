@@ -24,6 +24,7 @@ EXTRACTED_INTO=""
 SKIP_PLATFORM=false
 PLATFORM_ONLY=false
 DRY_RUN=false
+PRUNE_ORPHAN_DIR=false
 
 usage() {
   cat <<USAGE
@@ -43,7 +44,8 @@ Options (按场景选择):
 
   ── 正常关闭 (PR 已 merge，无需 bypass) ──
   (no flags)         Standard close.  Requires clean worktree, synced test worktree,
-                      passed pretests, completed phase_state.
+                      completed phase_state. Pretests are verified here as a
+                      post-merge retirement check (pr-merge already gates them).
 
   ── 彻底丢弃（不可恢复）──
   --force            永久丢弃。必须配合 --raw-key 和 --reason。绕过自治门禁的拒绝判定
@@ -63,6 +65,8 @@ Options (按场景选择):
   ── 其他 ──
   --skip-platform    跳过平台 issue 关闭。
   --dry-run          只打印操作，不执行。
+  --prune-orphan-dir 清理本 raw key 的未注册残留工位目录（默认 dry-run；
+                     删除需同时 --force --reason）。
 
 Scenarios:
     # PR 已 merge，正常收口
@@ -124,6 +128,29 @@ _close_platform_ids_readonly() {
   FREELY_PROJECT_ROOT="$PROJECT_ROOT" python3 \
     "$PROJECT_ROOT/docs/system/workspace/scripts/sync/platform-adapter.py" \
     close-multi "$platform_ids"
+}
+
+_release_doing_readonly() {
+  # Release the cross-device/session `doing` claim once the raw is closed.
+  # Fail-soft: a release failure is a warning, never a reason to block closeout
+  # (the claim mechanism must not become a lockout — raw-20261205T084654Z).
+  local raw_key="$1"
+  [[ -n "$raw_key" ]] || return 0
+  local out
+  if ! out="$(FREELY_PROJECT_ROOT="$PROJECT_ROOT" python3 \
+      "$PROJECT_ROOT/docs/system/workspace/scripts/sync/platform-adapter.py" \
+      release-doing "$raw_key" 2>&1)"; then
+    echo "wt-close: warning: could not release 'doing' claim for raw-${raw_key} (non-fatal)" >&2
+    echo "$out" >&2
+  fi
+  # Clear the same-machine local ownership record too (raw-20261207T103836Z).
+  FREELY_PROJECT_ROOT="$PROJECT_ROOT" ADAPTER="$PROJECT_ROOT/docs/system/workspace/scripts/sync/platform-adapter.py" RAW_KEY="$raw_key" python3 -c '
+import importlib.util, os, sys
+spec = importlib.util.spec_from_file_location("pa", os.environ["ADAPTER"])
+pa = importlib.util.module_from_spec(spec); spec.loader.exec_module(pa)
+pa.abandon_local_ownership(os.environ["RAW_KEY"])
+' 2>/dev/null || true
+  return 0
 }
 
 _local_id_open_replicas() {
@@ -199,6 +226,7 @@ while [[ $# -gt 0 ]]; do
     --raw-key) RAW_KEY="$2"; shift 2 ;;
     --platform-only) PLATFORM_ONLY=true; shift ;;
     --dry-run) DRY_RUN=true; shift ;;
+    --prune-orphan-dir) PRUNE_ORPHAN_DIR=true; shift ;;
     --help|-h) usage; exit 0 ;;
     -*) echo "Unknown: $1" >&2; usage; exit 1 ;;
     *) args+=("$1"); shift ;;
@@ -209,6 +237,25 @@ if [[ ${#args[@]} -gt 0 ]]; then
   set -- "${args[@]}"
 else
   set --
+fi
+
+# ── Orphan directory prune (before the raw lifecycle gate) ──
+# Branch-centric close cannot see a directory whose branch and registration
+# are already gone; a completed/closed raw would also trip the autonomous
+# close gate. This mode is deliberately separate and requires its own audit.
+if [[ "$PRUNE_ORPHAN_DIR" == true ]]; then
+  if [[ -z "${RAW_KEY:-}" ]]; then
+    echo "prune: --prune-orphan-dir requires --raw-key" >&2
+    exit 1
+  fi
+  _prune_project="${PROJECT_ROOT:-$(pwd -P)}"
+  _prune_root="${PROJECT_WORKTREES_ROOT:-${_prune_project}-worktrees}"
+  _prune_args=(--project "$_prune_project" --worktrees-root "$_prune_root" --raw-key "$RAW_KEY")
+  [[ "$DRY_RUN" == true ]] && _prune_args+=(--dry-run)
+  [[ "$FORCE" == true ]] && _prune_args+=(--force)
+  [[ -n "${FORCE_REASON:-}" ]] && _prune_args+=(--reason "$FORCE_REASON")
+  python3 "$_prune_project/docs/system/workspace/scripts/worktree/orphan_prune.py" "${_prune_args[@]}"
+  exit $?
 fi
 
 # ── Bypass hardening (raw-20261125T071429Z) ──
@@ -559,6 +606,11 @@ if [[ -z "$wt_path" ]]; then
   fi
 else
   echo "wt-close: worktree = $wt_path"
+  # The resolved worktree path (git worktree list) is the single source of truth.
+  # The directory name derived from the branch lacks wt-create's uniqueness suffix
+  # (raw-20261201T094858Z), so downstream phases must read the real path.
+  PROJECT_WORKTREE_PATH="$wt_path"
+  ISSUES_DIR="$PROJECT_WORKTREE_PATH/docs/B1-docs"
 fi
 
 # ── Extract issue id ──
@@ -987,6 +1039,7 @@ PLATFORM_BLOCK
   echo "wt-close: resolving and closing raw issue via platform-adapter (all platforms)..."
   if _close_issue_platforms_readonly "$raw_key" "$_po_issue_file" "$issue_id"; then
     echo "wt-close: raw issue closed (all platforms, local files unchanged)"
+    _release_doing_readonly "$raw_key"
   else
     echo "Error: platform close failed for $issue_id; cleanup stopped" >&2
     exit 1
@@ -1062,6 +1115,7 @@ WT_RAW_UNREADABLE
         exit 1
       fi
       echo "wt-close: raw platform verified closed (no OPEN replica), skipping issue-sync"
+      _release_doing_readonly "$_raw_key"
     else
       # platform_state is NOT closed.  In normal flow pr-merge-guarded should have
       # handled this.  Reaching here means the sync was missed — tell the user to
@@ -1092,6 +1146,15 @@ WTPLATFORM_MISSING
         exit 1
       fi
       echo "wt-close: --force, dropping raw issue $issue_id..."
+      # 0) B1 terminal-record gate (raw-20261208T074051Z): dropped is NOT an
+      #    exemption. Refuse before any local state transition or platform write.
+      #    require_committed=0 because the workcell may still be local-only;
+      #    the B1 artifacts must still exist and pass the metadata/evidence check.
+      if ! python3 "$PROJECT_ROOT/docs/system/workspace/scripts/lifecycle/raw_closeout_gate.py" \
+           "$_raw_key" "$PROJECT_ROOT" --require-committed=0; then
+        echo "Error: B1 closeout gate refused the drop; local state untouched" >&2
+        exit 1
+      fi
       # 1) transient local terminal state (dropped).  The worktree is deleted
       #    afterwards, so this only fixes the closeout reason as a single source
       #    and gives an AT checkpoint; the durable audit trail is the platform
@@ -1137,6 +1200,7 @@ PY
             "$PROJECT_ROOT/docs/system/workspace/scripts/sync/platform-adapter.py" \
             close-dropped "$_raw_key" "$_wt_platform_ids" "$_close_comment" 2>&1; then
           echo "wt-close: platform issue dropped (commented + closed not-planned) ✓"
+          _release_doing_readonly "$_raw_key"
         else
           echo "Error: platform drop failed for $issue_id; cleanup stopped (worktree NOT deleted)" >&2
           exit 1

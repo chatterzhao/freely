@@ -1,0 +1,114 @@
+== close raw-20261206T130027Z ==
+github: closed #4884; gitee: closed IL0TVT
+== close raw-20261206T130743Z ==
+github: closed #4885; gitee: closed IL0TWD
+== close raw-20261207T033155Z ==
+  ▸ freely [dev]
+{
+  "github": {
+    "status": "closed",
+    "issue_ids": [
+      "4913"
+    ]
+  },
+  "gitee": {
+    "status": "closed",
+    "issue_ids": [
+      "IL0Y2T"
+    ]
+  }
+}
+[issue-sync] close complete: raw-20261207T033155Z
+== close raw-20261207T033820Z ==
+  ▸ freely [dev]
+[issue-sync] close status: 
+[issue-sync] close complete: raw-20261207T033820Z
+== close raw-20261207T034347Z ==
+  ▸ freely [dev]
+[issue-sync] close status: 
+[issue-sync] close complete: raw-20261207T034347Z
+== close raw-20261207T035449Z ==
+  ▸ freely [dev]
+{
+  "github": {
+    "status": "closed",
+    "issue_ids": [
+      "4918"
+    ]
+  },
+  "gitee": {
+    "status": "closed",
+    "issue_ids": [
+      "IL0YDP"
+    ]
+  }
+}
+[issue-sync] close complete: raw-20261207T035449Z
+== close raw-20261207T035928Z ==
+  ▸ freely [dev]
+{
+  "github": {
+    "status": "closed",
+    "issue_ids": [
+      "4921"
+    ]
+  },
+  "gitee": {
+    "status": "closed",
+    "issue_ids": [
+      "IL0YG7"
+    ]
+  }
+}
+[issue-sync] close complete: raw-20261207T035928Z
+== close raw-20261207T040720Z ==
+  ▸ freely [dev]
+{
+  "github": {
+    "status": "closed",
+    "issue_ids": [
+      "4922"
+    ]
+  },
+  "gitee": {
+    "status": "closed",
+    "issue_ids": [
+      "IL0YHZ"
+    ]
+  }
+}
+[issue-sync] close complete: raw-20261207T040720Z
+== close raw-20261207T041942Z ==
+  ▸ freely [dev]
+{
+  "github": {
+    "status": "closed",
+    "issue_ids": [
+      "4924"
+    ]
+  },
+  "gitee": {
+    "status": "closed",
+    "issue_ids": [
+      "IL0YM2"
+    ]
+  }
+}
+[issue-sync] close complete: raw-20261207T041942Z
+== close raw-20261207T042942Z ==
+  ▸ freely [dev]
+{
+  "github": {
+    "status": "closed",
+    "issue_ids": [
+      "4926"
+    ]
+  },
+  "gitee": {
+    "status": "closed",
+    "issue_ids": [
+      "IL0YO5"
+    ]
+  }
+}
+[issue-sync] close complete: raw-20261207T042942Z

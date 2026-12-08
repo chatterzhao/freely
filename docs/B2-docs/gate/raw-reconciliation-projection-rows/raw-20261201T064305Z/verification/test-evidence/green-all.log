@@ -1,0 +1,5 @@
+ok   phase_state projection row does not split replicas
+ok   canonical projection row does not split replicas
+ok   true state divergence (open vs closed) still detected
+ok   reconcile ok despite stale local projection rows
+SUMMARY: 4 ok, 0 failed

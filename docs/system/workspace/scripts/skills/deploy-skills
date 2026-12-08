@@ -37,6 +37,7 @@ USAGE
 dry_run=0
 force=0
 tools=""
+TOTAL_FAILED=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -134,17 +135,40 @@ deploy_to() {
     skill_md="${skill_dir}SKILL.md"
     [[ -f "$skill_md" ]] || continue
 
-    name=$(head -20 "$skill_md" | grep "^name:" | head -1 | sed 's/^name:\s*//' | xargs)
+    # Avoid an external trim helper here: under MSYS a large environment
+    # (e.g. a 15KB CODEBUDDY_MCP_CONFIG) makes it fail with "environment is too large for
+    # exec" (raw-20261204T115635Z). Bash parameter expansion needs no exec.
+    name="$(head -20 "$skill_md" | grep "^name:" | head -1 | sed 's/^name:[[:space:]]*//')"
+    name="${name%$'\n'}"
+    name="${name//$'\r'/}"
     [[ -z "$name" ]] && { echo "SKIP ${skill_dir}: missing name in frontmatter" >&2; failed=$((failed + 1)); continue; }
 
-    if ! python3 -c "
+    # Pass the path via argv, never by splicing into a python string literal:
+    # MSYS `/d/...` paths are invisible to native Windows python and used to
+    # surface as a misleading "invalid frontmatter YAML". Do not swallow the
+    # real exception either — distinguish unreadable files from bad YAML.
+    _fm_err="$(python3 - "$skill_md" <<'PY' 2>&1
 import sys, yaml, re
-text = open('$skill_md', encoding='utf-8').read()
+path = sys.argv[1]
+try:
+    text = open(path, encoding="utf-8").read()
+except Exception as exc:
+    sys.stderr.write(f"UNREADABLE {type(exc).__name__}: {path}\n")
+    sys.exit(2)
 m = re.match(r'^---\n(.*?)\n---', text, re.S)
-if not m: sys.exit(1)
-yaml.safe_load(m.group(1))
-" 2>/dev/null; then
-      echo "SKIP ${skill_dir}: invalid frontmatter YAML" >&2
+if not m:
+    sys.stderr.write(f"NO_FRONTMATTER: {path}\n")
+    sys.exit(1)
+try:
+    yaml.safe_load(m.group(1))
+except Exception as exc:
+    sys.stderr.write(f"BAD_YAML {type(exc).__name__}: {path}\n")
+    sys.exit(1)
+PY
+)"
+    _fm_rc=$?
+    if [[ "$_fm_rc" -ne 0 ]]; then
+      echo "SKIP ${skill_dir}: frontmatter check failed (rc=$_fm_rc): ${_fm_err}" >&2
       failed=$((failed + 1)); continue
     fi
 
@@ -192,6 +216,7 @@ yaml.safe_load(m.group(1))
   done
 
   echo "  deployed=$deployed  updated=$updated  skipped=$skipped  failed=$failed"
+  TOTAL_FAILED=$((TOTAL_FAILED + failed))
 
   # #4179: a deployed skill is a projection of workspace/skills/<name>. Record
   # its hash so `freely projections verify` can prove the copy still matches;
@@ -210,7 +235,7 @@ yaml.safe_load(m.group(1))
 unknown_tools=""
 IFS=',' read -ra TOOL_LIST <<< "$tools"
 for t in "${TOOL_LIST[@]}"; do
-  t=$(echo "$t" | xargs)  # trim whitespace
+  t="${t#"${t%%[![:space:]]*}"}"; t="${t%"${t##*[![:space:]]}"}"  # trim whitespace, no exec
   d=$(tool_dir "$t")
   if [[ -z "$d" ]]; then
     unknown_tools="$unknown_tools $t"
@@ -223,5 +248,9 @@ if [[ -n "$unknown_tools" ]]; then
   echo "WARNING: unsupported tools:$unknown_tools" >&2
   echo "Supported tools: claude*, codex*, oc-*, opencode*, cc*" >&2
   echo "Unsupported (no mapping): iflow*, kiro-cli*" >&2
+  exit 1
+fi
+if [[ "$TOTAL_FAILED" -gt 0 ]]; then
+  echo "deploy-skills: $TOTAL_FAILED skill(s) failed to deploy" >&2
   exit 1
 fi

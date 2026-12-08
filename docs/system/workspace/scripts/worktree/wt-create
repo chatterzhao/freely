@@ -411,6 +411,66 @@ elif [[ "$using_new" -eq 1 && "$resume_mode" -eq 0 && -n "$source_platform" ]]; 
   echo "wt-create: --source-platform $source_platform 已显式指定；跳过全副本一致性前置校验，物化后由 issue-sync create 补齐缺失副本" >&2
 fi
 
+# ── Doing-label claim (raw-20261205T084654Z) ──────────────
+# 最先的平台动作之一：开工前先只读查 doing，再决定是否写认领。
+#   raw-20261207T103836Z: 检查与写入解耦——“查状态”不得产生占坑副作用。
+#   决策链（adapter wt-claim-decision 一次完成）：
+#     平台 doing 有 holder        → rc=3 拒绝（他人/设备占用）
+#     本地归属属于别的 session    → rc=3 拒绝（提示走 doing-handoff）
+#     本地归属属于当前 session    → rc=0 幂等 resume（不重复写）
+#     都无                         → 写平台 doing + 本地记录，rc=0 建工位
+#     读失败(degraded)             → rc=1 记 sync-debt、不阻塞
+if [[ "$using_new" -eq 1 && "$resume_mode" -eq 0 ]]; then
+  echo "wt-create: 认领检查（只读 doing-status → 决策）..." >&2
+  _claim_rc=0
+  _claim_out="$(FREELY_PROJECT_ROOT="$ROOT_DIR" python3 \
+    "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" \
+    wt-claim-decision "$raw_key" 2>&1)" || _claim_rc=$?
+  _claim_decision="$(printf '%s\n' "$_claim_out" | python3 -c 'import json,sys
+try: print(json.load(sys.stdin).get("decision",""))
+except Exception: print("")' 2>/dev/null || true)"
+  if [[ "$_claim_rc" -eq 3 ]]; then
+    if [[ "$_claim_decision" == "local_owned" ]]; then
+      cat >&2 <<CLAIM_BLOCK
+拒绝创建工位: raw-${raw_key} 已被本机会话认领（本地 doing 归属记录）
+
+${_claim_out}
+
+  这个任务属于另一个 session/agent。请换一个任务，或走交接：
+    freely doing-handoff ${raw_key} --to <你的 session>
+  如果原持有者已放弃，让它执行：
+    freely doing-abandon ${raw_key}
+  不确定时不要强制认领：那会和对方冲突或返工。
+CLAIM_BLOCK
+    else
+      cat >&2 <<CLAIM_BLOCK
+拒绝创建工位: raw-${raw_key} 已被其他会话/设备认领（doing 标签）
+
+${_claim_out}
+
+  这个任务已经有人在做了。请去找其他任务做，不要在这个任务上建工位或改代码。
+  注意：与这个被占任务有依赖关系或紧密联系的任务，也建议先不要认领（避免和对方冲突或返工）。
+
+  如果你确定这个 doing 是自己上一次中断留下的残留，先摘掉它再重试：
+    python3 docs/system/workspace/scripts/sync/platform-adapter.py release-doing ${raw_key}
+    freely wt-close --raw-key ${raw_key}
+  不确定时不要释放：那会抢走正在做这个任务的其他会话/设备。
+  待持有者收口（wt-close / dropped）摘掉 doing 标签后，该任务才可再次认领。
+CLAIM_BLOCK
+    fi
+    exit 1
+  elif [[ "$_claim_rc" -eq 0 ]]; then
+    if [[ "$_claim_decision" == "resume" ]]; then
+      echo "wt-create: 本会话已认领，幂等放行（resume）✓" >&2
+    else
+      echo "wt-create: 已认领（doing 标签 + 本地归属已写）✓" >&2
+    fi
+  else
+    echo "wt-create: 认领检查未完（平台不可读/部分失败），记 sync-debt、不阻塞建工位：" >&2
+    echo "$_claim_out" >&2
+  fi
+fi
+
 # ── Validate base exists ─────────────────────────────────
 
 if ! git show-ref --verify --quiet "refs/heads/$base" && ! git rev-parse --verify --quiet "$base" >/dev/null; then

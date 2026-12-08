@@ -1,0 +1,7 @@
+command: python3 docs/system/workspace/scripts/tests/test-raw-replica-body-cap.py
+worktree: test-pre-merge-20261204T124211Z-raw-replica-body-cap
+head: acb35c24d
+
+  [ok] A1 fixture human body really exceeds BODY_MAX_LINES
+  [ok] A2 local projection and capped platform copy reconcile
+  [ok] A3 no diagnostic remains for a healthy long raw

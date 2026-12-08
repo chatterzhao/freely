@@ -43,7 +43,7 @@
   <text x="65" y="445" fill="#333">coordination-contract</text>
   <rect id="story-super-agent-architecture-comparison" x="55" y="450" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>
   <text x="65" y="463" fill="#333">super-agent-architecture-comparison</text>
-  <rect id="epic-command-wrapper" x="35" y="476" width="730" height="116" fill="#eceff1" stroke="#455a64" stroke-width="2" rx="4"/>
+  <rect id="epic-command-wrapper" x="35" y="476" width="730" height="134" fill="#eceff1" stroke="#455a64" stroke-width="2" rx="4"/>
   <text x="50" y="492" font-size="14" font-weight="bold" fill="#455a64">command-wrapper</text>
   <rect id="story-metadata-lifecycle" x="55" y="502" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="515" fill="#333">metadata-lifecycle</text>
@@ -57,6 +57,8 @@
   <text x="65" y="587" fill="#333">implementation-projection</text>
   <rect id="story-implementation-projection" x="55" y="574" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="605" fill="#333">implementation-projection</text>
+  <rect id="story-feedback-edit-platform-discovery" x="55" y="592" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="605" fill="#333">feedback-edit-platform-discovery</text>
   <rect id="epic-config" x="35" y="618" width="730" height="116" fill="#f5f5f5" stroke="#616161" stroke-width="2" rx="4"/>
   <text x="50" y="634" font-size="14" font-weight="bold" fill="#616161">config</text>
   <rect id="story-agent-working-correct-slot" x="55" y="644" width="690" height="18" fill="#fff" stroke="#616161" stroke-width="1" rx="2"/>
@@ -79,7 +81,7 @@
   <text x="50" y="844" font-size="14" font-weight="bold" fill="#00695c">dsh-plugin</text>
   <rect id="story-freely-host" x="55" y="854" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="867" fill="#333">freely-host</text>
-  <rect id="epic-gate" x="35" y="880" width="730" height="350" fill="#fff3e0" stroke="#e65100" stroke-width="2" rx="4"/>
+  <rect id="epic-gate" x="35" y="880" width="730" height="368" fill="#fff3e0" stroke="#e65100" stroke-width="2" rx="4"/>
   <text x="50" y="896" font-size="14" font-weight="bold" fill="#e65100">gate</text>
   <rect id="story-ci-merge-protection" x="55" y="888" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="901" fill="#333">ci-merge-protection</text>
@@ -103,6 +105,8 @@
   <text x="65" y="1063" fill="#333">governance-merge-gate-review-aware-regression-alignment-governance</text>
   <rect id="story-platform" x="55" y="1068" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1081" fill="#333">platform</text>
+  <rect id="story-progress-artifact-binding" x="55" y="1082" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1095" fill="#333">progress-artifact-binding</text>
   <rect id="story-pretests-adequacy-item-schema-materialization-governance" x="55" y="1086" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1099" fill="#333">pretests-adequacy-item-schema-materialization-governance</text>
   <rect id="story-pretests-gate-field-parsing-compat" x="55" y="1104" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
@@ -123,6 +127,12 @@
   <text x="65" y="1227" fill="#333">metadata-skeleton</text>
   <rect id="story-test-performance" x="55" y="1228" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1241" fill="#333">test-performance</text>
+  <rect id="story-raw-replica-body-cap" x="55" y="1230" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1243" fill="#333">raw-replica-body-cap</text>
+  <rect id="story-raw-issue-body-readability" x="55" y="1234" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1247" fill="#333">raw-issue-body-readability</text>
+  <rect id="story-selfhost-closeout" x="55" y="1232" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1245" fill="#333">selfhost-closeout</text>
   <rect id="epic-git-worktree" x="35" y="1240" width="730" height="170" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" rx="4"/>
   <text x="50" y="1256" font-size="14" font-weight="bold" fill="#1565c0">git-worktree</text>
   <rect id="story-branch-pr" x="55" y="1266" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
@@ -141,6 +151,34 @@
   <text x="65" y="1387" fill="#333">wt-close</text>
   <rect id="story-wt-create" x="55" y="1392" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
   <text x="65" y="1405" fill="#333">wt-create</text>
+  <rect id="story-merge-guard-issue-sync-repo-env" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3673" fill="#333">merge-guard-issue-sync-repo-env</text>
+  <rect id="story-doing-claim-lifecycle" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3673" fill="#333">doing-claim-lifecycle</text>
+  <rect id="story-pr-merge-evidence-fail-closed" x="55" y="1230" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1243" fill="#333">pr-merge-evidence-fail-closed</text>
+  <rect id="story-test-gate-upstream-alignment" x="55" y="4460" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4473" fill="#333">test-gate-upstream-alignment</text>
+  <rect id="story-projection-lock-gate" x="55" y="4460" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4473" fill="#333">projection-lock-gate</text>
+  <rect id="story-feedback-edit-metadata-fidelity" x="55" y="3470" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>
+  <text x="65" y="3483" fill="#333">feedback-edit-metadata-fidelity</text>
+  <rect id="story-gitee-search-known-id" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3673" fill="#333">gitee-search-known-id</text>
+  <rect id="story-cross-platform-contract-gate" x="55" y="1230" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1243" fill="#333">cross-platform-contract-gate</text>
+  <rect id="story-doing-status-readonly" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#6a1b9a" stroke-width="1" rx="2"/>
+  <text x="65" y="3673" fill="#333">doing-status-readonly</text>
+  <rect id="story-deploy-skills-msys-path" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3673" fill="#333">deploy-skills-msys-path</text>
+  <rect id="story-develop-ff-before-merge" x="55" y="1230" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1243" fill="#333">develop-ff-before-merge</text>
+  <rect id="story-ci-core-red-lights" x="55" y="1230" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1243" fill="#333">ci-core-red-lights</text>
+  <rect id="story-raw-closeout-b1-gate" x="55" y="1230" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1243" fill="#333">raw-closeout-b1-gate</text>
+  <rect id="story-develop-dirty-guard" x="55" y="1230" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1243" fill="#333">develop-dirty-guard</text>
   <rect id="epic-human" x="35" y="1418" width="730" height="224" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2" rx="4"/>
   <text x="50" y="1434" font-size="14" font-weight="bold" fill="#7b1fa2">human</text>
   <rect id="story-chat-inbox-sqlite" x="55" y="1444" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
@@ -369,6 +407,8 @@
   <text x="65" y="3453" fill="#333">worker-reactivation-and-local-reentry-residual-runtime-governance</text>
   <rect id="story-workflow" x="55" y="3458" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>
   <text x="65" y="3471" fill="#333">workflow</text>
+  <rect id="story-issue-lifecycle-disposition-guidance" x="55" y="3468" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>
+  <text x="65" y="3481" fill="#333">issue-lifecycle-disposition-guidance</text>
   <rect id="epic-platform" x="35" y="3484" width="730" height="188" fill="#e1f5fe" stroke="#0277bd" stroke-width="2" rx="4"/>
   <text x="50" y="3500" font-size="14" font-weight="bold" fill="#0277bd">platform</text>
   <rect id="story-github-rest-fallback" x="55" y="3510" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
@@ -377,6 +417,8 @@
   <text x="65" y="3541" fill="#333">issue-parity</text>
   <rect id="story-platform-handler-probe" x="55" y="3546" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3559" fill="#333">platform-handler-probe</text>
+  <rect id="story-gitee-v5-api-governance" x="55" y="3663" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3676" fill="#333">gitee-v5-api-governance</text>
   <rect id="story-raw-replica-reconciliation" x="55" y="3564" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3577" fill="#333">raw-replica-reconciliation</text>
   <rect id="story-issue-sync-entrypoint" x="55" y="3582" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
@@ -391,6 +433,8 @@
   <text x="65" y="3667" fill="#333">github-credential</text>
   <rect id="story-windows-test-lane" x="55" y="3666" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3679" fill="#333">windows-test-lane</text>
+  <rect id="story-pr-claim-doing" x="55" y="3672" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3685" fill="#333">pr-claim-doing</text>
   <rect id="epic-platform-sync" x="35" y="3680" width="730" height="44" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2" rx="4"/>
   <text x="50" y="3696" font-size="14" font-weight="bold" fill="#7b1fa2">platform-sync</text>
   <rect id="story-close-merged" x="55" y="3706" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
@@ -485,8 +529,10 @@
   <text x="65" y="4543" fill="#333">skill-overlap-matrix</text>
   <rect id="story-skill-yaml-frontmatter" x="55" y="4548" width="690" height="18" fill="#fff" stroke="#f57f17" stroke-width="1" rx="2"/>
   <text x="65" y="4561" fill="#333">skill-yaml-frontmatter</text>
-  <rect id="epic-worktree-lifecycle" x="35" y="4574" width="730" height="152" fill="#ede7f6" stroke="#4527a0" stroke-width="2" rx="4"/>
+  <rect id="epic-worktree-lifecycle" x="35" y="4574" width="730" height="180" fill="#ede7f6" stroke="#4527a0" stroke-width="2" rx="4"/>
   <text x="50" y="4590" font-size="14" font-weight="bold" fill="#4527a0">worktree-lifecycle</text>
+  <rect id="story-merge-lock-queue" x="55" y="4726" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
+  <text x="65" y="4739" fill="#333">merge-lock-queue</text>
   <rect id="story-pr-merge-push-receipt" x="55" y="4600" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
   <text x="65" y="4613" fill="#333">pr-merge-push-receipt</text>
   <rect id="story-merge-guard-issue-sync-scope" x="55" y="4618" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
@@ -512,4 +558,33 @@
   <text x="50" y="4750" font-size="14" font-weight="bold" fill="#6a1b9a">tooling</text>
   <rect id="story-acp-tool-config" x="55" y="4752" width="690" height="18" fill="#fff" stroke="#6a1b9a" stroke-width="1" rx="2"/>
   <text x="65" y="4765" fill="#333">acp-tool-config</text>
+  <rect id="story-generated-cache-ignore" x="55" y="1120" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1133" fill="#333">generated-cache-ignore</text>
+  <rect id="story-wt-fleet-status-dispatch" x="55" y="560" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="573" fill="#333">wt-fleet-status-dispatch</text>
+  <rect id="story-test-lane-check-epics-map-dispatch" x="55" y="578" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="591" fill="#333">test-lane-check-epics-map-dispatch</text>
+  <rect id="story-wt-close-suffixed-path" x="55" y="1300" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1313" fill="#333">wt-close-suffixed-path</text>
+  <rect id="story-unit-cache-env-fingerprint" x="55" y="4000" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="4013" fill="#333">unit-cache-env-fingerprint</text>
+  <rect id="story-manual-review-round-budget" x="55" y="590" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="603" fill="#333">manual-review-round-budget</text>
+  <rect id="story-platform-config-drift-guard" x="55" y="3700" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="3713" fill="#333">platform-config-drift-guard</text>
+  <rect id="story-b2-evidence-ladder-ref" x="55" y="2000" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="2013" fill="#333">b2-evidence-ladder-ref</text>
+  <rect id="story-test-all-timings" x="55" y="4020" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="4033" fill="#333">test-all-timings</text>
+
+  <rect id="story-raw-reconciliation-projection-rows" x="55" y="1200" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1213" fill="#333">raw-reconciliation-projection-rows</text>
+<rect id="story-pretests-gate-merge-scope" x="55" y="1220" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1233" fill="#333">pretests-gate-merge-scope</text>
+  <rect id="story-raw-reconcile-h1-strip" x="55" y="1210" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1223" fill="#333">raw-reconcile-h1-strip</text>
+
+  <rect id="story-gh-search-transport-not-missing" x="55" y="3620" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="3633" fill="#333">gh-search-transport-not-missing</text>
+
 </svg>

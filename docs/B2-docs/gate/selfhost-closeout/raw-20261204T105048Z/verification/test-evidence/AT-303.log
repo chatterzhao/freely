@@ -1,0 +1,45 @@
+=== AT-303: real orphan prune of fix-raw-20261130T073134Z-windows-git-bash-bootstrap ===
+--- pre-state ---
+D:/code/my-freely/freely-worktrees/fix-raw-20261130T073134Z-windows-git-bash-bootstrap
+--- git worktree list (must NOT contain it) ---
+D:/code/my-freely/freely                                                                   0db0c5395 [develop]
+D:/code/my-freely/freely-worktrees/fix-raw-20261204T105048Z-selfhost-closeout-meta         0db0c5395 [fix/raw-20261204T105048Z-selfhost-closeout-meta]
+D:/code/my-freely/freely-worktrees/test-pre-merge-20261204T105048Z-selfhost-closeout-meta  0db0c5395 [test-pre-merge-20261204T105048Z-selfhost-closeout-meta]
+--- 1) DRY-RUN ---
+prune: raw=20261130T073134Z worktrees_root=D:\code\my-freely\freely-worktrees
+prune: DRY-RUN would remove D:\code\my-freely\freely-worktrees\fix-raw-20261130T073134Z-windows-git-bash-bootstrap [orphan]: only .freely/.githooks tooling residue
+prune:   - .freely
+prune:   - .freely/config.toml
+prune:   - .githooks
+prune:   - .githooks/.gitignore
+prune:   - .githooks/bin
+prune:   - .githooks/bin/gh
+prune:   - .githooks/bin/git
+prune:   - .githooks/commit-msg
+prune:   - .githooks/post-checkout
+prune:   - .githooks/post-rewrite
+prune:   - .githooks/pre-commit
+prune:   - .githooks/pre-merge-commit
+prune:   - .githooks/pre-push
+prune:   - .githooks/pre-rebase
+prune:   - .githooks/reference-transaction
+prune: dry-run candidates=1 removable=1
+--- 2) FORCE + REASON ---
+prune: raw=20261130T073134Z worktrees_root=D:\code\my-freely\freely-worktrees
+prune: removed D:\code\my-freely\freely-worktrees\fix-raw-20261130T073134Z-windows-git-bash-bootstrap [orphan]: raw-20261130T073134Z 已 completed 并合入 develop e666f7207；该目录为 sync-tooling 残留，非未完成工作
+prune: removed=1 refused=0
+--- 3) post-state (must be absent) ---
+ls: cannot access 'D:/code/my-freely/freely-worktrees/fix-raw-20261130T073134Z-windows-git-bash-bootstrap': No such file or directory
+--- remaining worktrees ---
+fix-raw-20261204T105048Z-selfhost-closeout-meta
+test-pre-merge-20261204T105048Z-selfhost-closeout-meta
+
+--- audit note (UTF-8, appended) ---
+reason 原文（上一行因 Windows GBK 控制台 argv 编码而显示为乱码，内容以此为准）：
+  raw-20261130T073134Z 已 completed 并合入 develop e666f7207；该目录为 sync-tooling 残留，非未完成工作。
+
+结论：
+- dry-run 阶段 candidates=1 removable=1，分类为 [orphan]（仅 .freely/ 与 .githooks/ tooling 残留，无 .git、未注册、无业务文件）。
+- force+reason 阶段 removed=1 refused=0。
+- 清理后目录不存在；freely-worktrees 下仅剩本 lane 的 dev 与 test-pre-merge 两个工位。
+- 该 raw 早已 completed 并合入 develop，属清理残留，不是未完成的 raw issue。

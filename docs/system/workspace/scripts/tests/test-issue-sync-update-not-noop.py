@@ -185,7 +185,8 @@ def test_body_projection_does_not_re_emit_the_local_h1() -> None:
         )
         out = proc.stdout
         check(proc.returncode == 0, "contract body renders")
-        check("## feat: demo title" in out, "generated body carries the `## <title>` header")
+        check("<!-- freely-raw-meta:" in out,
+              "generated body carries the invisible machine metadata block")
         body_lines = [line for line in out.splitlines() if line.startswith("# ")]
         check(body_lines == [], f"no duplicated H1 in platform body (found {body_lines})")
 
@@ -238,9 +239,9 @@ def test_body_projection_is_idempotent() -> None:
             return proc.stdout
 
     plain_body, rendered_body = render(plain), render(rendered)
-    check(plain_body.count("| Field | Value |") == 1, "plain document yields one header")
-    check(rendered_body.count("| Field | Value |") == 1,
-          f"materialised document yields one header (got {rendered_body.count('| Field | Value |')})")
+    check(plain_body.count("<!-- freely-raw-meta:") == 1, "plain document yields one machine header")
+    check(rendered_body.count("<!-- freely-raw-meta:") == 1,
+          f"materialised document yields one machine header (got {rendered_body.count('<!-- freely-raw-meta:')})")
     check(plain_body == rendered_body, "both document shapes project to the same body")
 
 

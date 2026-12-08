@@ -100,7 +100,15 @@ _gitee_cli() {
 }
 
 _gitee_create()  { _gitee_cli create --title "${1:-}" --body "${2:-}"; }
-_gitee_update()  { _gitee_cli update "${1:-}" --title "${2:-}" --body "${3:-}"; }
+_gitee_update()  {
+  local num="${1:-}" title="${2:-}" body="${3:-}" labels="${4:-}"
+  local -a args=(update "$num" --title "$title" --body "$body")
+  # Preserve a cross-device `doing` claim: the document-derived labels never
+  # include it, and Gitee PATCH replaces the whole set (raw-20261208T080623Z).
+  [[ -n "$labels" ]] && args+=(--labels "$labels")
+  [[ -n "$labels" ]] && args+=(--preserve-doing)
+  _gitee_cli "${args[@]}"
+}
 _gitee_comment() { _gitee_cli comment "${1:-}" --body "${2:-}"; }
 
 _gitee_close() {

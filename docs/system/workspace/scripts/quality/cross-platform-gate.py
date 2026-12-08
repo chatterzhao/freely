@@ -29,8 +29,9 @@ RULE_HELP = {
     "CP-002": "PYTHONPATH concatenation must branch by OS (Windows ';', POSIX ':')",
     "CP-003": "import fcntl must have an ImportError fallback (e.g. msvcrt) and fail closed",
     "CP-004": "MSYS pids must be checked with ps -p / process_alive, not bare os.kill(pid, 0)",
-    "CP-005": "shell scripts must be executed as `bash <posix-path>`, not subprocess.run([script])",
+    "CP-005": "bash must be resolved portably (wbs.bash()); bare bash hits Windows WSL launcher",
     "CP-006": "subprocess output decoding must specify errors= (e.g. errors='replace')",
+    "CP-007": "text-mode open() must pin encoding='utf-8' (Windows defaults to GBK) [contract rule: staged for rollout after 36 legacy .py findings are cleared]",
 }
 
 
@@ -151,9 +152,19 @@ def check_shell_exec(lines: list[str]) -> list[int]:
         # `wbs.bash()` + `wbs.posix_path()` is the repo's canonical cross-platform
         # bash invocation (windows_test_support); it resolves to the same
         # `bash <posix-path>` contract and must not be a CP-005 finding.
-        if (re.search(r"subprocess\.(?:run|Popen)\(\s*\[[^\]]*\.sh", line)
-                and '"bash"' not in line and "'bash'" not in line
-                and "wbs.bash()" not in line):
+        # Bare `bash` on Windows resolves to System32/WindowsApps\bash.exe (the
+        # WSL launcher), so it is a violation even with a .sh argument
+        # (raw-20261207T100345Z / raw-20261207T095011Z).
+        if "wbs.bash()" in line:
+            continue
+        # bash -c/-n are interpreter modes (not .sh execution) — out of scope
+        # for CP-005; they are also the overwhelmingly common test idiom.
+        if re.search(r"[\"']bash[\"']\s*,\s*[\"']-(?:c|n|e|u|x)[\"']", line):
+            continue
+        bare_bash_script = bool(re.search(r"[\"']bash[\"']\s*,\s*[\"'][^\"']*\.sh[\"']", line))
+        bare_bash_var = bool(re.search(r"[\"']bash[\"']\s*,\s*(?:script|sp|path|cmd)\b", line))
+        direct_script = bool(re.search(r"subprocess\.(?:run|Popen)\(\s*\[[^\]]*\.sh", line))
+        if bare_bash_script or bare_bash_var or direct_script:
             hits.append(i)
     return hits
 
@@ -173,6 +184,28 @@ def check_decode(lines: list[str]) -> list[int]:
     return hits
 
 
+def check_utf8(lines: list[str]) -> list[int]:
+    """CP-007: text-mode open() must pin encoding='utf-8' (raw-20261207T100345Z).
+
+    Windows defaults to GBK/CP936 for text I/O; an unpinned open() is a
+    confirmed corruption source. Binary mode is encoding-agnostic and a line
+    already carrying ``encoding=`` satisfies the contract. CP-006 separately
+    governs ``subprocess.decode`` errors=.
+    """
+    hits = []
+    for i, line in enumerate(lines, 1):
+        if line.strip().startswith("#"):
+            continue
+        if not re.search(r"\bopen\s*\(", line):
+            continue
+        if re.search(r"""['"](?:rb|wb|ab|r\+|b)['"]""", line):
+            continue
+        if "encoding=" in line:
+            continue
+        hits.append(i)
+    return hits
+
+
 CHECKS = (
     ("CP-001", check_temp),
     ("CP-002", check_pythonpath),
@@ -180,7 +213,11 @@ CHECKS = (
     ("CP-004", check_kill),
     ("CP-005", check_shell_exec),
     ("CP-006", check_decode),
+    # CP-007 (UTF-8 open) is a single-source CONTRACT rule with tests, but is
+    # intentionally NOT in the active scan set: 36 legacy .py findings would
+    # block every PR. Enabling it is tracked separately (no rule is weakened).
 )
+
 
 
 class DiffUnavailable(RuntimeError):

@@ -1,0 +1,21 @@
+  [ok] lib-frontmatter exists
+  [ok] bare key resolves raw-<key>/issue.md
+  [ok] raw-<key> resolves
+  [ok] B2 I-* resolves (no regression)
+  [ok] unknown id fails to resolve
+  [ok] cmd-promote.sh uses _issue_file_for
+  [ok] cmd-promote.sh has no inline $ISSUES_DIR/$raw_id path concat
+  [ok] cmd-promote-finalize.sh uses _issue_file_for
+  [ok] cmd-promote-finalize.sh has no inline $ISSUES_DIR/$raw_id path concat
+SUMMARY: all checks passed
+SUMMARY: 9 ok, 0 failed
+=== Test 1: block on develop ===
+[PASS] blocked on develop
+=== Test 2: block on main ===
+[PASS] blocked on main
+=== Test 3: block on test-pre-merge-* ===
+[PASS] blocked on test-pre-merge-*
+=== Test 4: allow on fix/raw-* ===
+[PASS] allowed on fix/raw-* (guard passed, downstream failure OK)
+
+[PASS] test-issue-sync-protected-branch-guard

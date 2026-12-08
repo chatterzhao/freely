@@ -1,0 +1,7 @@
+test_no_raw_key_uses_full_list (__main__.NormalizeKnownIdTests.test_no_raw_key_uses_full_list) ... ok
+test_raw_key_uses_known_ids (__main__.NormalizeKnownIdTests.test_raw_key_uses_known_ids) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
