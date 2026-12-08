@@ -9,12 +9,16 @@ platform_ids:
     issue_id: '4831'
     url: https://github.com/chatterzhao/freely/issues/4831
     synced_at: ''
+  gitee:
+    issue_id: IL0GRS
+    url: https://gitee.com/zhaoquan/freely/issues/IL0GRS
+    synced_at: '2026-12-08T11:42:23Z'
 primary_platform: github
 canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-04T11:52:08Z'
-updated_at: '2026-12-08T11:40:07Z'
+updated_at: '2026-12-08T11:42:23Z'
 intake_id: ''
 author: platform
 channel: github
