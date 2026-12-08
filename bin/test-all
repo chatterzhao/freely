@@ -53,6 +53,10 @@ CORE=(
   test-wt-close-boundary.py
   test-gitee-delete-branch-path.py
   test-gitee-update-preserve-doing.py
+  test-gitee-issue-search.py
+  test-platform-adapter-gitee-search.py
+  test-gitee-issue-label.py
+  test-platform-adapter-gitee-api-unified.py
   test-single-platform-materialize.py
   test-fullwidth-variable-boundary.py
   test-actionable-comment-error.py
@@ -141,6 +145,10 @@ CI_CORE=(
   test-wt-close-boundary.py
   test-gitee-delete-branch-path.py
   test-gitee-update-preserve-doing.py
+  test-gitee-issue-search.py
+  test-platform-adapter-gitee-search.py
+  test-gitee-issue-label.py
+  test-platform-adapter-gitee-api-unified.py
   test-single-platform-materialize.py
   test-fullwidth-variable-boundary.py
   test-actionable-comment-error.py
