@@ -98,10 +98,13 @@ def _open_pr_to_develop(root: Path) -> bool:
         spec = importlib.util.spec_from_file_location("pa", adapter_path)
         pa = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(pa)
+        plain_env = dict(os.environ)
+        plain_env.update({"NO_COLOR": "1", "CLICOLOR": "0",
+                          "CLICOLOR_FORCE": "0", "GH_FORCE_TTY": "0"})
         r = pa.run_text(
             ["gh", "pr", "list", "--head", branch, "--base", "develop",
              "--state", "open", "--json", "number"],
-            capture_output=True, text=True, timeout=30,
+            capture_output=True, text=True, timeout=30, env=plain_env,
         )
         if r.returncode != 0:
             return False  # unreadable -> caller fails closed
