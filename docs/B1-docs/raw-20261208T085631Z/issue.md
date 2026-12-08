@@ -9,18 +9,23 @@ platform_ids:
     issue_id: '5026'
     url: https://github.com/chatterzhao/freely/issues/5026
     synced_at: ''
+  gitee:
+    issue_id: IL1D17
+    url: https://gitee.com/zhaoquan/freely/issues/IL1D17
+    synced_at: '2026-12-08T10:21:26Z'
 primary_platform: github
 canonical_issue_path: docs/B2-docs/ibm/doing-label-preserve-reap/raw-20261208T085631Z/issues/I-20261208T085631Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-08T08:56:31Z'
-updated_at: '2026-12-08T10:16:06Z'
+updated_at: '2026-12-08T10:21:26Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
 platform_state: open
-promoted_children: ['I-20261208T085631Z-A']
+promoted_children:
+- I-20261208T085631Z-A
 source_candidate: docs/B1-docs/raw-20261208T085631Z/candidates.md#C-20261208T085631Z-A
 completed_at: '2026-12-08T10:25:00Z'
 closeout_note: ''
