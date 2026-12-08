@@ -13,6 +13,59 @@
 - milestone: M-20261207T095011Z-A
 - status: in_dev
 - issue_path: docs/B2-docs/platform/windows-test-lane/raw-20261207T095011Z/issues/I-20261207T095011Z-A.md
+## M-20261207T094311Z-A
+- title: fix — 投影 record 自愈与 verify 门禁
+- status: active
+### candidate_issues
+1. `C-20261207T094311Z-A`
+- milestone: M-20261207T094311Z-A
+- status: promoted
+- promoted_issue_id: `I-20261207T094311Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/projection-lock-gate/raw-20261207T094311Z/issues/I-20261207T094311Z-A.md
+- source_candidate: docs/B1-docs/raw-20261207T094311Z/candidates.md#C-20261207T094311Z-A
+### committed_issues
+1. `I-20261207T094311Z-A`
+- milestone: M-20261207T094311Z-A
+- status: completed
+- completed_at: 2026-12-07T13:55:00Z
+- issue_path: docs/B2-docs/runtime/projection-lock-gate/raw-20261207T094311Z/issues/I-20261207T094311Z-A.md
+### completed_issues
+
+## M-20261207T083400Z-A
+- title: fix — test-gate 上游对齐前置检查
+- status: active
+### candidate_issues
+1. `C-20261207T083400Z-A`
+- milestone: M-20261207T083400Z-A
+- status: promoted
+- promoted_issue_id: `I-20261207T083400Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/test-gate-upstream-alignment/raw-20261207T083400Z/issues/I-20261207T083400Z-A.md
+- source_candidate: docs/B1-docs/raw-20261207T083400Z/candidates.md#C-20261207T083400Z-A
+### committed_issues
+1. `I-20261207T083400Z-A`
+- milestone: M-20261207T083400Z-A
+- status: completed
+- completed_at: 2026-12-07T13:00:00Z
+- issue_path: docs/B2-docs/runtime/test-gate-upstream-alignment/raw-20261207T083400Z/issues/I-20261207T083400Z-A.md
+### completed_issues
+
+## M-20261207T082750Z-A
+- title: fix — pr-merge 证据门禁 fail-closed
+- status: active
+### candidate_issues
+1. `C-20261207T082750Z-A`
+- milestone: M-20261207T082750Z-A
+- status: promoted
+- promoted_issue_id: `I-20261207T082750Z-A`
+- promoted_issue_path: docs/B2-docs/gate/pr-merge-evidence-fail-closed/raw-20261207T082750Z/issues/I-20261207T082750Z-A.md
+- source_candidate: docs/B1-docs/raw-20261207T082750Z/candidates.md#C-20261207T082750Z-A
+### committed_issues
+1. `I-20261207T082750Z-A`
+- milestone: M-20261207T082750Z-A
+- status: completed
+- completed_at: 2026-12-07T12:30:00Z
+- issue_path: docs/B2-docs/gate/pr-merge-evidence-fail-closed/raw-20261207T082750Z/issues/I-20261207T082750Z-A.md
+### completed_issues
 
 ## M-20261207T070858Z-A
 - title: fix — doing 认领标签生命周期统一
