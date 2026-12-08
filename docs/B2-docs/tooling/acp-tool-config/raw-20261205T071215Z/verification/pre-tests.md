@@ -73,3 +73,7 @@
 - required_evidence: 自定义 tool 经 `tool-registry-query.py` 可见；不改 tracked 文件
 - blocker_taxonomy: execution_pending_or_failed
 1. 临时项目内建 `.freely/acp-tool-config.toml` 后跑 `tool-registry-query.py ... --list`
+
+## Real-Environment
+- real_environment_status: pass
+- real_environment_reason: 在 test-pre-merge-20261205T071215Z-custom-tool-registry 工位（feature 分支已合入）真实执行 `python3 docs/system/workspace/scripts/tests/test-acp-tool-config.py`，结果 SUMMARY: 16 ok, 0 failed；AT-001 全部 16 项通过，与 dev 工位 RED/GREEN 证据一致。
