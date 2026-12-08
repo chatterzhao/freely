@@ -4179,3 +4179,21 @@
 - issue_path: docs/B2-docs/gate/ci-core-red-lights/raw-20261208T060015Z/issues/I-20261208T060015Z-A.md
 ### completed_issues
 
+## M-20261208T083630Z-A
+- title: fix — develop 脏守卫 + 原子 commit
+- status: active
+### candidate_issues
+1. `C-20261208T083630Z-A`
+- milestone: M-20261208T083630Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T083630Z-A`
+- promoted_issue_path: docs/B2-docs/gate/develop-dirty-guard/raw-20261208T083630Z/issues/I-20261208T083630Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T083630Z/candidates.md#C-20261208T083630Z-A
+### committed_issues
+1. `I-20261208T083630Z-A`
+- milestone: M-20261208T083630Z-A
+- status: completed
+- completed_at: 2026-12-08T10:10:00Z
+- issue_path: docs/B2-docs/gate/develop-dirty-guard/raw-20261208T083630Z/issues/I-20261208T083630Z-A.md
+### completed_issues
+

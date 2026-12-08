@@ -1,0 +1,11 @@
+test_develop_clean_guard_before_any_write (__main__.DevelopDirtyGuardTests.test_develop_clean_guard_before_any_write)
+A develop clean check must run before issue-sync writes/commits. ... ok
+test_error_guidance_uses_wrappers (__main__.DevelopDirtyGuardTests.test_error_guidance_uses_wrappers)
+Dirty/merge error text must name freely wrapper commands, not raw git. ... ok
+test_issue_sync_commit_is_atomic (__main__.DevelopDirtyGuardTests.test_issue_sync_commit_is_atomic)
+No `|| true` on the issue-sync add/commit; failures must rollback. ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK
