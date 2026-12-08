@@ -237,7 +237,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/pretests-gate",
       "target": "bin/pretests-gate",
-      "sha256": "0158bdc28a9dae5a1ee154798ff51cd197a81b5398bc95d3253ba0f90e82a839",
+      "sha256": "6b75782ef16c2fcd28a06237740adfbd192716a6e3977d8097d56f3e9970a75b",
       "mode": "delegate",
       "note": "exec projection"
     },

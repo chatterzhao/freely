@@ -1,0 +1,14 @@
+test_creates_normal_worktree_then_fills_from_pr_branch (__main__.WtAdoptPrTests.test_creates_normal_worktree_then_fills_from_pr_branch) ... ok
+test_dispatch_wired (__main__.WtAdoptPrTests.test_dispatch_wired) ... ok
+test_duplicate_pr_blocks_adoption (__main__.WtAdoptPrTests.test_duplicate_pr_blocks_adoption) ... ok
+test_help_documents_adoption_flow (__main__.WtAdoptPrTests.test_help_documents_adoption_flow) ... ok
+test_honours_doing_claim (__main__.WtAdoptPrTests.test_honours_doing_claim) ... ok
+test_no_gate_bypass (__main__.WtAdoptPrTests.test_no_gate_bypass) ... ok
+test_remaining_steps_are_standard_guarded_flow (__main__.WtAdoptPrTests.test_remaining_steps_are_standard_guarded_flow) ... ok
+test_resolves_pr_ref (__main__.WtAdoptPrTests.test_resolves_pr_ref) ... ok
+test_syncs_companion_test_worktree (__main__.WtAdoptPrTests.test_syncs_companion_test_worktree) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.064s
+
+OK
