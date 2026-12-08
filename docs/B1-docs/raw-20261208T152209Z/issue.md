@@ -59,3 +59,8 @@ platform_state: open
 - status: adopted
 - reason: 平台收养镜像评论，仅记录 raw-key 铸造与 B1 归属；无待决内容。
 - resolved_by: codebuddy
+
+#### resolution-20261208T153100Z
+- status: adopted
+- reason: 第二个平台镜像评论同样仅记录收养事件，无待决内容。
+- resolved_by: codebuddy
