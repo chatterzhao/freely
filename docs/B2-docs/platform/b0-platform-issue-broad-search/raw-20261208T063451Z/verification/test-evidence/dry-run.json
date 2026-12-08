@@ -1,0 +1,212 @@
+{
+  "results": [
+    {
+      "platform": "gitee",
+      "issue_id": "IL1AFO",
+      "title": "[RAW-20261208T063451Z] feat: B0 \u589e\u52a0\u4ed3\u5e93\u7ea7\u5e73\u53f0 open issue \u5173\u952e\u8bcd\u5e7f\u641c\u4e0e\u591a issue \u6cbb\u7406\u7f16\u6392\uff08\u4f9d\u8d56 Gitee v5 \u641c\u7d22\u539f\u8bed\uff09",
+      "url": "https://gitee.com/zhaoquan/freely/issues/IL1AFO",
+      "state": "OPEN",
+      "labels": [],
+      "matched_keywords": [
+        "B0",
+        "gitee"
+      ]
+    },
+    {
+      "platform": "gitee",
+      "issue_id": "IL03O7",
+      "title": "fix: [\u5e73\u53f0\u914d\u7f6e] freely init \u53ea\u505a SSH \u68c0\u67e5\uff0c\u672a\u68c0\u67e5/\u672a\u5f15\u5bfc Gitee/GitHub token \u7684\u521b\u5efa\u4e0e\u5b89\u5168\u586b\u5199",
+      "url": "https://gitee.com/zhaoquan/freely/issues/IL03O7",
+      "state": "OPEN",
+      "labels": [],
+      "matched_keywords": [
+        "B0",
+        "gitee"
+      ]
+    },
+    {
+      "platform": "gitee",
+      "issue_id": "IL037W",
+      "title": "fix: [HTTPS+token \u65e0\u5934\u673a] init \u5e73\u53f0\u5c31\u7eea\u68c0\u67e5\u4ec5\u8d70 SSH\uff0c\u6c38\u8fdc\u8bef\u62a5 unreachable",
+      "url": "https://gitee.com/zhaoquan/freely/issues/IL037W",
+      "state": "OPEN",
+      "labels": [],
+      "matched_keywords": [
+        "B0",
+        "gitee"
+      ]
+    },
+    {
+      "platform": "gitee",
+      "issue_id": "IL067X",
+      "title": "fix: [\u5e73\u53f0\u5c31\u7eea] freely init \u5e94\u63a2\u6d4b\u591a\u4f20\u8f93(SSH/HTTPS+token/gh)\u5e76\u81ea\u52a8\u9009\u7528\uff0c\u7f3a\u51ed\u636e\u65f6\u5f15\u5bfc OAuth \u6216 gh \u767b\u5f55",
+      "url": "https://gitee.com/zhaoquan/freely/issues/IL067X",
+      "state": "OPEN",
+      "labels": [],
+      "matched_keywords": [
+        "B0",
+        "gitee"
+      ]
+    },
+    {
+      "platform": "gitee",
+      "issue_id": "IL0H31",
+      "title": "feat: \u5e73\u53f0\u51ed\u636e(access token)\u5f15\u5bfc\u4e0e\u4e00\u952e\u914d\u7f6e \u2014\u2014 credentials.env.example + \u4ea4\u4e92\u811a\u672c + adapter \u81ea\u52a8\u63a2\u6d4b/\u5f15\u5bfc",
+      "url": "https://gitee.com/zhaoquan/freely/issues/IL0H31",
+      "state": "OPEN",
+      "labels": [],
+      "matched_keywords": [
+        "B0",
+        "gitee"
+      ]
+    },
+    {
+      "platform": "gitee",
+      "issue_id": "IL05A4",
+      "title": "feat: [\u5e73\u53f0\u6743\u9650] \u591a\u5e73\u53f0\u6388\u6743\u81ea\u52a8\u5316\uff1atoken/OAuth \u53cc\u51ed\u636e\u81ea\u52a8\u63a2\u6d4b + \u591a\u5e73\u53f0\u5e76\u884c",
+      "url": "https://gitee.com/zhaoquan/freely/issues/IL05A4",
+      "state": "OPEN",
+      "labels": [],
+      "matched_keywords": [
+        "B0",
+        "gitee"
+      ]
+    },
+    {
+      "platform": "gitee",
+      "issue_id": "IL1EI4",
+      "title": "[RAW-20261208T112238Z] fix: pr-create \u5bf9 absorbed \u5f85\u5173\u5e73\u53f0 issue \u653e\u884c\u89e3\u9664\u6b7b\u9501",
+      "url": "https://gitee.com/zhaoquan/freely/issues/IL1EI4",
+      "state": "OPEN",
+      "labels": [],
+      "matched_keywords": [
+        "B0",
+        "gitee"
+      ]
+    },
+    {
+      "platform": "gitee",
+      "issue_id": "IKZ440",
+      "title": "[RAW-20261130T130823Z] fix: pre-commit orphan audit misparses '+ ' worktree branches",
+      "url": "https://gitee.com/zhaoquan/freely/issues/IKZ440",
+      "state": "OPEN",
+      "labels": [],
+      "matched_keywords": [
+        "B0",
+        "gitee"
+      ]
+    },
+    {
+      "platform": "gitee",
+      "issue_id": "IKZA3X",
+      "title": "[RAW-20261201T061313Z] fix: \u5e73\u53f0\u914d\u7f6e\u6f02\u79fb\u5bfc\u81f4\u5355\u5e73\u53f0\u9759\u9ed8\u5173\u95ed",
+      "url": "https://gitee.com/zhaoquan/freely/issues/IKZA3X",
+      "state": "OPEN",
+      "labels": [],
+      "matched_keywords": [
+        "B0",
+        "gitee"
+      ]
+    },
+    {
+      "platform": "gitee",
+      "issue_id": "IKZ4XQ",
+      "title": "[RAW-20261130T153553Z] fix: sync-tooling \u5728 worker \u5de5\u4f4d\u89e6\u53d1 PROJECT_ROOT unbound",
+      "url": "https://gitee.com/zhaoquan/freely/issues/IKZ4XQ",
+      "state": "OPEN",
+      "labels": [],
+      "matched_keywords": [
+        "B0",
+        "gitee"
+      ]
+    },
+    {
+      "platform": "gitee",
+      "issue_id": "IL0MIH",
+      "title": "[RAW-20261205T063823Z] feat: \u6536\u517b\u5916\u90e8\u5e73\u53f0 issue\uff08\u65e0 raw-key\uff09\u8fdb\u5165 B1 \u751f\u547d\u5468\u671f",
+      "url": "https://gitee.com/zhaoquan/freely/issues/IL0MIH",
+      "state": "OPEN",
+      "labels": [],
+      "matched_keywords": [
+        "B0",
+        "gitee"
+      ]
+    },
+    {
+      "platform": "gitee",
+      "issue_id": "IKZ9GK",
+      "title": "[RAW-20261201T050323Z] fix: pretests-gate staged \u6a21\u5f0f\u5728 Windows \u8bef\u5224 tasks \u7f3a\u5931",
+      "url": "https://gitee.com/zhaoquan/freely/issues/IKZ9GK",
+      "state": "OPEN",
+      "labels": [],
+      "matched_keywords": [
+        "B0",
+        "gitee"
+      ]
+    },
+    {
+      "platform": "gitee",
+      "issue_id": "IKZA33",
+      "title": "[RAW-20261201T061214Z] fix: issue-sync frontmatter \u5728 Windows \u8bfb\u7a7a\uff0c\u5e73\u53f0\u5199\u964d\u7ea7",
+      "url": "https://gitee.com/zhaoquan/freely/issues/IKZA33",
+      "state": "OPEN",
+      "labels": [],
+      "matched_keywords": [
+        "B0",
+        "gitee"
+      ]
+    },
+    {
+      "platform": "gitee",
+      "issue_id": "IKYP3Q",
+      "title": "[RAW-20261128T135604Z] fix: pr-merge dry-run \u4ecd\u7528\u526f\u672c\u5bf9\u8d26\u963b\u65ad dropped \u6587\u6863 PR",
+      "url": "https://gitee.com/zhaoquan/freely/issues/IKYP3Q",
+      "state": "OPEN",
+      "labels": [],
+      "matched_keywords": [
+        "B0",
+        "gitee"
+      ]
+    },
+    {
+      "platform": "gitee",
+      "issue_id": "IKZ3GJ",
+      "title": "[RAW-20261130T114703Z] fix: wt-create develop sync dirties protected worktree",
+      "url": "https://gitee.com/zhaoquan/freely/issues/IKZ3GJ",
+      "state": "OPEN",
+      "labels": [],
+      "matched_keywords": [
+        "B0",
+        "gitee"
+      ]
+    },
+    {
+      "platform": "gitee",
+      "issue_id": "IL0YDY",
+      "title": "[I-20261207T034257Z-A] I-20261207T034257Z-A: daemon stop \u5019\u9009 pid \u53d8\u91cf set -u \u5b89\u5168\u521d\u59cb\u5316",
+      "url": "https://gitee.com/zhaoquan/freely/issues/IL0YDY",
+      "state": "OPEN",
+      "labels": [],
+      "matched_keywords": [
+        "B0",
+        "gitee"
+      ]
+    },
+    {
+      "platform": "gitee",
+      "issue_id": "IL0H6C",
+      "title": "[RAW-20261204T131307Z] feat: GitHub adapter \u81ea\u52a8\u517c\u5bb9 gh \u4e0e HTTPS+token\uff08\u65e0 gh \u65f6\u56de\u9000\uff09",
+      "url": "https://gitee.com/zhaoquan/freely/issues/IL0H6C",
+      "state": "OPEN",
+      "labels": [],
+      "matched_keywords": [
+        "B0",
+        "gitee"
+      ]
+    }
+  ],
+  "platforms": {
+    "gitee": "ok",
+    "github": "ok"
+  }
+}

@@ -50,8 +50,8 @@ class GiteeServerSideSearchTests(unittest.TestCase):
         matches = (found or {}).get("matches") or []
         self.assertEqual(len(matches), 1, f"expected one match, got {matches}")
         self.assertEqual(matches[0]["issue_number"], "IK1ATI")
-        self.assertEqual(len(self.calls), 1, "one server-side read, not 20 pages")
-        self.assertEqual(self.calls[0][0], "search")
+        self.assertEqual(len(self.calls), 2, "open + closed server-side reads, not 20 pages")
+        self.assertTrue(all(c[0] == "search" for c in self.calls))
         self.assertIn(f"raw-{TARGET_KEY}", self.calls[0])
 
     def test_no_full_enumeration_under_any_result_size(self):
@@ -62,17 +62,25 @@ class GiteeServerSideSearchTests(unittest.TestCase):
             "`list` full enumeration must be gone from search_raw_issue",
         )
 
-    def test_state_all_is_normalized_to_single_plain_read(self):
-        """raw-20261208T105122Z: Gitee v5 rejects state=all with HTTP 400."""
+    def test_state_all_is_never_sent_to_gitee_v5(self):
+        """raw-20261208T105122Z: Gitee v5 rejects state=all with HTTP 400.
+
+        Contract: no server-side read may send state='all'; open and closed
+        coverage is achieved either by one plain read (state='') or by two
+        legal reads (state='open' + state='closed'). Both converged fixes are
+        accepted so the gate checks the contract, not a particular strategy.
+        """
         self.handler._run = self._run
         found = self.handler.search_raw_issue(TARGET_KEY)
         matches = (found or {}).get("matches") or []
         self.assertEqual(len(matches), 1, f"expected one match, got {matches}")
-        self.assertEqual(len(self.calls), 1, "state normalization must stay one server-side read")
-        self.assertEqual(self.calls[0][0], "search")
-        self.assertEqual(
-            self.calls[0][-1], "",
-            "Gitee state='all' must be normalized to plain state (open+closed)",
+        self.assertTrue(self.calls, "at least one server-side read is required")
+        self.assertTrue(all(c[0] == "search" for c in self.calls))
+        states = [c[-1] for c in self.calls]
+        self.assertNotIn("all", states, "Gitee v5 rejects state='all' with HTTP 400")
+        self.assertTrue(
+            "" in states or ("open" in states and "closed" in states),
+            f"open+closed coverage required, got states={states}",
         )
 
 

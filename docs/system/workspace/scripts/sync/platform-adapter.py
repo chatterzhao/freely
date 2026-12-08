@@ -128,6 +128,7 @@ def gitee_runtime():
     return _GITEE_RUNTIME_MODULE
 from freely_user_env import value as freely_env_value
 from freely_config import read_config
+from platform_roles import resolve_roles
 from raw_title_contract import (canonical_raw_title, find_local_heading,
                                is_canonical_raw_title, local_heading_title)
 from utf8_text_io import configure_stdio, run_text as _run_text_raw
@@ -610,6 +611,45 @@ class GitHubHandler(PlatformHandler):
             return r.stdout.strip() if r.returncode == 0 else None
         except Exception:
             return None
+
+    def search_issues(self, keywords, state="open"):
+        """Generic keyword search for B0 broad search (raw-20261208T063451Z).
+
+        Returns the same unified shape as GiteeHandler.search_issues. A read
+        failure is None (unknown), never an empty result (fail-closed).
+        """
+        repo = self._repo()
+        if not repo:
+            return None
+        try:
+            r = run_text(
+                ["gh", "issue", "list", "--repo", repo, "--state", state,
+                 "--search", str(keywords), "--limit", "30",
+                 "--json", "number,title,url,state,labels"],
+                capture_output=True, text=True, timeout=30,
+            )
+            if r.returncode != 0 or not r.stdout.strip():
+                return None
+            payload = json.loads(r.stdout)
+        except Exception:
+            return None
+        if not isinstance(payload, list):
+            return None
+        results = []
+        for issue in payload:
+            if not isinstance(issue, dict):
+                continue
+            labels = issue.get("labels") or []
+            label_names = [str(l.get("name", l)) for l in labels if isinstance(l, (dict, str))]
+            results.append({
+                "number": str(issue.get("number", "") or ""),
+                "title": str(issue.get("title", "") or ""),
+                "url": str(issue.get("url", "") or ""),
+                "state": str(issue.get("state", "") or "").upper(),
+                "repo": repo,
+                "labels": label_names,
+            })
+        return results
 
     def search_raw_issue(self, raw_key):
         repo = self._repo()
@@ -1098,12 +1138,17 @@ class GiteeHandler(PlatformHandler):
 
     def search_raw_issue(self, raw_key):
         # raw-20261208T060346Z: server-side keyword search replaces the former
-        # 20-page full enumeration (#4976 root cause). Gitee's plain state
-        # (see search_issues) keeps historical-replica coverage; identity
-        # validation stays local.
-        issues = self.search_issues(f"raw-{raw_key}", state="all")
-        if issues is None:
-            return None  # read failure != confirmed no-hit
+        # 20-page full enumeration (#4976 root cause).
+        # raw-20261208T105104Z: Gitee v5 GET /search/issues rejects state=all
+        # (HTTP 400). Use two legal reads (open + closed) to keep historical
+        # replica coverage. A read failure is unknown (None), never absence.
+        issues = []
+        for state in ("open", "closed"):
+            batch = self.search_issues(f"raw-{raw_key}", state=state)
+            if batch is None:
+                return None  # read failure != confirmed no-hit
+            issues.extend(batch)
+>>>>>>> origin/develop
         matches = {}
         for issue in issues:
             title = issue.get("title", "")
@@ -1336,9 +1381,30 @@ def detected_git_remote_platforms() -> list[str]:
     return found
 
 
+def _issue_write_targets(platform_ids: dict | None = None) -> tuple[list[str], tuple[str, ...]]:
+    """Return (required, best_effort) platforms for an issue write.
+
+    With capability roles configured, only the primary receives new issues.
+    An *existing* intake replica may be updated/closed best-effort so it is
+    not orphaned; a failed best-effort write is a debt, never a hard failure.
+    Without roles, every configured platform stays required (legacy).
+    """
+    configured = configured_platforms()
+    roles = resolve_roles(configured, os.environ)
+    if not roles.primary:
+        return configured, ()
+    refs = platform_ids or {}
+    optional = tuple(
+        p for p in roles.intake
+        if p in configured and refs.get(p) and (isinstance(refs.get(p), dict) and refs[p].get("issue_id"))
+    )
+    return [roles.primary], optional
+
+
 def create_issue(local_id: str, title: str, body: str, labels: str = "") -> dict[str, dict]:
+    required, optional = _issue_write_targets()
     results = {}
-    for platform in configured_platforms():
+    for platform in required:
         handler = _handler_for(platform)
         if not handler:
             results[platform] = {"status": "error", "error": _unavailable_error(platform)}
@@ -1349,9 +1415,29 @@ def create_issue(local_id: str, title: str, body: str, labels: str = "") -> dict
             _safe(handler.create_issue, title, body, labels)
             if labels else _safe(handler.create_issue, title, body)
         )
+    for platform in configured_platforms():
+        if platform not in results:
+            # Explicit skip (LAWS 4f: no silent omission). Intake is an issue
+            # entry point; migration creates its primary issue instead.
+            results[platform] = {"status": "skipped", "reason": "intake issue entry only; create goes to primary"}
     return results
 
 DOING_LABEL = "doing"
+
+
+def _claim_platforms() -> list[str]:
+    """Platforms that participate in the `doing` claim.
+
+    With capability roles enabled, the claim is authoritative on the primary
+    only (raw-20261207T072749Z §1.6). Labelling intake copies as well used to
+    fork labels between platforms: a later `issue-sync update` rewrote GitHub
+    labels while Gitee kept `doing`, so reconciliation hard-blocked. Intake is
+    an issue entry point, not a claim holder. Without role config, today's
+    "every configured platform" behaviour is preserved.
+    """
+    configured = configured_platforms()
+    roles = resolve_roles(configured, os.environ)
+    return [roles.primary] if roles.primary else configured
 
 
 # ── doing claim: read-only status + local ownership ──
@@ -1499,9 +1585,18 @@ def claim_doing(raw_key: str) -> dict:
     the label (they may be one, several, or all).
     """
     status = doing_status(raw_key)
-    holders = status.get("holders", [])
-    degraded = status.get("degraded", [])
-    resolved = {p: o.get("issue_id", "") for p, o in status.get("platforms", {}).items()}
+    # Capability roles (raw-20261207T072749Z §1.6): when configured, only the
+    # primary holds the claim. doing_status is a read-only view across all
+    # configured replicas; claim must only act on / be blocked by the claim
+    # set. Legacy (no roles) keeps every configured platform.
+    claim_platforms = _claim_platforms()
+    holders = [p for p in status.get("holders", []) if p in claim_platforms]
+    degraded = [p for p in status.get("degraded", []) if p in claim_platforms]
+    resolved = {
+        p: o.get("issue_id", "")
+        for p, o in status.get("platforms", {}).items()
+        if p in claim_platforms
+    }
     if holders:
         return {"claimed": True, "acquired": False, "holders": holders,
                 "resolved": resolved, "degraded": degraded}
@@ -1561,8 +1656,12 @@ def wt_claim_decision(raw_key: str) -> tuple[dict, int]:
 
 
 def release_doing(raw_key: str) -> dict:
-    """Remove the `doing` label from every readable replica (wt-close / dropped)."""
-    platforms = configured_platforms()
+    """Remove the `doing` label from the authoritative claim set (wt-close / dropped).
+
+    Mirrors ``claim_doing``: with roles configured, only the primary ever
+    carries the label, so release must only touch the primary.
+    """
+    platforms = _claim_platforms()
     released: list[str] = []
     degraded: list[str] = []
     failures: dict[str, object] = {}
@@ -1584,18 +1683,23 @@ def release_doing(raw_key: str) -> dict:
 
 
 def close_issue(local_id: str, platform_ids: dict = None, close_reason: str = "", comment_body: str = "") -> dict[str, dict]:
+    required, optional = _issue_write_targets(platform_ids)
     results = {}
-    for platform in configured_platforms():
+    for platform in list(required) + list(optional):
+        best_effort = platform in optional
         h = _handler_for(platform)
         if not h:
-            results[platform] = {"status": "error", "error": _unavailable_error(platform)}
+            result = {"status": "error", "error": _unavailable_error(platform)}
+            results[platform] = {**result, "best_effort": True} if best_effort else result
             continue
         pid = (platform_ids or {}).get(platform, {})
         issue_id = pid.get('issue_id', '') if isinstance(pid, dict) else str(pid or '')
         if not issue_id:
-            results[platform] = {'status': 'error', 'error': f'no issue_id for {platform}'}
+            result = {'status': 'error', 'error': f'no issue_id for {platform}'}
+            results[platform] = {**result, "best_effort": True} if best_effort else result
             continue
-        results[platform] = _safe(h.close_issue, issue_id, close_reason, comment_body)
+        result = _safe(h.close_issue, issue_id, close_reason, comment_body)
+        results[platform] = {**result, "best_effort": True} if best_effort else result
     return results
 
 
@@ -1770,27 +1874,140 @@ def add_comment(local_id: str, platform_ids: dict = None, comment_body: str = ""
     return results
 
 def update_issue(local_id: str, platform_ids: dict, title: str = "", body: str = "") -> dict[str, dict]:
+    required, optional = _issue_write_targets(platform_ids)
     results = {}
-    for platform in configured_platforms():
+    for platform in list(required) + list(optional):
+        best_effort = platform in optional
         handler = _handler_for(platform)
         if not handler:
-            results[platform] = {"status": "error", "error": _unavailable_error(platform)}
+            result = {"status": "error", "error": _unavailable_error(platform)}
+            results[platform] = {**result, "best_effort": True} if best_effort else result
             continue
         reference = (platform_ids or {}).get(platform, {})
         issue_id = reference.get("issue_id", "") if isinstance(reference, dict) else str(reference or "")
         if not issue_id:
-            results[platform] = {"status": "error", "error": f"no issue_id for {platform}"}
+            result = {"status": "error", "error": f"no issue_id for {platform}"}
+            results[platform] = {**result, "best_effort": True} if best_effort else result
             continue
-        results[platform] = _safe(handler.update_issue, issue_id, title, body)
+        result = _safe(handler.update_issue, issue_id, title, body)
+        results[platform] = {**result, "best_effort": True} if best_effort else result
     return results
 
 def search_raw_issue(raw_key: str) -> dict[str, dict]:
+    """Search configured platforms for a raw replica.
+
+    A transport failure used to be silently dropped here (non-dict / None
+    handler result), so a caller could not tell "platform unreadable" from
+    "no replica" and could re-create an existing issue or hard-block on a
+    phantom `missing` (raw-20261207T072749Z §1.2, extending
+    raw-20261207T055200Z). Preserve such platforms as explicit `unknown`
+    so `_discover_one` / the gate can report degraded debt, never absence.
+    """
     results = {}
     for h in _handlers():
         info = _safe(h.search_raw_issue, raw_key)
-        if info and isinstance(info, dict):
+        if isinstance(info, dict):
             results[h.name] = info
+        else:
+            # None / non-dict => transport returned no observation.
+            detail = "" if info is None else str(info)[:200]
+            results[h.name] = {
+                "status": "unknown",
+                "reason": "search transport returned no observation",
+                "error": detail or "search transport failure",
+            }
     return results
+
+
+def compile_search_intent(platform: str, keywords, state: str = "open", repo: str = "") -> str:
+    """Compile a platform-neutral keyword intent into a platform query string.
+
+    raw-20261208T063451Z: GitHub treats spaces as AND and needs explicit OR;
+    Gitee treats spaces as OR and rejects a literal '+' between terms. The
+    caller passes an intent list (or a string with explicit 'OR' tokens);
+    this function never hardcodes a platform list.
+    """
+    if isinstance(keywords, str):
+        terms = [t for t in re.split(r"\s+", keywords.strip()) if t]
+    else:
+        terms = [str(t).strip() for t in (keywords or []) if str(t).strip()]
+    if not terms:
+        return ""
+    upper = [t.upper() for t in terms]
+    if "OR" in upper:
+        parts = []
+        group = []
+        for t in terms:
+            if t.upper() == "OR":
+                if group:
+                    parts.append(" ".join(group))
+                    group = []
+            else:
+                group.append(t)
+        if group:
+            parts.append(" ".join(group))
+        if platform == "github":
+            q = " OR ".join(parts)
+            return f"{q} is:issue is:{state}" + (f" repo:{repo}" if repo else "")
+        # Gitee: comma/space both mean OR; spaces are the canonical form.
+        return " ".join(parts)
+    # No explicit OR: GitHub defaults to AND; Gitee's space is OR but the
+    # intent remains the same term list (documented in B0 §0 table).
+    q = " ".join(terms)
+    if platform == "github":
+        return f"{q} is:issue is:{state}" + (f" repo:{repo}" if repo else "")
+    return q
+
+
+def search_all_platform_open_issue(keywords, state: str = "open", repo: str = "") -> dict:
+    """Search open issues across every configured platform (B0 broad search).
+
+    Returns ``{"results": [...], "platforms": {name: "ok"|"unknown"}}``.
+    Each result carries platform, issue_id, title, url, state, labels and the
+    matched keyword list. Dedup is by (platform, issue_id), raw-key and I-id.
+    A platform read failure is "unknown" — never a fabricated empty result.
+    """
+    results: list[dict] = []
+    statuses: dict[str, str] = {}
+    seen: set[tuple[str, str]] = set()
+    seen_identity: dict[str, str] = {}
+    for platform in configured_platforms():
+        handler = _handler_for(platform)
+        if handler is None:
+            statuses[platform] = "unknown"
+            continue
+        query = compile_search_intent(platform, keywords, state=state, repo=repo)
+        found = _safe(handler.search_issues, query, state) if hasattr(handler, "search_issues") else None
+        if found is None:
+            statuses[platform] = "unknown"
+            continue
+        statuses[platform] = "ok"
+        for issue in found:
+            issue_id = str(issue.get("number", "") or "")
+            if not issue_id:
+                continue
+            key = (platform, issue_id)
+            if key in seen:
+                continue
+            title = str(issue.get("title", "") or "")
+            identity = re.search(r"\[(?:RAW|I)-([^\]]+)\]", title, re.IGNORECASE)
+            if identity:
+                ident = identity.group(1).upper()
+                if ident in seen_identity:
+                    continue
+                seen_identity[ident] = f"{platform}:{issue_id}"
+            seen.add(key)
+            labels = issue.get("labels") or []
+            results.append({
+                "platform": platform,
+                "issue_id": issue_id,
+                "title": title,
+                "url": str(issue.get("url", "") or ""),
+                "state": str(issue.get("state", "") or "").upper() or state.upper(),
+                "labels": [str(x) for x in labels],
+                "matched_keywords": [str(k) for k in (keywords if not isinstance(keywords, str) else keywords.split())],
+            })
+    return {"results": results, "platforms": statuses}
 
 def fetch_issue(platform: str, issue_number: str) -> dict:
     h = _handler_for(platform)
@@ -2223,9 +2440,14 @@ def guarded_pr_update(
     from pr_lifecycle import (aggregate_results, classify_branch,
                               plan_platform_updates, recovery_for_plan)
 
-    platforms = configured_platforms()
+    all_configured = configured_platforms()
+    roles = resolve_roles(all_configured, os.environ)
+    platforms = [roles.primary] if roles.primary else all_configured
     detected = detected_git_remote_platforms()
-    missing = [p for p in detected if p not in platforms]
+    # A known intake/CI platform may exist as a git remote without receiving
+    # code; it must not fail-closed the primary-only distribution path.
+    non_code = set(roles.intake) | ({roles.ci} if roles.ci else set())
+    missing = [p for p in detected if p not in platforms and p not in non_code]
     if missing:
         return {
             "success": False,
@@ -2310,7 +2532,10 @@ def guarded_pr_update(
         result["pr"] = pr
         results[platform] = result
 
-    aggregate = aggregate_results(platforms, results)
+    aggregate = aggregate_results(
+        platforms, results,
+        primary_platform=roles.primary, intake_platforms=roles.intake,
+    )
     aggregate["stage"] = "complete"
     return aggregate
 
@@ -2716,6 +2941,8 @@ def _close_exit_code(results: object) -> int:
     statuses = [
         item.get("status") if isinstance(item, dict) else None
         for item in results.values()
+        # Best-effort intake writes are debt, not a gate (raw-20261207T072749Z).
+        if not (isinstance(item, dict) and item.get("best_effort"))
     ]
     closed = [status for status in statuses if status == "closed"]
     if len(closed) == len(statuses):
@@ -2762,6 +2989,9 @@ if __name__ == "__main__":
     a = sys.argv
     if len(a) > 1 and a[1] == "search":
         print(json.dumps(search_raw_issue(a[2]) if len(a) > 2 else {}, indent=2))
+    elif len(a) > 1 and a[1] == "search-all":
+        # B0 broad search: freely platform-adapter search-all <kw> [kw...]
+        print(json.dumps(search_all_platform_open_issue(a[2:]), indent=2))
     elif len(a) > 1 and a[1] == "discover-raw":
         print(json.dumps(discover_raw_replicas(a[2]) if len(a) > 2 else {}, indent=2))
     elif len(a) > 1 and a[1] == "fetch":

@@ -109,13 +109,29 @@ def plan_platform_updates(
 def aggregate_results(
     configured_platforms: Iterable[str],
     results: Mapping[str, Mapping[str, Any]],
+    primary_platform: str | None = None,
+    intake_platforms: Iterable[str] = (),
 ) -> dict[str, Any]:
-    """Accept only when every configured platform reached local equality and a PR."""
+    """Accept when every *code-distribution* platform reached equality and a PR.
+
+    Legacy mode (no ``primary_platform``): every configured platform is a code
+    replica and must pass. Role-based mode: only the primary receives code and
+    therefore is the only platform that must pass. Intake platforms are issue
+    entry points; their PR state is recorded as an observation but never gates
+    merge (raw-20261207T072749Z §1.4).
+    """
     platforms = _unique_platforms(configured_platforms)
+    intake = frozenset(intake_platforms or ())
+    if primary_platform:
+        required = [p for p in platforms if p == primary_platform]
+        optional = [p for p in platforms if p != primary_platform]
+    else:
+        required = list(platforms)
+        optional = []
     details: dict[str, dict[str, Any]] = {}
     failed: list[str] = []
 
-    for platform in platforms:
+    for platform in required:
         result = dict(results.get(platform, {}))
         success = (
             result.get("branch_state") == "equal"
@@ -126,8 +142,15 @@ def aggregate_results(
         if not success:
             failed.append(platform)
 
+    for platform in optional:
+        result = dict(results.get(platform, {}))
+        result["success"] = None  # best-effort; not a gate dimension
+        result["role"] = "intake" if platform in intake else "non_code"
+        details[platform] = result
+
     return {
-        "success": bool(platforms) and not failed,
+        "success": bool(required) and not failed,
         "failed_platforms": failed,
         "platforms": details,
+        "primary_platform": primary_platform,
     }

@@ -1,0 +1,11 @@
+test_no_full_enumeration_under_any_result_size (__main__.GiteeServerSideSearchTests.test_no_full_enumeration_under_any_result_size) ... ok
+test_search_finds_identity_issue_via_single_server_search (__main__.GiteeServerSideSearchTests.test_search_finds_identity_issue_via_single_server_search) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+[
+  {
+    "assignee": null,
+    "body": "<!-- freely-raw-meta: {\"schema_version\": \"1\", \"local_id\": \"raw-20261208T095516Z\", \"kind\": \"raw\", \"phase_state\": \"proposed\", \"absorbed_into\": \"\", \"platform_ids\": {}, \"primary_platform\": \"gitee\", \"canonical_issue_path\": \"\", \"last_synced_comment_at\": {}, \"hash\": \"\", \"created_at\": \"2026-12-08T09:55:16Z\", \"updated_at\": \
