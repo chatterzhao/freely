@@ -1,0 +1,12 @@
+=== RED (baseline) ===
+  [FAIL] stdin read in _fm_get
+  [FAIL] stdin read in _fm_has_key
+  [FAIL] native path in _fm_set
+  [FAIL] no silent swallow
+SUMMARY: 0 ok, 4 failed
+=== GREEN ===
+  [ok] stdin read in _fm_get
+  [ok] stdin read in _fm_has_key
+  [ok] native path in _fm_set
+  [ok] no silent swallow
+SUMMARY: 4 ok, 0 failed
