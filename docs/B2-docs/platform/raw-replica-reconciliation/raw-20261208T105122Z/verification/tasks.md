@@ -9,4 +9,4 @@
 - [x] A4 dev：GitHub handler 机器可读 gh env + 不吞 JSON 解析异常
 - [x] A5 GREEN：运行两个 unittest 全绿
 - [x] A6 test：在 test-pre-merge 工位同步 dev 提交，运行 AT-003 discover-raw 双平台 ok
-- [ ] A7 PR：pr-create-guarded → pr-review-guarded → pr-merge-guarded → wt-close
+- [x] A7 PR：pr-create-guarded → pr-review-guarded → pr-merge-guarded → wt-close
