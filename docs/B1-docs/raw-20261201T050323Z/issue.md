@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/gate/pretests-gate/raw-20261201T050323Z/issue
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-01T05:03:26Z'
-updated_at: '2026-12-08T13:37:55Z'
+updated_at: '2026-12-08T13:44:21Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261201T050323Z-A
 source_candidate: ''
