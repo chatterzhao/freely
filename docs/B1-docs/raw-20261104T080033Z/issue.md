@@ -24,7 +24,8 @@ author: platform
 channel: github
 session_refs: []
 platform_state: open
-promoted_children: []
+promoted_children:
+- I-20261104T080033Z-A
 source_candidate: docs/B1-docs/raw-20261104T080033Z/candidates.md#C-20261104T080033Z-A
 completed_at: ''
 closeout_note: ''
