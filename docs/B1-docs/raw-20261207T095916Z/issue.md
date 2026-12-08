@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261207T095916Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261207T095916Z-A
 platform_ids:
   gitee:
     issue_id: IL138Z
@@ -14,19 +14,22 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/4960
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/worktree-lifecycle/merge-lock-queue/raw-20261207T095916Z/issues/I-20261207T095916Z-A.md
+last_synced_comment_at:
+  github: '2026-12-08T04:40:50Z'
+  gitee: '2026-12-08T04:40:50Z'
 hash: ''
 created_at: '2026-12-07T09:59:16Z'
-updated_at: '2026-12-08T12:26:37+08:00'
+updated_at: '2026-12-08T04:40:57Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: []
+platform_state: closed
+promoted_children:
+- I-20261207T095916Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-08T04:40:49Z'
 closeout_note: ''
 severity: P2
 ---
@@ -64,3 +67,11 @@ severity: P2
 - 与 raw-20261207T082750Z（证据门禁 fail-open）、raw-20261207T083400Z（跑测试前对齐上游）、raw-20261207T094311Z（projection record/verify）独立，不合并——它们都不覆盖"并发 merge 排队策略 + dead config + dry-run 前置引导"。
 
 > **Freely 治理**：这是 raw issue `raw-20261207T095916Z`。实现前请用 `wt-create --raw-key 20261207T095916Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+
+### comment-20261208T044050Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261207T095916Z-A"]
+
+拆解为以下任务:
+1. [I-20261207T095916Z-A](will-be-updated)

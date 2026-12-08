@@ -1,6 +1,6 @@
 ## M-20261207T095916Z-A
 - title: feat — 并发 merge 排队 + dry-run 前置引导
-- status: in_dev
+- status: in_verification
 ### candidate_issues
 1. `C-20261207T095916Z-A`
 - milestone: M-20261207T095916Z-A
@@ -11,7 +11,7 @@
 ### committed_issues
 1. `I-20261207T095916Z-A`
 - milestone: M-20261207T095916Z-A
-- status: in_dev
+- status: in_verification
 - issue_path: docs/B2-docs/worktree-lifecycle/merge-lock-queue/raw-20261207T095916Z/issues/I-20261207T095916Z-A.md
 ### completed_issues
 
