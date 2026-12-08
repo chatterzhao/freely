@@ -818,6 +818,11 @@ LOCAL_REMOTE_SYNC
       }
     fi
   fi
+  # ── Projection integrity gate: no truth/copy drift into develop ──
+  if ! python3 "$PWD/docs/system/workspace/scripts/quality/projection_verify.py" verify --project "$PWD"; then
+    echo "[MERGE-GUARD] aborting merge: projection drift (re-run 'freely projections record --sync')" >&2
+    exit 1
+  fi
   run_promotion_gate_if_needed "$target" "$source_branch"
   [[ "$dry_run" == "1" ]] && { echo "[MERGE-GUARD] --dry-run complete."; return 0; }
   # ── Local git merge with receipt ──
