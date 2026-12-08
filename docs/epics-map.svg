@@ -431,6 +431,8 @@
   <text x="65" y="3667" fill="#333">github-credential</text>
   <rect id="story-windows-test-lane" x="55" y="3666" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3679" fill="#333">windows-test-lane</text>
+  <rect id="story-pr-claim-doing" x="55" y="3672" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3685" fill="#333">pr-claim-doing</text>
   <rect id="epic-platform-sync" x="35" y="3680" width="730" height="44" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2" rx="4"/>
   <text x="50" y="3696" font-size="14" font-weight="bold" fill="#7b1fa2">platform-sync</text>
   <rect id="story-close-merged" x="55" y="3706" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
