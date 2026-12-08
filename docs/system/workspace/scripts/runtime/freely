@@ -6216,6 +6216,15 @@ sync_project_tooling_from_source() {
 	  mkdir -p "$(dirname "$target_cfg")"
 	  cp "$source_cfg" "$target_cfg"
 	  rewrite_synced_project_config_for_target "$source_project" "$target_project"
+	  # raw-20261208T154228Z: A2A AgentCard derives skills from agent-roles.toml.
+	  # Without it the target project starts A2A with empty skills and an
+	  # non-compliant AgentCard. Sync it with the rest of the tooling.
+	  local _roles_src="$source_project/docs/system/workspace/agents/agent-roles.toml"
+	  local _roles_dst="$target_project/docs/system/workspace/agents/agent-roles.toml"
+	  if [[ -f "$_roles_src" ]]; then
+	    mkdir -p "$(dirname "$_roles_dst")"
+	    cp "$_roles_src" "$_roles_dst"
+	  fi
 	  # ── Agent-table: bind via agent_working only (NOT config) ──
 	  # AGENT_AI_TOOL resolved by load_config from agent-table at startup.
 	  # No config writes needed — agent-table IS the single source of truth.

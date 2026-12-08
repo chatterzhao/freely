@@ -475,6 +475,8 @@
   <text x="65" y="3719" fill="#333">close-merged</text>
   <rect id="epic-runtime" x="35" y="3732" width="730" height="746" fill="#e0f2f1" stroke="#00695c" stroke-width="2" rx="4"/>
   <text x="50" y="3748" font-size="14" font-weight="bold" fill="#00695c">runtime</text>
+  <rect id="story-init-agent-roles" x="55" y="4470" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4483" fill="#333">init-agent-roles</text>
   <rect id="story-doctor-ux" x="55" y="4478" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4491" fill="#333">doctor-ux</text>
   <rect id="story-python-deps" x="55" y="4460" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
@@ -598,6 +600,8 @@
 
   <rect id="story-implementation-in-bin" x="55" y="4730" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
   <text x="65" y="4743" fill="#333">implementation-in-bin</text>
+  <rect id="story-merge-lane" x="55" y="4732" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
+  <text x="65" y="4745" fill="#333">merge-lane</text>
   <rect id="epic-tooling" x="35" y="4734" width="730" height="44" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2" rx="4"/>
   <text x="50" y="4750" font-size="14" font-weight="bold" fill="#6a1b9a">tooling</text>
   <rect id="story-stale-artifact-cleanup" x="55" y="4776" width="690" height="18" fill="#fff" stroke="#6a1b9a" stroke-width="1" rx="2"/>
