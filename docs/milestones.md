@@ -336,6 +336,24 @@
 ### completed_issues
 
 <!-- file_size_check: skip — historic governance ledger -->
+## M-20261207T072749Z-A
+- title: feat — 平台能力角色（primary / intake / ci）与主仓权威
+- status: active
+### candidate_issues
+1. `C-20261207T072749Z-A`
+- milestone: M-20261207T072749Z-A
+- status: promoted
+- promoted_issue_id: `I-20261207T072749Z-A`
+- promoted_issue_path: docs/B2-docs/platform/capability-roles-primary-authority/raw-20261207T072749Z/issues/I-20261207T072749Z-A.md
+- source_candidate: docs/B1-docs/raw-20261207T072749Z/candidates.md#C-20261207T072749Z-A
+- revisit_trigger: 阶段 2（wt-create 自动搬运 + issue-sweep）/ 阶段 3（状态面 / doctor 引导 / 文档收敛）另开 raw，不在本 milestone 内消费
+### committed_issues
+1. `I-20261207T072749Z-A`
+- milestone: M-20261207T072749Z-A
+- status: in_dev
+- issue_path: docs/B2-docs/platform/capability-roles-primary-authority/raw-20261207T072749Z/issues/I-20261207T072749Z-A.md
+- next_action: shell 侧 push/close/CI 改动 + 平台正文同步 + pr-create/review/merge + wt-close（待 bash 门禁环境）
+
 ## M-20261206T081327Z-A
 - title: fix — feedback edit 无本地 raw 文档时的平台发现回归
 - status: active
@@ -4465,5 +4483,23 @@
 - status: completed
 - completed_at: 2026-12-08T11:56:00Z
 - issue_path: docs/B2-docs/platform/gitee-search-known-id/raw-20261208T115303Z/issues/I-20261208T115303Z-A.md
+### completed_issues
+
+## M-20261208T063451Z-A
+- title: feat — B0 平台 open issue 广搜与多 issue 治理
+- status: active
+### candidate_issues
+1. `C-20261208T063451Z-A`
+- milestone: M-20261208T063451Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T063451Z-A`
+- promoted_issue_path: docs/B2-docs/platform/b0-platform-issue-broad-search/raw-20261208T063451Z/issues/I-20261208T063451Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T063451Z/candidates.md#C-20261208T063451Z-A
+### committed_issues
+1. `I-20261208T063451Z-A`
+- milestone: M-20261208T063451Z-A
+- status: completed
+- completed_at: 2026-12-08T12:35:00Z
+- issue_path: docs/B2-docs/platform/b0-platform-issue-broad-search/raw-20261208T063451Z/issues/I-20261208T063451Z-A.md
 ### completed_issues
 

@@ -225,6 +225,18 @@ FREELY_NO_PROXY = ""            # 不走代理的地址 (逗号分隔)
 # ⚠️ 留空 = 不扫描任何平台，Manager 不会自动发现 Issues/PRs
 FREELY_REPO_PLATFORMS = ""
 
+# [可选] 平台能力角色（raw-20261207T072749Z）。
+# 全部留空 = 保持今日语义：所有已配置平台均为权威，行为不变（opt-in）。
+# 配置 FREELY_PRIMARY_PLATFORM 后：
+#   - 主仓：issue 事实判定、认领 doing、代码推送/PR/合并的唯一权威
+#   - 入口仓：只做 issue 入口（只读 + 尽力写），不推代码、不做事实判定；读失败记 debt 不阻塞
+#   - CI 平台：接收分支推送以触发流水线；FREELY_CI_REQUIRED=0（默认）advisory，=1 等待 check run
+# 示例（本机 dogfood）: primary=gitee, intake=github, ci=github, required=0
+FREELY_PRIMARY_PLATFORM = ""
+FREELY_INTAKE_PLATFORMS = ""
+FREELY_CI_PLATFORM = ""
+FREELY_CI_REQUIRED = "0"
+
 
 # ══════════════════════════════════════════════════════════════════════
 # 十二、安全审查
