@@ -1,0 +1,164 @@
+﻿=== test-gitee-issue-label.py ===
+python.exe : test_form_body_callers_still_work (__main__.GiteeApiRequestJsonBodyTests.test_form_body_callers_still_work
+) ... ok
+所在位置 行:1 字符: 1636
++ ... /acceptance-8.log" -Encoding utf8 -Append; & $py "$t/$f" 2>&1 | Out-F ...
++                                                ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_form_body_...ll_work) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_json_body_honours_configurable_timeout (__main__.GiteeApiRequestJsonBodyTests.test_json_body_honours_configurable_
+timeout) ... ok
+test_json_body_uses_json_content_type_and_bearer_header (__main__.GiteeApiRequestJsonBodyTests.test_json_body_uses_json
+_content_type_and_bearer_header) ... ok
+test_add_and_replace_require_labels (__main__.GiteeIssueLabelCliTests.test_add_and_replace_require_labels) ... ok
+test_add_posts_json_array_to_atomic_endpoint (__main__.GiteeIssueLabelCliTests.test_add_posts_json_array_to_atomic_endp
+oint) ... ok
+test_existing_subcommands_do_not_regress (__main__.GiteeIssueLabelCliTests.test_existing_subcommands_do_not_regress) ..
+. ok
+test_list_gets_labels_collection (__main__.GiteeIssueLabelCliTests.test_list_gets_labels_collection) ... ok
+test_parser_exposes_label_with_global_repo_normalization (__main__.GiteeIssueLabelCliTests.test_parser_exposes_label_wi
+th_global_repo_normalization) ... ok
+test_remove_deletes_comma_separated_batch (__main__.GiteeIssueLabelCliTests.test_remove_deletes_comma_separated_batch) 
+... ok
+test_remove_deletes_single_label_with_encoded_slash (__main__.GiteeIssueLabelCliTests.test_remove_deletes_single_label_
+with_encoded_slash) ... ok
+test_replace_puts_json_array_to_atomic_endpoint (__main__.GiteeIssueLabelCliTests.test_replace_puts_json_array_to_atomi
+c_endpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.122s
+
+OK
+=== test-platform-adapter-gitee-api-unified.py ===
+python.exe : test_api_defaults_to_shared_primitive_timeout (__main__.GiteeApiTransportTests.test_api_defaults_to_shared
+_primitive_timeout) ... ok
+所在位置 行:1 字符: 1636
++ ... /acceptance-8.log" -Encoding utf8 -Append; & $py "$t/$f" 2>&1 | Out-F ...
++                                                ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_api_defaul...timeout) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_api_post_keeps_token_out_of_body_and_url (__main__.GiteeApiTransportTests.test_api_post_keeps_token_out_of_body_an
+d_url) ... ok
+test_api_sends_bearer_header_not_token_in_url (__main__.GiteeApiTransportTests.test_api_sends_bearer_header_not_token_i
+n_url) ... ok
+test_api_uses_configurable_request_timeout (__main__.GiteeApiTransportTests.test_api_uses_configurable_request_timeout)
+ ... ok
+test_add_label_reports_error_on_failed_write (__main__.GiteeAtomicLabelTests.test_add_label_reports_error_on_failed_wri
+te) ... ok
+test_add_label_uses_atomic_label_subcommand_only (__main__.GiteeAtomicLabelTests.test_add_label_uses_atomic_label_subco
+mmand_only) ... ok
+test_remove_label_uses_atomic_label_subcommand_only (__main__.GiteeAtomicLabelTests.test_remove_label_uses_atomic_label
+_subcommand_only) ... ok
+test_merge_and_close_pr_remain_documented_gaps (__main__.GiteeDocumentedGapTests.test_merge_and_close_pr_remain_documen
+ted_gaps) ... ok
+test_ensure_pr_does_not_create_pr_on_enumeration_failure (__main__.GiteeEnumerationDegradationTests.test_ensure_pr_does
+_not_create_pr_on_enumeration_failure) ... ok
+test_ensure_pr_uses_short_enumeration_timeout (__main__.GiteeEnumerationDegradationTests.test_ensure_pr_uses_short_enum
+eration_timeout) ... ok
+test_list_open_issue_records_fail_fast (__main__.GiteeEnumerationDegradationTests.test_list_open_issue_records_fail_fas
+t) ... ok
+test_list_open_issue_records_stops_at_short_page_with_timeout (__main__.GiteeEnumerationDegradationTests.test_list_open
+_issue_records_stops_at_short_page_with_timeout) ... ok
+test_list_open_issues_fail_closed_on_read_error (__main__.GiteeEnumerationDegradationTests.test_list_open_issues_fail_c
+losed_on_read_error) ... ok
+test_list_open_issues_timeout_is_configurable (__main__.GiteeEnumerationDegradationTests.test_list_open_issues_timeout_
+is_configurable) ... ok
+test_list_open_issues_uses_short_timeout (__main__.GiteeEnumerationDegradationTests.test_list_open_issues_uses_short_ti
+meout) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.008s
+
+OK
+=== test-gitee-issue-search.py ===
+python.exe : test_search_issues_delegates_once_and_normalizes_fields (__main__.GiteeHandlerSearchTests.test_search_issu
+es_delegates_once_and_normalizes_fields) ... ok
+所在位置 行:1 字符: 1636
++ ... /acceptance-8.log" -Encoding utf8 -Append; & $py "$t/$f" 2>&1 | Out-F ...
++                                                ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_search_iss..._fields) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_search_issues_does_not_paginate_unbounded (__main__.GiteeHandlerSearchTests.test_search_issues_does_not_paginate_u
+nbounded) ... ok
+test_search_issues_fail_closed_on_invalid_json (__main__.GiteeHandlerSearchTests.test_search_issues_fail_closed_on_inva
+lid_json) ... ok
+test_search_issues_fail_closed_on_subprocess_error (__main__.GiteeHandlerSearchTests.test_search_issues_fail_closed_on_
+subprocess_error) ... ok
+test_search_issues_fail_closed_on_timeout_empty_stdout (__main__.GiteeHandlerSearchTests.test_search_issues_fail_closed
+_on_timeout_empty_stdout) ... ok
+test_search_issues_fail_closed_on_wrapped_payload (__main__.GiteeHandlerSearchTests.test_search_issues_fail_closed_on_w
+rapped_payload) ... ok
+test_search_raw_issue_confirmed_no_hit_is_empty_matches (__main__.GiteeHandlerSearchTests.test_search_raw_issue_confirm
+ed_no_hit_is_empty_matches) ... ok
+test_search_raw_issue_fail_closed_is_not_empty_matches (__main__.GiteeHandlerSearchTests.test_search_raw_issue_fail_clo
+sed_is_not_empty_matches) ... ok
+test_search_raw_issue_uses_server_search_not_enumeration (__main__.GiteeHandlerSearchTests.test_search_raw_issue_uses_s
+erver_search_not_enumeration) ... ok
+test_list_and_get_contract_does_not_regress (__main__.GiteeIssueSearchCliTests.test_list_and_get_contract_does_not_regr
+ess) ... ok
+test_parser_exposes_search_and_global_repo_normalization (__main__.GiteeIssueSearchCliTests.test_parser_exposes_search_
+and_global_repo_normalization) ... ok
+test_search_accepts_closed_state (__main__.GiteeIssueSearchCliTests.test_search_accepts_closed_state) ... ok
+test_search_calls_search_endpoint_with_separate_repo_and_state (__main__.GiteeIssueSearchCliTests.test_search_calls_sea
+rch_endpoint_with_separate_repo_and_state) ... ok
+test_search_forwards_pagination_params (__main__.GiteeIssueSearchCliTests.test_search_forwards_pagination_params) ... o
+k
+test_search_keeps_keyword_and_optional_label_qualifier_in_q (__main__.GiteeIssueSearchCliTests.test_search_keeps_keywor
+d_and_optional_label_qualifier_in_q) ... ok
+test_search_passes_through_bare_list (__main__.GiteeIssueSearchCliTests.test_search_passes_through_bare_list) ... ok
+test_search_rejects_wrapped_payload_fail_closed (__main__.GiteeIssueSearchCliTests.test_search_rejects_wrapped_payload_
+fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.112s
+
+OK
+=== test-platform-adapter-gitee-search.py ===
+python.exe : ..
+所在位置 行:1 字符: 1636
++ ... /acceptance-8.log" -Encoding utf8 -Append; & $py "$t/$f" 2>&1 | Out-F ...
++                                                ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (..:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+OK
+=== test-gitee-delete-branch-path.py ===
+ok   helper source readable
+ok   no GitHub git-ref path remains
+ok   Gitee branch endpoint present
+ok   repo_path_branch uses canonical endpoint
+ok   delete-branch sends DELETE
+ok   delete-branch sends canonical path
+ok   delete-branch still requires auth
+ok   delete-branch returns adapter result
+SUMMARY: 8 ok, 0 failed
+=== test-gitee-issue-reopen-path.py ===
+python.exe : ..
+所在位置 行:1 字符: 1636
++ ... /acceptance-8.log" -Encoding utf8 -Append; & $py "$t/$f" 2>&1 | Out-F ...
++                                                ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (..:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+----------------------------------------------------------------------
+Ran 2 tests in 0.184s
+
+OK
+=== test-gitee-search-known-id.py ===
+python.exe : ...
+所在位置 行:1 字符: 1636
++ ... /acceptance-8.log" -Encoding utf8 -Append; & $py "$t/$f" 2>&1 | Out-F ...
++                                                ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+----------------------------------------------------------------------
+Ran 3 tests in 0.149s
+
+OK

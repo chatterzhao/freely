@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Unit test: Gitee raw-issue search must paginate beyond the first page."""
+"""Regression: Gitee raw-issue search uses server-side search, not enumeration.
+
+raw-20261208T060346Z supersedes the former "paginate up to 20 pages" contract:
+`search_raw_issue` now delegates to `GiteeHandler.search_issues` (gitee-issue.py
+`search`), which performs ONE server-side keyword read. Full enumeration was the
+root cause of the multi-minute pr-create/pr-merge gate stalls (#4976).
+"""
 import importlib.util
 import json
 import unittest
@@ -12,54 +18,49 @@ pa = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(pa)
 
 TARGET_KEY = "20260715T131531Z"
+TARGET_TITLE = f"[RAW-{TARGET_KEY}] fix: target"
 
 
 class FakeResult:
-    def __init__(self, payload):
-        self.returncode = 0
+    def __init__(self, payload, returncode=0):
+        self.returncode = returncode
         self.stdout = json.dumps(payload)
         self.stderr = ""
 
 
-def page_issues(page, per_page, total, target_title):
-    issues = []
-    start = (page - 1) * per_page
-    for idx in range(start, min(start + per_page, total)):
-        if idx == total - 1:  # target lives on a later page
-            issues.append({"number": "IK1ATI", "title": target_title,
-                           "html_url": "https://gitee.com/zhaoquan/freely/issues/IK1ATI"})
-        else:
-            issues.append({"number": f"IK{idx:05d}", "title": f"unrelated issue {idx}",
-                           "html_url": ""})
-    return issues
-
-
-class GiteeSearchPaginationTests(unittest.TestCase):
+class GiteeServerSideSearchTests(unittest.TestCase):
     def setUp(self):
         self.handler = pa.GiteeHandler()
         self.handler._repo = lambda: "zhaoquan/freely"
-        self.per_page_seen = []
+        self.calls = []
 
     def _run(self, *args):
-        state = "all"
-        per_page = 50
-        page = 1
-        for i, arg in enumerate(args):
-            if arg == "--per-page" and i + 1 < len(args):
-                per_page = int(args[i + 1])
-            if arg == "--page" and i + 1 < len(args):
-                page = int(args[i + 1])
-        self.per_page_seen.append((page, per_page))
-        issues = page_issues(page, per_page, 130, f"[RAW-{TARGET_KEY}] fix: target")
-        return FakeResult(issues)
+        self.calls.append(args)
+        return FakeResult([
+            {"number": "IK1ATI", "title": TARGET_TITLE,
+             "html_url": "https://gitee.com/zhaoquan/freely/issues/IK1ATI",
+             "state": "open"},
+            {"number": "IK00000", "title": "unrelated hit",
+             "html_url": "", "state": "open"},
+        ])
 
-    def test_search_finds_issue_on_later_page(self):
+    def test_search_finds_identity_issue_via_single_server_search(self):
         self.handler._run = self._run
         found = self.handler.search_raw_issue(TARGET_KEY)
         matches = (found or {}).get("matches") or []
         self.assertEqual(len(matches), 1, f"expected one match, got {matches}")
         self.assertEqual(matches[0]["issue_number"], "IK1ATI")
-        self.assertTrue(len(self.per_page_seen) >= 2, f"expected pagination, saw {self.per_page_seen}")
+        self.assertEqual(len(self.calls), 1, "one server-side read, not 20 pages")
+        self.assertEqual(self.calls[0][0], "search")
+        self.assertIn(f"raw-{TARGET_KEY}", self.calls[0])
+
+    def test_no_full_enumeration_under_any_result_size(self):
+        self.handler._run = self._run
+        self.handler.search_raw_issue(TARGET_KEY)
+        self.assertTrue(
+            all(call[0] != "list" for call in self.calls),
+            "`list` full enumeration must be gone from search_raw_issue",
+        )
 
 
 if __name__ == "__main__":

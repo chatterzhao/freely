@@ -1,0 +1,17 @@
+﻿python.exe : test_add_label_reports_error_on_failed_write (__main__.GiteeAtomicLabelTests.test_add_label_reports_error_
+on_failed_write) ... ok
+所在位置 行:1 字符: 624
++ ... ce-3a.log"; & $py "$t/test-platform-adapter-gitee-api-unified.py" Git ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_add_label_...d_write) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_add_label_uses_atomic_label_subcommand_only (__main__.GiteeAtomicLabelTests.test_add_label_uses_atomic_label_subco
+mmand_only) ... ok
+test_remove_label_uses_atomic_label_subcommand_only (__main__.GiteeAtomicLabelTests.test_remove_label_uses_atomic_label
+_subcommand_only) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

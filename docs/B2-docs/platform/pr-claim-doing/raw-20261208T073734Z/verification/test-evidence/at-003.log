@@ -1,0 +1,10 @@
+test_gitee_create_pr_transparent_labels (__main__.GiteeLabelsTests.test_gitee_create_pr_transparent_labels) ... ok
+test_acquired (__main__.PrCreateWithClaimTests.test_acquired) ... ok
+test_claimed (__main__.PrCreateWithClaimTests.test_claimed) ... ok
+test_degraded (__main__.PrCreateWithClaimTests.test_degraded) ... ok
+test_github_two_step_order (__main__.PrCreateWithClaimTests.test_github_two_step_order) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

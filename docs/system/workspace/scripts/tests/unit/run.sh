@@ -51,7 +51,7 @@ fi
 total_ok=0
 total_failed=0
 failed_files=""
-out="$(mktemp "${TMPDIR:-/tmp}/freely-unit-run.XXXXXX")"
+out="$(mktemp /tmp/freely-unit-run.XXXXXX)"
 trap 'rm -f "$out"' EXIT
 
 for path in "${tests[@]}"; do

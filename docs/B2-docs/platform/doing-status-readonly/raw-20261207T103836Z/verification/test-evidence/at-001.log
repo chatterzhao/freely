@@ -1,0 +1,8 @@
+test_doing_status_is_readonly (__main__.DoingStatusTests.test_doing_status_is_readonly) ... ok
+test_handoff_and_abandon (__main__.DoingStatusTests.test_handoff_and_abandon) ... ok
+test_local_ownership_roundtrip (__main__.DoingStatusTests.test_local_ownership_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.014s
+
+OK

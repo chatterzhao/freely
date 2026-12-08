@@ -1,0 +1,25 @@
+﻿python.exe : test_ensure_pr_does_not_create_pr_on_enumeration_failure (__main__.GiteeEnumerationDegradationTests.test_e
+nsure_pr_does_not_create_pr_on_enumeration_failure) ... ok
+所在位置 行:1 字符: 869
++ ... oding utf8; & $py "$t/test-platform-adapter-gitee-api-unified.py" Git ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_ensure_pr_...failure) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_ensure_pr_uses_short_enumeration_timeout (__main__.GiteeEnumerationDegradationTests.test_ensure_pr_uses_short_enum
+eration_timeout) ... ok
+test_list_open_issue_records_fail_fast (__main__.GiteeEnumerationDegradationTests.test_list_open_issue_records_fail_fas
+t) ... ok
+test_list_open_issue_records_stops_at_short_page_with_timeout (__main__.GiteeEnumerationDegradationTests.test_list_open
+_issue_records_stops_at_short_page_with_timeout) ... ok
+test_list_open_issues_fail_closed_on_read_error (__main__.GiteeEnumerationDegradationTests.test_list_open_issues_fail_c
+losed_on_read_error) ... ok
+test_list_open_issues_timeout_is_configurable (__main__.GiteeEnumerationDegradationTests.test_list_open_issues_timeout_
+is_configurable) ... ok
+test_list_open_issues_uses_short_timeout (__main__.GiteeEnumerationDegradationTests.test_list_open_issues_uses_short_ti
+meout) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK

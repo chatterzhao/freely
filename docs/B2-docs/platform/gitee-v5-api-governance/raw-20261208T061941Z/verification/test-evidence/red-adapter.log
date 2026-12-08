@@ -1,0 +1,29 @@
+RED evidence — captured BEFORE implementation (raw-20261208T061941Z).
+Command: python3 docs/system/workspace/scripts/tests/test-platform-adapter-gitee-api-unified.py
+
+FAIL: test_api_sends_bearer_header_not_token_in_url
+AssertionError: 'access_token' unexpectedly found in
+'https://gitee.com/api/v5/repos/zhaoquan/freely/pulls?state=open&access_token=tok'
+FAIL: test_api_uses_configurable_request_timeout
+AssertionError: 20 != 4.5
+FAIL: test_api_defaults_to_shared_primitive_timeout
+AssertionError: 20 != 15.0
+FAIL: test_add_label_uses_atomic_label_subcommand_only
+AssertionError: ['get', 'update'] != ['label']
+FAIL: test_remove_label_uses_atomic_label_subcommand_only
+AssertionError: ['get', 'update'] != ['label']
+FAIL: test_list_open_issues_uses_short_timeout
+AssertionError: unexpectedly None : enumeration read must be time-bounded
+FAIL: test_list_open_issues_timeout_is_configurable
+AssertionError: None != 2.0
+FAIL: test_list_open_issue_records_stops_at_short_page_with_timeout
+AssertionError: len(self.calls) == 2 (no short timeout; extra page)
+ERROR: test_ensure_pr_uses_short_enumeration_timeout
+TypeError: fake_api() got an unexpected keyword argument 'timeout'
+ERROR: test_ensure_pr_does_not_create_pr_on_enumeration_failure
+TypeError: fake_api() got an unexpected keyword argument 'timeout'
+ERROR: test_list_open_issue_records_fail_fast
+TypeError: _run() got an unexpected keyword argument 'timeout'
+
+Ran 15 tests
+FAILED (failures=6, errors=4)

@@ -1,0 +1,8 @@
+test_attestation_failure_aborts_merge (__main__.EvidenceFailClosedTests.test_attestation_failure_aborts_merge) ... ok
+test_no_or_true_on_attestation (__main__.EvidenceFailClosedTests.test_no_or_true_on_attestation) ... ok
+test_wt_close_usage_matches_postmerge_check (__main__.EvidenceFailClosedTests.test_wt_close_usage_matches_postmerge_check) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

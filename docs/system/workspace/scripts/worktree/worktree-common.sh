@@ -347,7 +347,7 @@ freely_wt_assert_raw_reconciled_readonly() {
   # body itself may legitimately contain the words "missing" or "diverged".
   local _attempt _receipt _verdict
   for _attempt in 1 2 3; do
-    _receipt="$(mktemp -t freely-replica-assert.XXXXXX)"
+    _receipt="$(mktemp /tmp/freely-replica-assert.XXXXXX)"
     if FREELY_PROJECT_ROOT="$_project" python3 "$_gate" "${_gate_args[@]}" > "$_receipt" 2>&1; then
       rm -f "$_receipt"
       return 0

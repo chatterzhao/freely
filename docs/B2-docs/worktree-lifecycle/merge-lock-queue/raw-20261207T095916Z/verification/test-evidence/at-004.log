@@ -1,0 +1,4 @@
+# AT-004 unit assertions
+waited increment present: yes
+test-all registration count: 2
+registration OK

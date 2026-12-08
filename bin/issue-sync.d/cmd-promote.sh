@@ -5,8 +5,10 @@
 cmd_promote() {
   local raw_id="$1" i_id="$2"
   local raw_file i_file
-  raw_file="$ISSUES_DIR/$raw_id/issue.md"
-  [[ -f "$raw_file" ]] || { echo "[ERROR] $raw_file not found" >&2; exit 1; }
+  if ! raw_file="$(_issue_file_for "$raw_id")"; then
+    echo "[ERROR] cannot resolve raw issue document for $raw_id (looked docs/B1-docs/<id> and raw-<id>)" >&2
+    exit 1
+  fi
   if ! i_file="$(_issue_file_for "$i_id")"; then
     echo "[ERROR] issue-sync promote: cannot resolve the B2 document for $i_id" >&2
     echo "  looked for docs/B2-docs/**/issues/$i_id.md" >&2
