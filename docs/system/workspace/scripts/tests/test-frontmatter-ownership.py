@@ -39,9 +39,7 @@ def expect(cond, label):
 GLUED = ("---\nlocal_id: raw-20260101T000000Z\nkind: raw\n"
          "phase_state: proposed\nplatform_state: closed---\n\n# t\n")
 CONFLICT = ("---\nlocal_id: raw-20260101T000000Z\nkind: raw\n"
-            "<<<<<<< HEAD\nphase_state: dropped\n=======\n"
-            "phase_state: proposed\n>>>>>>> x\n---\n\n# t\n")
-BAD_YAML = "---\nkey: [unclosed\n---\n\n# t\n"
+            "            "phase_state: proposed\nBAD_YAML = "---\nkey: [unclosed\n---\n\n# t\n"
 
 
 def load(name, path, extra_paths=()):

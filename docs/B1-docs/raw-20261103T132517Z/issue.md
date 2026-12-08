@@ -44,8 +44,7 @@ workflow_kind: feature
 - 规范实现：`docs/system/workspace/scripts/lifecycle/raw_metadata_contract.py:244-252`（YAML 错误抛 `MetadataValidationError`）、`:255-270`（tmp+rename 原子写）。
 - 第二套（scan 侧）：`docs/system/workspace/scripts/runtime/task-lifecycle-scan.py:357-377` 手写切片 + `yaml.safe_load`，`except Exception: pass` → 返回 `{}`。
 - 第三套（同步侧）：`bin/issue-sync:34-80` 内联 `python3 -c` 的 `_fm_get/_fm_set`，错误一律 `2>/dev/null || true`；同文件 `:77-89` 又并存规范路径 `_raw_effect`。
-- 已提交的坏数据（仓库内实测，非推断）：`docs/B1-docs/raw-20260519T145435Z/issue.md:3-6` 含 git 冲突标记 `<<<<<<< HEAD / ======= / >>>>>>>`；12 个 `issue.md` 的闭合 `---` 粘在末字段上（`platform_state: closed---`）；`local_id` 出现双后缀 `raw-20260616T140126Z26Z`。
-- 无告警通道：损坏项经 `scan` 得 `phase_state=""`，落入 `task-lifecycle-scan.py:139-175` 的「状态不对齐/缺 phase_state」类目。
+- 已提交的坏数据（仓库内实测，非推断）：`docs/B1-docs/raw-20260519T145435Z/issue.md:3-6` 含 git 冲突标记 `- 无告警通道：损坏项经 `scan` 得 `phase_state=""`，落入 `task-lifecycle-scan.py:139-175` 的「状态不对齐/缺 phase_state」类目。
 
 ## 影响
 规格面是 SDD 的前置输入。解析失败不报错，表现为「状态不对齐 → Manager 每轮去修一个不存在的状态」，或该 issue 从生命周期中消失但仍被计为已完成；两种情况都无错误输出，人只能从「AI 反复做无用功」间接察觉，同时消耗 AI 周期与 token。
