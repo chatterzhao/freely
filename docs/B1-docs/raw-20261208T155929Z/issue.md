@@ -22,7 +22,7 @@ intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 ---
 
 # fix: [其他新建项目] freely init 时 git 默认分支 master 被硬拒且无自动迁移
