@@ -124,3 +124,8 @@ python3 -c "open('/d/code/my-freely/freely/docs/system/workspace/skills/freely-d
 
 拆解为以下任务:
 1. [I-20261204T115635Z-A](will-be-updated)
+
+#### resolution-20261208T052300Z
+- status: adopted
+- reason: 平台补充证据（MSYS 大环境 xargs 失败）已纳入本 lane 修复——去掉 xargs 批量调用、argv 传路径、错误可见、失败非零退出；不放宽测试断言。
+- resolved_by: codebuddy
