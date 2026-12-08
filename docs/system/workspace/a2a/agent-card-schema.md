@@ -1,6 +1,8 @@
 # Freely Agent Card JSON Schema
 
 > 本文档定义 Freely Worker Agent Card 的 JSON Schema，包含 A2A 标准字段和 Freely 扩展。
+>
+> 机器可读真源：`agent-card.schema.json`（下方代码块为同一 schema 的可读投影；字段变更必须同步两者，契约测试会校验）。
 
 ## 完整 Schema
 
