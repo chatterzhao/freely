@@ -22,7 +22,7 @@ intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 ---
 
 # fix: [诊断/UX] doctor 未配置 AI slot 时报错不明确 + 子命令不支持 --help
