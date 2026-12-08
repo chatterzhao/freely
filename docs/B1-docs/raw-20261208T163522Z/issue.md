@@ -22,7 +22,7 @@ intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 ---
 
 # feat: [平台权限] 多平台授权自动化：token/OAuth 双凭据自动探测 + 多平台并行
