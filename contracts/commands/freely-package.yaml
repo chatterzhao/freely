@@ -1,0 +1,11 @@
+# Manifest for bin/freely-package (scaffolded; set audit_status=audited after review)
+name: freely-package
+inputs: []
+exit_codes: []
+platform_writes: []
+file_writes: []
+issues_closed: false
+gates: []
+dry_run: false
+idempotency: unknown
+audit_status: scaffolded

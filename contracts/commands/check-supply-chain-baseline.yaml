@@ -1,0 +1,11 @@
+# Manifest for bin/check-supply-chain-baseline (scaffolded; set audit_status=audited after review)
+name: check-supply-chain-baseline
+inputs: []
+exit_codes: []
+platform_writes: []
+file_writes: []
+issues_closed: false
+gates: []
+dry_run: false
+idempotency: unknown
+audit_status: scaffolded
