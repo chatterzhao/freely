@@ -4785,6 +4785,23 @@
 - issue_path: docs/B2-docs/tooling/command-usage/raw-20261104T080243Z/issues/I-20261104T080243Z-A.md
 ### completed_issues
 
+
+## M-20261128T123615Z-A
+- title: feat — 批次③ implementation-in-bin 迁移
+- status: active
+### candidate_issues
+1. `C-20261128T123615Z-A`
+- milestone: M-20261128T123615Z-A
+- status: promoted
+- promoted_issue_id: `I-20261128T123615Z-A`
+- promoted_issue_path: docs/B2-docs/worktree-lifecycle/implementation-in-bin/raw-20261128T123615Z/issues/I-20261128T123615Z-A.md
+- source_candidate: docs/B1-docs/raw-20261128T123615Z/candidates.md#C-20261128T123615Z-A
+### committed_issues
+1. `I-20261128T123615Z-A`
+- milestone: M-20261128T123615Z-A
+- status: completed
+- completed_at: '2026-12-08T15:00:00Z'
+- issue_path: docs/B2-docs/worktree-lifecycle/implementation-in-bin/raw-20261128T123615Z/issues/I-20261128T123615Z-A.md
 ## M-20261104T080040Z-A
 - title: feat — 清理废弃脚本
 - status: active
@@ -4820,4 +4837,40 @@
 - status: completed
 - completed_at: 2026-12-08T15:00:00Z
 - issue_path: docs/B2-docs/runtime/tauri-probe/raw-20261104T080124Z/issues/I-20261104T080124Z-A.md
+### completed_issues
+
+## M-20261104T080047Z-A
+- title: docs — 收敛入口文档链路
+- status: active
+### candidate_issues
+1. `C-20261104T080047Z-A`
+- milestone: M-20261104T080047Z-A
+- status: promoted
+- promoted_issue_id: `I-20261104T080047Z-A`
+- promoted_issue_path: docs/B2-docs/docs/entry-doc/raw-20261104T080047Z/issues/I-20261104T080047Z-A.md
+- source_candidate: docs/B1-docs/raw-20261104T080047Z/candidates.md#C-20261104T080047Z-A
+### committed_issues
+1. `I-20261104T080047Z-A`
+- milestone: M-20261104T080047Z-A
+- status: completed
+- completed_at: 2026-12-08T15:10:00Z
+- issue_path: docs/B2-docs/docs/entry-doc/raw-20261104T080047Z/issues/I-20261104T080047Z-A.md
+### completed_issues
+
+## M-20261128T123607Z-A
+- title: feat — 批次② bin 投影迁移
+- status: active
+### candidate_issues
+1. `C-20261128T123607Z-A`
+- milestone: M-20261128T123607Z-A
+- status: promoted
+- promoted_issue_id: `I-20261128T123607Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/impl-in-bin-batch2/raw-20261128T123607Z/issues/I-20261128T123607Z-A.md
+- source_candidate: docs/B1-docs/raw-20261128T123607Z/candidates.md#C-20261128T123607Z-A
+### committed_issues
+1. `I-20261128T123607Z-A`
+- milestone: M-20261128T123607Z-A
+- status: completed
+- completed_at: 2026-12-08T15:20:00Z
+- issue_path: docs/B2-docs/tooling/impl-in-bin-batch2/raw-20261128T123607Z/issues/I-20261128T123607Z-A.md
 ### completed_issues

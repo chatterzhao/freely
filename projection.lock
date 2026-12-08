@@ -83,9 +83,25 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/agents/agent-table-query",
+      "target": "bin/agent-table-query",
+      "sha256": "ae8b9816ecaab4faed4a21ee32e331ef05ff651d49939723a4de0ab526da3957",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/runtime/ai-cli",
       "target": "bin/ai",
       "sha256": "c33a25e06b8ad2d1d63c2114b11af92263dda8297ad127f8837e4627b39dcd5d",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/runtime/cache-baseline",
+      "target": "bin/cache-baseline",
+      "sha256": "29ed050a7af1cf109b08e8ae0b911fb8a97887a95d3da5e51b61bb02959a6cb5",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -142,6 +158,38 @@
       "source": "docs/system/workspace/scripts/quality/docs_validate.py",
       "target": "bin/docs-validate",
       "sha256": "03bc5546fdb5f70567010b98a4c8ffc35db4ecffc398b79343f6961709130398",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/runtime/freely-cycle",
+      "target": "bin/freely-cycle",
+      "sha256": "f5a8380fdf55b5bbe2bf6cfdd96d80d6c7914f3788d62e951bc97c1911328f73",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/worktree/freely-review",
+      "target": "bin/freely-review",
+      "sha256": "e3cf025d4d11e0d15e51e5dffe7bc7ea53a823790f7e599876e55d1ca3cec737",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/runtime/freely-watchdog",
+      "target": "bin/freely-watchdog",
+      "sha256": "fc522e528d1d71c03b864e49c328f2dfb022f412254cb6f71be5a34b1c36e8c6",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/worktree/git-worktree-guard",
+      "target": "bin/git-worktree-guard",
+      "sha256": "8e2d74060b0f1b38413ea45cd552260671054484ce2702e70319dd2a1a74d05f",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -219,6 +267,14 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/lifecycle/issue-index",
+      "target": "bin/issue-index",
+      "sha256": "18e68637d0cd42c0f0fef647c079cd6208741e16e1e258eb3b79c8b71c1aec50",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/sync/issue-sync-bootstrap",
       "target": "bin/issue-sync-bootstrap",
       "sha256": "7570a590c2f10a53ff42d4af66dabe1b5094675a82cf41b05a78420409b1a2ba",
@@ -254,6 +310,14 @@
       "source": "docs/system/workspace/scripts/worktree/pr-review-guarded",
       "target": "bin/pr-review-guarded",
       "sha256": "c33bf661cc864f521c84a5b22547fac72d87f713035c3f616c73b0ee2566530c",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/runtime/pre-init-runtime",
+      "target": "bin/pre-init-runtime",
+      "sha256": "06e246f0e4aff9b18daa35a2e846e5ddd0fb044e5c71376c4b29d34d355922e4",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -462,6 +526,14 @@
       "source": "docs/system/workspace/scripts/tests/test-pre-merge-commit-hook",
       "target": "bin/test-pre-merge-commit-hook",
       "sha256": "579a733dca9e35c65ca3692a33be4a6a7f77b18a430393f3f0d2b5a82d007acd",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/tests/test-pre-merge-selfhost",
+      "target": "bin/test-pre-merge-selfhost",
+      "sha256": "67de0cb2917e6f6aab83bb53e8283888ff8ac11d9a963be0b2aff94352c20659",
       "mode": "delegate",
       "note": "exec projection"
     },

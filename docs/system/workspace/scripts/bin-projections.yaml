@@ -10,24 +10,10 @@
   ],
   "entries": [
     {
-      "path": "bin/agent-table-query",
-      "lines": 336,
-      "class": "implementation-in-bin",
-      "reason": "business implementation still in bin/; migrate to scripts/agents or scripts/runtime in a later batch",
-      "followup": "raw-20261111T125724Z"
-    },
-    {
       "path": "bin/batch-closeout-raw-issues",
       "lines": 48,
       "class": "standalone-tool",
       "reason": "read-only closeout drift report; produces no lifecycle facts"
-    },
-    {
-      "path": "bin/cache-baseline",
-      "lines": 125,
-      "class": "implementation-in-bin",
-      "reason": "business implementation still in bin/; migrate to scripts/runtime in a later batch",
-      "followup": "raw-20261111T125724Z"
     },
     {
       "path": "bin/check-bin-projection",
@@ -121,45 +107,10 @@
       "reason": "CLI dispatch entry point; contains no business implementation"
     },
     {
-      "path": "bin/freely-cycle",
-      "lines": 129,
-      "class": "implementation-in-bin",
-      "reason": "business implementation still in bin/; migrate to scripts/runtime in a later batch",
-      "followup": "raw-20261111T125724Z"
-    },
-    {
       "path": "bin/freely-package",
       "lines": 270,
       "class": "implementation-in-bin",
       "reason": "business implementation still in bin/; migrate to scripts/packaging in a later batch",
-      "followup": "raw-20261111T125724Z"
-    },
-    {
-      "path": "bin/freely-review",
-      "lines": 202,
-      "class": "implementation-in-bin",
-      "reason": "business implementation still in bin/; migrate to scripts/worktree in a later batch",
-      "followup": "raw-20261111T125724Z"
-    },
-    {
-      "path": "bin/freely-watchdog",
-      "lines": 88,
-      "class": "implementation-in-bin",
-      "reason": "business implementation still in bin/; migrate to scripts/runtime in a later batch",
-      "followup": "raw-20261111T125724Z"
-    },
-    {
-      "path": "bin/git-worktree-guard",
-      "lines": 111,
-      "class": "implementation-in-bin",
-      "reason": "business implementation still in bin/; migrate to scripts/worktree in a later batch",
-      "followup": "raw-20261111T125724Z"
-    },
-    {
-      "path": "bin/issue-index",
-      "lines": 137,
-      "class": "implementation-in-bin",
-      "reason": "business implementation still in bin/; migrate to scripts/lifecycle in a later batch",
       "followup": "raw-20261111T125724Z"
     },
     {
@@ -186,13 +137,6 @@
       "lines": 63,
       "class": "standalone-tool",
       "reason": "one-shot audit that never rewrites lifecycle state"
-    },
-    {
-      "path": "bin/pre-init-runtime",
-      "lines": 71,
-      "class": "implementation-in-bin",
-      "reason": "business implementation still in bin/; migrate to scripts/runtime in a later batch",
-      "followup": "raw-20261111T125724Z"
     },
     {
       "path": "bin/raw-issue-backfill-h1",
@@ -230,13 +174,6 @@
       "class": "dispatcher",
       "reason": "loads modules and resolves paths; holds no domain logic",
       "followup": ""
-    },
-    {
-      "path": "bin/test-pre-merge-selfhost",
-      "lines": 170,
-      "class": "implementation-in-bin",
-      "reason": "business implementation still in bin/; migrate to scripts/tests in a later batch",
-      "followup": "raw-20261111T125724Z"
     }
   ]
 }
