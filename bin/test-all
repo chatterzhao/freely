@@ -26,6 +26,7 @@ for arg in "$@"; do
 done
 
 CORE=(
+  test-acp-tool-config.py
   test-ci-machine-independence.py
   test-example-runtime-parity.py
   test-guidance-text-single-source.py
@@ -118,6 +119,7 @@ CORE=(
   test-wt-claim-decision-exit-code.py
 )
 CI_CORE=(
+  test-acp-tool-config.py
   test-ci-machine-independence.py
   test-example-runtime-parity.py
   test-guidance-text-single-source.py

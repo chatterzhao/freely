@@ -39,19 +39,56 @@ def _merge_registries(system: dict, user: dict) -> dict:
     return merged
 
 
+def _find_project_root(registry_path: str) -> str:
+    """Project root for locating .freely/acp-tool-config.toml.
+
+    FREELY_PROJECT wins; otherwise the nearest ancestor of cwd holding .freely/;
+    else cwd. (freely runs with cwd at the project root in normal use.)
+    """
+    env = os.environ.get("FREELY_PROJECT")
+    if env:
+        return env
+    cur = os.getcwd()
+    while True:
+        if os.path.isdir(os.path.join(cur, ".freely")):
+            return cur
+        parent = os.path.dirname(cur)
+        if parent == cur:
+            break
+        cur = parent
+    return os.getcwd()
+
+
+def _overlay(data: dict, path: str) -> dict:
+    """Merge one user overlay file over data (whole [tool] block; corrupt file skipped)."""
+    if not os.path.isfile(path):
+        return data
+    try:
+        return _merge_registries(data, _load_toml(path))
+    except Exception:
+        return data
+
+
 def _resolve_registry(registry_path: str) -> dict:
-    """Load registry with file priority: ~/.freely/tool-registry.toml > system."""
+    """Load the effective registry.
+
+    Precedence (later layer wins, whole `[tool]` block):
+        system tool-registry.toml
+        < ~/.freely/tool-registry.toml         (legacy home override, compat)
+        < ~/.freely/acp-tool-config.toml       (home user config)
+        < <root>/.freely/acp-tool-config.toml  (project user config)
+    """
     data = _load_toml(registry_path)
-
-    # Check for user override: ~/.freely/tool-registry.toml
-    user_path = os.path.expanduser("~/.freely/tool-registry.toml")
-    if os.path.isfile(user_path) and registry_path.endswith('.toml'):
-        try:
-            user_data = _load_toml(user_path)
-            data = _merge_registries(data, user_data)
-        except Exception:
-            pass  # user file corrupt → use system only
-
+    if not registry_path.endswith(".toml"):
+        return data
+    home = os.path.expanduser("~")
+    overlays = [
+        os.path.join(home, ".freely", "tool-registry.toml"),
+        os.path.join(home, ".freely", "acp-tool-config.toml"),
+        os.path.join(_find_project_root(registry_path), ".freely", "acp-tool-config.toml"),
+    ]
+    for path in overlays:
+        data = _overlay(data, path)
     return data
 
 

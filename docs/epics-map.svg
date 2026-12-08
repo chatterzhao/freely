@@ -179,6 +179,8 @@
   <text x="65" y="1243" fill="#333">raw-closeout-b1-gate</text>
   <rect id="story-develop-dirty-guard" x="55" y="1230" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1243" fill="#333">develop-dirty-guard</text>
+  <rect id="story-doing-label-preserve-reap" x="55" y="3450" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>
+  <text x="65" y="3463" fill="#333">doing-label-preserve-reap</text>
   <rect id="epic-human" x="35" y="1418" width="730" height="224" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2" rx="4"/>
   <text x="50" y="1434" font-size="14" font-weight="bold" fill="#7b1fa2">human</text>
   <rect id="story-chat-inbox-sqlite" x="55" y="1444" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
@@ -553,6 +555,11 @@
   <text x="65" y="1223" fill="#333">cross-platform-compat</text>
   <rect id="story-adapter-rest-fallback" x="55" y="3666" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3679" fill="#333">adapter-rest-fallback</text>
+
+  <rect id="epic-tooling" x="35" y="4734" width="730" height="44" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2" rx="4"/>
+  <text x="50" y="4750" font-size="14" font-weight="bold" fill="#6a1b9a">tooling</text>
+  <rect id="story-acp-tool-config" x="55" y="4760" width="690" height="18" fill="#fff" stroke="#6a1b9a" stroke-width="1" rx="2"/>
+  <text x="65" y="4773" fill="#333">acp-tool-config</text>
   <rect id="story-generated-cache-ignore" x="55" y="1120" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1133" fill="#333">generated-cache-ignore</text>
   <rect id="story-wt-fleet-status-dispatch" x="55" y="560" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
@@ -581,4 +588,5 @@
 
   <rect id="story-gh-search-transport-not-missing" x="55" y="3620" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="3633" fill="#333">gh-search-transport-not-missing</text>
+
 </svg>
