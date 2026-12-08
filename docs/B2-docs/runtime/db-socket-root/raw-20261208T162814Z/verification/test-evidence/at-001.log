@@ -1,0 +1,7 @@
+test_AT001_anchor_helper_present (__main__.DbSocketRootTests.test_AT001_anchor_helper_present) ... ok
+test_AT002_worktrees_share_hash (__main__.DbSocketRootTests.test_AT002_worktrees_share_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.022s
+
+OK
