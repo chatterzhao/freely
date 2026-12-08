@@ -461,6 +461,27 @@
 - milestone: M-20261204T105048Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/gate/selfhost-closeout/raw-20261204T105048Z/issues/I-20261204T105048Z-C.md
+## M-20261205T094556Z-A
+- title: fix — freely-package 打包缓存清理的 MSYS 大环境健壮性
+- status: active
+### candidate_issues
+1. `C-20261205T094556Z-A`
+- milestone: M-20261205T094556Z-A
+- status: promoted
+- promoted_issue_id: `I-20261205T094556Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261205T094556Z/issues/I-20261205T094556Z-A.md
+### committed_issues
+1. `I-20261205T094556Z-A`
+- milestone: M-20261205T094556Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261205T094556Z/issues/I-20261205T094556Z-A.md
+
+### completed_issues
+1. `I-20261205T094556Z-A`
+- milestone: M-20261205T094556Z-A
+- phase_state: completed
+- completed_at: 2026-12-05T10:15:00Z
+- issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261205T094556Z/issues/I-20261205T094556Z-A.md
 
 ## M-20261201T093053Z-A
 - title: fix — adapter 写路径统一候选链与自动回退
@@ -4380,3 +4401,21 @@
 - status: completed
 - completed_at: 2026-12-08T12:00:00Z
 - issue_path: docs/B2-docs/runtime/daemon/raw-20261208T115840Z/issues/I-20261208T115840Z-A.md
+## M-20261208T115303Z-A
+- title: fix — gitee search 测试同步
+- status: active
+### candidate_issues
+1. `C-20261208T115303Z-A`
+- milestone: M-20261208T115303Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T115303Z-A`
+- promoted_issue_path: docs/B2-docs/platform/gitee-search-known-id/raw-20261208T115303Z/issues/I-20261208T115303Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T115303Z/candidates.md#C-20261208T115303Z-A
+### committed_issues
+1. `I-20261208T115303Z-A`
+- milestone: M-20261208T115303Z-A
+- status: completed
+- completed_at: 2026-12-08T11:56:00Z
+- issue_path: docs/B2-docs/platform/gitee-search-known-id/raw-20261208T115303Z/issues/I-20261208T115303Z-A.md
+### completed_issues
+

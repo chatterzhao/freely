@@ -199,6 +199,11 @@ def package_checks(tmp: Path) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ)
     env.update(FREELY_PACKAGE_ROOT=str(fake), FREELY_HOME=str(home))
+    # #4844: MSYS `find -exec ... +` fails with "environment is too large for
+    # exec()" when a single environment value is huge. Keep that condition in
+    # the regression so a fix that only works in a tiny CI environment cannot
+    # pass. The same assertion runs RED before the fix and GREEN after it.
+    env["FREELY_TEST_LARGE_ENV"] = "x" * 100_000
     proc = subprocess.run([wbs.bash(), wbs.posix_path(str(pkg)), "--version", "20260101T0000Z-nightly",
                            "--output", str(out)], env=env, capture_output=True,
                           text=True, errors="replace", timeout=120)
