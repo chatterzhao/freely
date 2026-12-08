@@ -1,6 +1,6 @@
 ---
 candidate_id: C-20261207T100345Z-A
-status: promoted
+status: absorbed
 source_raw: raw-20261207T100345Z
 created_at: 2026-12-08
 milestone: M-20261207T100345Z-A
@@ -10,7 +10,9 @@ milestone: M-20261207T100345Z-A
 - title: 建单一真源契约、修 CP-005、CP-007 契约断言、清理存量、门禁 fail-closed 接线
 - milestone: M-20261207T100345Z-A
 - status: promoted
-- promoted_issue_id: I-20261207T100345Z-A
+- status: absorbed
+absorbed_into: I-20261207T100345Z-A
+promoted_issue_id: I-20261207T100345Z-A
 - promoted_issue_path: docs/B2-docs/gate/cross-platform-contract-gate/raw-20261207T100345Z/issues/I-20261207T100345Z-A.md
 - design_verdict: 实现不完整（有设计未接线）
 - anchor_refs: raw-20261202T095732Z PRD, cross-platform-gate.py:27/147, bin/test-all:110, pr-create-guarded:139, AGENTS.md

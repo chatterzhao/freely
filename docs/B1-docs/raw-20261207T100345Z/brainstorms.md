@@ -16,5 +16,5 @@ Q1 跨平台约束稳定传递；Q2 与 gate/CI/AI 引导共享职责，契约�
 ## Decision: 单一真源文档 + 修 CP-005 + 契约规则 CP-007 + 存量清理 + 门禁接线（CI_CORE/pr-create/freely 命令）+ 引导固化。CP-007 因 36 个存量 .py 违规暂为契约规则不自动扫描（不放宽既有规则）。
 ## Candidate
 - candidate_id: C-20261207T100345Z-A
-- status: promoted
+- status: absorbed
 - milestone: M-20261207T100345Z-A
