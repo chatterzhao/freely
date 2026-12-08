@@ -61,8 +61,27 @@ def _get_task_parser():
 
 # ── Path helpers ──────────────────────────────────────────────────────────
 
+def _anchor_project(project: str) -> str:
+    """Resolve a worktree to its main repo root so all worktrees share one
+    daemon socket (raw-20261208T162814Z). Non-git projects keep their path.
+    """
+    import subprocess
+    try:
+        r = subprocess.run(
+            ["git", "-C", project, "rev-parse", "--path-format=absolute", "--git-common-dir"],
+            capture_output=True, text=True, timeout=5,
+        )
+        if r.returncode == 0 and r.stdout.strip():
+            common = os.path.abspath(r.stdout.strip())
+            if os.path.basename(common) == ".git":
+                return os.path.dirname(common)
+    except Exception:
+        pass
+    return os.path.abspath(project)
+
+
 def _short_hash(project: str) -> str:
-    return hashlib.sha256(os.path.abspath(project).encode()).hexdigest()[:16]
+    return hashlib.sha256(_anchor_project(project).encode()).hexdigest()[:16]
 
 
 def _socket_path(project: str) -> str:

@@ -5073,3 +5073,21 @@
 - completed_at: 2026-12-08T16:40:00Z
 - issue_path: docs/B2-docs/runtime/db-daemon-detach/raw-20261208T162158Z/issues/I-20261208T162158Z-A.md
 ### completed_issues
+
+## M-20261208T162814Z-A
+- title: fix — db socket 主仓锚定
+- status: active
+### candidate_issues
+1. `C-20261208T162814Z-A`
+- milestone: M-20261208T162814Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T162814Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/db-socket-root/raw-20261208T162814Z/issues/I-20261208T162814Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T162814Z/candidates.md#C-20261208T162814Z-A
+### committed_issues
+1. `I-20261208T162814Z-A`
+- milestone: M-20261208T162814Z-A
+- status: completed
+- completed_at: 2026-12-08T16:50:00Z
+- issue_path: docs/B2-docs/runtime/db-socket-root/raw-20261208T162814Z/issues/I-20261208T162814Z-A.md
+### completed_issues
