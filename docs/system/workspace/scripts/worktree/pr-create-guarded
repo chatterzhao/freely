@@ -149,8 +149,27 @@ if git fetch origin "$base" 2>/dev/null; then
     _local_head="$(git rev-parse "$base" 2>/dev/null || true)"
     _origin_head="$(git rev-parse "$_origin_ref")"
     if [[ -n "$_local_head" ]] && git merge-base --is-ancestor "$_local_head" "$_origin_head" 2>/dev/null; then
-      git update-ref "refs/heads/$base" "$_origin_head"
-      echo "  local $base fast-forwarded to ${_origin_head:0:8}"
+      # raw-20261208T145938Z: update-ref moves only the ref. When $base is the
+      # checked-out branch in the primary worktree, HEAD advances while the
+      # index/worktree stay put -> fake dirty files and a merge/stash retry
+      # loop. Use a real ff-only merge for the checked-out branch; keep
+      # update-ref for non-checked-out branches (pr-merge/wt-create pattern).
+      _current_branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+      _base_synced=0
+      if [[ "$_current_branch" == "$base" ]]; then
+        if ! git diff --quiet HEAD -- 2>/dev/null || ! git diff --cached --quiet 2>/dev/null; then
+          echo "  warning: $base worktree dirty; keeping local ref (gate uses local ref)" >&2
+        elif git merge --ff-only "$_origin_head" >/dev/null 2>&1; then
+          _base_synced=1
+        else
+          echo "  warning: cannot fast-forward checked-out $base; keeping local ref" >&2
+        fi
+      else
+        git update-ref "refs/heads/$base" "$_origin_head" && _base_synced=1
+      fi
+      if [[ "$_base_synced" -eq 1 ]]; then
+        echo "  local $base fast-forwarded to ${_origin_head:0:8}"
+      fi
     elif [[ "$_local_head" != "$_origin_head" ]]; then
       echo "  warning: local $base diverged from origin/$base; gate uses local ref" >&2
     fi
