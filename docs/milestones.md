@@ -4639,3 +4639,20 @@
 - issue_path: docs/B2-docs/gate/pretests-gate/raw-20261201T050323Z/issues/I-20261201T050323Z-A.md
 ### completed_issues
 
+## M-20261130T153553Z-A
+- title: fix — sync-tooling PROJECT_ROOT 绑定
+- status: active
+### candidate_issues
+1. `C-20261130T153553Z-A`
+- milestone: M-20261130T153553Z-A
+- status: promoted
+- promoted_issue_id: `I-20261130T153553Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/sync-tooling-project-root/raw-20261130T153553Z/issues/I-20261130T153553Z-A.md
+- source_candidate: docs/B1-docs/raw-20261130T153553Z/candidates.md#C-20261130T153553Z-A
+### committed_issues
+1. `I-20261130T153553Z-A`
+- milestone: M-20261130T153553Z-A
+- status: completed
+- completed_at: 2026-12-08T14:00:00Z
+- issue_path: docs/B2-docs/command-wrapper/sync-tooling-project-root/raw-20261130T153553Z/issues/I-20261130T153553Z-A.md
+### completed_issues

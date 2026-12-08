@@ -45,6 +45,8 @@
   <text x="65" y="463" fill="#333">super-agent-architecture-comparison</text>
   <rect id="epic-command-wrapper" x="35" y="476" width="730" height="134" fill="#eceff1" stroke="#455a64" stroke-width="2" rx="4"/>
   <text x="50" y="492" font-size="14" font-weight="bold" fill="#455a64">command-wrapper</text>
+  <rect id="story-sync-tooling-project-root" x="55" y="590" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
+  <text x="65" y="603" fill="#333">sync-tooling-project-root</text>
   <rect id="story-metadata-lifecycle" x="55" y="502" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="515" fill="#333">metadata-lifecycle</text>
   <rect id="story-pr-review-projection" x="55" y="520" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
