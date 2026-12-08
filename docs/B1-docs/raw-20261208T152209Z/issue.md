@@ -23,7 +23,7 @@ intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 ---
 
 # fix: [干净 linux 机器] 仓库未声明 Python 运行时依赖，init 后 A2A server 起不来
