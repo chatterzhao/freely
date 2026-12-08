@@ -14,7 +14,7 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/4173
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
+canonical_issue_path: docs/B2-docs/acp/acp-bridge-fallback-observability/raw-20261104T080145Z/issues/I-20261104T080145Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-11-04T08:01:46Z'
