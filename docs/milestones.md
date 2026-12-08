@@ -4016,5 +4016,4 @@
 - status: completed
 - completed_at: 2026-12-08T05:10:00Z
 - issue_path: docs/B2-docs/platform/deploy-skills-msys-path/raw-20261204T115635Z/issues/I-20261204T115635Z-A.md
-### completed_issues
 
