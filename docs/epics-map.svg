@@ -479,6 +479,8 @@
   <text x="65" y="3719" fill="#333">close-merged</text>
   <rect id="epic-runtime" x="35" y="3732" width="730" height="746" fill="#e0f2f1" stroke="#00695c" stroke-width="2" rx="4"/>
   <text x="50" y="3748" font-size="14" font-weight="bold" fill="#00695c">runtime</text>
+  <rect id="story-db-daemon-detach" x="55" y="4454" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4467" fill="#333">db-daemon-detach</text>
   <rect id="story-doctor-install-state" x="55" y="4456" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4469" fill="#333">doctor-install-state</text>
   <rect id="story-init-runtime-sync" x="55" y="4458" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
