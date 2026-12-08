@@ -1,0 +1,21 @@
+# Agent role card schema (raw-20261104T080139Z)
+# Defines the contract that docs/system/workspace/agents/agent-roles.toml must
+# satisfy. Slots / API keys / pool sizes live in .freely/agent-table.toml and
+# are deliberately NOT part of this schema.
+schema_version: 1
+required_top_level_fields:
+  - name
+  - description
+  - skills
+field_types:
+  name: string
+  description: string
+  skills: list_of_strings
+constraints:
+  skills_min_items: 1
+  role_name_pattern: '^[a-z][a-z0-9_-]*$'
+  skill_name_pattern: '^[a-zA-Z0-9][a-zA-Z0-9._-]*$'
+reserved_role_names:
+  - manager
+  - worker
+  - reviewer
