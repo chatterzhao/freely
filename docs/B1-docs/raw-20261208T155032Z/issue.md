@@ -22,7 +22,7 @@ intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 ---
 
 # fix: [self-host] 在 freely 自身仓库执行 freely init 会把 .githooks 全部删除并崩溃
