@@ -4001,7 +4001,7 @@
 
 ## M-20261204T115635Z-A
 - title: fix — deploy-skills MSYS 路径修复
-- status: active
+- status: completed
 ### candidate_issues
 1. `C-20261204T115635Z-A`
 - milestone: M-20261204T115635Z-A
@@ -4010,6 +4010,7 @@
 - promoted_issue_path: docs/B2-docs/platform/deploy-skills-msys-path/raw-20261204T115635Z/issues/I-20261204T115635Z-A.md
 - source_candidate: docs/B1-docs/raw-20261204T115635Z/candidates.md#C-20261204T115635Z-A
 ### committed_issues
+### completed_issues
 1. `I-20261204T115635Z-A`
 - milestone: M-20261204T115635Z-A
 - status: completed
