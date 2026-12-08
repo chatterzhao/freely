@@ -1,0 +1,7 @@
+test_call_failure_has_error_code (__main__.TestAcpBridgeFailureClassification.test_call_failure_has_error_code) ... ok
+test_distinguishes_unavailable_from_call_failure (__main__.TestAcpBridgeFailureClassification.test_distinguishes_unavailable_from_call_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
