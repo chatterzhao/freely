@@ -187,6 +187,14 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/lifecycle/issue-adopt.py",
+      "target": "bin/issue-adopt",
+      "sha256": "cc68b98f681928bf2bfc7079c651703cefe908673be39f62e52dbcd2d3477c79",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/sync/issue-sync-bootstrap",
       "target": "bin/issue-sync-bootstrap",
       "sha256": "7570a590c2f10a53ff42d4af66dabe1b5094675a82cf41b05a78420409b1a2ba",
