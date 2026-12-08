@@ -4928,3 +4928,21 @@
 - status: completed
 - completed_at: '2026-12-08T15:45:00Z'
 - issue_path: docs/B2-docs/worktree-lifecycle/merge-lane/raw-20261208T152157Z/issues/I-20261208T152157Z-A.md
+## M-20261208T154228Z-A
+- title: fix — init 同步 agent-roles
+- status: active
+### candidate_issues
+1. `C-20261208T154228Z-A`
+- milestone: M-20261208T154228Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T154228Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-agent-roles/raw-20261208T154228Z/issues/I-20261208T154228Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T154228Z/candidates.md#C-20261208T154228Z-A
+### committed_issues
+1. `I-20261208T154228Z-A`
+- milestone: M-20261208T154228Z-A
+- status: completed
+- completed_at: 2026-12-08T15:50:00Z
+- issue_path: docs/B2-docs/runtime/init-agent-roles/raw-20261208T154228Z/issues/I-20261208T154228Z-A.md
+### completed_issues
+
