@@ -1,6 +1,6 @@
 ---
 candidate_id: C-20261208T074051Z-A
-status: promoted
+status: absorbed
 source_raw: raw-20261208T074051Z
 created_at: 2026-12-08
 milestone: M-20261208T074051Z-A
@@ -9,7 +9,8 @@ milestone: M-20261208T074051Z-A
 - candidate_format_version: v2
 - title: 新增 assert_legal_raw_close 并接入 5 个关单点
 - milestone: M-20261208T074051Z-A
-- status: promoted
+- status: absorbed
+- absorbed_into: I-20261208T074051Z-A
 - promoted_issue_id: I-20261208T074051Z-A
 - promoted_issue_path: docs/B2-docs/gate/raw-closeout-b1-gate/raw-20261208T074051Z/issues/I-20261208T074051Z-A.md
 - design_verdict: 实现不完整（关单旁路）
