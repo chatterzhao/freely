@@ -150,6 +150,22 @@ else
 fi
 echo ""
 
+# ── Step 2x: cross-platform gate (fail-closed, same layer as epics-map) ──
+# Changed-only: only paths changed on this branch can introduce violations.
+# Single source: docs/CROSS_PLATFORM_CONTRACT.md + gate RULE_HELP.
+echo "Step 2b/4: cross-platform gate..."
+if [[ -x "$ROOT_DIR/bin/check-cross-platform" ]]; then
+  "$ROOT_DIR/bin/check-cross-platform" --project "$ROOT_DIR" --changed-only --base "$base" || {
+    echo ""
+    echo "cross-platform gate 未通过。请按 docs/CROSS_PLATFORM_CONTRACT.md 修复违规后重试。"
+    exit 1
+  }
+else
+  echo "[ERROR] check-cross-platform not found — environment unusable (exit 2)" >&2
+  exit 2
+fi
+echo ""
+
 # ── Step 2b: IBM governance gate (early check before PR creation) ──
 # Runs governance-merge-gate on the diff between base and current branch.
 # Catches missing IBM lifecycle artifacts (candidate, I-*, milestone)
