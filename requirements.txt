@@ -1,0 +1,4 @@
+# Freely Python runtime dependencies (raw-20261208T152209Z)
+# Install with: python3 -m pip install -r requirements.txt
+a2a-sdk[http-server]
+PyYAML
