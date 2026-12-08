@@ -119,6 +119,46 @@ def _open_pr_to_develop(root: Path):
         return None
 
 
+def _replicas_declared_closed(metadata) -> bool:
+    """True only when the local mirror records configured replicas as closed.
+
+    raw-20261208T113006Z: `platform_state: closed` is a SYNCED fact written by
+    issue-sync after it verified the platform. It is never inferred from an
+    unreadable platform (that stays unknown/debt), and an empty `platform_ids`
+    is not evidence of closure. Callers that write platform state must still
+    re-check live replicas before certifying closure.
+    """
+    if str(metadata.get("platform_state", "")).strip().lower() != "closed":
+        return False
+    ids = metadata.get("platform_ids")
+    return isinstance(ids, dict) and bool(ids)
+
+
+def _replicas_closed_on_platform(raw_key: str, root: Path) -> bool:
+    """READ-ONLY live check: no OPEN platform replica AND every platform readable.
+
+    raw-20261208T113006Z: the local `platform_state` cache is only written by
+    the close flow, which this very gate guards — so a raw whose replicas were
+    closed by an audited repair channel can never advance its own cache. Ask
+    the platform instead. Exit 0 = verified clean, 3 = OPEN replica, 1 = a
+    platform could not be read (unknown/debt, NEVER a confirmed absence).
+    """
+    adapter = root / "docs" / "system" / "workspace" / "scripts" / "sync" / "platform-adapter.py"
+    if not adapter.is_file():
+        return False
+    lid = raw_key if str(raw_key).startswith("raw-") else "raw-" + str(raw_key)
+    env = dict(os.environ)
+    env["FREELY_PROJECT_ROOT"] = str(root)
+    try:
+        proc = subprocess.run(
+            ["python3", str(adapter), "verify-local-id", lid, "raw"],
+            cwd=str(root), capture_output=True, text=True, env=env, timeout=90,
+        )
+    except Exception:
+        return False
+    return proc.returncode == 0
+
+
 def assert_legal_raw_close(raw_key: str, root: str | Path, require_committed: bool = True,
                            expect_absorbing: bool = False) -> None:
     """Fail closed unless ``raw-<key>`` has a legal, committed B1 terminal record.
@@ -198,14 +238,18 @@ def assert_legal_raw_close(raw_key: str, root: str | Path, require_committed: bo
                 _reject(key, f"{rel} 未提交（工作树存在不算合法处置）。")
         commit = _artifact_commit(root, f"docs/B1-docs/raw-{key}/issue.md")
         # raw-20261208T095542Z: a PR read failure is unknown (debt), not a
-        # confirmed absence. Only a confirmed no-PR blocks the closeout.
+        # confirmed absence. raw-20261208T113006Z: a confirmed no-PR still
+        # allows a terminal state when the platform replicas are verified
+        # closed (declared in the synced mirror OR live-verified read-only).
         if _reached_develop(root, commit):
             pass
         else:
             _pr = _open_pr_to_develop(root)
             if _pr is False:
-                _reject(key, "产物既不在 develop，也无指向 develop 的 open PR。")
-            if _pr is None:
+                if not (_replicas_declared_closed(metadata)
+                        or _replicas_closed_on_platform(key, root)):
+                    _reject(key, "产物既不在 develop、无指向 develop 的 open PR，且平台副本未确认关闭。")
+            elif _pr is None:
                 print(f"[closeout-gate] warning: PR state unknown for {key}; "
                       "treating as sync debt (no fabricated absence).", file=sys.stderr)
 
