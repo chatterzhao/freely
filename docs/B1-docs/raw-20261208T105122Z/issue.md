@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261208T105122Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261208T105122Z-A
 platform_ids:
   gitee:
     issue_id: IL1ECE
@@ -14,11 +14,13 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/5034
     synced_at: ''
 primary_platform: github
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261208T105122Z/issues/I-20261208T105122Z-A.md
+last_synced_comment_at:
+  github: '2026-12-08T11:05:03Z'
+  gitee: '2026-12-08T11:05:03Z'
 hash: ''
 created_at: '2026-12-08T10:51:22Z'
-updated_at: '2026-12-08T10:56:14Z'
+updated_at: '2026-12-08T11:05:03Z'
 intake_id: ''
 author: platform
 channel: gitee
@@ -27,7 +29,7 @@ platform_state: open
 promoted_children:
 - I-20261208T105122Z-A
 source_candidate: docs/B1-docs/raw-20261208T105122Z/candidates.md#C-20261208T105122Z-A
-completed_at: ''
+completed_at: '2026-12-08T11:05:02Z'
 closeout_note: ''
 ---
 
@@ -54,3 +56,11 @@ closeout_note: ''
 3. 验证 wt-create 可正常创建工位。
 
 > **Freely 治理**：这是 raw issue `raw-20261208T105122Z`。实现前请用 `wt-create --raw-key 20261208T105122Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+
+### comment-20261208T110503Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261208T105122Z-A"]
+
+拆解为以下任务:
+1. [I-20261208T105122Z-A](will-be-updated)
