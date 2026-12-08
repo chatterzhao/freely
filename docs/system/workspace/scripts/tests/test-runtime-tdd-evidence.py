@@ -44,7 +44,9 @@ UNIT_DIR = SRC / "docs/system/workspace/scripts/tests/unit"
 # raw-20261202T125040Z: the GREEN corpus run is shared with test-runtime-unit
 # through a content-keyed cache (same corpus, same rc/SUMMARY contract). The
 # RED probe below still uses run.sh directly on a mutated copy, so it is never
-# served from cache.
+# served from cache. raw-20261206T055410Z: that probe is further narrowed with
+# a `zz-probe` prefix filter so it runs only the one injected failing test
+# instead of replaying the whole corpus on every CI run.
 RUNNER = UNIT_DIR / "run_cached.sh"
 RAW_RUNNER = UNIT_DIR / "run.sh"
 HARNESS = UNIT_DIR / "harness.sh"
@@ -147,8 +149,12 @@ def runner_checks(tmp: Path) -> None:
         'ut_bad "probe fails on purpose"\n'
         "ut_report\n"
     )
-    probe = subprocess.run([wbs.bash(), wbs.posix_path(str(probe_dir / "run.sh"))], capture_output=True,
-                           text=True, errors="replace", timeout=600)
+    # raw-20261206T055410Z: the probe only needs to prove the runner can go
+    # red. Run just the injected probe via run.sh's prefix filter instead of
+    # replaying the whole 43-test corpus (which timed out at 600s on slow
+    # hosts). The fail-closed assertion below is unchanged.
+    probe = subprocess.run([wbs.bash(), wbs.posix_path(str(probe_dir / "run.sh")), "zz-probe"],
+                           capture_output=True, text=True, errors="replace", timeout=600)
     expect(probe.returncode != 0 and "probe fails on purpose" in probe.stdout,
            "unit runner fails when a test fails")
 
