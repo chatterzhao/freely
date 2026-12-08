@@ -3824,6 +3824,23 @@
 - completed_at: 2026-12-03T10:15:00Z
 - issue_path: docs/B2-docs/gate/metadata-skeleton/raw-20261202T125255Z/issues/I-20261202T125255Z-A.md
 
+## M-20261205T071215Z-A
+- title: feat — ACP 工具配置 git-untracked acp-tool-config.toml + 组装
+- status: active
+### candidate_issues
+1. `C-20261205T071215Z-A`
+- milestone: M-20261205T071215Z-A
+- status: promoted
+- promoted_issue_id: `I-20261205T071215Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/acp-tool-config/raw-20261205T071215Z/issues/I-20261205T071215Z-A.md
+- source_candidate: docs/B1-docs/raw-20261205T071215Z/candidates.md#C-20261205T071215Z-A
+### committed_issues
+1. `I-20261205T071215Z-A`
+- milestone: M-20261205T071215Z-A
+- status: completed
+- completed_at: 2026-12-08T11:00:00Z
+- issue_path: docs/B2-docs/tooling/acp-tool-config/raw-20261205T071215Z/issues/I-20261205T071215Z-A.md
+
 ## M-20261205T084654Z-A
 - title: feat — wt-create doing 标签认领（跨设备/跨会话抢先占坑）
 - status: active
@@ -4215,3 +4232,40 @@
 - issue_path: docs/B2-docs/platform/gitee-search-known-id/raw-20261208T105104Z/issues/I-20261208T105104Z-A.md
 ### completed_issues
 
+## M-20261208T085631Z-A
+- title: fix — 假闭环门禁（I-* 存在性）
+- status: active
+### candidate_issues
+1. `C-20261208T085631Z-A`
+- milestone: M-20261208T085631Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T085631Z-A`
+- promoted_issue_path: docs/B2-docs/ibm/doing-label-preserve-reap/raw-20261208T085631Z/issues/I-20261208T085631Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T085631Z/candidates.md#C-20261208T085631Z-A
+### committed_issues
+1. `I-20261208T085631Z-A`
+- milestone: M-20261208T085631Z-A
+- status: completed
+- completed_at: 2026-12-08T10:25:00Z
+- issue_path: docs/B2-docs/ibm/doing-label-preserve-reap/raw-20261208T085631Z/issues/I-20261208T085631Z-A.md
+### completed_issues
+
+
+
+## M-20261208T110554Z-A
+- title: fix — raw replica state 投影修复
+- status: active
+### candidate_issues
+1. `C-20261208T110554Z-A`
+- milestone: M-20261208T110554Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T110554Z-A`
+- promoted_issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261208T110554Z/issues/I-20261208T110554Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T110554Z/candidates.md#C-20261208T110554Z-A
+### committed_issues
+1. `I-20261208T110554Z-A`
+- milestone: M-20261208T110554Z-A
+- status: completed
+- completed_at: 2026-12-08T11:20:00Z
+- issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261208T110554Z/issues/I-20261208T110554Z-A.md
+### completed_issues

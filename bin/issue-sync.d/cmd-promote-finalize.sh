@@ -8,6 +8,31 @@ _assert_closeout_legal() {
     "$1" "$ROOT_DIR" --promote-finalize --require-committed=0
 }
 
+# False-closure gate (raw-20261208T085631Z): a raw must never be declared
+# absorbed into an I-* owner that does not exist. Reuse the canonical
+# `_primary_child` resolver from raw_lifecycle_effects (single source of truth).
+_assert_promoted_child_exists() {
+  python3 - "$1" "$ROOT_DIR" <<'PY' 2>&1
+import importlib.util, sys
+from pathlib import Path
+raw_file, root = sys.argv[1], sys.argv[2]
+lifecycle = Path(root) / "docs/system/workspace/scripts/lifecycle"
+sys.path.insert(0, str(lifecycle))  # raw_metadata_contract lives beside the effects module
+mod_path = lifecycle / "raw_lifecycle_effects.py"
+spec = importlib.util.spec_from_file_location("raw_lifecycle_effects", mod_path)
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+from raw_metadata_contract import read_issue
+metadata, _ = read_issue(raw_file)
+try:
+    issue_id, rel = mod._primary_child(metadata, root)
+except Exception as exc:
+    print(f"[ERROR] promote-finalize refused: promoted I-* owner does not exist ({exc})", file=sys.stderr)
+    raise SystemExit(1)
+print(f"[issue-sync] promote-finalize: verified I-* owner {issue_id} at {rel}")
+PY
+}
+
 # cmd_promote_finalize: close raw after all children promoted.
 # Adds closing comment listing all I-* children, then closes raw on platforms.
 cmd_promote_finalize() {
@@ -40,6 +65,9 @@ print('\n'.join(lines))
   # absorbed state, so --promote-finalize accepts proposed + promoted_children;
   # the full strict gate still runs at platform close (close_platforms).
   if ! _assert_closeout_legal "${raw_id#raw-}"; then
+    return 1
+  fi
+  if ! _assert_promoted_child_exists "$raw_file"; then
     return 1
   fi
 
