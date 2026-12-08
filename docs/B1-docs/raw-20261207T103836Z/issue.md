@@ -2,6 +2,7 @@
 local_id: raw-20261207T103836Z
 kind: raw
 phase_state: absorbed
+absorbed_into: I-20261207T103836Z-A
 platform_ids:
   gitee:
     issue_id: IL13QM
@@ -12,6 +13,9 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/4965
     synced_at: ''
 primary_platform: gitee
+source_candidate: docs/B1-docs/raw-20261207T103836Z/candidates.md#C-20261207T103836Z-A
+promoted_children:
+- I-20261207T103836Z-A
 canonical_issue_path: docs/B2-docs/platform/doing-status-readonly/raw-20261207T103836Z/issues/I-20261207T103836Z-A.md
 last_synced_comment_at: {}
 hash: ''
@@ -22,6 +26,7 @@ author: platform
 channel: gitee
 session_refs: []
 severity: P1
+completed_at: '2026-12-08T04:40:00Z'
 platform_state: open
 ---
 
