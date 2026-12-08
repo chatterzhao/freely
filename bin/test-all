@@ -108,6 +108,7 @@ CORE=(
   test-github-label-autocreate.py
   test-wt-create-doing-claim.py
   test-wt-create-claim-exit.py
+  test-wt-claim-decision-exit-code.py
 )
 CI_CORE=(
   test-ci-machine-independence.py
@@ -188,6 +189,7 @@ CI_CORE=(
   test-scan-frontmatter-nested.py
   test-wt-create-doing-claim.py
   test-wt-create-claim-exit.py
+  test-wt-claim-decision-exit-code.py
 )
 EXTRA=(
   test-platform-write-channel
