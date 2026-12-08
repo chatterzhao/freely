@@ -15,16 +15,19 @@ platform_ids:
     synced_at: ''
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/gate/develop-ff-before-merge/raw-20261208T050226Z/issues/I-20261208T050226Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-08T06:53:06Z'
+  gitee: '2026-12-08T06:53:06Z'
 hash: ''
 created_at: '2026-12-08T05:02:26Z'
-updated_at: '2026-12-08T14:37:55+08:00'
+updated_at: '2026-12-08T06:54:58Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
-promoted_children: ['I-20261208T050226Z-A']
+platform_state: closed
+promoted_children:
+- I-20261208T050226Z-A
 source_candidate: docs/B1-docs/raw-20261208T050226Z/candidates.md#C-20261208T050226Z-A
 completed_at: '2026-12-08T06:45:00Z'
 closeout_note: ''
@@ -66,3 +69,11 @@ severity: P2
 - 允许把「本地 develop 自动 ff 到 origin」作为合并前置（属受控同步，不是手工改 protected ref）。
 
 > **Freely 治理**：这是 raw issue `raw-20261208T050226Z`。实现前请用 `wt-create --raw-key 20261208T050226Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+
+### comment-20261208T065306Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261208T050226Z-A"]
+
+拆解为以下任务:
+1. [I-20261208T050226Z-A](will-be-updated)
