@@ -667,7 +667,8 @@ class GitHubHandler(PlatformHandler):
         try:
             out = run_text(
                 ["gh", "pr", "view", pr_number, "--repo", self._repo(),
-                 "--json", "labels"], capture_output=True, text=True)
+                 "--json", "labels"], capture_output=True, text=True,
+                env=_plain_cli_env())
             if out.returncode != 0:
                 return None
             data = json.loads(out.stdout.strip() or "{}")
@@ -679,7 +680,7 @@ class GitHubHandler(PlatformHandler):
         listed = run_text(
             ["gh", "pr", "list", "--repo", self._repo(), "--head", branch,
              "--base", base, "--state", "open", "--json", "number,url,title,body"],
-            capture_output=True, text=True,
+            capture_output=True, text=True, env=_plain_cli_env(),
         )
         if listed.returncode != 0:
             return {"status": "error", "error": listed.stderr.strip()[:200]}
