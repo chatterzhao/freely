@@ -469,8 +469,8 @@
   <text x="65" y="3719" fill="#333">close-merged</text>
   <rect id="epic-runtime" x="35" y="3732" width="730" height="746" fill="#e0f2f1" stroke="#00695c" stroke-width="2" rx="4"/>
   <text x="50" y="3748" font-size="14" font-weight="bold" fill="#00695c">runtime</text>
-  <rect id="story-tauri-probe" x="55" y="1470" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
-  <text x="65" y="1483" fill="#333">tauri-probe</text>
+  <rect id="story-tauri-probe" x="55" y="4460" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
+  <text x="65" y="4473" fill="#333">tauri-probe</text>
   <rect id="story-agent-identity-single-truth" x="55" y="3758" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="3771" fill="#333">agent-identity-single-truth</text>
   <rect id="story-application-native-runtime-observation-contract-and-observability-planes" x="55" y="3776" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
