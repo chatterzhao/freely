@@ -1,0 +1,9 @@
+test_AT001_pr_read_failure_is_unknown (__main__.CloseoutUnknownTests.test_AT001_pr_read_failure_is_unknown)
+gh failure must be None (unknown), never False (confirmed no PR). ... ok
+test_AT003_hard_excluded_uses_segment_boundary (__main__.EvidencePathTests.test_AT003_hard_excluded_uses_segment_boundary) ... ok
+test_AT004_sensitive_glob_matches_deep_path (__main__.EvidencePathTests.test_AT004_sensitive_glob_matches_deep_path) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.778s
+
+OK
