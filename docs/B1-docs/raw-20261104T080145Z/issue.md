@@ -15,17 +15,19 @@ platform_ids:
     synced_at: ''
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/acp/acp-bridge-fallback-observability/raw-20261104T080145Z/issues/I-20261104T080145Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-08T16:26:21Z'
+  gitee: '2026-12-08T16:26:21Z'
 hash: ''
 created_at: '2026-11-04T08:01:46Z'
-updated_at: '2026-12-09T00:13:55+08:00'
+updated_at: '2026-12-08T16:26:21Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
 platform_state: open
 promoted_children:
-  - I-20261104T080145Z-A
+- I-20261104T080145Z-A
 source_candidate: docs/B1-docs/raw-20261104T080145Z/candidates.md#C-20261104T080145Z-A
 completed_at: '2026-12-08T16:24:00Z'
 closeout_note: ''
@@ -57,3 +59,11 @@ ACP bridge 同时保留 SDK 与 legacy 两套实现，运行时不区分「SDK �
 - GREEN：SDK 调用失败时不再静默回退，必须有错误码。
 - GREEN：fallback 有结构化告警与计数指标。
 - GREEN：两套实现通过同一组契约测试，差异有文档说明。
+
+### comment-20261208T162621Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261104T080145Z-A"]
+
+拆解为以下任务:
+1. [I-20261104T080145Z-A](will-be-updated)
