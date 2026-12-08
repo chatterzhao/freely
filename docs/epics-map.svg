@@ -173,8 +173,6 @@
   <text x="65" y="1243" fill="#333">cross-platform-contract-gate</text>
   <rect id="story-doing-status-readonly" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#6a1b9a" stroke-width="1" rx="2"/>
   <text x="65" y="3673" fill="#333">doing-status-readonly</text>
-  <rect id="story-b0-platform-issue-broad-search" x="55" y="3680" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
-  <text x="65" y="3693" fill="#333">b0-platform-issue-broad-search</text>
   <rect id="story-deploy-skills-msys-path" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3673" fill="#333">deploy-skills-msys-path</text>
   <rect id="story-develop-ff-before-merge" x="55" y="1230" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
@@ -423,6 +421,8 @@
   <text x="65" y="3481" fill="#333">issue-lifecycle-disposition-guidance</text>
   <rect id="epic-platform" x="35" y="3484" width="730" height="188" fill="#e1f5fe" stroke="#0277bd" stroke-width="2" rx="4"/>
   <text x="50" y="3500" font-size="14" font-weight="bold" fill="#0277bd">platform</text>
+  <rect id="story-b0-platform-issue-broad-search" x="55" y="3680" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3693" fill="#333">b0-platform-issue-broad-search</text>
   <rect id="story-github-rest-fallback" x="55" y="3510" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3523" fill="#333">github-rest-fallback</text>
   <rect id="story-issue-parity" x="55" y="3528" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
