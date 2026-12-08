@@ -15,6 +15,7 @@ SCRIPTS = HERE.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(SCRIPTS / "sync"))
 from issue_create_contract import platform_body
+from platform_roles import resolve_roles
 from raw_metadata_contract import read_issue
 from raw_reconciliation import inline_comment_texts, non_canonical_title_diagnostic, reconcile
 from raw_title_contract import find_local_heading
@@ -107,13 +108,26 @@ def main() -> int:
     check_local = local_checks_enabled(args.require_local, args.dropped_docs_only)
     local = _local_record(local_path, args.raw_key) if (check_local and local_path.is_file()) else None
     replicas = adapter.discover_raw_replicas(args.raw_key)
+    configured = adapter.configured_platforms()
+    roles = resolve_roles(configured, os.environ)
     receipt = reconcile(
         raw_key=args.raw_key,
-        configured_platforms=adapter.configured_platforms(),
+        configured_platforms=configured,
         replicas=replicas,
         local=local,
         allow_degraded=args.allow_degraded,
+        primary_platform=roles.primary,
+        intake_platforms=roles.intake,
     )
+    if roles.diagnostics:
+        # A misconfigured role is a configuration fact, not silent degradation
+        # (LAWS.md 4f/4g). Fail closed and surface the reason.
+        for detail in roles.diagnostics:
+            receipt["diagnostics"].append({
+                "scope": "configuration", "code": "role_config", "detail": detail,
+            })
+        receipt["ok"] = False
+        receipt["decision"] = "block"
     if args.dropped_docs_only:
         # Auditability: a read-only gate must record that it skipped a dimension,
         # never degrade silently.

@@ -14,6 +14,9 @@ if [[ -z "${PROJECT_ROOT:-}" ]]; then
 fi
 cd "$PROJECT_ROOT" || { echo "ERROR: cannot cd to PROJECT_ROOT=$PROJECT_ROOT" >&2; exit 1; }
 
+# Platform roles (raw-20261207T072749Z); fallback = today's all-remotes.
+_roles_helper="$PROJECT_ROOT/docs/system/workspace/scripts/runtime/platform-roles.sh"
+if [[ -f "$_roles_helper" ]]; then source "$_roles_helper"; else freely_platform_code_remotes() { git -C "$PROJECT_ROOT" remote 2>/dev/null || true; }; freely_ci_branch_push_best_effort() { :; }; fi
 # ── Verdict contract (#4150) ─────────────────────────────────────────────
 # The merge gate must READ the review verdict, not treat "file exists" as
 # "review passed". The parser + decision live in exactly one helper, loaded
@@ -418,14 +421,9 @@ attempt_develop_push_followthrough_if_needed() {
   local target="$1"
   [[ "$target" == "develop" ]] || return 0
   [[ -x "./bin/freely" ]] || return 0
-
-  echo "[MERGE-GUARD] develop merge completed; pushing to all remotes"
-
-  # Push to all configured remotes, not just @{upstream}.
-  # After merge to develop, every remote must be synced.
-  local push_ok=1
+  echo "[MERGE-GUARD] develop merge completed; pushing to code remotes"
   local remotes
-  remotes=$(git remote 2>/dev/null || true)
+  remotes=$(freely_platform_code_remotes "$PROJECT_ROOT" 2>/dev/null || true)
   [[ -n "$remotes" ]] || remotes="origin"
 
   local failed_remotes=""
@@ -539,7 +537,8 @@ _sync_prs_across_platforms() {
 _push_source_branch_to_all_remotes() {
   local wt="$1" branch="$2"
   local remotes remote failed="" ok=""
-  remotes=$(git -C "$wt" remote 2>/dev/null || true)
+  remotes=$(freely_platform_code_remotes "$PROJECT_ROOT" 2>/dev/null || true)
+  [[ -n "$remotes" ]] || remotes=$(git -C "$wt" remote 2>/dev/null || true)
   for remote in $remotes; do
     [[ "$remote" == "all" ]] && continue
     if git -C "$wt" push "$remote" "$branch" 2>&1; then
@@ -550,6 +549,7 @@ _push_source_branch_to_all_remotes() {
       echo "[MERGE-GUARD] source push $remote: FAILED" >&2
     fi
   done
+  freely_ci_branch_push_best_effort "$wt" "$branch" "$PROJECT_ROOT"
   if [[ -n "$failed" ]]; then
     echo "[MERGE-GUARD] source branch push FAILED on:$failed" >&2
     echo "[MERGE-GUARD] retry: git -C '$wt' push <remote> '$branch' for each failed remote above" >&2

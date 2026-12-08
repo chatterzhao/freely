@@ -81,8 +81,14 @@ _gh_close() {
 
 _gh_update() {
   local issue_number="$1" title="$2" body="$3" labels="$4"
-  _gh_write update "$issue_number" "$title" "$body" "$labels" >/dev/null 2>&1 || true
-  echo "ok"
+  # raw-20261207T072749Z §1.3: swallowing the write error and echoing ok
+  # made GitHub write failures undetectable, so `issue-sync update` reported
+  # success without writing.
+  # Mirror _gh_close: surface the real exit status to the caller.
+  if _gh_write update "$issue_number" "$title" "$body" "$labels" >/dev/null 2>&1; then
+    echo "ok"; return 0
+  fi
+  echo "fail"; return 1
 }
 
 # ── Gitee ops ────────────────────────────────────────────
