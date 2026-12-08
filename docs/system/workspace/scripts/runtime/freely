@@ -8960,7 +8960,13 @@ print(h)" 2>/dev/null || true)
   mkdir -p "$project/.freely/run"
   _rotate_log "$project/.freely/run/db-daemon.log"
 
-  python3 "$daemon_py" start --project "$project" --foreground </dev/null >>"$project/.freely/run/db-daemon.log" 2>&1 &
+  # raw-20261208T162158Z: detach into its own session so a caller exiting
+  # (or being killed by timeout/pkill) cannot SIGTERM the db daemon.
+  if command -v setsid >/dev/null 2>&1; then
+    setsid python3 "$daemon_py" start --project "$project" --foreground </dev/null >>"$project/.freely/run/db-daemon.log" 2>&1 &
+  else
+    python3 "$daemon_py" start --project "$project" --foreground </dev/null >>"$project/.freely/run/db-daemon.log" 2>&1 &
+  fi
   local daemon_pid=$!
   disown "$daemon_pid"
 
@@ -21682,7 +21688,13 @@ EOF
 
   # Start daemon (auto-creates all tables on first start)
   if ! python3 "$cli" --project "$project" db.ping >/dev/null 2>&1; then
+    # raw-20261208T162158Z: detach into its own session so a caller exiting
+  # (or being killed by timeout/pkill) cannot SIGTERM the db daemon.
+  if command -v setsid >/dev/null 2>&1; then
+    setsid python3 "$daemon_py" start --project "$project" --foreground </dev/null >>"$project/.freely/run/db-daemon.log" 2>&1 &
+  else
     python3 "$daemon_py" start --project "$project" --foreground </dev/null >>"$project/.freely/run/db-daemon.log" 2>&1 &
+  fi
     local _pid=$!
     disown "$_pid"
     for _ in $(seq 1 50); do
