@@ -1,7 +1,7 @@
-=== RED (baseline) ===
-  [ok] source uses drift detection
-  [ok] fail-closed on unconfigured platform
-SUMMARY: 2 ok, 0 failed
+=== RED (develop baseline) ===
+  [FAIL] source uses drift detection
+  [FAIL] fail-closed on unconfigured platform
+SUMMARY: 0 ok, 2 failed
 === GREEN ===
   [ok] source uses drift detection
   [ok] fail-closed on unconfigured platform
