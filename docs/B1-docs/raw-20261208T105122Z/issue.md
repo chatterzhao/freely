@@ -5,6 +5,10 @@ kind: raw
 phase_state: proposed
 absorbed_into: ''
 platform_ids:
+  gitee:
+    issue_id: IL1ECE
+    url: https://gitee.com/zhaoquan/freely/issues/IL1ECE
+    synced_at: ''
   github:
     issue_id: '5034'
     url: https://github.com/chatterzhao/freely/issues/5034
@@ -20,7 +24,8 @@ author: platform
 channel: gitee
 session_refs: []
 platform_state: open
-promoted_children: []
+promoted_children:
+- I-20261208T105122Z-A
 source_candidate: docs/B1-docs/raw-20261208T105122Z/candidates.md#C-20261208T105122Z-A
 completed_at: ''
 closeout_note: ''
