@@ -430,6 +430,8 @@
   <text x="65" y="3673" fill="#333">b0-platform-issue-broad-search</text>
   <rect id="story-github-rest-fallback" x="55" y="3510" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3523" fill="#333">github-rest-fallback</text>
+  <rect id="story-github-adapter" x="55" y="3642" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3655" fill="#333">github-adapter</text>
   <rect id="story-issue-parity" x="55" y="3528" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3541" fill="#333">issue-parity</text>
   <rect id="story-platform-handler-probe" x="55" y="3546" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
