@@ -139,6 +139,22 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/worktree/freely-review",
+      "target": "bin/freely-review",
+      "sha256": "e3cf025d4d11e0d15e51e5dffe7bc7ea53a823790f7e599876e55d1ca3cec737",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/worktree/git-worktree-guard",
+      "target": "bin/git-worktree-guard",
+      "sha256": "8e2d74060b0f1b38413ea45cd552260671054484ce2702e70319dd2a1a74d05f",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/runtime/gitee-issue.py",
       "target": "bin/gitee-issue",
       "sha256": "0590ac90a44e13db74f267aaca5ab6423a413cb9ca017ceeeac812cccb28e358",
@@ -206,6 +222,14 @@
       "source": "docs/system/workspace/scripts/lifecycle/issue-adopt.py",
       "target": "bin/issue-adopt",
       "sha256": "cc68b98f681928bf2bfc7079c651703cefe908673be39f62e52dbcd2d3477c79",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/lifecycle/issue-index",
+      "target": "bin/issue-index",
+      "sha256": "18e68637d0cd42c0f0fef647c079cd6208741e16e1e258eb3b79c8b71c1aec50",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -454,6 +478,14 @@
       "source": "docs/system/workspace/scripts/tests/test-pre-merge-commit-hook",
       "target": "bin/test-pre-merge-commit-hook",
       "sha256": "579a733dca9e35c65ca3692a33be4a6a7f77b18a430393f3f0d2b5a82d007acd",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/tests/test-pre-merge-selfhost",
+      "target": "bin/test-pre-merge-selfhost",
+      "sha256": "67de0cb2917e6f6aab83bb53e8283888ff8ac11d9a963be0b2aff94352c20659",
       "mode": "delegate",
       "note": "exec projection"
     },

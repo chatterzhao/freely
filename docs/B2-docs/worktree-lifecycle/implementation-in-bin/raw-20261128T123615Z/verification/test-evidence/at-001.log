@@ -1,0 +1,8 @@
+=== RED (baseline) ===
+SUMMARY: 0 ok, 1 failed
+=== GREEN ===
+  [ok] freely-review migrated
+  [ok] git-worktree-guard migrated
+  [ok] issue-index migrated
+  [ok] test-pre-merge-selfhost migrated
+SUMMARY: 1 ok, 0 failed
