@@ -21,6 +21,7 @@ created_at: 2026-11-04
 - 矛盾清单：raw 称「所有状态写无原子性」，但 `write_session_state` 已是 mktemp+mv；需按现状收窄 scope 到未原子的写点。
 - 平台 open issue 广搜：gitee/github 各返回本 issue 自身；github 读取曾 unknown（记 sync debt，不判无命中）。
 - 二元决策：继续——收敛到「workcell-state 等裸写点复用原子写 + 版本/写入者字段 + corrupt 检测」。
+- 外部证据：https://github.com/chatterzhao/freely/issues/4171（本 issue 平台副本，原文断言「状态写入无 tmp+rename，崩溃可能留半写文件」）；可证伪断言「所有写点均未原子化」已被 write_session_state 的 mktemp+mv 推翻，故 scope 收窄至未覆盖写点。
 
 ### 外部锚点（引用原文）
 - 门禁源码：`quality/test-evidence.py:100` `def _atomic_env(path, values)` + `:109` `os.replace(tmp, path)`；`quality/install_state.py:190`「os.replace over a symlink is atomic: readers see either the old or the new」。
