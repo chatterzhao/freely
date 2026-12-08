@@ -4210,7 +4210,8 @@
 ### committed_issues
 1. `I-20261208T105104Z-A`
 - milestone: M-20261208T105104Z-A
-- status: in_progress
+- status: completed
+- completed_at: 2026-12-08T11:05:00Z
 - issue_path: docs/B2-docs/platform/gitee-search-known-id/raw-20261208T105104Z/issues/I-20261208T105104Z-A.md
 ### completed_issues
 

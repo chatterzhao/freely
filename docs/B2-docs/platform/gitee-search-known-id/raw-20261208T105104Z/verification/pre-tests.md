@@ -21,10 +21,10 @@
 - expected_output: OK
 - expected_RED_output: AssertionError (state all 仍存在)
 - actual_RED_output: RED confirmed — 3 failures: AT001 1 read state=all (expected 2 open/closed); AT002 returned {'matches': []} instead of None; AT003 closed identity issue merged=[] (expected IL2).
-- actual_output: (GREEN 阶段填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
+- actual_output: GREEN — 5/5 + 17/17 + 2/2 tests OK; real gitee search open returned IL1DX3.
+- evidence_file: docs/B2-docs/platform/gitee-search-known-id/raw-20261208T105104Z/verification/test-evidence/at-001.log
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""
@@ -49,10 +49,10 @@
 - expected_output: OK
 - expected_RED_output: AssertionError (读失败被当作空命中)
 - actual_RED_output: RED confirmed — 3 failures: AT001 1 read state=all (expected 2 open/closed); AT002 returned {'matches': []} instead of None; AT003 closed identity issue merged=[] (expected IL2).
-- actual_output: (GREEN 阶段填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
+- actual_output: GREEN — 5/5 + 17/17 + 2/2 tests OK; real gitee search open returned IL1DX3.
+- evidence_file: docs/B2-docs/platform/gitee-search-known-id/raw-20261208T105104Z/verification/test-evidence/at-001.log
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""
@@ -79,10 +79,10 @@
 - expected_output: OK + JSON 列表含 IL1DX3
 - expected_RED_output: AssertionError 或 HTTP 400 (state all)
 - actual_RED_output: RED confirmed — 3 failures: AT001 1 read state=all (expected 2 open/closed); AT002 returned {'matches': []} instead of None; AT003 closed identity issue merged=[] (expected IL2).
-- actual_output: (GREEN 阶段填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
+- actual_output: GREEN — 5/5 + 17/17 + 2/2 tests OK; real gitee search open returned IL1DX3.
+- evidence_file: docs/B2-docs/platform/gitee-search-known-id/raw-20261208T105104Z/verification/test-evidence/at-001.log
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""
