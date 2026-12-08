@@ -16,11 +16,11 @@ platform_ids:
 primary_platform: github
 canonical_issue_path: docs/B2-docs/platform/gitee-search-known-id/raw-20261208T105104Z/issues/I-20261208T105104Z-A.md
 last_synced_comment_at:
-  github: '2026-12-08T12:10:59Z'
-  gitee: '2026-12-08T12:10:59Z'
+  github: '2026-12-08T12:15:19Z'
+  gitee: '2026-12-08T12:15:19Z'
 hash: ''
 created_at: '2026-12-08T10:51:04Z'
-updated_at: '2026-12-08T12:10:59Z'
+updated_at: '2026-12-08T12:15:19Z'
 intake_id: ''
 author: platform
 channel: gitee
