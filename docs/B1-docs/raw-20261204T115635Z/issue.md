@@ -15,16 +15,19 @@ platform_ids:
     synced_at: ''
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/platform/deploy-skills-msys-path/raw-20261204T115635Z/issues/I-20261204T115635Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-08T05:03:55Z'
+  gitee: '2026-12-08T05:03:55Z'
 hash: ''
 created_at: '2026-12-04T11:56:36Z'
-updated_at: '2026-12-08T12:57:56+08:00'
+updated_at: '2026-12-08T05:04:05Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
-promoted_children: ['I-20261204T115635Z-A']
+platform_state: closed
+promoted_children:
+- I-20261204T115635Z-A
 source_candidate: docs/B1-docs/raw-20261204T115635Z/candidates.md#C-20261204T115635Z-A
 completed_at: '2026-12-08T05:10:00Z'
 closeout_note: ''
@@ -113,3 +116,11 @@ python3 -c "open('/d/code/my-freely/freely/docs/system/workspace/skills/freely-d
 
 最小复现：`bash bin/deploy-skills --dry-run` 在注入超长环境变量（本会话 `CODEBUDDY_MCP_CONFIG` 约 15KB）时输出 `xargs: environment is too large for exec` 并 rc=1；去掉该变量后 13 ok / 0 failed。这与 raw-20261205T094556Z 的 `find -exec +` 是同一类 MSYS 批量 exec 限制，但发生在 deploy-skills，归属本 raw。修复时建议避免大环境依赖的 `xargs` 批量调用，并让错误可见，不放宽测试断言。
 
+
+### comment-20261208T050355Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261204T115635Z-A"]
+
+拆解为以下任务:
+1. [I-20261204T115635Z-A](will-be-updated)
