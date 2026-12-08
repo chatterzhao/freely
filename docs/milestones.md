@@ -4910,3 +4910,21 @@
 - completed_at: 2026-12-08T15:40:00Z
 - issue_path: docs/B2-docs/runtime/doctor-ux/raw-20261208T153138Z/issues/I-20261208T153138Z-A.md
 ### completed_issues
+
+
+## M-20261208T152157Z-A
+- title: feat — 专职 pr-merge lane 调度
+- status: active
+### candidate_issues
+1. `C-20261208T152157Z-A`
+- milestone: M-20261208T152157Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T152157Z-A`
+- promoted_issue_path: docs/B2-docs/worktree-lifecycle/merge-lane/raw-20261208T152157Z/issues/I-20261208T152157Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T152157Z/candidates.md#C-20261208T152157Z-A
+### committed_issues
+1. `I-20261208T152157Z-A`
+- milestone: M-20261208T152157Z-A
+- status: completed
+- completed_at: '2026-12-08T15:45:00Z'
+- issue_path: docs/B2-docs/worktree-lifecycle/merge-lane/raw-20261208T152157Z/issues/I-20261208T152157Z-A.md
