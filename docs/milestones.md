@@ -4249,3 +4249,23 @@
 - issue_path: docs/B2-docs/ibm/doing-label-preserve-reap/raw-20261208T085631Z/issues/I-20261208T085631Z-A.md
 ### completed_issues
 
+
+
+## M-20261208T110554Z-A
+- title: fix — raw replica state 投影修复
+- status: active
+### candidate_issues
+1. `C-20261208T110554Z-A`
+- milestone: M-20261208T110554Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T110554Z-A`
+- promoted_issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261208T110554Z/issues/I-20261208T110554Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T110554Z/candidates.md#C-20261208T110554Z-A
+### committed_issues
+1. `I-20261208T110554Z-A`
+- milestone: M-20261208T110554Z-A
+- status: completed
+- completed_at: 2026-12-08T11:20:00Z
+- issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261208T110554Z/issues/I-20261208T110554Z-A.md
+### completed_issues
+>>>>>>> origin/develop
