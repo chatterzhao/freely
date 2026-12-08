@@ -2,6 +2,12 @@
 # cmd-promote-finalize.sh — sourced by bin/issue-sync, never executed directly.
 # `issue-sync promote-finalize` — absorb the raw and close it everywhere.
 
+# Gate helper is a function so isolated callers (unit tests) can stub it.
+_assert_closeout_legal() {
+  python3 "$ROOT_DIR/docs/system/workspace/scripts/lifecycle/raw_closeout_gate.py" \
+    "$1" "$ROOT_DIR" --promote-finalize --require-committed=0
+}
+
 # cmd_promote_finalize: close raw after all children promoted.
 # Adds closing comment listing all I-* children, then closes raw on platforms.
 cmd_promote_finalize() {
@@ -33,8 +39,7 @@ print('\n'.join(lines))
   # platform close without a B1 terminal record. promote-finalize produces the
   # absorbed state, so --promote-finalize accepts proposed + promoted_children;
   # the full strict gate still runs at platform close (close_platforms).
-  if ! python3 "$ROOT_DIR/docs/system/workspace/scripts/lifecycle/raw_closeout_gate.py" \
-       "${raw_id#raw-}" "$ROOT_DIR" --promote-finalize --require-committed=0; then
+  if ! _assert_closeout_legal "${raw_id#raw-}"; then
     return 1
   fi
 
