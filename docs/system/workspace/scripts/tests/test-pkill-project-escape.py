@@ -27,6 +27,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+import windows_test_support as wbs  # raw-20261207T095011Z: no WSL shim
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_SOURCE = HERE.parents[4]
@@ -85,10 +86,10 @@ def main() -> int:
         end = text.find("\n}\n", start)
         fn = text[fn_start:end + 3] if end > 0 else ""
         script = fn + '\nprintf "%s" "$(freely_escape_regex "$1")"\n'
-        probe = subprocess.run(["bash", "-c", script, "_", proj_a],
+        probe = subprocess.run([wbs.bash(), "-c", script, "_", proj_a],
                                capture_output=True, text=True, timeout=30)
         escaped = probe.stdout.strip()
-        plus_probe = subprocess.run(["bash", "-c", script, "_", "/tmp/p+v1(2)[3]"],
+        plus_probe = subprocess.run([wbs.bash(), "-c", script, "_", "/tmp/p+v1(2)[3]"],
                                     capture_output=True, text=True, timeout=30)
         plus_escaped = plus_probe.stdout.strip()
         check("B1 helper escapes dots, plus, parens and brackets",
@@ -143,7 +144,7 @@ def main() -> int:
                 p.kill()
 
     # ── behavior: unrelated regressions ────────────────────────────────
-    r = subprocess.run(["bash", "-n", str(freely)], capture_output=True, text=True)
+    r = subprocess.run([wbs.bash(), "-n", str(freely)], capture_output=True, text=True)
     check("B6 runtime/freely syntax valid", r.returncode == 0, r.stderr[:200])
 
     ok = sum(1 for _, o, _ in results if o)

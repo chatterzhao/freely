@@ -1,0 +1,18 @@
+test_cp001_literal_tmp_template_compliant (__main__.RuleTests.test_cp001_literal_tmp_template_compliant) ... ok
+test_cp001_mktemp_t_is_violation (__main__.RuleTests.test_cp001_mktemp_t_is_violation) ... ok
+test_cp005_bare_bash_is_violation (__main__.RuleTests.test_cp005_bare_bash_is_violation) ... ok
+test_cp005_bare_script_still_violation (__main__.RuleTests.test_cp005_bare_script_still_violation) ... ok
+test_cp005_bash_command_interpreter_is_compliant (__main__.RuleTests.test_cp005_bash_command_interpreter_is_compliant) ... ok
+test_cp005_wbs_bash_is_compliant (__main__.RuleTests.test_cp005_wbs_bash_is_compliant) ... ok
+test_cp007_utf8_compliant (__main__.RuleTests.test_cp007_utf8_compliant) ... ok
+test_cp007_utf8_text_io (__main__.RuleTests.test_cp007_utf8_text_io) ... ok
+test_utf8_rule_exists (__main__.RuleTests.test_utf8_rule_exists) ... ok
+test_ci_core_includes_gate_test (__main__.WiringTests.test_ci_core_includes_gate_test) ... ok
+test_freely_command_registered (__main__.WiringTests.test_freely_command_registered) ... ok
+test_pr_create_has_cross_platform_step (__main__.WiringTests.test_pr_create_has_cross_platform_step) ... ok
+test_single_source_doc_referenced (__main__.WiringTests.test_single_source_doc_referenced) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.006s
+
+OK

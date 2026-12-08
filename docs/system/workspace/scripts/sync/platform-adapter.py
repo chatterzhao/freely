@@ -55,14 +55,77 @@ def is_identity_title(title: object, raw_key: str) -> bool:
 _SCRIPTS_DIR = _ADAPTER_DIR.parent
 _RUNTIME_DIR = _SCRIPTS_DIR / "runtime"
 _LIFECYCLE_DIR = _SCRIPTS_DIR / "lifecycle"
+
+
+
+def _assert_raw_close_legal(raw_key: str) -> None:
+    """Fail closed before ANY platform close unless a committed B1 record exists.
+
+    raw-20261208T074051Z: platform-adapter close paths used to bypass the
+    lifecycle gate. This is the single choke point for all of them. Gate read
+    failures raise (never silently permit).
+    """
+    import importlib.util
+    gate_path = _LIFECYCLE_DIR / "raw_closeout_gate.py"
+    if not gate_path.is_file():
+        raise RuntimeError(f"[关闭拒绝] 闸门模块缺失：{gate_path}")
+    spec = importlib.util.spec_from_file_location("raw_closeout_gate", gate_path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    root = Path(os.environ.get("FREELY_PROJECT_ROOT", ""))
+    if not root or not root.is_dir():
+        wd = run_text(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+        root = Path(wd.stdout.strip()) if wd.returncode == 0 and wd.stdout.strip() else Path.cwd()
+    try:
+        module.assert_legal_raw_close(raw_key, root)
+    except module.CloseoutGateError as exc:
+        # CloseoutGateError carries the full actionable rejection text. Print
+        # it verbatim (never a bare traceback) and abort before ANY platform
+        # write (raw-20261208T074051Z).
+        print(str(exc), file=sys.stderr)
+        raise SystemExit(1)
 # Single source of truth for git transport timeouts (#4250). A half-open
 # network used to hang `git fetch` indefinitely and stall the whole guarded
 # command for minutes with no diagnostic. Keep this in one place; do not
 # sprinkle literals across the three git calls in fetch_branch_head().
 GIT_FETCH_TIMEOUT_SECS = 30
+# raw-20261208T061941Z: enumeration reads must be time-bounded and configurable.
+# They are a bounded degradation, never an unbounded retry loop.
+GITEE_ENUM_TIMEOUT_SECS = 5.0
+
+
+def gitee_enum_timeout_secs() -> float:
+    raw = os.environ.get("GITEE_ENUM_TIMEOUT_SECS")
+    if not raw:
+        return GITEE_ENUM_TIMEOUT_SECS
+    try:
+        return float(raw)
+    except ValueError as exc:
+        raise ValueError(f"invalid GITEE_ENUM_TIMEOUT_SECS: {raw}") from exc
+
+
 sys.path.insert(0, str(_ADAPTER_DIR))
 sys.path.insert(0, str(_RUNTIME_DIR))
 sys.path.insert(0, str(_LIFECYCLE_DIR))
+_GITEE_RUNTIME_MODULE = None
+
+
+def gitee_runtime():
+    """Load gitee-issue.py once — the single source for auth/timeout policy.
+
+    GiteeHandler._api is the PR-only transport; it must share the same Bearer
+    header and `request_timeout_secs()` policy as `api_request` instead of
+    keeping a divergent token-in-URL + hardcoded-20s implementation.
+    """
+    global _GITEE_RUNTIME_MODULE
+    if _GITEE_RUNTIME_MODULE is None:
+        spec = importlib.util.spec_from_file_location(
+            "gitee_issue_runtime", _RUNTIME_DIR / "gitee-issue.py"
+        )
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _GITEE_RUNTIME_MODULE = module
+    return _GITEE_RUNTIME_MODULE
 from freely_user_env import value as freely_env_value
 from freely_config import read_config
 from raw_title_contract import (canonical_raw_title, find_local_heading,
@@ -554,7 +617,10 @@ class GitHubHandler(PlatformHandler):
             pass
         return {}
 
-    def create_pr(self, branch, base, title, body):
+    def create_pr(self, branch, base, title, body, labels=""):
+        # GitHub REST create-pull has no `labels` field; labels (e.g. the doing
+        # claim) must be added afterwards via add_label. `labels` is accepted
+        # only for a uniform handler signature (raw-20261208T073734Z).
         repo = self._repo()
         cmd = ["pr", "create", "--repo", repo, "--head", branch, "--base", base]
         if title: cmd.extend(["--title", title])
@@ -573,6 +639,19 @@ class GitHubHandler(PlatformHandler):
         url = out.result.stdout.strip()
         return {"url": url, "number": url.split("/")[-1] if url else "",
                 "status": "created", **out.receipt}
+
+    def pr_labels(self, pr_number):
+        """Labels on an existing PR, or None when unreadable (debt, not fact)."""
+        try:
+            out = run_text(
+                ["gh", "pr", "view", pr_number, "--repo", self._repo(),
+                 "--json", "labels"], capture_output=True, text=True)
+            if out.returncode != 0:
+                return None
+            data = json.loads(out.stdout.strip() or "{}")
+            return [str(l.get("name", "")) for l in (data.get("labels") or []) if l.get("name")]
+        except Exception:
+            return None
 
     def ensure_pr(self, branch, base, title, body):
         listed = run_text(
@@ -816,9 +895,12 @@ class GiteeHandler(PlatformHandler):
         # back to git detection.
         return os.environ.get("FREELY_PLATFORM_REPO") or self.detect_repo()
 
-    def _run(self, *args):
+    def _run(self, *args, timeout=None):
+        kwargs = {"capture_output": True, "text": True}
+        if timeout is not None:
+            kwargs["timeout"] = timeout
         return run_text([sys.executable, str(_RUNTIME_DIR / "gitee-issue.py"),
-                               "--repo", self._repo(), *args], capture_output=True, text=True)
+                               "--repo", self._repo(), *args], **kwargs)
 
     def create_issue(self, title, body, labels=""):
         args = ["create", "--title", title, "--body", body]
@@ -852,35 +934,21 @@ class GiteeHandler(PlatformHandler):
         r = self._run(*args)
         return {"status": "updated" if r.returncode == 0 else "error"}
 
-    def _current_labels(self, issue_number):
-        """Read current label names via the tested get path, or None if unreadable."""
-        r = self._run("get", issue_number)
-        if r.returncode != 0 or not r.stdout.strip():
-            return None
-        try:
-            data = json.loads(r.stdout)
-        except Exception:
-            return None
-        return [str(l.get("name", "")) for l in (data.get("labels") or []) if l.get("name")]
-
     def add_label(self, issue_number, label):
-        labels = self._current_labels(issue_number)
-        if labels is None:
-            return {"status": "error", "error": "could not read issue labels"}
-        if label in labels:
-            return {"status": "labelled", "already": True}
-        r = self._run("update", issue_number, "--labels", ",".join(labels + [label]))
+        """Atomic POST /issues/{n}/labels (raw-20261208T061941Z).
+
+        The former read-then-full-update lost concurrent label changes (doing
+        claim/release and issue-sync backfill). A single atomic write removes
+        the race; adding an already-present label is idempotent on Gitee.
+        """
+        r = self._run("label", "add", str(issue_number), "--labels", label)
         if r.returncode != 0:
             return {"status": "error", "error": r.stderr.strip()[:200]}
         return {"status": "labelled"}
 
     def remove_label(self, issue_number, label):
-        labels = self._current_labels(issue_number)
-        if labels is None:
-            return {"status": "error", "error": "could not read issue labels"}
-        if label not in labels:
-            return {"status": "unlabelled", "already": True}
-        r = self._run("update", issue_number, "--labels", ",".join([x for x in labels if x != label]))
+        """Atomic DELETE /issues/{n}/labels/{name} (raw-20261208T061941Z)."""
+        r = self._run("label", "remove", str(issue_number), "--labels", label)
         if r.returncode != 0:
             return {"status": "error", "error": r.stderr.strip()[:200]}
         return {"status": "unlabelled"}
@@ -894,37 +962,62 @@ class GiteeHandler(PlatformHandler):
             pass
         return None
 
+    def search_issues(self, keywords, state="open"):
+        """Server-side keyword search via `gitee-issue.py search`.
+
+        Returns normalized entries ``{number, title, url, state, repo}`` aligned
+        with the GitHub handler.  A read failure/timeout returns None so the
+        caller can report `unknown` instead of a false "no hit" (fail-closed).
+        No pagination loop: the endpoint narrows server-side in a single read.
+        """
+        repo = self._repo()
+        if not repo:
+            return None
+        r = self._run("search", "--q", keywords, "--state", state)
+        if r.returncode != 0 or not r.stdout.strip():
+            return None
+        try:
+            payload = json.loads(r.stdout)
+        except Exception:
+            return None
+        if not isinstance(payload, list):
+            return None
+        results = []
+        for issue in payload:
+            if not isinstance(issue, dict):
+                continue
+            number = str(issue.get("number", issue.get("id", "")) or "")
+            item_repo = issue.get("repo") or issue.get("repository") or repo
+            if isinstance(item_repo, dict):
+                item_repo = item_repo.get("full_name", "")
+            results.append({
+                "number": number,
+                "title": str(issue.get("title", "") or ""),
+                "url": str(issue.get("html_url", issue.get("url", "")) or ""),
+                "state": str(issue.get("state", "") or "").upper(),
+                "repo": str(item_repo),
+            })
+        return results
+
     def search_raw_issue(self, raw_key):
-        # Gitee has no server-side raw-key search: enumerate every page and
-        # match locally.  A single page silently hides older replicas, which
-        # breaks identity resolution and platform parity for historical issues.
-        needle = f"raw-{raw_key}".lower()
+        # raw-20261208T060346Z: server-side keyword search replaces the former
+        # 20-page full enumeration (#4976 root cause). `state=all` keeps the
+        # historical-replica coverage; identity validation stays local.
+        issues = self.search_issues(f"raw-{raw_key}", state="all")
+        if issues is None:
+            return None  # read failure != confirmed no-hit
         matches = {}
-        page = 1
-        while page <= 20:
-            r = self._run("list", "--state", "all", "--per-page", "100", "--page", str(page))
-            if r.returncode != 0:
-                return None
-            try:
-                issues = json.loads(r.stdout)
-            except Exception:
-                return None
-            if not isinstance(issues, list):
-                return None
-            for issue in issues:
-                title = issue.get("title", "") or ""
-                if not is_identity_title(title, raw_key):
-                    continue
-                issue_id = str(issue.get("number", issue.get("id", "")) or "")
-                if issue_id:
-                    matches[issue_id] = {
-                        "issue_number": issue_id,
-                        "title": title,
-                        "url": issue.get("html_url", issue.get("url", "")),
-                    }
-            if len(issues) < 100:
-                break
-            page += 1
+        for issue in issues:
+            title = issue.get("title", "")
+            if not is_identity_title(title, raw_key):
+                continue
+            issue_id = issue.get("number", "")
+            if issue_id:
+                matches[issue_id] = {
+                    "issue_number": issue_id,
+                    "title": title,
+                    "url": issue.get("url", ""),
+                }
         candidates = list(matches.values())
         if len(candidates) == 1:
             return {**candidates[0], "matches": candidates}
@@ -945,30 +1038,41 @@ class GiteeHandler(PlatformHandler):
             except Exception: pass
         return {}
 
-    def _api(self, method, path, payload=None):
+    def _api(self, method, path, payload=None, timeout=None):
+        """PR-only transport, unified with gitee-issue.py:api_request policy.
+
+        Token goes in the Bearer header (never the URL) and the timeout comes
+        from the shared `request_timeout_secs()` unless a caller passes an
+        explicit short timeout for an enumeration read.
+        """
         token = freely_env_value("GITEE_ACCESS_TOKEN", "GITEE_TOKEN")
         url = f"https://gitee.com/api/v5/repos/{self._repo()}{path}"
         values = dict(payload or {})
-        values["access_token"] = token
-        data = urllib.parse.urlencode(values).encode("utf-8") if method != "GET" else None
+        data = None
+        headers = {"Accept": "application/json"}
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
         if method == "GET":
-            url = f"{url}?{urllib.parse.urlencode(values)}"
-        request = urllib.request.Request(url, data=data, method=method)
-        request.add_header("Content-Type", "application/x-www-form-urlencoded")
+            if values:
+                url = f"{url}?{urllib.parse.urlencode(values, doseq=True)}"
+        else:
+            data = urllib.parse.urlencode(values, doseq=True).encode("utf-8")
+            headers["Content-Type"] = "application/x-www-form-urlencoded"
+        request = urllib.request.Request(url, data=data, headers=headers, method=method)
+        effective_timeout = timeout if timeout is not None else gitee_runtime().request_timeout_secs()
         try:
-            with urllib.request.urlopen(request, timeout=20) as response:
+            with urllib.request.urlopen(request, timeout=effective_timeout) as response:
                 return response.status, json.loads(response.read().decode("utf-8") or "{}")
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", errors="replace")[:300]
             raise RuntimeError(f"Gitee API {exc.code}: {detail}") from exc
 
-    def create_pr(self, branch, base, title, body):
+    def create_pr(self, branch, base, title, body, labels=""):
         try:
-            _, result = self._api(
-                "POST",
-                "/pulls",
-                {"head": branch, "base": base, "title": title, "body": body},
-            )
+            payload = {"head": branch, "base": base, "title": title, "body": body}
+            if labels:
+                payload["labels"] = labels
+            _, result = self._api("POST", "/pulls", payload)
             return {
                 "status": "created",
                 "number": str(result.get("number", "")),
@@ -977,9 +1081,22 @@ class GiteeHandler(PlatformHandler):
         except Exception as exc:
             return {"status": "error", "error": str(exc)[:300]}
 
+    def pr_labels(self, pr_number):
+        """Labels on an existing PR, or None when unreadable (debt, not fact)."""
+        try:
+            _, result = self._api("GET", f"/pulls/{pr_number}")
+            return [str(l.get("name", "")) for l in (result.get("labels") or []) if l.get("name")]
+        except Exception:
+            return None
+
     def ensure_pr(self, branch, base, title, body):
         try:
-            _, pulls = self._api("GET", "/pulls", {"state": "open", "per_page": "100"})
+            # Bounded, configurable enumeration. A read failure is an error
+            # (never a silent create that would duplicate an existing PR).
+            _, pulls = self._api(
+                "GET", "/pulls", {"state": "open", "per_page": "100"},
+                timeout=gitee_enum_timeout_secs(),
+            )
             owner = self._repo().split("/", 1)[0]
             matches = [
                 pull for pull in pulls
@@ -1027,7 +1144,8 @@ class GiteeHandler(PlatformHandler):
 
     def list_open_issues(self):
         try:
-            r = self._run("list", "--state", "open", "--per-page", "50")
+            r = self._run("list", "--state", "open", "--per-page", "50",
+                          timeout=gitee_enum_timeout_secs())
             if r.returncode == 0 and r.stdout.strip():
                 return {str(i.get("number", i.get("id", ""))): i.get("state", "OPEN") for i in json.loads(r.stdout)}
         except Exception: pass
@@ -1041,7 +1159,8 @@ class GiteeHandler(PlatformHandler):
         records: dict[str, dict] = {}
         try:
             for page in range(1, 21):
-                r = self._run("list", "--state", "open", "--per-page", "100", "--page", str(page))
+                r = self._run("list", "--state", "open", "--per-page", "100", "--page", str(page),
+                              timeout=gitee_enum_timeout_secs())
                 if r.returncode != 0:
                     self.read_health = {"ok": False, "partial": True,
                                         "error": f"gitee CLI list failed: {(r.stderr or 'empty response')[:200]}"}
@@ -1137,6 +1256,138 @@ def create_issue(local_id: str, title: str, body: str, labels: str = "") -> dict
 DOING_LABEL = "doing"
 
 
+# ── doing claim: read-only status + local ownership ──
+# The platform `doing` label is the cross-device truth. A local ownership
+# record (.freely/doing-claims/, gitignored) is only a same-machine aid for
+# multi-session/harness coordination (raw-20261207T103836Z). Reading status
+# must never write: an eager `claim-doing` used as a query used to acquire the
+# task as a side effect and block the real wt-create.
+
+def _doing_claims_dir() -> Path:
+    root = Path(os.environ.get("FREELY_PROJECT_ROOT", os.getcwd()))
+    return root / ".freely" / "doing-claims"
+
+
+def _claim_file(raw_key: str) -> Path:
+    return _doing_claims_dir() / f"{raw_key}.json"
+
+
+def _audit_log(raw_key: str, action: str, detail: dict) -> None:
+    """Append an auditable ownership event (who/when/from->to)."""
+    try:
+        d = _doing_claims_dir()
+        d.mkdir(parents=True, exist_ok=True)
+        rec = {"raw_key": raw_key, "action": action,
+               "at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+               **detail}
+        with (d / "audit.jsonl").open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+
+
+def read_local_ownership(raw_key: str) -> dict | None:
+    path = _claim_file(raw_key)
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else None
+    except (OSError, ValueError):
+        return None
+
+
+def write_local_ownership(raw_key: str, *, session: str = "", agent: str = "",
+                          device: str = "", worktree: str = "") -> dict:
+    path = _claim_file(raw_key)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    prev = read_local_ownership(raw_key)
+    rec = {
+        "raw_key": raw_key,
+        "session": str(session or os.environ.get("CODEBUDDY_SESSION_ID")
+                       or os.environ.get("CLAUDE_SESSION_ID") or ""),
+        "agent": str(agent or os.environ.get("FREELY_AGENT", "")),
+        "device": str(device or os.environ.get("FREELY_DEVICE", "")),
+        "worktree": str(worktree),
+        "claimed_at": (prev or {}).get("claimed_at") or __import__("datetime").datetime.now(
+            __import__("datetime").timezone.utc).isoformat(),
+        "updated_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+    }
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(path)
+    _audit_log(raw_key, "claim", {"session": rec["session"], "agent": rec["agent"]})
+    return rec
+
+
+def handoff_local_ownership(raw_key: str, *, to_session: str = "", to_agent: str = "") -> dict | None:
+    rec = read_local_ownership(raw_key)
+    if rec is None:
+        return None
+    previous = rec.get("session", "")
+    if to_session:
+        rec["session"] = str(to_session)
+    if to_agent:
+        rec["agent"] = str(to_agent)
+    rec["previous_session"] = previous
+    rec["updated_at"] = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()
+    path = _claim_file(raw_key)
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(path)
+    _audit_log(raw_key, "handoff", {"from": previous, "to": rec.get("session"), "agent": rec.get("agent")})
+    return rec
+
+
+def abandon_local_ownership(raw_key: str) -> bool:
+    path = _claim_file(raw_key)
+    rec = read_local_ownership(raw_key)
+    existed = path.is_file()
+    if existed:
+        path.unlink()
+    _audit_log(raw_key, "abandon", {"session": (rec or {}).get("session", "")})
+    return existed
+
+
+def doing_status(raw_key: str) -> dict:
+    """READ-ONLY: report doing-holder state per platform plus local ownership.
+
+    Never writes labels or local records. An unreadable platform is `degraded`
+    (debt), never a fabricated absence. Uses the locally recorded ids when
+    available so this stays fast under network jitter.
+    """
+    platforms = configured_platforms()
+    observations: dict[str, dict] = {}
+    degraded: list[str] = []
+    known = read_local_platform_ids(raw_key)
+    for platform in platforms:
+        handler = _handler_for(platform)
+        if handler is None:
+            degraded.append(platform)
+            continue
+        issue_id = known.get(platform, "")
+        if not issue_id:
+            resolved, error = _unique_raw_issue(handler, raw_key)
+            if error or not resolved:
+                degraded.append(platform)
+                continue
+            issue_id = resolved
+        info = _safe(handler.fetch_issue, issue_id)
+        labels = [str(x) for x in (info.get("labels") or [])] if isinstance(info, dict) else []
+        observations[platform] = {
+            "issue_id": issue_id,
+            "doing": DOING_LABEL in [x.lower() for x in labels],
+        }
+    holders = [p for p, o in observations.items() if o.get("doing")]
+    return {
+        "raw_key": raw_key,
+        "platforms": observations,
+        "holders": holders,
+        "degraded": degraded,
+        "local": read_local_ownership(raw_key),
+    }
+
+
 def claim_doing(raw_key: str) -> dict:
     """Cross-device/session claim via the platform `doing` label.
 
@@ -1149,25 +1400,10 @@ def claim_doing(raw_key: str) -> dict:
     and never fabricates a claim. `holders` lists the platforms that already own
     the label (they may be one, several, or all).
     """
-    platforms = configured_platforms()
-    resolved: dict[str, str] = {}
-    degraded: list[str] = []
-    labels_by_platform: dict[str, list[str]] = {}
-    for platform in platforms:
-        handler = _handler_for(platform)
-        if not handler:
-            degraded.append(platform)
-            continue
-        issue_id, error = _unique_raw_issue(handler, raw_key)
-        if error or not issue_id:
-            degraded.append(platform)
-            continue
-        resolved[platform] = issue_id
-        info = _safe(handler.fetch_issue, issue_id)
-        labels = [str(x) for x in (info.get("labels") or [])] if isinstance(info, dict) else []
-        labels_by_platform[platform] = labels
-    holders = [p for p, labels in labels_by_platform.items()
-               if DOING_LABEL in [x.lower() for x in labels]]
+    status = doing_status(raw_key)
+    holders = status.get("holders", [])
+    degraded = status.get("degraded", [])
+    resolved = {p: o.get("issue_id", "") for p, o in status.get("platforms", {}).items()}
     if holders:
         return {"claimed": True, "acquired": False, "holders": holders,
                 "resolved": resolved, "degraded": degraded}
@@ -1184,8 +1420,46 @@ def claim_doing(raw_key: str) -> dict:
         else:
             failures[platform] = result
     acquired = bool(registered) and not failures
+    if acquired:
+        write_local_ownership(raw_key)
     return {"claimed": False, "acquired": acquired, "registered": registered,
             "failures": failures, "resolved": resolved, "degraded": degraded}
+
+
+def wt_claim_decision(raw_key: str) -> tuple[dict, int]:
+    """Single decision point for wt-create: read status, then claim if free.
+
+    Returns (result, exit_code):
+      0 acquired / resumed     -> safe to create the worktree
+      3 blocked by platform doing holder
+      3 blocked by another session's local ownership
+      1 read degraded (debt, not fact) -> also safe to proceed, reported
+    A status query alone (doing_status) never writes; only the final free-path
+    calls claim_doing (raw-20261207T103836Z).
+    """
+    status = doing_status(raw_key)
+    holders = status.get("holders", [])
+    local = status.get("local") or {}
+    current_session = (os.environ.get("CODEBUDDY_SESSION_ID")
+                       or os.environ.get("CLAUDE_SESSION_ID") or "")
+    if holders:
+        return {**status, "decision": "platform_claimed",
+                "message": "platform doing holder(s): " + ", ".join(holders)}, 3
+    local_session = str(local.get("session", "") or "")
+    if local_session and current_session and local_session != current_session:
+        return {**status, "decision": "local_owned",
+                "message": "locally owned by session " + local_session}, 3
+    if local_session and local_session == current_session and current_session:
+        # same session re-run: idempotent resume, no new writes
+        return {**status, "decision": "resume", "message": "same session; resuming"}, 0
+    claim = claim_doing(raw_key)
+    if claim.get("claimed"):
+        return {**status, "decision": "platform_claimed", "claim": claim,
+                "message": "platform doing holder(s): " + ", ".join(claim.get("holders", []))}, 3
+    if claim.get("acquired"):
+        return {**status, "decision": "acquired", "claim": claim}, 0
+    return {**status, "decision": "degraded", "claim": claim,
+            "message": "claim incomplete (degraded); proceeding with sync-debt"}, 1
 
 
 def release_doing(raw_key: str) -> dict:
@@ -1243,6 +1517,8 @@ def close_dropped(raw_key: str, platform_ids: dict = None, comment_body: str = "
     worktree.  The returned mapping carries a ``_dropped`` marker when the
     comment step failed, which the CLI turns into a non-zero exit code.
     """
+    _assert_raw_close_legal(raw_key)  # fail-closed B1 gate (raw-20261208T074051Z)
+
     resolved: dict[str, dict] = {}
     failures: dict[str, dict] = {}
     platforms = configured_platforms()
@@ -1352,6 +1628,8 @@ def close_issue_by_raw_key(raw_key: str, platform_ids: dict = None) -> dict[str,
     entry before any platform close, preventing a partial lookup from becoming a
     single-platform guess.
     """
+    _assert_raw_close_legal(raw_key)  # fail-closed B1 gate (raw-20261208T074051Z)
+
     resolved = {}
     failures = {}
     platforms = configured_platforms()
@@ -1457,12 +1735,95 @@ def _retry_read(operation, attempts: int | None = None):
     return None, last or "unreadable"
 
 
+def read_local_platform_ids(raw_key: str) -> dict[str, str]:
+    """Read known replica ids from the local raw document (no network).
+
+    Reconciliation only needs to confirm the replicas it already knows about.
+    Full server-side enumeration (Gitee has none, so it pages every issue) is
+    both slow and fragile under network jitter; a recorded id turns that into
+    one direct fetch (raw-20261207T212131Z). Missing/unreadable records simply
+    yield an empty dict so callers fall back to the original search path.
+    """
+    root = Path(os.environ.get("FREELY_PROJECT_ROOT", os.getcwd()))
+    issue_file = root / "docs" / "B1-docs" / f"raw-{raw_key}" / "issue.md"
+    ids: dict[str, str] = {}
+    if not issue_file.is_file():
+        return ids
+    try:
+        text = issue_file.read_text(encoding="utf-8")
+    except OSError:
+        return ids
+    # Parse the frontmatter block the same way the rest of the lifecycle does.
+    parts = text.split("---", 2)
+    if len(parts) < 3:
+        return ids
+    try:
+        import yaml
+        meta = yaml.safe_load(parts[1]) or {}
+    except Exception:
+        return ids
+    pid = meta.get("platform_ids") if isinstance(meta, dict) else None
+    if not isinstance(pid, dict):
+        return ids
+    # Walk the recorded keys directly: this helper must also work when called
+    # with a project root that has no local config (e.g. a test fixture), where
+    # configured_platforms() would be empty.
+    for platform, info in pid.items():
+        if isinstance(info, dict):
+            value = str(info.get("issue_id", "") or "").strip()
+        else:
+            value = str(info or "").strip()
+        if value and value.lower() != "none":
+            ids[str(platform)] = value
+    return ids
+
+
+def fetch_known_replica_records(raw_key: str) -> dict[str, dict]:
+    """Fetch only the replicas recorded in the local raw document.
+
+    Same record shape as ``list_open_issue_records`` so consumers that filter
+    by title identity can reuse it without change. Uses one direct fetch per
+    platform instead of paging every issue (raw-20261207T212131Z).
+    """
+    records: dict[str, dict] = {}
+    ids = read_local_platform_ids(raw_key)
+    for platform, issue_id in ids.items():
+        handler = _handler_for(platform)
+        if handler is None:
+            continue
+        details, error = _retry_read(lambda: handler.fetch_issue(issue_id))
+        if not isinstance(details, dict) or not details:
+            continue
+        records[f"{platform}:{issue_id}"] = {
+            "platform": platform,
+            "issue_id": issue_id,
+            "title": details.get("title", ""),
+            "body": details.get("body", ""),
+            "state": details.get("state", "OPEN"),
+        }
+    return records
+
+
 def _discover_one(platform: str, raw_key: str) -> dict:
     """Read a single platform replica. Uncertainty is `unknown`, never `missing`."""
     handler = _handler_for(platform)
     if handler is None:
         return {"status": "unknown", "reason": "transport_unavailable",
                 "error": "configured platform unavailable"}
+
+    # Fast path: if the local raw already records this platform's replica id,
+    # confirm it directly instead of enumerating every platform issue. One
+    # fetch is enough; the identity check below still decides ok/missing.
+    known = read_local_platform_ids(raw_key).get(platform, "")
+    if known:
+        details, error = _retry_read(lambda: handler.fetch_issue(known))
+        if isinstance(details, dict) and details and is_identity_title(details.get("title", ""), raw_key):
+            return {
+                "status": "ok", "raw_key": f"raw-{raw_key}", "issue_id": known,
+                "url": details.get("url", ""), **details,
+            }
+        # Known id stale or unreadable -> fall through to real search. Never
+        # turn a failed direct read into `missing` (absence must be verified).
 
     found, error = _retry_read(lambda: handler.search_raw_issue(raw_key))
     if not isinstance(found, dict):
@@ -1714,6 +2075,48 @@ def check_and_claim_assignee(platform: str, issue_number: str, my_login: str) ->
 
 def create_pr(branch: str, base: str = "develop", title: str = "", body: str = "") -> dict:
     return {h.name: _safe(h.create_pr, branch, base, title, body) for h in _handlers()}
+
+
+def pr_create_with_claim(raw_key: str, branch: str, base: str, title: str, body: str,
+                         claim: bool = True) -> dict:
+    """Create a PR and coordinate who holds the `doing` claim across devices.
+
+    Returns {"decision": "acquired"|"claimed"|"degraded", "pr": {...}}:
+      acquired  — this PR holds the doing label after confirm (unique holder)
+      claimed   — this PR does NOT hold doing (another holder or claim didn't stick)
+      degraded  — confirm read failed (debt, not fact)
+
+    Gitee writes `labels` atomically at create time; GitHub has no create-time
+    label and instead adds it right after creation. A post-create confirm read
+    is the cross-platform fallback and is never skipped (raw-20261208T073734Z).
+    """
+    platforms = configured_platforms()
+    if not platforms:
+        return {"decision": "degraded", "reason": "no configured platform"}
+    handler = _handler_for(platforms[0])
+    if not handler:
+        return {"decision": "degraded", "reason": "handler unavailable", "raw_key": raw_key}
+
+    if claim and handler.name == "gitee":
+        pr = handler.create_pr(branch, base, title, body, labels=DOING_LABEL)
+    else:
+        pr = handler.create_pr(branch, base, title, body)
+        if claim and pr.get("status") == "created" and pr.get("number"):
+            handler.add_label(pr["number"], DOING_LABEL)
+
+    if pr.get("status") != "created":
+        return {"decision": "degraded", "pr": pr}
+
+    try:
+        labels = handler.pr_labels(pr.get("number", ""))
+    except Exception:
+        labels = None
+    if labels is None:
+        return {"decision": "degraded", "pr": pr}
+
+    if DOING_LABEL in [str(x).lower() for x in labels]:
+        return {"decision": "acquired", "pr": pr}
+    return {"decision": "claimed", "pr": pr}
 
 
 def guarded_pr_update(
@@ -2352,6 +2755,30 @@ if __name__ == "__main__":
         if result and len(created) == len(result):
             raise SystemExit(0)
         raise SystemExit(3 if created else 1)
+    elif len(a) > 1 and a[1] == "wt-claim-decision":
+        result, code = wt_claim_decision(a[2] if len(a) > 2 else "")
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        raise SystemExit(code)
+    elif len(a) > 1 and a[1] == "doing-status":
+        result = doing_status(a[2] if len(a) > 2 else "")
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        # read-only: always 0 on success; 1 only on hard error
+        raise SystemExit(0 if result.get("platforms") is not None else 1)
+    elif len(a) > 1 and a[1] == "doing-handoff":
+        # argv: doing-handoff <raw_key> [--to <session>] [--agent <agent>]
+        key = a[2] if len(a) > 2 else ""
+        to_s = a[4] if len(a) > 4 and a[3] == "--to" else ""
+        agent = a[6] if len(a) > 6 and a[5] == "--agent" else ""
+        rec = handoff_local_ownership(key, to_session=to_s, to_agent=agent)
+        print(json.dumps({"session": to_s, "agent": agent, "record": rec}, indent=2, ensure_ascii=False))
+        raise SystemExit(0 if rec else 1)
+    elif len(a) > 1 and a[1] == "doing-abandon":
+        key = a[2] if len(a) > 2 else ""
+        ok = abandon_local_ownership(key)
+        # also release the platform label so the task returns to the pool
+        rel = release_doing(key)
+        print(json.dumps({"local_removed": ok, "release": rel}, indent=2, ensure_ascii=False))
+        raise SystemExit(0 if not rel.get("failures") else 1)
     elif len(a) > 1 and a[1] == "claim-doing":
         result = claim_doing(a[2] if len(a) > 2 else "")
         print(json.dumps(result, indent=2, ensure_ascii=False))

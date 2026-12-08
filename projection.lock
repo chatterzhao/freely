@@ -37,7 +37,7 @@
       "kind": "hooks",
       "source": "docs/system/workspace/hooks/pre-commit.sh",
       "target": ".githooks/pre-commit",
-      "sha256": "8d72c254f92a53be4a22a8bd7a10286ded2e5080c6efe39d2d0a331c30d442ea",
+      "sha256": "59244747b6c082c80c71369e035e0a7769ff35b8cb0758095bf41910c66b100d",
       "mode": "delegate",
       "note": "wrapper must exec this truth script"
     },
@@ -117,7 +117,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/skills/deploy-skills",
       "target": "bin/deploy-skills",
-      "sha256": "156885e87538fb46fc99f852ea1802f04fda092df461fd45076d383b3de3eb38",
+      "sha256": "9a4c3a35e41f5bd99a3affaf6fe88998ad54b241d3ef5d504e43a833999db505",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -125,7 +125,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/runtime/gitee-issue.py",
       "target": "bin/gitee-issue",
-      "sha256": "1dbdb6b89ab7555588f099260e9eb5f6ee086aac0ea8c4bbcd0bce11c710c213",
+      "sha256": "0590ac90a44e13db74f267aaca5ab6423a413cb9ca017ceeeac812cccb28e358",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -205,7 +205,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-create-guarded",
       "target": "bin/pr-create-guarded",
-      "sha256": "d6168abfa63453df78e79456f338213bf032d21bae35cb83fdd9032ab55c33f4",
+      "sha256": "4bad41ce50c081fcee7a49be0032ef913a85505768045b65a5f424e13cdd1c80",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -213,7 +213,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-merge-guarded",
       "target": "bin/pr-merge-guarded",
-      "sha256": "c4aa78c578a1c325a77dd754ebed5db5a902f08445744c3003c13b52d51fdb89",
+      "sha256": "b1ed2edf5d43a9018bc5e3f93e457c69d77f35b7cf8a5ee3590ec1558eba3692",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -245,7 +245,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/projection_verify.py",
       "target": "bin/projections",
-      "sha256": "9485212f81e39cb859848df1dddc5732148a4c61c56447cd9316d7fdb2f37b0c",
+      "sha256": "cde68aa108ecdd620e8d5d99513df8ffe829d95c0fd1f71ed6fd388547b8e5dc",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -501,7 +501,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-close",
       "target": "bin/wt-close",
-      "sha256": "72db4ac44cf3df4f9de5cb09c4bfa80bd239352e5c15ef0e024dc2c0122c8b87",
+      "sha256": "ffaad71d44cd6a1f1e4b5313ef93c5a7930480cfa60572e77dff99122cb2c65a",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -509,7 +509,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-create",
       "target": "bin/wt-create",
-      "sha256": "fcae12e739fa54b79790e20ab582b9f2f44d142163d3955ea2be8a5d5243638b",
+      "sha256": "e8fdf81615194003d78c80807e3c84b3ce047e1f604818f6c5f485f4f5c302a9",
       "mode": "delegate",
       "note": "exec projection"
     },

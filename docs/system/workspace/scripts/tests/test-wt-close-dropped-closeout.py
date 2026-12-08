@@ -45,6 +45,7 @@ PA_PATH = Path(os.environ.get("FREELY_PA_PATH")
 WT_CLOSE_PATH = Path(os.environ.get("FREELY_WT_CLOSE_PATH")
                      or ROOT / "docs/system/workspace/scripts/worktree/wt-close")
 LIFECYCLE_DIR = ROOT / "docs/system/workspace/scripts/lifecycle"
+os.environ["FREELY_CLOSEOUT_TEST_BYPASS"] = "unit-test:isolated close ordering with fake handlers"
 _spec = importlib.util.spec_from_file_location("platform_adapter_dropped", PA_PATH)
 pa = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(pa)

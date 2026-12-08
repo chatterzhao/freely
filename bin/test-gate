@@ -33,6 +33,41 @@ _test_gate_write() {
   mv "$tmp" "$gate_file"
 }
 
+_assert_upstream_aligned() {
+  # Fail-closed read-only check: tests must never bind evidence to a stale HEAD
+  # (raw-20261207T083400Z / docs/LAWS.md:75). No auto-merge, no rebase, no waiver.
+  local wt="$1" remote="${2:-origin}" base="${3:-develop}" out behind ahead
+  if ! out="$(git -C "$wt" fetch "$remote" "$base" 2>&1)"; then
+    cat >&2 <<EOF
+[test-gate] UPSTREAM ALIGNMENT GATE FAILED — cannot fetch $remote/$base
+$out
+对齐后重跑（LAWS.md:75 二选一）:
+  git -C "$wt" merge --no-edit $remote/$base
+  git -C "$wt" rebase $remote/$base
+EOF
+    return 1
+  fi
+  behind="$(git -C "$wt" rev-list --count "HEAD..$remote/$base" 2>/dev/null || echo 0)"
+  ahead="$(git -C "$wt" rev-list --count "$remote/$base..HEAD" 2>/dev/null || echo 0)"
+  if [[ "$behind" -gt 0 ]]; then
+    cat >&2 <<EOF
+[test-gate] UPSTREAM ALIGNMENT GATE FAILED — test worktree is $behind commit(s) behind $remote/$base (ahead=$ahead)
+禁止在过期代码上跑测试并产生证据。按 LAWS.md:75 二选一对齐:
+  1) 合并上游（保留本工位历史，适合 test-pre-merge 沙箱）:
+     git -C "$wt" merge --no-edit $remote/$base
+  2) restack/rebase（适合需要线性历史的 fix|feature 工位）:
+     git -C "$wt" rebase $remote/$base
+冲突处理: 读懂两边改动后逐文件解决，禁止盲目 ours/theirs；逐文件 git add；
+可用 check_rebase_integrity 的 post-rewrite marker 检查是否丢文件。
+可能冲突面:
+EOF
+    git -C "$wt" diff --name-only "HEAD...$remote/$base" 2>/dev/null | head -20 >&2 || true
+    echo "对齐后重新运行 test-gate run，绑定新 HEAD 的证据。" >&2
+    return 1
+  fi
+  return 0
+}
+
 cmd_run() {
   local target="" command=""
   while [[ $# -gt 0 ]]; do
@@ -54,6 +89,7 @@ cmd_run() {
   branch="$(git -C "$target" rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
   [[ "$branch" == test-pre-merge-* ]] || {
     log_error "test-gate run: '$target' is not a test-pre-merge-* worktree"; return 2; }
+  _assert_upstream_aligned "$target" || return 1
   local helper="$ROOT_DIR/docs/system/workspace/scripts/quality/test-evidence.py"
   [[ -f "$helper" ]] || { log_error "test-gate run: missing $helper"; return 2; }
 

@@ -1,0 +1,11 @@
+test_errors_are_not_silently_swallowed (__main__.DeploySkillsMsysTests.test_errors_are_not_silently_swallowed) ... ok
+test_failed_deploy_exits_nonzero (__main__.DeploySkillsMsysTests.test_failed_deploy_exits_nonzero) ... ok
+test_no_xargs (__main__.DeploySkillsMsysTests.test_no_xargs) ... ok
+test_python_reads_path_from_argv (__main__.DeploySkillsMsysTests.test_python_reads_path_from_argv) ... ok
+test_real_dry_run_succeeds_under_large_env (__main__.DeploySkillsMsysTests.test_real_dry_run_succeeds_under_large_env) ... ok
+test_trim_uses_bash_expansion (__main__.DeploySkillsMsysTests.test_trim_uses_bash_expansion) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.195s
+
+OK

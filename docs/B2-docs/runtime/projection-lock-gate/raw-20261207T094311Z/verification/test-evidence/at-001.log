@@ -1,0 +1,7 @@
+test_pre_commit_and_pr_merge_call_verify (__main__.ProjectionGateTests.test_pre_commit_and_pr_merge_call_verify) ... ok
+test_record_sync_heals_copy (__main__.ProjectionGateTests.test_record_sync_heals_copy) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.074s
+
+OK

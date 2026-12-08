@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import windows_test_support as wbs  # raw-20261207T095011Z: no WSL shim
 
 START = "# Determine session state"
 END = "# Build review prompt"
@@ -67,7 +68,7 @@ def run_block(src: Path, acp: int, rounds: int) -> tuple[int, str, str]:
         )
         sp = Path(td) / "run.sh"
         sp.write_text(script, encoding="utf-8")
-        r = subprocess.run(["bash", str(sp)], capture_output=True, text=True, timeout=60)
+        r = subprocess.run(wbs.bash_args(sp), capture_output=True, text=True, timeout=60)
         return r.returncode, (r.stdout or "") + (r.stderr or ""), sf.read_text(encoding="utf-8")
 
 

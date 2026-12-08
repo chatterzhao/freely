@@ -10,8 +10,9 @@ A projection is a copy that something else executes or reads:
 
 `projection.lock` records source path + sha256 + target for each pair. `verify`
 re-hashes and refuses on any mismatch; `record` refreshes the lock after an
-intentional change. Nothing here mutates a projection — a drifted copy is a
-failure to report, never something to silently overwrite.
+intentional change. `record --sync` copies truth onto a drifted projection before re-locking;
+  without --sync, record never mutates a projection and a drifted copy remains
+  a failure to report (raw-20261207T094311Z).
 
 CLI:
     projection_verify.py verify [--project PATH] [--json]
@@ -25,6 +26,7 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -248,7 +250,31 @@ def verify(root: Path, as_json: bool) -> int:
     return 0 if not problems else 1
 
 
-def record(root: Path, skills_roots: list[Path], as_json: bool) -> int:
+def sync_projections(root: Path) -> int:
+    """Copy truth onto copy-mode projections recorded in the lock.
+
+    Explicit, audited self-heal for `record --sync`: delegate wrappers and the
+    generated AGENTS template are never overwritten.
+    """
+    doc = load_lock(root) or {}
+    copied = 0
+    for item in doc.get("entries", []):
+        if item.get("mode") != "copy" or item.get("kind") == "agents":
+            continue
+        source = root / item.get("source", "")
+        target = Path(item.get("target", ""))
+        if not target.is_absolute():
+            target = root / target
+        if source.is_file() and target.parent.is_dir():
+            shutil.copy2(source, target)
+            copied += 1
+    return copied
+
+
+def record(root: Path, skills_roots: list[Path], as_json: bool,
+           sync: bool = False) -> int:
+    if sync:
+        sync_projections(root)
     entries = collect(root, [])
     doc = {
         "schema_version": 1,
@@ -301,6 +327,9 @@ def main() -> int:
         p.add_argument("--skills-root", action="append", default=[],
                        help="deployed skills root to include (repeatable)")
         p.add_argument("--json", action="store_true")
+        if name == "record":
+            p.add_argument("--sync", action="store_true",
+                           help="copy truth onto drifted projections before re-locking")
     args = ap.parse_args()
 
     root = Path(args.project).resolve() if args.project else Path(__file__).resolve().parents[5]
@@ -309,7 +338,7 @@ def main() -> int:
         return 2
     roots = [Path(p).expanduser() for p in args.skills_root]
     if args.command == "record":
-        return record(root, roots, args.json)
+        return record(root, roots, args.json, getattr(args, "sync", False))
     return verify(root, args.json)
 
 
