@@ -4854,7 +4854,8 @@
 ### committed_issues
 1. `I-20261208T145938Z-A`
 - milestone: M-20261208T145938Z-A
-- status: in_dev
+- status: completed
+- completed_at: '2026-12-08T15:30:00Z'
 - issue_path: docs/B2-docs/worktree/develop-ref-sync/raw-20261208T145938Z/issues/I-20261208T145938Z-A.md
 ### completed_issues
 

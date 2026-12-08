@@ -20,11 +20,11 @@
 - test_command: python3 docs/system/workspace/scripts/tests/test-develop-ref-sync-idempotency.py -v
 - expected_output: OK (3 tests)
 - expected_RED_output: AssertionError (Step 1b lacks checked-out ff-only pattern)
-- actual_RED_output: (RED 阶段执行后填写)
-- actual_output: (GREEN 阶段执行后填写)
+- actual_RED_output: FAILED (failures=3) — Step1b/guard/duplicate guard 均未实现
+- actual_output: OK — 3 tests passed
 - evidence_file: docs/B2-docs/worktree/develop-ref-sync/raw-20261208T145938Z/verification/test-evidence/at-001.log
-- red-green-status: pending
-- status: pending
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""
@@ -48,11 +48,11 @@
 - test_command: python3 docs/system/workspace/scripts/tests/test-develop-ref-sync-idempotency.py -v
 - expected_output: OK (3 tests)
 - expected_RED_output: AssertionError (guard script missing)
-- actual_RED_output: (RED 阶段执行后填写)
-- actual_output: (GREEN 阶段执行后填写)
+- actual_RED_output: FAILED (failures=3) — Step1b/guard/duplicate guard 均未实现
+- actual_output: OK — 3 tests passed
 - evidence_file: docs/B2-docs/worktree/develop-ref-sync/raw-20261208T145938Z/verification/test-evidence/at-002.log
-- red-green-status: pending
-- status: pending
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""
@@ -76,11 +76,11 @@
 - test_command: python3 docs/system/workspace/scripts/tests/test-develop-ref-sync-idempotency.py -v
 - expected_output: OK (3 tests)
 - expected_RED_output: AssertionError (duplicate merge guard missing)
-- actual_RED_output: (RED 阶段执行后填写)
-- actual_output: (GREEN 阶段执行后填写)
+- actual_RED_output: FAILED (failures=3) — Step1b/guard/duplicate guard 均未实现
+- actual_output: OK — 3 tests passed
 - evidence_file: docs/B2-docs/worktree/develop-ref-sync/raw-20261208T145938Z/verification/test-evidence/at-003.log
-- red-green-status: pending
-- status: pending
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""
@@ -93,6 +93,8 @@
 - target_environment: feature-local
 - required_evidence: 3 项断言
 - blocker_taxonomy: execution_pending_or_failed
+1. test_pr_create_step1b_uses_ff_only_for_checked_out_base — 断言 Step1b 含 ff-only/dirty guard/分支判定
+2. test_pr_merge_has_duplicate_merge_guard — 断言 pr-merge 含 duplicate 与 is-ancestor 判据
 
 ## Integration
 - acceptance_target: 真实 git ff-only 同步 + guard 脚本真实执行
@@ -100,6 +102,7 @@
 - target_environment: test-pre-merge-20261208T145938Z-b1
 - required_evidence: 3 ok
 - blocker_taxonomy: execution_pending_or_failed
+1. test_conflict_marker_guard_fails_closed — 真实执行 guard：含标记文件 rc=1、干净文件 rc=0
 
 ## End-to-End
 - acceptance_target: develop 受保护分支不被假脏污染、冲突标记无法提交、同 raw 不重复合并
@@ -107,6 +110,8 @@
 - target_environment: test-pre-merge-20261208T145938Z-b1 → develop merge chain
 - required_evidence: guarded merge receipts
 - blocker_taxonomy: execution_pending_or_failed
+1. 在 test-pre-merge 工位执行完整 test_command（test-develop-ref-sync-idempotency.py -v），确认 3 ok
+2. pr-create-guarded dry-run gate 通过；pr-merge-guarded dry-run 通过（合并后补 receipt）
 
 ## Real-Environment
 - real_environment_status: pass

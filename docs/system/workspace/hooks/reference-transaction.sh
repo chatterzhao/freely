@@ -165,6 +165,16 @@ DELETE_BLOCK
     continue
   fi
 
+  # ── Residual conflict markers: fail-closed on protected ref updates ──
+  # raw-20261208T145938Z: inspect the incoming commit tree, not the working
+  # tree, so this works from any worktree. `<<<<<<< `/`>>>>>>> ` are
+  # unambiguous; a bare `=======` is a valid markdown setext underline.
+  if git grep -nE '^(<<<<<<< |>>>>>>> )' "$new_oid" -- >/dev/null 2>&1; then
+    echo "[HOOK] Ref update blocked: residual conflict marker in $new_oid" >&2
+    git grep -nE '^(<<<<<<< |>>>>>>> )' "$new_oid" -- >&2 || true
+    exit 1
+  fi
+
   if [[ -n "${FREELY_SKIP_IBM_GATE:-}" ]]; then
     # --reason gate: env var bypass must carry valid business reason
     if ! echo "${FREELY_SKIP_IBM_GATE}" | grep -q "^违规绕过门禁中，理由充分，是："; then
