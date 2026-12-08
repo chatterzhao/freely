@@ -9,12 +9,16 @@ platform_ids:
     issue_id: '5036'
     url: https://github.com/chatterzhao/freely/issues/5036
     synced_at: ''
+  gitee:
+    issue_id: IL1EFX
+    url: https://gitee.com/zhaoquan/freely/issues/IL1EFX
+    synced_at: '2026-12-08T11:19:17Z'
 primary_platform: github
 canonical_issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261208T110554Z/issues/I-20261208T110554Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-08T11:05:54Z'
-updated_at: '2026-12-08T11:09:16Z'
+updated_at: '2026-12-08T11:19:17Z'
 intake_id: ''
 author: platform
 channel: gitee
