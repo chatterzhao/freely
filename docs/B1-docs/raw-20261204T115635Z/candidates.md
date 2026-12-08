@@ -9,7 +9,7 @@ milestone: M-20261204T115635Z-A
 - candidate_format_version: v2
 - title: argv 传路径 + 去 xargs + 不吞错 + 失败非零退出
 - milestone: M-20261204T115635Z-A
-- status: promoted
+- status: absorbed
 - promoted_issue_id: I-20261204T115635Z-A
 - promoted_issue_path: docs/B2-docs/platform/deploy-skills-msys-path/raw-20261204T115635Z/issues/I-20261204T115635Z-A.md
 - design_verdict: 实现不完整
