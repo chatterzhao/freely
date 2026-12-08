@@ -149,6 +149,8 @@
   <text x="65" y="1251" fill="#333">promote-finalize-utf8</text>
   <rect id="story-projection-refresh" x="55" y="1234" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1247" fill="#333">projection-refresh</text>
+  <rect id="story-doctor-source-mode" x="55" y="1238" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
+  <text x="65" y="1251" fill="#333">doctor-source-mode</text>
   <rect id="epic-git-worktree" x="35" y="1240" width="730" height="170" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" rx="4"/>
   <text x="50" y="1256" font-size="14" font-weight="bold" fill="#1565c0">git-worktree</text>
   <rect id="story-branch-pr" x="55" y="1266" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
@@ -475,6 +477,8 @@
   <text x="65" y="3719" fill="#333">close-merged</text>
   <rect id="epic-runtime" x="35" y="3732" width="730" height="746" fill="#e0f2f1" stroke="#00695c" stroke-width="2" rx="4"/>
   <text x="50" y="3748" font-size="14" font-weight="bold" fill="#00695c">runtime</text>
+  <rect id="story-doctor-install-state" x="55" y="4456" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4469" fill="#333">doctor-install-state</text>
   <rect id="story-init-runtime-sync" x="55" y="4458" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4471" fill="#333">init-runtime-sync</text>
   <rect id="story-init-default-branch" x="55" y="4462" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>

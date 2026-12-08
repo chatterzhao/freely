@@ -24908,6 +24908,10 @@ DOCTOR_HELP
     _isc_out="$(python3 "$_isc" --project "$project" --json 2>&1)" || _isc_rc=$?
     if [[ "$_isc_rc" -eq 0 ]]; then
       echo "install_state: ok"
+    elif git -C "$ROOT_DIR" rev-parse --git-dir >/dev/null 2>&1; then
+      # raw-20261208T161439Z: source checkout has no packaged activation by design.
+      echo "install_state: not_applicable (source checkout)"
+      echo "  dev 模式无需 install_state；如需验证安装版，运行 freely-package --version auto --activate"
     else
       echo "install_state: MISMATCH"
       printf '%s\n' "$_isc_out"
