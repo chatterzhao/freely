@@ -4592,6 +4592,24 @@
 - status: completed
 - completed_at: 2026-12-08T13:27:00Z
 - issue_path: docs/B2-docs/a2a/protocol-health/raw-20261104T080033Z/issues/I-20261104T080033Z-A.md
+
+## M-20261201T061214Z-A
+- title: fix — issue-sync frontmatter Windows 安全
+- status: active
+### candidate_issues
+1. `C-20261201T061214Z-A`
+- milestone: M-20261201T061214Z-A
+- status: promoted
+- promoted_issue_id: `I-20261201T061214Z-A`
+- promoted_issue_path: docs/B2-docs/platform/issue-sync-modules/raw-20261201T061214Z/issues/I-20261201T061214Z-A.md
+- source_candidate: docs/B1-docs/raw-20261201T061214Z/candidates.md#C-20261201T061214Z-A
+### committed_issues
+1. `I-20261201T061214Z-A`
+- milestone: M-20261201T061214Z-A
+- status: completed
+- completed_at: 2026-12-08T13:30:00Z
+- issue_path: docs/B2-docs/platform/issue-sync-modules/raw-20261201T061214Z/issues/I-20261201T061214Z-A.md
+
 ## M-20261130T130823Z-A
 - title: fix — pre-commit orphan audit（已修复，dropped）
 - status: active

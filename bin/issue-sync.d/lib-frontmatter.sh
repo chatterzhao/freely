@@ -3,12 +3,31 @@
 # Frontmatter, issue-document resolution and raw lifecycle effects.
 # Single owner of every `_fm_*` call: the lifecycle CLI, never inline YAML.
 
+# Windows/Git Bash: a native python3 cannot open an MSYS path (/d/...), and a
+# silent `2>/dev/null || true` turns that read failure into "no value" — making
+# every platform_ids-dependent action degrade or skip. Read the file bytes via
+# stdin (host code page never decides) and let real failures propagate.
 _fm_get() {
-  python3 "$_FM_CLI" get --file "$1" --key "$2" 2>/dev/null || true
+  local file="$1" key="$2"
+  [[ -f "$file" ]] || return 0
+  python3 -c "
+import yaml, sys
+content = sys.stdin.buffer.read().decode('utf-8')
+if not content.startswith('---'): sys.exit(0)
+parts = content.split('---', 2)
+if len(parts) < 3: sys.exit(0)
+fm = yaml.safe_load(parts[1]) or {}
+val = fm.get('$key', '')
+if isinstance(val, (dict, list)):
+  import json; print(json.dumps(val))
+elif val is not None:
+  print(val)
+" < "$file"
 }
 
 _fm_set() {
-  python3 "$_FM_CLI" set --file "$1" --key "$2" --value "$3" 2>/dev/null || true
+  local file; file="$(_py_path "$1")"
+  python3 "$_FM_CLI" set --file "$file" --key "$2" --value "$3"
 }
 
 _fm_set_str() {
@@ -58,7 +77,17 @@ _issue_file_for() {
 }
 
 _fm_has_key() {
-  python3 "$_FM_CLI" has-key --file "$1" --key "$2" 2>/dev/null
+  local file="$1" key="$2"
+  [[ -f "$file" ]] || return 1
+  python3 -c "
+import yaml, sys
+content = sys.stdin.buffer.read().decode('utf-8')
+if not content.startswith('---'): sys.exit(1)
+parts = content.split('---', 2)
+if len(parts) < 3: sys.exit(1)
+fm = yaml.safe_load(parts[1]) or {}
+sys.exit(0 if '$key' in fm else 1)
+" < "$file"
 }
 
 _raw_effect() {
