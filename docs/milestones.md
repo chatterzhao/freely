@@ -4822,3 +4822,21 @@
 - issue_path: docs/B2-docs/runtime/tauri-probe/raw-20261104T080124Z/issues/I-20261104T080124Z-A.md
 ### completed_issues
 
+## M-20261104T080047Z-A
+- title: docs — 收敛入口文档链路
+- status: active
+### candidate_issues
+1. `C-20261104T080047Z-A`
+- milestone: M-20261104T080047Z-A
+- status: promoted
+- promoted_issue_id: `I-20261104T080047Z-A`
+- promoted_issue_path: docs/B2-docs/docs/entry-doc/raw-20261104T080047Z/issues/I-20261104T080047Z-A.md
+- source_candidate: docs/B1-docs/raw-20261104T080047Z/candidates.md#C-20261104T080047Z-A
+### committed_issues
+1. `I-20261104T080047Z-A`
+- milestone: M-20261104T080047Z-A
+- status: completed
+- completed_at: 2026-12-08T15:10:00Z
+- issue_path: docs/B2-docs/docs/entry-doc/raw-20261104T080047Z/issues/I-20261104T080047Z-A.md
+### completed_issues
+
