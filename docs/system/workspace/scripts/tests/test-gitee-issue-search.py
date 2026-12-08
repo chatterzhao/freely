@@ -224,11 +224,11 @@ class GiteeHandlerSearchTests(unittest.TestCase):
             {"number": "IL2", "title": f"mentions raw-{RAW_KEY} in body", "html_url": "u2", "state": "open"},
         ])
         found = self.handler.search_raw_issue(RAW_KEY)
-        self.assertEqual(len(self.calls), 1, "exactly one server-side search read")
-        self.assertEqual(self.calls[0][0], "search")
+        self.assertEqual(len(self.calls), 2, "state=all is invalid on Gitee; open + closed reads")
+        self.assertTrue(all(c[0] == "search" for c in self.calls))
         self.assertIn(f"raw-{RAW_KEY}", self.calls[0])
-        self.assertIn("--state", self.calls[0])
-        self.assertEqual(self.calls[0][self.calls[0].index("--state") + 1], "all")
+        states = [c[c.index("--state") + 1] for c in self.calls]
+        self.assertEqual(states, ["open", "closed"])
         self.assertTrue(
             all(call[0] != "list" for call in self.calls),
             "full enumeration via `list` must be removed",
