@@ -800,7 +800,21 @@ do_initial_merge() {
     _local_head="$(git rev-parse "$target" 2>/dev/null || true)"
     _origin_head="$(git rev-parse "$_origin_ref")"
     if [[ -n "$_local_head" ]] && git merge-base --is-ancestor "$_local_head" "$_origin_head" 2>/dev/null; then
-      git update-ref "refs/heads/$target" "$_origin_head"
+      # raw-20261208T095516Z: update-ref moves only the ref. When $target is
+      # the checked-out branch (this script runs from the main repo on
+      # develop), HEAD moves while index/worktree stay put -> fake dirty
+      # files and a merge/stash retry loop. Use a real ff-only merge for the
+      # checked-out branch; keep update-ref for non-checked-out branches
+      # (wt-create/wt-close pattern).
+      _current_branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+      if [[ "$_current_branch" == "$target" ]]; then
+        if ! git merge --ff-only "$_origin_head" >/dev/null 2>&1; then
+          echo "[MERGE-GUARD] cannot fast-forward checked-out $target (dirty or diverged)" >&2
+          return 1
+        fi
+      else
+        git update-ref "refs/heads/$target" "$_origin_head"
+      fi
       echo "[MERGE-GUARD] local $target fast-forwarded to ${_origin_head:0:8}"
     fi
   fi
