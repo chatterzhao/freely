@@ -355,7 +355,7 @@ dev:             │           └── RED→实现 ──→ test-GREEN ─�
 
 | 命令 | 内部步骤 |
 |------|---------|
-| `freely feedback --repo <repo> --title "..." --body "..."` | 在 GitHub 创建 raw issue（raw issue 不存在时需要） |
+| `freely feedback --title "..." --kind fix --body "..."` | 在 GitHub 创建 raw issue（raw issue 不存在时需要） |
 | `wt-create --raw-key <key> --source platform --kind <fix|feature|hotfix> --slug <slug>` | `git fetch origin develop` → `git update-ref` → `git worktree add` → test-pre-merge worktree → raw-issue-pull → platform_ids fill |
 | `pr-create-guarded` | `git pull origin develop` → `pr-merge-guarded --dry-run` → `git push origin HEAD` → `platform-adapter create-pr` |
 | `pr-review-guarded` | 6 维独立 review (correctness / security / performance / reuse / governance / testing) → verdict 文档 (pass/fail) |

@@ -4728,3 +4728,21 @@
 - completed_at: 2026-12-08T14:30:00Z
 - issue_path: docs/B2-docs/tooling/doc-schema/raw-20261104T080236Z/issues/I-20261104T080236Z-A.md
 ### completed_issues
+
+## M-20261104T080243Z-A
+- title: feat — 命令用法统一
+- status: active
+### candidate_issues
+1. `C-20261104T080243Z-A`
+- milestone: M-20261104T080243Z-A
+- status: promoted
+- promoted_issue_id: `I-20261104T080243Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/command-usage/raw-20261104T080243Z/issues/I-20261104T080243Z-A.md
+- source_candidate: docs/B1-docs/raw-20261104T080243Z/candidates.md#C-20261104T080243Z-A
+### committed_issues
+1. `I-20261104T080243Z-A`
+- milestone: M-20261104T080243Z-A
+- status: completed
+- completed_at: 2026-12-08T14:40:00Z
+- issue_path: docs/B2-docs/tooling/command-usage/raw-20261104T080243Z/issues/I-20261104T080243Z-A.md
+### completed_issues
