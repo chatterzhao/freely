@@ -2,8 +2,8 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-report_path="$(mktemp -t freely-tauri-probe-validation-report).json"
-log_path="$(mktemp -t freely-tauri-probe-validation-log).txt"
+report_path="$(mktemp /tmp/freely-tauri-probe-validation-report.XXXXXX)"
+log_path="$(mktemp /tmp/freely-tauri-probe-validation-log.XXXXXX)"
 
 cleanup() {
   if [[ -n "${dev_pid:-}" ]]; then

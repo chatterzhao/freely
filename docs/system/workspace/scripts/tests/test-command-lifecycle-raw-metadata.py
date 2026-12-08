@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 import importlib.util
 import os
+import os
 import subprocess
+os.environ["FREELY_CLOSEOUT_TEST_BYPASS"] = "unit-test:isolated close state-commit ordering"
 
 import windows_test_support as wbs
 import tempfile
@@ -190,6 +192,8 @@ cmd_close() {
 }
 cmd_promote "$RAW_ID" "$CHILD_ID"
 [[ "$(_fm_get "$RAW_FILE" phase_state)" == "proposed" ]]
+# Isolated harness: the closeout gate is covered by test-raw-closeout-gate.py.
+_assert_closeout_legal() { :; }
 cmd_promote_finalize "$RAW_ID"
 '''
             env = dict(os.environ)

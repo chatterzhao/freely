@@ -1,0 +1,12 @@
+test_committed_no_pr_and_not_develop_blocks (__main__.CloseoutGateTests.test_committed_no_pr_and_not_develop_blocks) ... ok
+test_dropped_needs_closeout_note (__main__.CloseoutGateTests.test_dropped_needs_closeout_note) ... ok
+test_error_message_has_reason_and_skill_pointer (__main__.CloseoutGateTests.test_error_message_has_reason_and_skill_pointer) ... ok
+test_missing_brainstorms_blocks (__main__.CloseoutGateTests.test_missing_brainstorms_blocks) ... ok
+test_uncommitted_artifacts_block (__main__.CloseoutGateTests.test_uncommitted_artifacts_block) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.293s
+
+OK
+1
+1

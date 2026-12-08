@@ -163,9 +163,14 @@ PY
   ) || { echo "[ERROR] issue-sync close-orphans: cannot read platform_ids for $local_id" >&2; return 1; }
   local adapter="$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py"
   # argv contract: close-local-id <local_id> <platform_ids-json> [kind] [reason]
-  # close-orphans repairs linked/raw replicas regardless of phase, so it always
-  # asks for `completed`; dropped replicas are closed by the strict raw path
-  # (`issue-sync close`), which derives the reason from the local phase.
+  # Explicit B1-gate exemption (raw-20261208T074051Z): close-orphans is a
+  # replica-repair channel, not an issue lifecycle close. It fixes platform
+  # drift for an issue that is ALREADY terminal locally; it must not be blocked
+  # by (or silently bypass) the B1 closeout gate. require_b1=False is therefore
+  # intentional and documented here. Real issue closes go through the strict
+  # path (`issue-sync close` / `promote-finalize`), which enforces B1.
+  # It always asks for `completed`; dropped replicas are closed by the strict
+  # raw path, which derives the reason from the local phase.
   result=$(python3 "$adapter" close-local-id "$local_id" "$platform_ids" "$kind" "completed" 2>&1) || rc=$?
   printf '%s\n' "$result"
   if [[ "$rc" -eq 0 ]]; then

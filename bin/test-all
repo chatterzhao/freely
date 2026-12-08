@@ -29,6 +29,7 @@ CORE=(
   test-ci-machine-independence.py
   test-example-runtime-parity.py
   test-guidance-text-single-source.py
+  test-agents-md-merge-chain.py
   test-replica-metadata-decision.py
   test-install-state-cli.py
   test-b1-design-intent-audit.py
@@ -44,12 +45,18 @@ CORE=(
   test-feedback-edit-platform-discovery.py
   test-evidence-equivalence.py
   test-merge-followthrough-evidence.py
+  test-pr-merge-lock-queue
   test-retirement-gate-equivalence.py
   test-updated-row-reconciliation.py
   test-close-orphans-command.py
   test-close-orphans-batch.py
   test-wt-close-boundary.py
   test-gitee-delete-branch-path.py
+  test-gitee-update-preserve-doing.py
+  test-gitee-issue-search.py
+  test-platform-adapter-gitee-search.py
+  test-gitee-issue-label.py
+  test-platform-adapter-gitee-api-unified.py
   test-single-platform-materialize.py
   test-fullwidth-variable-boundary.py
   test-actionable-comment-error.py
@@ -69,6 +76,7 @@ CORE=(
   test-bin-projection.py
   test-runtime-split.py
   test-cross-process-contract.py
+  test-no-bare-bash-subprocess.py
   test-coordination-contract.py
   test-skill-merge-compat.py
   test-skill-frontmatter-contract.py
@@ -107,11 +115,14 @@ CORE=(
   test-github-label-autocreate.py
   test-wt-create-doing-claim.py
   test-wt-create-claim-exit.py
+  test-cross-platform-gate-rules.py
+  test-wt-claim-decision-exit-code.py
 )
 CI_CORE=(
   test-ci-machine-independence.py
   test-example-runtime-parity.py
   test-guidance-text-single-source.py
+  test-agents-md-merge-chain.py
   test-replica-metadata-decision.py
   test-install-state-cli.py
   test-b1-design-intent-audit.py
@@ -127,12 +138,18 @@ CI_CORE=(
   test-feedback-edit-platform-discovery.py
   test-evidence-equivalence.py
   test-merge-followthrough-evidence.py
+  test-pr-merge-lock-queue
   test-retirement-gate-equivalence.py
   test-updated-row-reconciliation.py
   test-close-orphans-command.py
   test-close-orphans-batch.py
   test-wt-close-boundary.py
   test-gitee-delete-branch-path.py
+  test-gitee-update-preserve-doing.py
+  test-gitee-issue-search.py
+  test-platform-adapter-gitee-search.py
+  test-gitee-issue-label.py
+  test-platform-adapter-gitee-api-unified.py
   test-single-platform-materialize.py
   test-fullwidth-variable-boundary.py
   test-actionable-comment-error.py
@@ -152,6 +169,7 @@ CI_CORE=(
   test-bin-projection.py
   test-runtime-split.py
   test-cross-process-contract.py
+  test-no-bare-bash-subprocess.py
   test-coordination-contract.py
   test-skill-merge-compat.py
   test-skill-frontmatter-contract.py
@@ -186,6 +204,7 @@ CI_CORE=(
   test-scan-frontmatter-nested.py
   test-wt-create-doing-claim.py
   test-wt-create-claim-exit.py
+  test-wt-claim-decision-exit-code.py
 )
 EXTRA=(
   test-platform-write-channel

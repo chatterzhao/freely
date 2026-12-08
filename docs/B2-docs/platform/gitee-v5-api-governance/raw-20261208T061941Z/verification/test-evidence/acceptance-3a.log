@@ -1,0 +1,26 @@
+﻿python.exe : test_add_and_replace_require_labels (__main__.GiteeIssueLabelCliTests.test_add_and_replace_require_labels)
+ ... ok
+所在位置 行:1 字符: 364
++ ... nction Run-Test($file,$cls,$out) { & $py "$t/$file" $cls 2>&1 | Out-F ...
++                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_add_and_re..._labels) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_add_posts_json_array_to_atomic_endpoint (__main__.GiteeIssueLabelCliTests.test_add_posts_json_array_to_atomic_endp
+oint) ... ok
+test_existing_subcommands_do_not_regress (__main__.GiteeIssueLabelCliTests.test_existing_subcommands_do_not_regress) ..
+. ok
+test_list_gets_labels_collection (__main__.GiteeIssueLabelCliTests.test_list_gets_labels_collection) ... ok
+test_parser_exposes_label_with_global_repo_normalization (__main__.GiteeIssueLabelCliTests.test_parser_exposes_label_wi
+th_global_repo_normalization) ... ok
+test_remove_deletes_comma_separated_batch (__main__.GiteeIssueLabelCliTests.test_remove_deletes_comma_separated_batch) 
+... ok
+test_remove_deletes_single_label_with_encoded_slash (__main__.GiteeIssueLabelCliTests.test_remove_deletes_single_label_
+with_encoded_slash) ... ok
+test_replace_puts_json_array_to_atomic_endpoint (__main__.GiteeIssueLabelCliTests.test_replace_puts_json_array_to_atomi
+c_endpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.102s
+
+OK

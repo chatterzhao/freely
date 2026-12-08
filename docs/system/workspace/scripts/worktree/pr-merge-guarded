@@ -61,7 +61,14 @@ Behavior:
   - supports fix/*, feature/*, feat/*, hotfix/*, release/* source branches
   - writes protected-branch merge receipts into merge commit messages
   - supports a controlled conflict completion path
-  - --dry-run: run all gates but skip git merge/issue-sync/develop-push
+  - concurrency: a merge-lock serializes merges into the shared develop; a second
+    session QUEUES (polls every MERGE_LOCK_INTERVAL, default 2s) up to
+    MERGE_LOCK_TIMEOUT (default 300s), then aborts with an explicit timeout.
+    Set MERGE_LOCK_TIMEOUT=0 for immediate fail-fast.
+  - --dry-run: run all gates but skip git merge/issue-sync/develop-push, and it
+    does NOT take the merge lock, so it is a safe read-only pre-check to run while
+    another merge holds the lock. A formal merge re-verifies all gates after it
+    takes the lock; dry-run only predicts, it never replaces the real merge.
   - gate bypass (--no-verify, etc.) is permanently forbidden
 USAGE
 }
@@ -78,23 +85,39 @@ merge_lock_dir() {
 }
 acquire_merge_lock() {
   local lock_dir; lock_dir="$(merge_lock_dir)"
-  local timeout="${MERGE_LOCK_TIMEOUT:-300}" waited=0 interval=2
+  local timeout="${MERGE_LOCK_TIMEOUT:-300}" interval="${MERGE_LOCK_INTERVAL:-2}" waited=0
   local lock_pid="" lock_pid_file="$lock_dir/pid"
   while ! mkdir "$lock_dir" 2>/dev/null; do
     # Diagnose: is another merge genuinely running, or is this a stale lock?
     if [[ -f "$lock_pid_file" ]]; then
       lock_pid=$(cat "$lock_pid_file" 2>/dev/null || true)
       if [[ -n "$lock_pid" ]] && kill -0 "$lock_pid" 2>/dev/null; then
-        cat >&2 <<LIVE_LOCK
+        # Bounded polling queue (raw-20261207T095916Z): a second session waits
+        # for the live lock to free instead of fail-fast. `waited` now actually
+        # accumulates; on timeout we abort with an explicit message + dry-run
+        # guidance. timeout<=0 degrades to immediate fail-fast (back-compat).
+        if [[ "$waited" -ge "$timeout" ]]; then
+          cat >&2 <<TIMEOUT_LOCK
 ╔══════════════════════════════════════════════════════════════╗
-║  [MERGE-GUARD] 另一个 merge 正在进行中                       ║
+║  [MERGE-GUARD] 等待 merge 锁超时，本次 merge 中止             ║
 ╠══════════════════════════════════════════════════════════════╣
-║  PID: $lock_pid
+║  已等待: ${waited}s (上限 ${timeout}s)
+║  持有者 PID: $lock_pid
 ║  Lock: $lock_dir
-║  请等待该 merge 完成后再试。                                  ║
+║                                                              ║
+║  另一个 merge 仍在进行中。建议稍后重试；也可在其完成前并行执行  ║
+║  只读预判来提前发现问题（不拿锁、不改状态）：                  ║
+║    freely pr-merge-guarded --dry-run <target> <source-branch> ║
+║  提示：正式 merge 拿到锁后仍会重新校验 PR verdict / review /   ║
+║  local↔remote / evidence；dry-run 结果只作预判、不替代正式合并。║
 ╚══════════════════════════════════════════════════════════════╝
-LIVE_LOCK
-        return 1
+TIMEOUT_LOCK
+          return 1
+        fi
+        echo "[MERGE-GUARD] another merge is in progress (pid $lock_pid); waiting ${interval}s (${waited}s/${timeout}s) before retry..." >&2
+        sleep "$interval"
+        waited=$((waited + interval))
+        continue
       else
         cat >&2 <<STALE_LOCK
 ╔══════════════════════════════════════════════════════════════╗
@@ -475,7 +498,7 @@ NEXTSTEP
 
 GATE_BLOCKED
     # Record state for develop-push attempt tracking
-    freely develop-push attempt --project "$PWD" || true
+    "$PROJECT_ROOT/bin/freely" develop-push attempt --project "$PWD" || true
     exit 1
   fi
 
@@ -717,6 +740,18 @@ do_initial_merge() {
   fi
   echo "[MERGE-GUARD] fetching latest $target from origin..."
   git fetch origin "$target" 2>/dev/null || echo "[MERGE-GUARD] warning: fetch failed" >&2
+  # Fast-forward the LOCAL target ref to the just-fetched origin ref so the
+  # merge commit is based on the latest upstream, not a stale local ref
+  # (raw-20261208T050226Z). Controlled sync: fast-forward only, no rewrite.
+  _origin_ref="refs/remotes/origin/$target"
+  if git rev-parse --verify --quiet "$_origin_ref" >/dev/null 2>&1; then
+    _local_head="$(git rev-parse "$target" 2>/dev/null || true)"
+    _origin_head="$(git rev-parse "$_origin_ref")"
+    if [[ -n "$_local_head" ]] && git merge-base --is-ancestor "$_local_head" "$_origin_head" 2>/dev/null; then
+      git update-ref "refs/heads/$target" "$_origin_head"
+      echo "[MERGE-GUARD] local $target fast-forwarded to ${_origin_head:0:8}"
+    fi
+  fi
   if [[ "$dry_run" != "1" ]]; then check_branch_context "$target"; fi
   validate_merge_direction "$target" "$source_branch"
   blocked_merge_branch "$target" && fail "blocked_merge: target"
@@ -918,14 +953,16 @@ MERGE_DIRTY
       echo "[MERGE-GUARD] receipt integrity verified ✓"
     fi
 
-    # ── Close PR via platform-adapter (#3340) ──
-    if [[ -n "$_raw_key" ]]; then
-      echo "[MERGE-GUARD] merge committed. Closing PR #$_pr_number via platform-adapter..."
+    cleanup_guarded_state
+    # ── Push develop FIRST, close PR only AFTER all remotes synced ──
+    # Previously PR was closed before push; a non-fast-forward rejection left
+    # "PR CLOSED + develop unpushed + dangling merge commit" (raw-20261208T050226Z).
+    attempt_develop_push_followthrough_if_needed "$target" "$source_branch"
+    if [[ -n "$_raw_key" && "$target" == "develop" ]]; then
+      echo "[MERGE-GUARD] develop pushed; closing PR #$_pr_number via platform-adapter..."
       _adapter="${PROJECT_ROOT:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}/docs/system/workspace/scripts/sync/platform-adapter.py"
       python3 "$_adapter" close-pr github "$_pr_number" 2>/dev/null || true
     fi
-    cleanup_guarded_state
-    attempt_develop_push_followthrough_if_needed "$target" "$source_branch"
     [[ "$continue_rc" -ne 0 ]] && echo "[MERGE-GUARD] warning: merge continue returned $continue_rc" >&2
     return 0
   fi

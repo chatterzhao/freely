@@ -113,18 +113,21 @@ def static_checks() -> None:
            and "explicit --tools still works" in t,
            "S6 fail-closed and explicit-tools assertions preserved")
 
-    # Batch-1 migration changes only the ROOT_DIR derivation (bin/ -> scripts/skills/).
-    # Compare normalized bodies instead of pinning a stale byte hash (#4338).
+    # Batch-1 migration moved the truth from bin/ to scripts/skills/ (#4338);
+    # raw-20261204T115635Z later fixed MSYS paths in that truth. Pin the
+    # baseline to the same TRUTH path at the known-good post-fix commit, not
+    # the 3-line bin/ projection wrapper (comparing truth vs wrapper was a
+    # latent path bug that only surfaced after the migration).
     def _normalize_root(text: str) -> str:
         return re.sub(r'ROOT_DIR="\$\(cd "\$\(dirname "\$\{BASH_SOURCE\[0\]\}"\)/[^"]*" && pwd -P\)"',
                       'ROOT_DIR=<project-root>', text)
 
     baseline = subprocess.run(
-        ["git", "show", "e003532b5:bin/deploy-skills"], cwd=str(SRC),
-        capture_output=True, text=True, errors="replace",
+        ["git", "show", "e6b245c2d:docs/system/workspace/scripts/skills/deploy-skills"],
+        cwd=str(SRC), capture_output=True, text=True, errors="replace",
     ).stdout if DEPLOY.is_file() else ""
     expect(bool(baseline) and _normalize_root(read(DEPLOY)) == _normalize_root(baseline),
-           "S7 deploy-skills truth unchanged except ROOT_DIR derivation")
+           "S7 deploy-skills truth matches known-good baseline")
 
     ta = read(TEST_ALL)
     expect("test-contract-single-source.py" in ta,

@@ -143,6 +143,13 @@ _release_doing_readonly() {
     echo "wt-close: warning: could not release 'doing' claim for raw-${raw_key} (non-fatal)" >&2
     echo "$out" >&2
   fi
+  # Clear the same-machine local ownership record too (raw-20261207T103836Z).
+  FREELY_PROJECT_ROOT="$PROJECT_ROOT" ADAPTER="$PROJECT_ROOT/docs/system/workspace/scripts/sync/platform-adapter.py" RAW_KEY="$raw_key" python3 -c '
+import importlib.util, os, sys
+spec = importlib.util.spec_from_file_location("pa", os.environ["ADAPTER"])
+pa = importlib.util.module_from_spec(spec); spec.loader.exec_module(pa)
+pa.abandon_local_ownership(os.environ["RAW_KEY"])
+' 2>/dev/null || true
   return 0
 }
 
@@ -1139,6 +1146,15 @@ WTPLATFORM_MISSING
         exit 1
       fi
       echo "wt-close: --force, dropping raw issue $issue_id..."
+      # 0) B1 terminal-record gate (raw-20261208T074051Z): dropped is NOT an
+      #    exemption. Refuse before any local state transition or platform write.
+      #    require_committed=0 because the workcell may still be local-only;
+      #    the B1 artifacts must still exist and pass the metadata/evidence check.
+      if ! python3 "$PROJECT_ROOT/docs/system/workspace/scripts/lifecycle/raw_closeout_gate.py" \
+           "$_raw_key" "$PROJECT_ROOT" --require-committed=0; then
+        echo "Error: B1 closeout gate refused the drop; local state untouched" >&2
+        exit 1
+      fi
       # 1) transient local terminal state (dropped).  The worktree is deleted
       #    afterwards, so this only fixes the closeout reason as a single source
       #    and gives an AT checkpoint; the durable audit trail is the platform

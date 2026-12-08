@@ -11,7 +11,10 @@ milestone: M-20261206T055410Z-A
 
 - candidate_format_version: v2
 - title: RED probe 用 prefix filter 只跑单个测试
+- milestone: M-20261206T055410Z-A
 - status: promoted
+- promoted_issue_id: I-20261206T055410Z-A
+- promoted_issue_path: docs/B2-docs/gate/test-performance/raw-20261206T055410Z/issues/I-20261206T055410Z-A.md
 - design_verdict: bug
 - anchor_refs: `test-runtime-tdd-evidence.py:126-153`（runner_checks RED probe）；`unit/run.sh:16-40`（prefix filter）；`bin/test-all:78,158`（CORE/CI_CORE 消费者）；`raw-20261202T125040Z`（已覆盖第一轮缓存、未覆盖此轮）
 - decision_reason: 为验证"runner 能变红"复制整个 unit 目录并无 filter 全跑 44 个测试（600s timeout），慢环境稳定超时，阻塞全量绿证据与 PR 收口。
