@@ -5000,3 +5000,21 @@
 - completed_at: '2026-12-08T15:30:00Z'
 - issue_path: docs/B2-docs/worktree/develop-ref-sync/raw-20261208T145938Z/issues/I-20261208T145938Z-A.md
 
+
+## M-20261208T160811Z-A
+- title: fix — init 同步运行时工具
+- status: active
+### candidate_issues
+1. `C-20261208T160811Z-A`
+- milestone: M-20261208T160811Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T160811Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261208T160811Z/issues/I-20261208T160811Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T160811Z/candidates.md#C-20261208T160811Z-A
+### committed_issues
+1. `I-20261208T160811Z-A`
+- milestone: M-20261208T160811Z-A
+- status: completed
+- completed_at: 2026-12-08T16:20:00Z
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261208T160811Z/issues/I-20261208T160811Z-A.md
+### completed_issues
