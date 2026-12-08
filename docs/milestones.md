@@ -5165,6 +5165,24 @@
 - issue_path: docs/B2-docs/platform/auth-discovery/raw-20261208T163522Z/issues/I-20261208T163522Z-A.md
 ### completed_issues
 
+## M-20261201T084708Z-A
+- title: fix — sync-tooling 变量安全
+- status: active
+### candidate_issues
+1. `C-20261201T084708Z-A`
+- milestone: M-20261201T084708Z-A
+- status: promoted
+- promoted_issue_id: `I-20261201T084708Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/sync-tooling-windows/raw-20261201T084708Z/issues/I-20261201T084708Z-A.md
+- source_candidate: docs/B1-docs/raw-20261201T084708Z/candidates.md#C-20261201T084708Z-A
+### committed_issues
+1. `I-20261201T084708Z-A`
+- milestone: M-20261201T084708Z-A
+- status: completed
+- completed_at: 2026-12-08T17:20:00Z
+- issue_path: docs/B2-docs/runtime/sync-tooling-windows/raw-20261201T084708Z/issues/I-20261201T084708Z-A.md
+### completed_issues
+
 ## M-20261104T080132Z-A
 - title: fix — session 状态原子写与 corrupt 判定
 - status: active
@@ -5176,16 +5194,12 @@
 - promoted_issue_path: docs/B2-docs/runtime/state-atomic/raw-20261104T080132Z/issues/I-20261104T080132Z-A.md
 - source_candidate: docs/B1-docs/raw-20261104T080132Z/candidates.md#C-20261104T080132Z-A
 ### committed_issues
-
 ### completed_issues
 1. `I-20261104T080132Z-A`
 - milestone: M-20261104T080132Z-A
 - status: completed
 - completed_at: '2026-12-08T16:20:00Z'
 - issue_path: docs/B2-docs/runtime/state-atomic/raw-20261104T080132Z/issues/I-20261104T080132Z-A.md
-
-
-
 ## M-20261104T080305Z-A
 - title: refactor — 通用文档迁移与坏数据扫描
 - status: active
