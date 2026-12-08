@@ -5184,12 +5184,7 @@
 - completed_at: '2026-12-08T16:20:00Z'
 - issue_path: docs/B2-docs/runtime/state-atomic/raw-20261104T080132Z/issues/I-20261104T080132Z-A.md
 
-=======
-=======
-=======
 
-=======
-=======
 
 ## M-20261104T080305Z-A
 - title: refactor — 通用文档迁移与坏数据扫描
