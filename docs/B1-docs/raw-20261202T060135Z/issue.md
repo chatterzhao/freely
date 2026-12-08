@@ -7,12 +7,16 @@ platform_ids:
     issue_id: '4807'
     url: https://github.com/chatterzhao/freely/issues/4807
     synced_at: ''
+  gitee:
+    issue_id: IKZQPG
+    url: https://gitee.com/zhaoquan/freely/issues/IKZQPG
+    synced_at: '2026-12-08T13:10:59Z'
 primary_platform: github
 canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-02T06:20:15Z'
-updated_at: '2026-12-08T13:08:08Z'
+updated_at: '2026-12-08T13:10:59Z'
 intake_id: ''
 author: platform
 channel: github
