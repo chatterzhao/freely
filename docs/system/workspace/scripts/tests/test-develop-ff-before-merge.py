@@ -40,7 +40,7 @@ class DevelopFfTests(unittest.TestCase):
         # usage text may show `freely develop-push status` as a hint, but the
         # actual invocation must use the absolute wrapper path.
         self.assertNotIn('    freely develop-push attempt', self.merge)
-        self.assertIn('"$ROOT_DIR/bin/freely" develop-push attempt', self.merge)
+        self.assertIn('"$PROJECT_ROOT/bin/freely" develop-push attempt', self.merge)
 
 
 if __name__ == "__main__": unittest.main()

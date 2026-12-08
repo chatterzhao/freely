@@ -498,7 +498,7 @@ NEXTSTEP
 
 GATE_BLOCKED
     # Record state for develop-push attempt tracking
-    "$ROOT_DIR/bin/freely" develop-push attempt --project "$PWD" || true
+    "$PROJECT_ROOT/bin/freely" develop-push attempt --project "$PWD" || true
     exit 1
   fi
 
