@@ -1,0 +1,6 @@
+=== RED ===
+  [FAIL] AT-001 UTF-8 closing comment
+SUMMARY: 0 ok, 1 failed
+=== GREEN ===
+  [ok] AT-001 UTF-8 closing comment
+SUMMARY: 1 ok, 0 failed
