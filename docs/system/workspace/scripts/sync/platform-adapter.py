@@ -1057,9 +1057,12 @@ class GiteeHandler(PlatformHandler):
         # raw-20261208T060346Z: server-side keyword search replaces the former
         # 20-page full enumeration (#4976 root cause). `state=all` keeps the
         # historical-replica coverage; identity validation stays local.
-        issues = self.search_issues(f"raw-{raw_key}", state="all")
-        if issues is None:
-            return None  # read failure != confirmed no-hit
+        issues = []
+        for state in ("open", "closed"):
+            batch = self.search_issues(f"raw-{raw_key}", state=state)
+            if batch is None:
+                return None  # read failure != confirmed no-hit
+            issues.extend(batch)
         matches = {}
         for issue in issues:
             title = issue.get("title", "")
