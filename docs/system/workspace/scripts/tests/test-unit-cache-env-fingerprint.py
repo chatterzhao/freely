@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import windows_test_support as wbs  # raw-20261207T095011Z: no WSL shim
 
 
 def find_root(start: Path) -> Path:
@@ -71,7 +72,7 @@ def at002() -> int:
         ok = True
         for pybin in (pyA, pyB):
             env["PATH"] = str(pybin) + os.pathsep + base_path
-            r = subprocess.run(["bash", str(RUN_CACHED)], capture_output=True, text=True,
+            r = subprocess.run(wbs.bash_args(RUN_CACHED), capture_output=True, text=True,
                                errors="replace", timeout=300, env=env)
             if r.returncode != 0:
                 ok = False

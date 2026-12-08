@@ -29,6 +29,7 @@ import sys
 import tempfile
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
+import windows_test_support as wbs  # raw-20261207T095011Z: no WSL shim
 
 PROJECT = Path(__file__).resolve().parents[5]
 SRC = Path(os.environ.get("TITLE_SOURCE_ROOT", str(PROJECT))).resolve()
@@ -86,7 +87,7 @@ def static_checks(src: Path) -> None:
 
     h1test = src / "docs/system/workspace/scripts/tests/test-materialize-h1"
     if h1test.is_file():
-        r = subprocess.run(["bash", str(h1test), "all"], cwd=src,
+        r = subprocess.run(wbs.bash_args(h1test,  "all"), cwd=src,
                            capture_output=True, text=True, timeout=240)
         expect(r.returncode == 0,
                f"existing H1 regression suite still passes (rc={r.returncode})")
