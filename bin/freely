@@ -46,6 +46,12 @@ if [[ "${1:-}" == "meta" ]]; then
   exec python3 "$ROOT_DIR/bin/meta" "$@"
 fi
 
+# thin command: guided platform access-token setup (gitee issue IL0H31)
+if [[ "${1:-}" == "credentials-setup" ]]; then
+  shift
+  exec bash "$ROOT_DIR/docs/system/workspace/scripts/runtime/credentials-setup.sh" "$@"
+fi
+
 # ── PATH setup for development ──
 # When working from a checkout, put this repository's bin first in PATH:
 #   export PATH="/path/to/freely/bin:$PATH"
