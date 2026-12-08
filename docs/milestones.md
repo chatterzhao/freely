@@ -4233,3 +4233,14 @@
 ### completed_issues
 
 
+
+## M-20261208T111125Z-A
+- title: feat — 平台凭据引导（收养 Gitee IL0H31）
+- status: active
+### candidate_issues
+1. `C-20261208T111125Z-A`
+- milestone: M-20261208T111125Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T111125Z-A`
+- promoted_issue_path: docs/B2-docs/platform/github-credential/raw-20261208T111125Z/issues/I-20261208T111125Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T111125Z/candidates.md#C-20261208T111125Z-A

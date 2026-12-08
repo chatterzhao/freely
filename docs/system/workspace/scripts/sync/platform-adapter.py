@@ -133,6 +133,53 @@ from raw_title_contract import (canonical_raw_title, find_local_heading,
 from utf8_text_io import configure_stdio, run_text
 import github_credential
 
+# ── Credential guidance (raw-20261208T111125Z / Gitee IL0H31) ──────────────
+# REST API tokens are a different capability from SSH keys: a working SSH
+# remote still cannot create an issue or PR. Every BLOCKING message below is
+# deliberately actionable — it names where to get the token, the required
+# scopes, where to put it, and the guided setup command. No token value is
+# ever echoed.
+CREDENTIAL_GUIDE = {
+    "github": (
+        "BLOCKING: GitHub API credential missing. "
+        "Create a token at https://github.com/settings/personal-access-tokens/new "
+        "(Contents/Issues/Pull requests/Metadata = Read and write; add Workflows for CI) "
+        "or https://github.com/settings/tokens (repo), then set GITHUB_ACCESS_TOKEN "
+        "in ~/.config/freely/credentials.env (chmod 600) or run `freely credentials-setup`."
+    ),
+    "gitee": (
+        "BLOCKING: Gitee API credential missing. "
+        "Create a token at https://gitee.com/profile/personal_access_tokens "
+        "(projects/issues/pull_requests = Read and write), then set GITEE_ACCESS_TOKEN "
+        "in ~/.config/freely/credentials.env (chmod 600) or run `freely credentials-setup`."
+    ),
+}
+
+
+def credentials_doctor(platform: str) -> dict:
+    """Read-only, fail-closed credential diagnosis for one platform.
+
+    Returns ``{"ok": bool, "hint": str, "source": str}``. The hint is the
+    canonical BLOCKING text for the platform, reused by detect_reason and by
+    CLI-facing callers so guidance never drifts between surfaces.
+    """
+    hint = CREDENTIAL_GUIDE.get(platform, "BLOCKING: platform credential missing.")
+    if platform == "gitee":
+        for key in ("GITEE_ACCESS_TOKEN", "GITEE_TOKEN"):
+            if os.environ.get(key) or freely_env_value(key):
+                return {"ok": True, "hint": "", "source": f"env|credentials.env:{key}"}
+        return {"ok": False, "hint": hint, "source": ""}
+    if platform == "github":
+        for key in ("GH_TOKEN", "GITHUB_TOKEN"):
+            if os.environ.get(key):
+                return {"ok": True, "hint": "", "source": f"env:{key}"}
+        configured = freely_env_value("GITHUB_ACCESS_TOKEN")
+        if configured:
+            return {"ok": True, "hint": "", "source": "credentials.env:GITHUB_ACCESS_TOKEN"}
+        return {"ok": False, "hint": hint, "source": ""}
+    return {"ok": False, "hint": hint, "source": ""}
+
+
 # ══════════════════════════════════════════════
 # Abstract PlatformHandler — new platform? subclass this.
 # ══════════════════════════════════════════════
@@ -357,7 +404,13 @@ class GitHubHandler(PlatformHandler):
                 return False, f"gh timed out ({line})"
             if re.search(r"not found|could not resolve|permission|403|404", line, re.IGNORECASE):
                 return False, f"gh has no access to the repository ({line})"
-            return False, f"gh unavailable ({line})"
+            # No gh binary: a token can still drive the GitHub write channel
+            # through github_credential's REST downgrade. Keep fail-closed for
+            # the no-credential case and emit the canonical BLOCKING hint.
+            diagnosis = credentials_doctor("github")
+            if diagnosis["ok"]:
+                return True, f"token-only ({diagnosis['source']}); gh unavailable: {line}"
+            return False, diagnosis["hint"]
         return True, ""
 
     def detect_repo(self) -> str:
@@ -872,8 +925,9 @@ class GiteeHandler(PlatformHandler):
         return self.detect_reason()[0]
 
     def detect_reason(self) -> tuple[bool, str]:
-        if not freely_env_value("GITEE_ACCESS_TOKEN", "GITEE_TOKEN"):
-            return False, "gitee token not configured (GITEE_ACCESS_TOKEN / GITEE_TOKEN)"
+        diagnosis = credentials_doctor("gitee")
+        if not diagnosis["ok"]:
+            return False, diagnosis["hint"]
         repo = self.detect_repo()
         if not repo:
             return False, "gitee repo not detectable from git remotes"
