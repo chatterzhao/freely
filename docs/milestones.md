@@ -4210,7 +4210,8 @@
 ### committed_issues
 1. `I-20261208T105122Z-A`
 - milestone: M-20261208T105122Z-A
-- status: in_dev
+- status: completed
+- completed_at: 2026-12-08T11:09:00Z
 - issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261208T105122Z/issues/I-20261208T105122Z-A.md
 ### completed_issues
 
