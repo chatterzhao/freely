@@ -4333,7 +4333,6 @@
 - issue_path: docs/B2-docs/platform/gitee-search-known-id/raw-20261208T105104Z/issues/I-20261208T105104Z-A.md
 ### completed_issues
 
->>>>>>> origin/develop
 ## M-20261208T085631Z-A
 - title: fix — 假闭环门禁（I-* 存在性）
 - status: active
@@ -4502,7 +4501,6 @@
 - completed_at: 2026-12-08T11:56:00Z
 - issue_path: docs/B2-docs/platform/gitee-search-known-id/raw-20261208T115303Z/issues/I-20261208T115303Z-A.md
 ### completed_issues
->>>>>>> origin/develop
 
 ## M-20261208T063451Z-A
 - title: feat — B0 平台 open issue 广搜与多 issue 治理
@@ -4522,9 +4520,6 @@
 - issue_path: docs/B2-docs/platform/b0-platform-issue-broad-search/raw-20261208T063451Z/issues/I-20261208T063451Z-A.md
 ### completed_issues
 
-<<<<<<< HEAD
->>>>>>> origin/develop
-=======
 ## M-20261205T063823Z-A
 - title: feat — 外部 issue 收养
 - status: active
@@ -4542,4 +4537,3 @@
 - completed_at: 2026-12-08T12:45:00Z
 - issue_path: docs/B2-docs/platform/external-issue-adoption/raw-20261205T063823Z/issues/I-20261205T063823Z-A.md
 ### completed_issues
->>>>>>> 04830bb08cb34559411f278caf4c4b6afd0f4d1b
