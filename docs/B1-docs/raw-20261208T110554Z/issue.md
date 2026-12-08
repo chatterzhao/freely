@@ -2,15 +2,15 @@
 schema_version: '1'
 local_id: raw-20261208T110554Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261208T110554Z-A
 platform_ids:
   github:
     issue_id: '5036'
     url: https://github.com/chatterzhao/freely/issues/5036
     synced_at: ''
 primary_platform: github
-canonical_issue_path: ''
+canonical_issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261208T110554Z/issues/I-20261208T110554Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-08T11:05:54Z'
@@ -20,9 +20,10 @@ author: platform
 channel: gitee
 session_refs: []
 platform_state: open
-promoted_children: []
+promoted_children:
+- I-20261208T110554Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-08T11:20:00Z'
 closeout_note: ''
 severity: P1
 ---
