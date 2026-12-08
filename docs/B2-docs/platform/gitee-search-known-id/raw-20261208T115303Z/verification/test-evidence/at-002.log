@@ -1,0 +1,13 @@
+test_AT001_uses_open_and_closed_not_all (__main__.GiteeSearchStateTests.test_AT001_uses_open_and_closed_not_all)
+AT-001: exactly two reads, state in {open, closed}, never all. ... ok
+test_AT002_read_failure_is_unknown_not_absence (__main__.GiteeSearchStateTests.test_AT002_read_failure_is_unknown_not_absence)
+AT-002: a failed read must yield None, never {'matches': []}. ... ok
+test_AT003_body_reference_not_identity (__main__.GiteeSearchStateTests.test_AT003_body_reference_not_identity) ... ok
+test_AT003_closed_identity_issue_is_merged (__main__.GiteeSearchStateTests.test_AT003_closed_identity_issue_is_merged)
+AT-003: identity-title issue from closed search is merged. ... ok
+test_AT003_confirmed_empty_is_empty_matches (__main__.GiteeSearchStateTests.test_AT003_confirmed_empty_is_empty_matches) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

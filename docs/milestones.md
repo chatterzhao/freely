@@ -1,3 +1,18 @@
+## M-20261204T120324Z-A
+- title: fix — GATE 1b 跨 raw 治理修复通道
+- status: active
+### candidate_issues
+1. `C-20261204T120324Z-A`
+- milestone: M-20261204T120324Z-A
+- status: promoted
+- promoted_issue_id: `I-20261204T120324Z-A`
+- promoted_issue_path: docs/B2-docs/gate/cross-raw-governance/raw-20261204T120324Z/issues/I-20261204T120324Z-A.md
+- source_candidate: docs/B1-docs/raw-20261204T120324Z/candidates.md#C-20261204T120324Z-A
+### completed_issues
+1. `I-20261204T120324Z-A`
+- milestone: M-20261204T120324Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/gate/cross-raw-governance/raw-20261204T120324Z/issues/I-20261204T120324Z-A.md
 ## M-20261208T080623Z-A
 - title: fix — issue-sync 更新路径 preserve doing 标签
 - status: active
@@ -446,6 +461,27 @@
 - milestone: M-20261204T105048Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/gate/selfhost-closeout/raw-20261204T105048Z/issues/I-20261204T105048Z-C.md
+## M-20261205T094556Z-A
+- title: fix — freely-package 打包缓存清理的 MSYS 大环境健壮性
+- status: active
+### candidate_issues
+1. `C-20261205T094556Z-A`
+- milestone: M-20261205T094556Z-A
+- status: promoted
+- promoted_issue_id: `I-20261205T094556Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261205T094556Z/issues/I-20261205T094556Z-A.md
+### committed_issues
+1. `I-20261205T094556Z-A`
+- milestone: M-20261205T094556Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261205T094556Z/issues/I-20261205T094556Z-A.md
+
+### completed_issues
+1. `I-20261205T094556Z-A`
+- milestone: M-20261205T094556Z-A
+- phase_state: completed
+- completed_at: 2026-12-05T10:15:00Z
+- issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261205T094556Z/issues/I-20261205T094556Z-A.md
 
 ## M-20261201T093053Z-A
 - title: fix — adapter 写路径统一候选链与自动回退
@@ -4252,6 +4288,28 @@
 
 
 
+## M-20261208T111125Z-A
+- title: feat — 平台凭据引导（收养 Gitee IL0H31）
+- status: active
+### candidate_issues
+1. `C-20261208T111125Z-A`
+- milestone: M-20261208T111125Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T111125Z-A`
+- promoted_issue_path: docs/B2-docs/platform/github-credential/raw-20261208T111125Z/issues/I-20261208T111125Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T111125Z/candidates.md#C-20261208T111125Z-A
+### committed_issues
+1. `I-20261208T111125Z-A`
+- milestone: M-20261208T111125Z-A
+- status: completed
+- completed_at: 2026-12-08T11:30:00Z
+- issue_path: docs/B2-docs/platform/github-credential/raw-20261208T111125Z/issues/I-20261208T111125Z-A.md
+### completed_issues
+1. `I-20261208T111125Z-A`
+- milestone: M-20261208T111125Z-A
+- status: completed
+- completed_at: 2026-12-08T11:30:00Z
+- issue_path: docs/B2-docs/platform/github-credential/raw-20261208T111125Z/issues/I-20261208T111125Z-A.md
 ## M-20261208T110554Z-A
 - title: fix — raw replica state 投影修复
 - status: active
@@ -4268,4 +4326,95 @@
 - status: completed
 - completed_at: 2026-12-08T11:20:00Z
 - issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261208T110554Z/issues/I-20261208T110554Z-A.md
+### completed_issues
+
+
+
+## M-20261204T115207Z-A
+- title: fix — promote-finalize UTF-8 输出
+- status: active
+### candidate_issues
+1. `C-20261204T115207Z-A`
+- milestone: M-20261204T115207Z-A
+- status: promoted
+- promoted_issue_id: `I-20261204T115207Z-A`
+- promoted_issue_path: docs/B2-docs/gate/promote-finalize-utf8/raw-20261204T115207Z/issues/I-20261204T115207Z-A.md
+- source_candidate: docs/B1-docs/raw-20261204T115207Z/candidates.md#C-20261204T115207Z-A
+### committed_issues
+1. `I-20261204T115207Z-A`
+- milestone: M-20261204T115207Z-A
+- status: completed
+- completed_at: 2026-12-08T11:45:00Z
+- issue_path: docs/B2-docs/gate/promote-finalize-utf8/raw-20261204T115207Z/issues/I-20261204T115207Z-A.md
+## M-20261208T095516Z-A
+- title: fix — pr-merge 受保护 ref 同步修复
+- status: active
+### candidate_issues
+1. `C-20261208T095516Z-A`
+- milestone: M-20261208T095516Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T095516Z-A`
+- promoted_issue_path: docs/B2-docs/worktree-lifecycle/merge-guard-issue-sync-scope/raw-20261208T095516Z/issues/I-20261208T095516Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T095516Z/candidates.md#C-20261208T095516Z-A
+### committed_issues
+1. `I-20261208T095516Z-A`
+- milestone: M-20261208T095516Z-A
+- status: completed
+- completed_at: 2026-12-08T11:35:00Z
+- issue_path: docs/B2-docs/worktree-lifecycle/merge-guard-issue-sync-scope/raw-20261208T095516Z/issues/I-20261208T095516Z-A.md
+### completed_issues
+
+## M-20261208T113006Z-A
+- title: fix — 解除 closeout/pr-create 门禁互锁死锁
+- status: active
+### candidate_issues
+1. `C-20261208T113006Z-A`
+- milestone: M-20261208T113006Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T113006Z-A`
+- promoted_issue_path: docs/B2-docs/gate/closeout-deadlock/raw-20261208T113006Z/issues/I-20261208T113006Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T113006Z/candidates.md#C-20261208T113006Z-A
+### committed_issues
+
+### completed_issues
+1. `I-20261208T113006Z-A`
+- milestone: M-20261208T113006Z-A
+- status: completed
+- completed_at: 2026-12-08T11:50:00Z
+- issue_path: docs/B2-docs/gate/closeout-deadlock/raw-20261208T113006Z/issues/I-20261208T113006Z-A.md
+
+## M-20261208T095542Z-A
+- title: fix — closeout unknown + evidence 路径修复
+- status: active
+### candidate_issues
+1. `C-20261208T095542Z-A`
+- milestone: M-20261208T095542Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T095542Z-A`
+- promoted_issue_path: docs/B2-docs/gate/closeout-unknown-semantics/raw-20261208T095542Z/issues/I-20261208T095542Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T095542Z/candidates.md#C-20261208T095542Z-A
+### committed_issues
+1. `I-20261208T095542Z-A`
+- milestone: M-20261208T095542Z-A
+- status: completed
+- completed_at: 2026-12-08T11:50:00Z
+- issue_path: docs/B2-docs/gate/closeout-unknown-semantics/raw-20261208T095542Z/issues/I-20261208T095542Z-A.md
+### completed_issues
+
+## M-20261208T115303Z-A
+- title: fix — gitee search 测试同步
+- status: active
+### candidate_issues
+1. `C-20261208T115303Z-A`
+- milestone: M-20261208T115303Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T115303Z-A`
+- promoted_issue_path: docs/B2-docs/platform/gitee-search-known-id/raw-20261208T115303Z/issues/I-20261208T115303Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T115303Z/candidates.md#C-20261208T115303Z-A
+### committed_issues
+1. `I-20261208T115303Z-A`
+- milestone: M-20261208T115303Z-A
+- status: completed
+- completed_at: 2026-12-08T11:56:00Z
+- issue_path: docs/B2-docs/platform/gitee-search-known-id/raw-20261208T115303Z/issues/I-20261208T115303Z-A.md
 ### completed_issues

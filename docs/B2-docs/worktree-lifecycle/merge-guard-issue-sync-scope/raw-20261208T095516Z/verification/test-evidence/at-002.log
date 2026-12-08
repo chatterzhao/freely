@@ -1,0 +1,10 @@
+test_AT001_bash_syntax (__main__.PrMergeRefSyncTests.test_AT001_bash_syntax) ... ok
+test_AT001_checked_out_target_uses_ff_only (__main__.PrMergeRefSyncTests.test_AT001_checked_out_target_uses_ff_only) ... ok
+test_AT001_no_unconditional_update_ref (__main__.PrMergeRefSyncTests.test_AT001_no_unconditional_update_ref) ... ok
+test_AT002_dirty_guard_preserved (__main__.PrMergeRefSyncTests.test_AT002_dirty_guard_preserved) ... ok
+test_AT002_non_checkout_update_ref_preserved (__main__.PrMergeRefSyncTests.test_AT002_non_checkout_update_ref_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.015s
+
+OK
