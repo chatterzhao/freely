@@ -3964,3 +3964,22 @@
 - completed_at: 2026-12-08T04:40:00Z
 - issue_path: docs/B2-docs/platform/doing-status-readonly/raw-20261207T103836Z/issues/I-20261207T103836Z-A.md
 ### completed_issues
+
+## M-20261204T115635Z-A
+- title: fix — deploy-skills MSYS 路径修复
+- status: active
+### candidate_issues
+1. `C-20261204T115635Z-A`
+- milestone: M-20261204T115635Z-A
+- status: promoted
+- promoted_issue_id: `I-20261204T115635Z-A`
+- promoted_issue_path: docs/B2-docs/platform/deploy-skills-msys-path/raw-20261204T115635Z/issues/I-20261204T115635Z-A.md
+- source_candidate: docs/B1-docs/raw-20261204T115635Z/candidates.md#C-20261204T115635Z-A
+### committed_issues
+1. `I-20261204T115635Z-A`
+- milestone: M-20261204T115635Z-A
+- status: completed
+- completed_at: 2026-12-08T05:10:00Z
+- issue_path: docs/B2-docs/platform/deploy-skills-msys-path/raw-20261204T115635Z/issues/I-20261204T115635Z-A.md
+### completed_issues
+

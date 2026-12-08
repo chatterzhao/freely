@@ -117,7 +117,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/skills/deploy-skills",
       "target": "bin/deploy-skills",
-      "sha256": "156885e87538fb46fc99f852ea1802f04fda092df461fd45076d383b3de3eb38",
+      "sha256": "9a4c3a35e41f5bd99a3affaf6fe88998ad54b241d3ef5d504e43a833999db505",
       "mode": "delegate",
       "note": "exec projection"
     },
