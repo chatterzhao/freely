@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/runtime/tauri-probe/raw-20261104T080124Z/issu
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-11-04T08:01:25Z'
-updated_at: '2026-12-08T22:50:44+08:00'
+updated_at: '2026-12-08T14:55:08Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261104T080124Z-A
 source_candidate: ''
