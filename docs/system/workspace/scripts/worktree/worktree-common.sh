@@ -325,6 +325,33 @@ freely_wt_raw_closeout_lane() {
   [[ "$_phase" == "dropped" ]]
 }
 
+# ── absorbed pending platform close lane (raw-20261208T112238Z) ──
+# pr-create Step 0b requires replicas consistent, but issue-sync close requires
+# a PR to develop (or code in develop) first — mutual precondition deadlock.
+# Narrow escape: local absorbed + promoted_children + platform replicas exist
+# and are OPEN. Skip ONLY the local dimension; platform close still happens at
+# pr-merge, recorded as sync-debt. Never applies to dropped/proposed or when
+# platform replicas are absent/diverged.
+freely_wt_raw_absorbed_pending_close_lane() {
+  local _raw_key="$1" _project="${2:-$(git rev-parse --show-toplevel)}"
+  [[ -n "$_raw_key" ]] || return 1
+  _raw_key="${_raw_key#raw-}"
+  local _doc="$_project/docs/B1-docs/raw-$_raw_key/issue.md"
+  [[ -f "$_doc" ]] || return 1
+  python3 - "$_doc" <<'PY'
+import re, sys
+from pathlib import Path
+s = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
+m = re.search(r"^---\s*\n(.*?)\n---", s, re.S)
+if not m:
+    sys.exit(1)
+fm = m.group(1)
+phase = re.search(r"^phase_state:\s*['\"]?([a-z_]+)", fm, re.M)
+children = re.search(r"^promoted_children:\s*\n\s*-\s+\S", fm, re.M)
+sys.exit(0 if (phase and phase.group(1) == "absorbed" and children) else 1)
+PY
+}
+
 freely_wt_assert_raw_reconciled_readonly() {
   local _raw_key="$1" _project="${2:-$(git rev-parse --show-toplevel)}"
   [[ -n "$_raw_key" ]] || return 0
@@ -339,6 +366,8 @@ freely_wt_assert_raw_reconciled_readonly() {
   local _gate_args=(--project "$_project" --raw-key "$_raw_key" --require-local)
   if freely_wt_raw_closeout_lane "$_raw_key" "$_project"; then
     _gate_args+=(--dropped-docs-only)
+  elif freely_wt_raw_absorbed_pending_close_lane "$_raw_key" "$_project"; then
+    _gate_args+=(--absorbed-pending-close)
   fi
   # A transport blip is not a verdict.  Retry only while the receipt carries no
   # fact-level diagnostic: `missing`/`diverged`/`ambiguous` never improve with

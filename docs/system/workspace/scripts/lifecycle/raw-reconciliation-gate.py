@@ -72,7 +72,8 @@ def _local_record(path: Path, raw_key: str) -> dict:
     }
 
 
-def local_checks_enabled(require_local: bool, dropped_docs_only: bool) -> bool:
+def local_checks_enabled(require_local: bool, dropped_docs_only: bool,
+                         absorbed_pending_close: bool = False) -> bool:
     """Whether the LOCAL dimension participates in reconciliation.
 
     A dropped closeout document is judgment evidence, not a platform mirror:
@@ -81,7 +82,12 @@ def local_checks_enabled(require_local: bool, dropped_docs_only: bool) -> bool:
     so callers pass ``--dropped-docs-only`` to skip that dimension while every
     platform-to-platform fact stays fail-closed.
     """
-    return bool(require_local and not dropped_docs_only)
+    # absorbed-pending-close (raw-20261208T112238Z): the local mirror projects
+    # `closed` from absorbed while the platform issue is still open (platform
+    # close is gated on a PR to develop, which itself needs this gate to pass).
+    # Skip ONLY the local dimension; every platform-to-platform fact stays
+    # fail-closed. The caller records sync-debt by leaving the platform open.
+    return bool(require_local and not dropped_docs_only and not absorbed_pending_close)
 
 
 def main() -> int:
@@ -96,6 +102,12 @@ def main() -> int:
              "skip the LOCAL dimension; platform facts still block",
     )
     parser.add_argument(
+        "--absorbed-pending-close",
+        action="store_true",
+        help="absorbed raw whose platform issue is still open (pending close after "
+             "PR merge): skip ONLY the local dimension; platform facts still block",
+    )
+    parser.add_argument(
         "--allow-degraded",
         action="store_true",
         help="permit unreadable replicas, recording them as debt; facts still block",
@@ -105,7 +117,9 @@ def main() -> int:
     os.environ.setdefault("FREELY_PROJECT_ROOT", str(project))
     adapter = _load_adapter()
     local_path = project / "docs" / "B1-docs" / f"raw-{args.raw_key}" / "issue.md"
-    check_local = local_checks_enabled(args.require_local, args.dropped_docs_only)
+    check_local = local_checks_enabled(
+        args.require_local, args.dropped_docs_only, args.absorbed_pending_close
+    )
     local = _local_record(local_path, args.raw_key) if (check_local and local_path.is_file()) else None
     replicas = adapter.discover_raw_replicas(args.raw_key)
     configured = adapter.configured_platforms()
@@ -133,6 +147,10 @@ def main() -> int:
         # never degrade silently.
         receipt["lane"] = "dropped-docs-only"
         receipt["local_checks"] = "skipped"
+    elif args.absorbed_pending_close:
+        receipt["lane"] = "absorbed-pending-close"
+        receipt["local_checks"] = "skipped"
+        receipt["sync_debt"] = "platform close pending after PR merge"
     # Title identity is a fact just like divergence, but it stays a separate
     # diagnostic: callers may normalise it externally and re-run this gate.
     for platform, replica in replicas.items():
