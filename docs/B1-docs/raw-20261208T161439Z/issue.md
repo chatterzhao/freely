@@ -22,7 +22,7 @@ intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 ---
 
 # fix: [dev git checkout] freely doctor 报 install_state MISMATCH（versions/lates
