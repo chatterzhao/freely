@@ -23,7 +23,7 @@ platform_state: open
 promoted_children:
   - I-20261104T080305Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-08T17:10:00Z'
 closeout_note: ''
 ---
 
