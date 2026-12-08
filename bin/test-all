@@ -109,6 +109,7 @@ CORE=(
   test-github-label-autocreate.py
   test-wt-create-doing-claim.py
   test-wt-create-claim-exit.py
+  test-cross-platform-gate-rules.py
   test-wt-claim-decision-exit-code.py
 )
 CI_CORE=(

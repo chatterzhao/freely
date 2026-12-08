@@ -1,3 +1,20 @@
+## M-20261207T100345Z-A
+- title: feature — 跨平台契约单一真源 + 门禁接线
+- status: completed
+### candidate_issues
+1. `C-20261207T100345Z-A`
+- milestone: M-20261207T100345Z-A
+- status: promoted
+- promoted_issue_id: `I-20261207T100345Z-A`
+- promoted_issue_path: docs/B2-docs/gate/cross-platform-contract-gate/raw-20261207T100345Z/issues/I-20261207T100345Z-A.md
+- source_candidate: docs/B1-docs/raw-20261207T100345Z/candidates.md#C-20261207T100345Z-A
+### committed_issues
+### completed_issues
+1. `I-20261207T100345Z-A`
+- milestone: M-20261207T100345Z-A
+- status: completed
+- completed_at: 2026-12-08T05:00:00Z
+- issue_path: docs/B2-docs/gate/cross-platform-contract-gate/raw-20261207T100345Z/issues/I-20261207T100345Z-A.md
 ## M-20261208T052604Z-A
 - title: fix — wt-claim-decision 退出码契约补齐
 - status: active

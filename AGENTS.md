@@ -15,6 +15,7 @@
 | 只关双平台 issue | `freely wt-close --raw-key <key> --platform-only` | 双平台 close issue（GitHub + Gitee） | gh issue close |
 | 同步 develop 到远程 | `freely develop-push attempt` | 受控 develop push → 审计日志 | git push --no-verify, git push --force |
 | 查看当前状态 | `freely live-status`, `freely fleet-status` | 工位/分支/运行时状态一览 | — |
+| 检查跨平台兼容 | `freely check-cross-platform` | 扫描 shell/Python 的跨平台反模式（mktemp/bash/UTF-8/锁/进程） | 手写跨平台检查 |
 
 **每条封装命令都封装了多个步骤**。直接用 git/gh 命令 = 跳过这些步骤 = 门禁拦截。
 
@@ -36,6 +37,7 @@ MUST 强制在任何工作开始前遵守`freely-workflow-guarded-execution`这�
 2. `docs/LAWS.md`（本项目开发的操作规则）
 3. `docs/PROJECT_INTENT.md`（本项目的产品方向）
 4. `AGENTS.md`（本文档。仅入口指引，不得覆盖 1-3）
+5. `docs/CROSS_PLATFORM_CONTRACT.md`（跨平台兼容唯一真源：OS/bash/路径/UTF-8/锁/进程/临时文件）——所有实现与门禁必须引用，不重复写规则
 
 如果本文件中的任何陈述与上述三个核心文档冲突，以核心文档为准。
 

@@ -1109,6 +1109,7 @@ Usage:
   freely wt-fleet-status [--project <abs_path>]
   freely test-lane <lane> -- <command...>
   freely check-epics-map [--project <abs_path>]
+  freely check-cross-platform [--project <abs_path>] [--staged] [--changed-only] [--base <branch>]
   freely develop-push status [--project <abs_path>]
   freely develop-push attempt [--project <abs_path>]
   freely develop-push defer [--project <abs_path>] --reason <post_merge_acceptance|cleanup_followthrough|remote_delivery_hold> [--note <text>]
@@ -27113,6 +27114,7 @@ main() {
     wt-fleet-status) exec "$SELF_ROOT/bin/wt-fleet-status" "$@" ;;
     test-lane) exec "$SELF_ROOT/bin/test-lane" "$@" ;;
     check-epics-map) exec "$SELF_ROOT/bin/check-epics-map" "$@" ;;
+    check-cross-platform) exec "$SELF_ROOT/bin/check-cross-platform" "$@" ;;
     develop-push) cmd_develop_push "$@" ;;
     wt-create) cmd_wt_create "$@" ;;
     pr-create-guarded) cmd_pr_create_guarded "$@" ;;
