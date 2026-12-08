@@ -1,0 +1,4 @@
+docs/system/workspace/scripts/sync/platform-adapter.py:6
+docs/system/workspace/scripts/lifecycle/raw_lifecycle_effects.py:2
+bin/issue-sync.d/cmd-promote-finalize.sh:1
+docs/system/workspace/scripts/worktree/wt-close:1

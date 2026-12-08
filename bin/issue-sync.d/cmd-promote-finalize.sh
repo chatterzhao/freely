@@ -2,13 +2,21 @@
 # cmd-promote-finalize.sh — sourced by bin/issue-sync, never executed directly.
 # `issue-sync promote-finalize` — absorb the raw and close it everywhere.
 
+# Gate helper is a function so isolated callers (unit tests) can stub it.
+_assert_closeout_legal() {
+  python3 "$ROOT_DIR/docs/system/workspace/scripts/lifecycle/raw_closeout_gate.py" \
+    "$1" "$ROOT_DIR" --promote-finalize --require-committed=0
+}
+
 # cmd_promote_finalize: close raw after all children promoted.
 # Adds closing comment listing all I-* children, then closes raw on platforms.
 cmd_promote_finalize() {
   local raw_id="$1"
   local raw_file
-  raw_file="$ISSUES_DIR/$raw_id/issue.md"
-  [[ -f "$raw_file" ]] || { echo "[ERROR] $raw_file not found" >&2; exit 1; }
+  if ! raw_file="$(_issue_file_for "$raw_id")"; then
+    echo "[ERROR] cannot resolve raw issue document for $raw_id (looked docs/B1-docs/<id> and raw-<id>)" >&2
+    exit 1
+  fi
 
   local promoted_json children_text
   promoted_json=$(_fm_get "$raw_file" "promoted_children")
@@ -26,6 +34,14 @@ for i, cid in enumerate(children, 1):
     lines.append(f'{i}. [{cid}](will-be-updated)')
 print('\n'.join(lines))
 " 2>/dev/null || echo "Promoted to: $promoted_json")
+
+  # B1 closeout gate (raw-20261208T074051Z): no local state mutation and no
+  # platform close without a B1 terminal record. promote-finalize produces the
+  # absorbed state, so --promote-finalize accepts proposed + promoted_children;
+  # the full strict gate still runs at platform close (close_platforms).
+  if ! _assert_closeout_legal "${raw_id#raw-}"; then
+    return 1
+  fi
 
   # Strict metadata derives the first verifiable canonical relation from registered children.
   local finalized_at; finalized_at=$(date -u +"%Y-%m-%dT%H:%M:%SZ")

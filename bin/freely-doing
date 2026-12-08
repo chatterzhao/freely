@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# doing claim commands: read-only status, handoff, abandon.
+# All platform/local state transitions go through platform-adapter.py.
+set -euo pipefail
+SCRIPT="$(python3 -c 'import os,sys; print(os.path.realpath(sys.argv[1]))' "${BASH_SOURCE[0]}")"
+ROOT="$(cd "$(dirname "$SCRIPT")/.." && pwd -P)"
+ADAPTER="$ROOT/docs/system/workspace/scripts/sync/platform-adapter.py"
+sub="${1:-}"; shift || true
+case "$sub" in
+  status) exec python3 "$ADAPTER" doing-status "$@" ;;
+  handoff) exec python3 "$ADAPTER" doing-handoff "$@" ;;
+  abandon) exec python3 "$ADAPTER" doing-abandon "$@" ;;
+  *) echo "usage: freely doing-{status|handoff|abandon} <raw_key>" >&2; exit 2 ;;
+esac

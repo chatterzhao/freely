@@ -20,6 +20,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
+import windows_test_support as wbs  # raw-20261207T095011Z: no WSL shim
 
 ROOT = Path(__file__).resolve().parents[5]
 ADAPTER = ROOT / "docs/system/workspace/scripts/sync/platform-adapter.py"
@@ -224,7 +225,7 @@ class PullFallbackTests(unittest.TestCase):
             subprocess.run(["git", "checkout", "-q", "-b",
                             "fix/raw-20261104T082549Z-cli"], cwd=root, check=True)
             proc = subprocess.run(
-                ["bash", str(cli), "--raw-key", KEY, "--target", str(target)],
+                wbs.bash_args(cli,  "--raw-key", KEY, "--target", str(target)),
                 cwd=root, capture_output=True, text=True,
             )
             self.assertEqual(proc.returncode, 3, proc.stderr)

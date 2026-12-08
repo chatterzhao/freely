@@ -1,0 +1,2 @@
+[PASS] AT-002 timed out after 2s with explicit message + dry-run guidance
+[PASS] AT-002 live lock untouched by timing-out second session
