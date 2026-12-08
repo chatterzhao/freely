@@ -1,0 +1,11 @@
+AT-404 — revived raw / non-closed platform are NOT exempted (reverse guards)
+test_command: python3 docs/system/workspace/scripts/tests/test-cross-raw-governance-repair.py
+
+RED (baseline stub):
+  [ok] AT-404 revived raw is NOT exempted (got None)
+  [ok] AT-404 non-closed platform is NOT exempted (got None)
+
+GREEN (this worktree):
+  [ok] AT-404 revived raw is NOT exempted (got None)
+  [ok] AT-404 non-closed platform is NOT exempted (got None)
+SUMMARY: 9 ok, 0 failed
