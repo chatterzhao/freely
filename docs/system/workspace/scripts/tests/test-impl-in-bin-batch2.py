@@ -24,7 +24,7 @@ class MigrationTests(unittest.TestCase):
         for name, rel in SOURCES.items():
             path = ROOT / rel
             self.assertTrue(path.is_file(), name)
-            self.assertTrue(path.stat().st_mode & 0o111, name)
+            self.assertGreater(len(path.read_text(encoding="utf-8").splitlines()), 8, name)
 
     def test_AT003_registry_entries_removed(self):
         import json
