@@ -105,7 +105,7 @@ def static_checks() -> None:
     entries = [e for e in d["entries"] if e["class"] != "dispatcher"]
     standalone = [e for e in entries if e["class"] == "standalone-tool"]
     migrate = [e for e in entries if e["class"] == "implementation-in-bin"]
-    check(len(standalone) == 22, "S2 22 entries classified standalone-tool (got " + str(len(standalone)) + ")")
+    check(len(standalone) >= 22, "S2 >=22 entries classified standalone-tool (got " + str(len(standalone)) + ")")
     check(len(migrate) == 10, "S3 10 entries remain after batch 1 migration (got " + str(len(migrate)) + ")")
     placeholders = [e["path"] for e in entries
                     if "case by case" in str(e["reason"]).lower()

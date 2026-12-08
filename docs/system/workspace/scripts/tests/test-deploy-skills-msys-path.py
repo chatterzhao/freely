@@ -5,6 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import windows_test_support as wbs
+
 ROOT = Path(__file__).resolve().parents[5]
 SCRIPT = ROOT / "docs/system/workspace/scripts/skills/deploy-skills"
 
@@ -37,7 +39,7 @@ class DeploySkillsMsysTests(unittest.TestCase):
         env = {"PATH": __import__("os").environ["PATH"],
                "BIG_ENV": "x" * 20000, "HOME": str(Path.home())}
         with tempfile.TemporaryDirectory() as td:
-            r = subprocess.run(["bash", str(SCRIPT), "--dry-run", "--tools", "claude"],
+            r = subprocess.run([wbs.bash(), str(SCRIPT), "--dry-run", "--tools", "claude"],
                                env=env, capture_output=True, text=True, timeout=120)
         self.assertEqual(r.returncode, 0, (r.stdout + r.stderr)[-800:])
         self.assertIn("failed=0", r.stdout)
