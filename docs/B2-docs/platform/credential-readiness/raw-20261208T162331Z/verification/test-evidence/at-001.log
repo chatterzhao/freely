@@ -1,0 +1,11 @@
+=== RED (develop baseline) ===
+Traceback (most recent call last):
+  File "/tmp/credready-red/docs/system/workspace/scripts/tests/test-credential-readiness.py", line 18, in <module>
+    ("aggregate correctness", set(pa.credential_readiness(["github", "gitee"]).keys()) == {"github", "gitee"}),
+                                  ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'pa' has no attribute 'credential_readiness'
+=== GREEN ===
+  [ok] aggregate function
+  [ok] auth dispatch
+  [ok] aggregate correctness
+SUMMARY: 3 ok, 0 failed

@@ -181,6 +181,18 @@ def credentials_doctor(platform: str) -> dict:
     return {"ok": False, "hint": hint, "source": ""}
 
 
+def credential_readiness(platforms: list[str] | None = None) -> dict:
+    """Aggregate per-platform credential readiness (raw-20261208T162331Z).
+
+    Returns ``{platform: {"ok": bool, "source": str, "hint": str}}`` for every
+    configured platform. Read-only; no token value is ever returned. Reuses
+    ``credentials_doctor`` as the single source of truth so guidance cannot
+    drift between this aggregate and the handler detect paths.
+    """
+    targets = platforms if platforms is not None else configured_platforms()
+    return {p: credentials_doctor(p) for p in targets}
+
+
 # ══════════════════════════════════════════════
 # Abstract PlatformHandler — new platform? subclass this.
 # ══════════════════════════════════════════════
