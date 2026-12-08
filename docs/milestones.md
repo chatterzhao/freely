@@ -4911,24 +4911,6 @@
 - issue_path: docs/B2-docs/runtime/doctor-ux/raw-20261208T153138Z/issues/I-20261208T153138Z-A.md
 ### completed_issues
 
-## M-20261208T145938Z-A
-- title: fix — develop ref 同步根因修复与残留冲突标记检测
-- status: active
-### candidate_issues
-1. `C-20261208T145938Z-A`
-- milestone: M-20261208T145938Z-A
-- status: promoted
-- promoted_issue_id: `I-20261208T145938Z-A`
-- promoted_issue_path: docs/B2-docs/worktree/develop-ref-sync/raw-20261208T145938Z/issues/I-20261208T145938Z-A.md
-- source_candidate: docs/B1-docs/raw-20261208T145938Z/candidates.md#C-20261208T145938Z-A
-### committed_issues
-
-### completed_issues
-1. `I-20261208T145938Z-A`
-- milestone: M-20261208T145938Z-A
-- status: completed
-- completed_at: '2026-12-08T15:30:00Z'
-- issue_path: docs/B2-docs/worktree/develop-ref-sync/raw-20261208T145938Z/issues/I-20261208T145938Z-A.md
 
 ## M-20261208T152157Z-A
 - title: feat — 专职 pr-merge lane 调度
@@ -4963,3 +4945,41 @@
 - completed_at: 2026-12-08T15:50:00Z
 - issue_path: docs/B2-docs/runtime/init-agent-roles/raw-20261208T154228Z/issues/I-20261208T154228Z-A.md
 ### completed_issues
+
+## M-20261208T155032Z-A
+- title: fix — self-host init hook 同步
+- status: active
+### candidate_issues
+1. `C-20261208T155032Z-A`
+- milestone: M-20261208T155032Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T155032Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/selfhost-init/raw-20261208T155032Z/issues/I-20261208T155032Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T155032Z/candidates.md#C-20261208T155032Z-A
+### committed_issues
+1. `I-20261208T155032Z-A`
+- milestone: M-20261208T155032Z-A
+- status: completed
+- completed_at: 2026-12-08T16:00:00Z
+- issue_path: docs/B2-docs/runtime/selfhost-init/raw-20261208T155032Z/issues/I-20261208T155032Z-A.md
+### completed_issues
+
+## M-20261208T145938Z-A
+- title: fix — develop ref 同步根因修复与残留冲突标记检测
+- status: active
+### candidate_issues
+1. `C-20261208T145938Z-A`
+- milestone: M-20261208T145938Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T145938Z-A`
+- promoted_issue_path: docs/B2-docs/worktree/develop-ref-sync/raw-20261208T145938Z/issues/I-20261208T145938Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T145938Z/candidates.md#C-20261208T145938Z-A
+### committed_issues
+
+### completed_issues
+1. `I-20261208T145938Z-A`
+- milestone: M-20261208T145938Z-A
+- status: completed
+- completed_at: '2026-12-08T15:30:00Z'
+- issue_path: docs/B2-docs/worktree/develop-ref-sync/raw-20261208T145938Z/issues/I-20261208T145938Z-A.md
+

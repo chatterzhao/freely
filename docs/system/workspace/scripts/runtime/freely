@@ -6181,8 +6181,23 @@ sync_repo_hook_assets_from_source() {
   target_hooks="$target_project/.githooks"
   [[ -d "$source_hooks" ]] || return 0
 
+  # raw-20261208T155032Z: self-host init has source == target. The old
+  # rm-then-copy deleted the source before copying (hooks all shown as D).
+  # Short-circuit identity, and stage through a temp dir so a failed copy
+  # never destroys existing hooks.
+  local _src_root _dst_root _tmp_hooks
+  _src_root="$(cd "$source_project" && pwd -P 2>/dev/null || printf '%s' "$source_project")"
+  _dst_root="$(cd "$target_project" && pwd -P 2>/dev/null || printf '%s' "$target_project")"
+  [[ "$_src_root" == "$_dst_root" ]] && return 0
+  _tmp_hooks="${target_hooks}.tmp.$$"
+  rm -rf "$_tmp_hooks"
+  if ! cp -R "$source_hooks" "$_tmp_hooks"; then
+    rm -rf "$_tmp_hooks"
+    log_error "hook sync failed: copy $source_hooks -> $_tmp_hooks; existing hooks preserved"
+    return 1
+  fi
   rm -rf "$target_hooks"
-  cp -R "$source_hooks" "$target_hooks"
+  mv "$_tmp_hooks" "$target_hooks"
   while IFS= read -r hook_file; do
     chmod +x "$hook_file"
   done < <(find "$target_hooks" -type f | sort)
