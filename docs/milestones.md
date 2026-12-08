@@ -4946,3 +4946,20 @@
 - issue_path: docs/B2-docs/runtime/init-agent-roles/raw-20261208T154228Z/issues/I-20261208T154228Z-A.md
 ### completed_issues
 
+## M-20261208T155032Z-A
+- title: fix — self-host init hook 同步
+- status: active
+### candidate_issues
+1. `C-20261208T155032Z-A`
+- milestone: M-20261208T155032Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T155032Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/selfhost-init/raw-20261208T155032Z/issues/I-20261208T155032Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T155032Z/candidates.md#C-20261208T155032Z-A
+### committed_issues
+1. `I-20261208T155032Z-A`
+- milestone: M-20261208T155032Z-A
+- status: completed
+- completed_at: 2026-12-08T16:00:00Z
+- issue_path: docs/B2-docs/runtime/selfhost-init/raw-20261208T155032Z/issues/I-20261208T155032Z-A.md
+### completed_issues
