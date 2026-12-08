@@ -57,7 +57,12 @@ def _local_record(path: Path, raw_key: str) -> dict:
         # instead made any raw longer than that cap permanently content_diverged
         # (raw-20261204T124211Z), so the gate compares what a push would write.
         "body": platform_body(local_id, title, metadata, body),
-        "state": metadata.get("phase_state", ""),
+        # raw-20261208T110554Z: `phase_state` is the lifecycle state
+        # (proposed -> absorbed), not the platform mirror state. Using it here
+        # made every absorbed raw with an OPEN platform replica look divergent,
+        # deadlocking pr-create against the closeout gate's open-PR requirement.
+        # Legacy docs without `platform_state` keep the old fallback.
+        "state": metadata.get("platform_state") or metadata.get("phase_state", ""),
         "labels": labels,
         # platform_body() drops the comment channel from the body projection, so
         # the inline blocks must be handed over explicitly or the comment
