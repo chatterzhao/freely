@@ -52,6 +52,13 @@ if [[ "${1:-}" == "credentials-setup" ]]; then
   exec bash "$ROOT_DIR/docs/system/workspace/scripts/runtime/credentials-setup.sh" "$@"
 fi
 
+# thin command: adopt an existing platform PR into a compliant local worktree
+# (raw-20261208T124327Z). The full lifecycle stays on the standard guarded path.
+if [[ "${1:-}" == "wt-adopt-pr" ]]; then
+  shift
+  exec bash "$ROOT_DIR/docs/system/workspace/scripts/worktree/wt-adopt-pr" "$@"
+fi
+
 # ── PATH setup for development ──
 # When working from a checkout, put this repository's bin first in PATH:
 #   export PATH="/path/to/freely/bin:$PATH"
