@@ -583,7 +583,10 @@ class GitHubHandler(PlatformHandler):
             pass
         return {}
 
-    def create_pr(self, branch, base, title, body):
+    def create_pr(self, branch, base, title, body, labels=""):
+        # GitHub REST create-pull has no `labels` field; labels (e.g. the doing
+        # claim) must be added afterwards via add_label. `labels` is accepted
+        # only for a uniform handler signature (raw-20261208T073734Z).
         repo = self._repo()
         cmd = ["pr", "create", "--repo", repo, "--head", branch, "--base", base]
         if title: cmd.extend(["--title", title])
@@ -602,6 +605,19 @@ class GitHubHandler(PlatformHandler):
         url = out.result.stdout.strip()
         return {"url": url, "number": url.split("/")[-1] if url else "",
                 "status": "created", **out.receipt}
+
+    def pr_labels(self, pr_number):
+        """Labels on an existing PR, or None when unreadable (debt, not fact)."""
+        try:
+            out = run_text(
+                ["gh", "pr", "view", pr_number, "--repo", self._repo(),
+                 "--json", "labels"], capture_output=True, text=True)
+            if out.returncode != 0:
+                return None
+            data = json.loads(out.stdout.strip() or "{}")
+            return [str(l.get("name", "")) for l in (data.get("labels") or []) if l.get("name")]
+        except Exception:
+            return None
 
     def ensure_pr(self, branch, base, title, body):
         listed = run_text(
@@ -991,13 +1007,12 @@ class GiteeHandler(PlatformHandler):
             detail = exc.read().decode("utf-8", errors="replace")[:300]
             raise RuntimeError(f"Gitee API {exc.code}: {detail}") from exc
 
-    def create_pr(self, branch, base, title, body):
+    def create_pr(self, branch, base, title, body, labels=""):
         try:
-            _, result = self._api(
-                "POST",
-                "/pulls",
-                {"head": branch, "base": base, "title": title, "body": body},
-            )
+            payload = {"head": branch, "base": base, "title": title, "body": body}
+            if labels:
+                payload["labels"] = labels
+            _, result = self._api("POST", "/pulls", payload)
             return {
                 "status": "created",
                 "number": str(result.get("number", "")),
@@ -1005,6 +1020,14 @@ class GiteeHandler(PlatformHandler):
             }
         except Exception as exc:
             return {"status": "error", "error": str(exc)[:300]}
+
+    def pr_labels(self, pr_number):
+        """Labels on an existing PR, or None when unreadable (debt, not fact)."""
+        try:
+            _, result = self._api("GET", f"/pulls/{pr_number}")
+            return [str(l.get("name", "")) for l in (result.get("labels") or []) if l.get("name")]
+        except Exception:
+            return None
 
     def ensure_pr(self, branch, base, title, body):
         try:
@@ -1985,6 +2008,48 @@ def check_and_claim_assignee(platform: str, issue_number: str, my_login: str) ->
 
 def create_pr(branch: str, base: str = "develop", title: str = "", body: str = "") -> dict:
     return {h.name: _safe(h.create_pr, branch, base, title, body) for h in _handlers()}
+
+
+def pr_create_with_claim(raw_key: str, branch: str, base: str, title: str, body: str,
+                         claim: bool = True) -> dict:
+    """Create a PR and coordinate who holds the `doing` claim across devices.
+
+    Returns {"decision": "acquired"|"claimed"|"degraded", "pr": {...}}:
+      acquired  — this PR holds the doing label after confirm (unique holder)
+      claimed   — this PR does NOT hold doing (another holder or claim didn't stick)
+      degraded  — confirm read failed (debt, not fact)
+
+    Gitee writes `labels` atomically at create time; GitHub has no create-time
+    label and instead adds it right after creation. A post-create confirm read
+    is the cross-platform fallback and is never skipped (raw-20261208T073734Z).
+    """
+    platforms = configured_platforms()
+    if not platforms:
+        return {"decision": "degraded", "reason": "no configured platform"}
+    handler = _handler_for(platforms[0])
+    if not handler:
+        return {"decision": "degraded", "reason": "handler unavailable", "raw_key": raw_key}
+
+    if claim and handler.name == "gitee":
+        pr = handler.create_pr(branch, base, title, body, labels=DOING_LABEL)
+    else:
+        pr = handler.create_pr(branch, base, title, body)
+        if claim and pr.get("status") == "created" and pr.get("number"):
+            handler.add_label(pr["number"], DOING_LABEL)
+
+    if pr.get("status") != "created":
+        return {"decision": "degraded", "pr": pr}
+
+    try:
+        labels = handler.pr_labels(pr.get("number", ""))
+    except Exception:
+        labels = None
+    if labels is None:
+        return {"decision": "degraded", "pr": pr}
+
+    if DOING_LABEL in [str(x).lower() for x in labels]:
+        return {"decision": "acquired", "pr": pr}
+    return {"decision": "claimed", "pr": pr}
 
 
 def guarded_pr_update(
