@@ -18,7 +18,7 @@ canonical_issue_path: docs/B2-docs/worktree-lifecycle/merge-guard-issue-sync-sco
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-08T09:55:16Z'
-updated_at: '2026-12-08T11:36:17Z'
+updated_at: '2026-12-08T11:39:14Z'
 intake_id: ''
 author: platform
 channel: gitee
