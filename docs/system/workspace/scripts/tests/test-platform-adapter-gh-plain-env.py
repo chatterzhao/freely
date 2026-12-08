@@ -87,6 +87,24 @@ class GithubPlainOutputTests(unittest.TestCase):
         self.assertEqual(env.get("CLICOLOR_FORCE"), "0")
 
 
+    def test_run_text_wrapper_injects_plain_env_for_gh(self):
+        original = pa._run_text_raw
+        captured = {}
+
+        def fake(args, **kwargs):
+            captured["args"] = args
+            captured["kwargs"] = kwargs
+            return FakeResult([])
+
+        pa._run_text_raw = fake
+        try:
+            pa.run_text(["gh", "issue", "list"], capture_output=True, text=True)
+        finally:
+            pa._run_text_raw = original
+        env = captured["kwargs"].get("env") or {}
+        self.assertEqual(env.get("NO_COLOR"), "1")
+        self.assertEqual(env.get("CLICOLOR_FORCE"), "0")
+
     def test_github_credential_write_env_disables_color(self):
         gc_path = ROOT / "docs/system/workspace/scripts/sync/github_credential.py"
         spec = importlib.util.spec_from_file_location("github_credential", gc_path)
