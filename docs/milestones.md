@@ -4567,8 +4567,9 @@
 - promoted_issue_path: docs/B2-docs/a2a/protocol-health/raw-20261104T080033Z/issues/I-20261104T080033Z-A.md
 - source_candidate: docs/B1-docs/raw-20261104T080033Z/candidates.md#C-20261104T080033Z-A
 ### committed_issues
+### completed_issues
 1. `I-20261104T080033Z-A`
 - milestone: M-20261104T080033Z-A
-- status: in_dev
+- status: completed
+- completed_at: 2026-12-08T13:27:00Z
 - issue_path: docs/B2-docs/a2a/protocol-health/raw-20261104T080033Z/issues/I-20261104T080033Z-A.md
-### completed_issues
