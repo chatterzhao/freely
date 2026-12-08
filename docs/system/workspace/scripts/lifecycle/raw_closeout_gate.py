@@ -126,6 +126,31 @@ def _replicas_declared_closed(metadata) -> bool:
     return isinstance(ids, dict) and bool(ids)
 
 
+def _replicas_closed_on_platform(raw_key: str, root: Path) -> bool:
+    """READ-ONLY live check: no OPEN platform replica AND every platform readable.
+
+    raw-20261208T113006Z: the local `platform_state` cache is only written by
+    the close flow, which this very gate guards — so a raw whose replicas were
+    closed by an audited repair channel can never advance its own cache. Ask
+    the platform instead. Exit 0 = verified clean, 3 = OPEN replica, 1 = a
+    platform could not be read (unknown/debt, NEVER a confirmed absence).
+    """
+    adapter = root / "docs" / "system" / "workspace" / "scripts" / "sync" / "platform-adapter.py"
+    if not adapter.is_file():
+        return False
+    lid = raw_key if str(raw_key).startswith("raw-") else "raw-" + str(raw_key)
+    env = dict(os.environ)
+    env["FREELY_PROJECT_ROOT"] = str(root)
+    try:
+        proc = subprocess.run(
+            ["python3", str(adapter), "verify-local-id", lid, "raw"],
+            cwd=str(root), capture_output=True, text=True, env=env, timeout=90,
+        )
+    except Exception:
+        return False
+    return proc.returncode == 0
+
+
 def assert_legal_raw_close(raw_key: str, root: str | Path, require_committed: bool = True,
                            expect_absorbing: bool = False) -> None:
     """Fail closed unless ``raw-<key>`` has a legal, committed B1 terminal record.
@@ -205,7 +230,8 @@ def assert_legal_raw_close(raw_key: str, root: str | Path, require_committed: bo
                 _reject(key, f"{rel} 未提交（工作树存在不算合法处置）。")
         commit = _artifact_commit(root, f"docs/B1-docs/raw-{key}/issue.md")
         if not (_reached_develop(root, commit) or _open_pr_to_develop(root)
-                or _replicas_declared_closed(metadata)):
+                or _replicas_declared_closed(metadata)
+                or _replicas_closed_on_platform(key, root)):
             _reject(key, "产物既不在 develop、无指向 develop 的 open PR，且平台副本未确认关闭。")
 
 

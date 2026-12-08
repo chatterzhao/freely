@@ -26,6 +26,8 @@ def _git(cwd, *args):
 
 class CloseoutDeadlockTests(unittest.TestCase):
     def setUp(self):
+        self._orig_verify = gate._replicas_closed_on_platform
+        gate._replicas_closed_on_platform = lambda *a, **k: False
         self.td = tempfile.TemporaryDirectory(prefix="freely-deadlock-")
         self.root = Path(self.td.name)
         _git(self.root, "init", "-q")
@@ -41,6 +43,7 @@ class CloseoutDeadlockTests(unittest.TestCase):
         canon.write_text("---\nissue_id: I-" + KEY + "-A\n---\n# owner\n")
 
     def tearDown(self):
+        gate._replicas_closed_on_platform = self._orig_verify
         self.td.cleanup()
 
     def _write_issue(self, platform_state, platform_ids):
@@ -87,6 +90,13 @@ class CloseoutDeadlockTests(unittest.TestCase):
         self._commit()
         with self.assertRaises(Exception):
             gate.assert_legal_raw_close(KEY, self.root, require_committed=True)
+
+    def test_platform_verified_closed_passes(self):
+        """Live platform verification (no OPEN replica, all readable) is legal."""
+        self._write_issue("open", True)
+        self._commit()
+        gate._replicas_closed_on_platform = lambda *a, **k: True
+        gate.assert_legal_raw_close(KEY, self.root, require_committed=True)
 
     def test_batch_skips_already_closed_raw(self):
         """batch must skip close for absorbed raw whose replicas are already closed."""
