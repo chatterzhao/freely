@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-08T11:05:54Z'
-updated_at: '2026-12-08T11:19:17Z'
+updated_at: '2026-12-08T11:21:38Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261208T110554Z-A
 source_candidate: ''
