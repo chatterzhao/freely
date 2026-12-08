@@ -75,6 +75,7 @@ CORE=(
   test-wt-close-dropped-closeout.py
   test-projection-consistency.py
   test-bin-projection.py
+  test-merge-gate-projections.py
   test-runtime-split.py
   test-cross-process-contract.py
   test-no-bare-bash-subprocess.py
@@ -88,6 +89,7 @@ CORE=(
   test-platform-sync-entrypoint.py
   test-issue-sync-modules.py
   test-runtime-tdd-evidence.py
+  test-tdd-probe-filter.py
   test-runtime-unit
   test-wt-close-protected-branch-guard
   test-contract-single-source.py
@@ -168,6 +170,7 @@ CI_CORE=(
   test-wt-close-dropped-closeout.py
   test-projection-consistency.py
   test-bin-projection.py
+  test-merge-gate-projections.py
   test-runtime-split.py
   test-cross-process-contract.py
   test-no-bare-bash-subprocess.py
@@ -181,6 +184,7 @@ CI_CORE=(
   test-platform-sync-entrypoint.py
   test-issue-sync-modules.py
   test-runtime-tdd-evidence.py
+  test-tdd-probe-filter.py
   test-runtime-unit
   test-wt-close-protected-branch-guard
   test-contract-single-source.py
