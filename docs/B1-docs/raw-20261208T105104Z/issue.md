@@ -72,3 +72,10 @@ severity: P1
 
 拆解为以下任务:
 1. [I-20261208T105104Z-A](will-be-updated)
+
+### comment-20261208T121000Z
+- source: system
+- event: promote_finalized
+
+拆解为以下任务:
+1. [I-20261208T105104Z-A](will-be-updated)
