@@ -4858,6 +4858,23 @@
 - issue_path: docs/B2-docs/tooling/impl-in-bin-batch2/raw-20261128T123607Z/issues/I-20261128T123607Z-A.md
 ### completed_issues
 
+
+## M-20261208T152050Z-A
+- title: feat — 能力面文档目录
+- status: active
+### candidate_issues
+1. `C-20261208T152050Z-A`
+- milestone: M-20261208T152050Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T152050Z-A`
+- promoted_issue_path: docs/B2-docs/docs/project-docs/raw-20261208T152050Z/issues/I-20261208T152050Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T152050Z/candidates.md#C-20261208T152050Z-A
+### committed_issues
+1. `I-20261208T152050Z-A`
+- milestone: M-20261208T152050Z-A
+- status: completed
+- completed_at: '2026-12-08T15:25:00Z'
+- issue_path: docs/B2-docs/docs/project-docs/raw-20261208T152050Z/issues/I-20261208T152050Z-A.md
 ## M-20261208T152209Z-A
 - title: fix — 声明 Python 运行时依赖
 - status: active
@@ -4875,3 +4892,4 @@
 - completed_at: 2026-12-08T15:30:00Z
 - issue_path: docs/B2-docs/runtime/python-deps/raw-20261208T152209Z/issues/I-20261208T152209Z-A.md
 ### completed_issues
+
