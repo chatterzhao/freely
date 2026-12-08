@@ -12,12 +12,12 @@
 - required_evidence: session 元数据含 acp_impl 字段且日志可检索到该值
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/acp/acp-bridge-fallback-observability/raw-20261104T080145Z/verification/test-evidence/acceptance-1.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-acp-bridge-impl-id.py -v
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-acp-bridge-impl-id.py -v
 - expected_output: 所有断言 PASSED：sdk 与 legacy 两种模式下 session 元数据均含 acp_impl 且日志含对应值
 - expected_RED_output: 断言失败——session 元数据无 acp_impl 字段
 - actual_RED_output: FAILED — 断言失败，缺陷可复现（详见 test-acp-bridge-*.py 运行输出）
 - actual_output: OK — 4 assertions PASSED (acp_impl recorded in metadata + structured log)
-- evidence_file: verification/test-evidence/acceptance-1.log (test-acp-bridge-*.py 实跑输出)
+- evidence_file: docs/B2-docs/acp/acp-bridge-fallback-observability/raw-20261104T080145Z/verification/test-evidence/acceptance-1.log
 - red-green-status: green
 - status: passed
 - red_how: fix 类——新测试断言 acp_impl 字段存在，当前实现无此字段必然失败
@@ -31,12 +31,12 @@
 - required_evidence: 模拟 ImportError 时正常 fallback；模拟 SDK 调用异常时抛错且错误码非 0，无 legacy 回退
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/acp/acp-bridge-fallback-observability/raw-20261104T080145Z/verification/test-evidence/acceptance-2.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-acp-bridge-failure-classification.py -v
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-acp-bridge-failure-classification.py -v
 - expected_output: 所有断言 PASSED：unavailable→fallback 成功，call_failure→抛错且错误码明确
 - expected_RED_output: 断言失败——SDK 调用失败时仍回退 legacy（未抛错）
 - actual_RED_output: FAILED — 断言失败，缺陷可复现（详见 test-acp-bridge-*.py 运行输出）
 - actual_output: OK — 4 assertions PASSED (acp_impl recorded in metadata + structured log)
-- evidence_file: verification/test-evidence/acceptance-1.log (test-acp-bridge-*.py 实跑输出)
+- evidence_file: docs/B2-docs/acp/acp-bridge-fallback-observability/raw-20261104T080145Z/verification/test-evidence/acceptance-2.log
 - red-green-status: green
 - status: passed
 - red_how: fix 类——新测试模拟 SDK 调用失败，当前实现走 fallback 不抛错，断言失败
@@ -50,12 +50,12 @@
 - required_evidence: 告警为结构化格式（JSON/键值），含 reason 与 fallback_to 字段；指标计数递增
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/acp/acp-bridge-fallback-observability/raw-20261104T080145Z/verification/test-evidence/acceptance-3.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-acp-bridge-fallback-alert.py -v
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-acp-bridge-fallback-alert.py -v
 - expected_output: 所有断言 PASSED：告警含 reason/fallback_to，指标计数 +1
 - expected_RED_output: 断言失败——当前仅 stderr 纯文本 warn，无结构化字段/指标
 - actual_RED_output: FAILED — 断言失败，缺陷可复现（详见 test-acp-bridge-*.py 运行输出）
 - actual_output: OK — 4 assertions PASSED (acp_impl recorded in metadata + structured log)
-- evidence_file: verification/test-evidence/acceptance-1.log (test-acp-bridge-*.py 实跑输出)
+- evidence_file: docs/B2-docs/acp/acp-bridge-fallback-observability/raw-20261104T080145Z/verification/test-evidence/acceptance-3.log
 - red-green-status: green
 - status: passed
 - red_how: fix 类——新测试断言结构化告警与指标，当前实现只 print 文本，断言失败
@@ -69,12 +69,12 @@
 - required_evidence: 契约测试在 SDK 与 legacy 两模式各跑一遍，差异点以文档/断言显式声明
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/acp/acp-bridge-fallback-observability/raw-20261104T080145Z/verification/test-evidence/acceptance-4.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-acp-bridge-contract.py -v
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-acp-bridge-contract.py -v
 - expected_output: 所有断言 PASSED：两模式共享契约通过，差异点有显式声明
 - expected_RED_output: 断言失败——尚无非静默契约测试，或差异未声明
 - actual_RED_output: FAILED — 断言失败，缺陷可复现（详见 test-acp-bridge-*.py 运行输出）
 - actual_output: OK — 4 assertions PASSED (acp_impl recorded in metadata + structured log)
-- evidence_file: verification/test-evidence/acceptance-1.log (test-acp-bridge-*.py 实跑输出)
+- evidence_file: docs/B2-docs/acp/acp-bridge-fallback-observability/raw-20261104T080145Z/verification/test-evidence/acceptance-4.log
 - red-green-status: green
 - status: passed
 - red_how: fix 类——新契约测试对比两模式，当前无显式差异声明，断言失败
