@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261208T111125Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261208T111125Z-A
 platform_ids:
   github:
     issue_id: '5037'
@@ -14,11 +14,13 @@ platform_ids:
     url: https://gitee.com/zhaoquan/freely/issues/IL1EGV
     synced_at: '2026-12-08T11:17:53Z'
 primary_platform: github
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/platform/github-credential/raw-20261208T111125Z/issues/I-20261208T111125Z-A.md
+last_synced_comment_at:
+  github: '2026-12-08T11:19:06Z'
+  gitee: '2026-12-08T11:19:06Z'
 hash: ''
 created_at: '2026-12-08T11:11:25Z'
-updated_at: '2026-12-08T11:17:53Z'
+updated_at: '2026-12-08T11:19:06Z'
 intake_id: ''
 author: platform
 channel: gitee
@@ -27,7 +29,7 @@ platform_state: open
 promoted_children:
 - I-20261208T111125Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-08T11:19:05Z'
 closeout_note: ''
 severity: P2
 ---
@@ -46,3 +48,11 @@ severity: P2
 部分本地工作已存在于 develop stash@{0}（bin/freely dispatch + credentials-setup.sh + credentials.env.example），需在工位中接续完成并补齐 adapter 探测引导。
 
 > **Freely 治理**：这是 raw issue `raw-20261208T111125Z`。实现前请用 `wt-create --raw-key 20261208T111125Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+
+### comment-20261208T111905Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261208T111125Z-A"]
+
+拆解为以下任务:
+1. [I-20261208T111125Z-A](will-be-updated)
