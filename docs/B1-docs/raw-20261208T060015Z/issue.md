@@ -15,16 +15,19 @@ platform_ids:
     synced_at: ''
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/gate/ci-core-red-lights/raw-20261208T060015Z/issues/I-20261208T060015Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-08T07:41:14Z'
+  gitee: '2026-12-08T07:41:14Z'
 hash: ''
 created_at: '2026-12-08T06:00:15Z'
-updated_at: '2026-12-08T15:17:35+08:00'
+updated_at: '2026-12-08T07:42:22Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
-promoted_children: ['I-20261208T060015Z-A']
+platform_state: closed
+promoted_children:
+- I-20261208T060015Z-A
 source_candidate: docs/B1-docs/raw-20261208T060015Z/candidates.md#C-20261208T060015Z-A
 completed_at: '2026-12-08T07:40:00Z'
 closeout_note: ''
@@ -71,3 +74,11 @@ failing: test-actionable-comment-error.py test-runtime-tdd-evidence.py test-runt
 2. 每个修复都带对应 raw 的 B1→B2→RED→dev→GREEN 证据。
 
 > **Freely 治理**：这是 raw issue `raw-20261208T060015Z`。实现前请用 `wt-create --raw-key 20261208T060015Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+
+### comment-20261208T074114Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261208T060015Z-A"]
+
+拆解为以下任务:
+1. [I-20261208T060015Z-A](will-be-updated)
