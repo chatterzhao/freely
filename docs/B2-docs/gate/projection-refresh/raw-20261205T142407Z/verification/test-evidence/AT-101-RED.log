@@ -1,0 +1,8 @@
+  [FAIL] merge gate sources the projection gate helper
+  [ok] projection gate defines the consistency helper
+  [ok] helper delegates to the canonical projection verifier
+  [ok] helper fails closed on drift
+  [FAIL] dry-run validates projections before returning
+  [ok] actual merge path is inspected
+  [FAIL] staged merge tree is validated before merge --continue
+SUMMARY: 4 ok, 3 failed
