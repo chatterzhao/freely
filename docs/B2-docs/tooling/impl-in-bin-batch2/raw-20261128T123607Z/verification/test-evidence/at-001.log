@@ -1,0 +1,8 @@
+test_AT001_bin_entries_are_thin (__main__.MigrationTests.test_AT001_bin_entries_are_thin) ... ok
+test_AT002_sources_exist_and_executable (__main__.MigrationTests.test_AT002_sources_exist_and_executable) ... ok
+test_AT003_registry_entries_removed (__main__.MigrationTests.test_AT003_registry_entries_removed) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+OK
