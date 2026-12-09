@@ -5356,3 +5356,22 @@
 - issue_path: docs/B2-docs/config/tool-registry/raw-20261209T080618Z/issues/I-20261209T080618Z-A.md
 
 ### completed_issues
+
+## M-20261209T083444Z-A
+- title: fix — replica 副本跨状态发现 + 未登记副本诊断
+- status: active
+### candidate_issues
+1. `C-20261209T083444Z-A`
+- milestone: M-20261209T083444Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T083444Z-A`
+- promoted_issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261209T083444Z/issues/I-20261209T083444Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T083444Z/candidates.md#C-20261209T083444Z-A
+### committed_issues
+1. `I-20261209T083444Z-A`
+- milestone: M-20261209T083444Z-A
+- status: completed
+- completed_at: 2026-12-09T10:50:00Z
+- issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261209T083444Z/issues/I-20261209T083444Z-A.md
+### completed_issues
+1. `I-20261209T083444Z-A`
