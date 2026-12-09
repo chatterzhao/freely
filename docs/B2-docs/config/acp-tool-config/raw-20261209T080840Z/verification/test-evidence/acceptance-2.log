@@ -1,0 +1,9 @@
+test_01_init_uses_list_flag (__main__.TestInitOverlayDiscovery.test_01_init_uses_list_flag) ... ok
+test_02_no_legacy_list_tools_call (__main__.TestInitOverlayDiscovery.test_02_no_legacy_list_tools_call) ... ok
+test_03_existing_four_tools_discovered (__main__.TestInitOverlayDiscovery.test_03_existing_four_tools_discovered) ... ok
+test_04_overlay_tool_discovered (__main__.TestInitOverlayDiscovery.test_04_overlay_tool_discovered) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.057s
+
+OK

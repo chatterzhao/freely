@@ -21494,7 +21494,7 @@ sys.exit(1)
     local _t
     while IFS= read -r _t; do
       [[ -n "$_t" ]] && _all_tools+=("$_t")
-    done < <(python3 "$registry_query" "$registry" "_list_tools" "" 2>/dev/null || grep '^\[[a-z]' "$registry" 2>/dev/null | sed 's/^\[//;s/\]$//' | grep -v '\.' | sort -u || true)
+    done < <(python3 "$registry_query" "$registry" --list 2>/dev/null || grep '^\[[a-z]' "$registry" 2>/dev/null | sed 's/^\[//;s/\]$//' | grep -v '\.' | sort -u || true)
 
     [[ ${#_all_tools[@]} -gt 0 ]] || { log_warn "no tools found in registry"; return 0; }
 
