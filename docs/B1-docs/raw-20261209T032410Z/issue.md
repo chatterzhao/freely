@@ -9,18 +9,25 @@ platform_ids:
     issue_id: '5176'
     url: https://github.com/chatterzhao/freely/issues/5176
     synced_at: ''
+  gitee:
+    issue_id: IL1J1S
+    url: https://gitee.com/zhaoquan/freely/issues/IL1J1S
+    synced_at: '2026-12-09T09:51:10Z'
 primary_platform: github
 canonical_issue_path: docs/B2-docs/docs/entry-doc/raw-20261209T032410Z/issues/I-20261209T032410Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-09T09:51:10Z'
+  gitee: '2026-12-09T09:51:10Z'
 hash: ''
 created_at: '2026-12-09T03:24:10Z'
-updated_at: '2026-12-09T09:25:22Z'
+updated_at: '2026-12-09T09:51:10Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
 platform_state: open
-promoted_children: ["I-20261209T032410Z-A"]
+promoted_children:
+- I-20261209T032410Z-A
 source_candidate: docs/B1-docs/raw-20261209T032410Z/candidates.md#C-20261209T032410Z-A
 completed_at: '2026-12-09T09:40:00Z'
 closeout_note: ''
@@ -57,3 +64,11 @@ severity: P2
 纯文档修复，符合 docs-only 门禁；由 Freely 自身按规范流程处理（不涉及 freely 逻辑变更）。
 
 > **Freely 治理**：这是 raw issue `raw-20261209T032410Z`。实现前请用 `wt-create --raw-key 20261209T032410Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+
+### comment-20261209T095107Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261209T032410Z-A"]
+
+拆解为以下任务:
+1. [I-20261209T032410Z-A](will-be-updated)
