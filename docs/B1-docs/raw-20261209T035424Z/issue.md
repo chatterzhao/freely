@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261209T035424Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261209T035424Z-A
 platform_ids:
   gitee:
     issue_id: IL1JGR
@@ -14,7 +14,7 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/5178
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
+canonical_issue_path: docs/B2-docs/skills/skill-merge-compat/raw-20261209T035424Z/issues/I-20261209T035424Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-09T03:54:24Z'
@@ -24,9 +24,10 @@ author: platform
 channel: gitee
 session_refs: []
 platform_state: open
-promoted_children: []
+promoted_children:
+- I-20261209T035424Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-09T10:05:00Z'
 closeout_note: ''
 severity: P2
 ---
