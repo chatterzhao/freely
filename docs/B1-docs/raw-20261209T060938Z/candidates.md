@@ -27,5 +27,6 @@ milestone: M-20261209T104357Z-A
   - summary: 逐条比对 104357Z 实现与本 raw 验收，确认完全覆盖，判定 absorbed
   - verdict: pass
 - absorbed_into: I-20261209T104357Z-A
+- promoted_issue_path: docs/B2-docs/platform/doing-claims/raw-20261209T104357Z/issues/I-20261209T104357Z-A.md
 - milestone: M-20261209T104357Z-A
 - session_refs: []
