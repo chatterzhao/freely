@@ -5375,3 +5375,22 @@
 - issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261209T083444Z/issues/I-20261209T083444Z-A.md
 ### completed_issues
 1. `I-20261209T083444Z-A`
+
+## M-20261209T104351Z-A
+- title: fix — scan 平台 issue 只按标题区分 [RAW-*]/[I-*]
+- status: active
+### candidate_issues
+1. `C-20261209T104351Z-A`
+- milestone: M-20261209T104351Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T104351Z-A`
+- promoted_issue_path: docs/B2-docs/ibm/scan-platform-adapter/raw-20261209T104351Z/issues/I-20261209T104351Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T104351Z/candidates.md#C-20261209T104351Z-A
+### committed_issues
+1. `I-20261209T104351Z-A`
+- milestone: M-20261209T104351Z-A
+- status: completed
+- completed_at: 2026-12-09T11:10:00Z
+- issue_path: docs/B2-docs/ibm/scan-platform-adapter/raw-20261209T104351Z/issues/I-20261209T104351Z-A.md
+### completed_issues
+1. `I-20261209T104351Z-A`
