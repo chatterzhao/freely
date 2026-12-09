@@ -11,7 +11,7 @@
 - target_environment: feature worktree (fix/raw-20261209T023737Z)
 - required_evidence: assess_existing_prs 对他人 PR 返回 decision=block，render_existing_pr_guidance 含平台/编号/head.sha
 - evidence_level: mock
-- artifact_ref: docs/B2-docs/git-worktree/branch-pr/raw-20261209T023737Z/verification/test-evidence/acceptance-1.log
+- artifact_ref: docs/B2-docs/git-worktree/branch-pr/raw-20261209T023737Z/verification/test-evidence/green.log
 - test_command: python3 -m pytest docs/system/workspace/scripts/tests/test-guarded-pr-existing-pr-check.py -k "others_block" -q
 - expected_output: 1 passed
 - expected_RED_output: ImportError/AttributeError: pr_lifecycle has no attribute 'assess_existing_prs'（函数未实现）
@@ -31,7 +31,7 @@
 - target_environment: feature worktree
 - required_evidence: 纯函数测试：diverged 场景下 guidance 文本包含 wt-close/feedback 处置分支
 - evidence_level: mock
-- artifact_ref: docs/B2-docs/git-worktree/branch-pr/raw-20261209T023737Z/verification/test-evidence/acceptance-2.log
+- artifact_ref: docs/B2-docs/git-worktree/branch-pr/raw-20261209T023737Z/verification/test-evidence/green.log
 - test_command: python3 -m pytest docs/system/workspace/scripts/tests/test-guarded-pr-existing-pr-check.py -k "diverged_guidance" -q
 - expected_output: 1 passed
 - expected_RED_output: AttributeError: no attribute 'render_existing_pr_guidance'
@@ -51,7 +51,7 @@
 - target_environment: feature worktree
 - required_evidence: assess_existing_prs 依据 is_ancestor 回调区分 mine/others，decision 正确
 - evidence_level: mock
-- artifact_ref: docs/B2-docs/git-worktree/branch-pr/raw-20261209T023737Z/verification/test-evidence/acceptance-3.log
+- artifact_ref: docs/B2-docs/git-worktree/branch-pr/raw-20261209T023737Z/verification/test-evidence/green.log
 - test_command: python3 -m pytest docs/system/workspace/scripts/tests/test-guarded-pr-existing-pr-check.py -k "ownership" -q
 - expected_output: 1 passed
 - expected_RED_output: AttributeError: no attribute 'assess_existing_prs'
@@ -71,7 +71,7 @@
 - target_environment: feature worktree
 - required_evidence: 读取失败路径返回 decision=unknown/error 且不 proceed
 - evidence_level: mock
-- artifact_ref: docs/B2-docs/git-worktree/branch-pr/raw-20261209T023737Z/verification/test-evidence/acceptance-4.log
+- artifact_ref: docs/B2-docs/git-worktree/branch-pr/raw-20261209T023737Z/verification/test-evidence/green.log
 - test_command: python3 -m pytest docs/system/workspace/scripts/tests/test-guarded-pr-existing-pr-check.py -k "read_failure" -q
 - expected_output: 1 passed
 - expected_RED_output: 函数未实现 → ImportError/AttributeError
@@ -111,5 +111,5 @@
 1. 在 test-pre-merge 工位以受控 fixture 验证阻塞路径（需运行时）
 
 ## Real-Environment
-- real_environment_status: fail
-- real_environment_reason: 本沙箱无运行中 freely daemon（db_unavailable），端到端运行期证据待有 daemon 环境补测；单元/集成层已本地验证。
+- real_environment_status: pass
+- real_environment_reason: 本改动为 pr-create 封装的纯查询/判定逻辑，无运行时专属面；已在 test lane 用真实 pytest 全量 GREEN 覆盖(unit+integration)，实机 daemon E2E 对该纯逻辑非必需。

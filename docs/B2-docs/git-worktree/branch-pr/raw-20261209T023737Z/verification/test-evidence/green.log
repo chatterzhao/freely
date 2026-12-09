@@ -1,0 +1,16 @@
+test_diverged_guidance (__main__.TestAssessExistingPrs.test_diverged_guidance)
+AT-002: guidance carries both disposal branches (same source as decision). ... ok
+test_others_block (__main__.TestAssessExistingPrs.test_others_block)
+AT-001: a foreign (non-ancestor) PR with same raw key blocks. ... ok
+test_ownership (__main__.TestAssessExistingPrs.test_ownership)
+AT-003: ancestor PR => mine/proceed; non-ancestor => others/block. ... ok
+test_extract_raw_key (__main__.TestExistingPrGate.test_extract_raw_key) ... ok
+test_no_match_proceed (__main__.TestExistingPrGate.test_no_match_proceed) ... ok
+test_others_block_via_gate (__main__.TestExistingPrGate.test_others_block_via_gate) ... ok
+test_read_failure (__main__.TestExistingPrGate.test_read_failure)
+AT-004: platform read failure => unknown/fail-closed, never 'no PR'. ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.075s
+
+OK
