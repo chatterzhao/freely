@@ -1,3 +1,20 @@
+## M-20261208T112238Z-A
+- title: fix — absorbed 待关平台 issue 窄放行解除死锁
+- status: active
+### candidate_issues
+1. `C-20261208T112238Z-A`
+- milestone: M-20261208T112238Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T112238Z-A`
+- source_candidate: docs/B1-docs/raw-20261208T112238Z/candidates.md#C-20261208T112238Z-A
+### committed_issues
+1. `I-20261208T112238Z-A`
+- milestone: M-20261208T112238Z-A
+- status: completed
+- completed_at: 2026-12-08T14:35:00Z
+- issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261208T112238Z/issues/I-20261208T112238Z-A.md
+### completed_issues
+
 ## M-20261204T120324Z-A
 - title: fix — GATE 1b 跨 raw 治理修复通道
 - status: active
