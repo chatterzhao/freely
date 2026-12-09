@@ -5658,3 +5658,21 @@
 - issue_path: docs/B2-docs/command-wrapper/docs-migrate-cli/raw-20261209T075227Z/issues/I-20261209T075227Z-A.md
 
 ### completed_issues
+
+## M-20261209T060938Z-A
+- title: fix — doing 认领 session 归属
+- status: active
+### candidate_issues
+1. `C-20261209T060938Z-A`
+- milestone: M-20261209T060938Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T060938Z-A`
+- promoted_issue_path: docs/B2-docs/platform/doing-claim-lifecycle/raw-20261209T060938Z/issues/I-20261209T060938Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T060938Z/candidates.md#C-20261209T060938Z-A
+### committed_issues
+1. `I-20261209T060938Z-A`
+- milestone: M-20261209T060938Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/doing-claim-lifecycle/raw-20261209T060938Z/issues/I-20261209T060938Z-A.md
+
+### completed_issues
