@@ -34,6 +34,7 @@ created_at: 2026-12-09
 - issue 即 claim: 本 raw 的 claim「治理文档已漂移」已由本地逐行 diff 与路径解析验证（见矛盾清单），孤证已补强为多文件交叉。
 - 多 issue 治理表: 与 raw-20261208T152050Z（project-docs 立项）为「部分覆盖」关系——本 raw 修复其 README 链接与登记缺口，不重做索引；其余 AGENTS 相关 issue 无，本 raw 继续作为唯一 owner。
 - 治理动作: **继续**（docs-only 对齐修复），不 absorbed / 不 dropped。
+- 二元决策: 继续——回写真源（证据 https://gitee.com/zhaoquan/freely/issues/IL1J1S）
 
 ### 外部锚点（引用原文，至少两类）
 
