@@ -5286,3 +5286,21 @@
 - issue_path: docs/B2-docs/git-worktree/branch-pr/raw-20261209T023737Z/issues/I-20261209T023737Z-A.md
 
 ### completed_issues
+
+## M-20261209T080531Z-A
+- title: fix — harness 校验器读组装 effective registry（消除「校验器≠运行时」）
+- status: active
+### candidate_issues
+1. `C-20261209T080531Z-A`
+- milestone: M-20261209T080531Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T080531Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/acp-tool-config/raw-20261209T080531Z/issues/I-20261209T080531Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T080531Z/candidates.md#C-20261209T080531Z-A
+### committed_issues
+1. `I-20261209T080531Z-A`
+- milestone: M-20261209T080531Z-A
+- phase_state: done_b2_ibm
+- issue_path: docs/B2-docs/tooling/acp-tool-config/raw-20261209T080531Z/issues/I-20261209T080531Z-A.md
+
+### completed_issues

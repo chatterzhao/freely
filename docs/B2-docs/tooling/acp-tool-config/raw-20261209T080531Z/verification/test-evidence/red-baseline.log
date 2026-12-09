@@ -1,0 +1,101 @@
+test_apply_writes_custom_slot (__main__.HarnessValidatorOverlayTest.test_apply_writes_custom_slot) ... FAIL
+test_corrupt_overlay_is_skipped (__main__.HarnessValidatorOverlayTest.test_corrupt_overlay_is_skipped) ... ok
+test_custom_tool_visible_in_status (__main__.HarnessValidatorOverlayTest.test_custom_tool_visible_in_status) ... FAIL
+test_missing_query_module_falls_back (__main__.HarnessValidatorOverlayTest.test_missing_query_module_falls_back) ... ok
+test_no_overlay_matches_system_registry (__main__.HarnessValidatorOverlayTest.test_no_overlay_matches_system_registry) ... ok
+test_strict_passes_for_custom_tool (__main__.HarnessValidatorOverlayTest.test_strict_passes_for_custom_tool) ... FAIL
+test_validate_accepts_custom_slot (__main__.HarnessValidatorOverlayTest.test_validate_accepts_custom_slot) ... FAIL
+
+======================================================================
+FAIL: test_apply_writes_custom_slot (__main__.HarnessValidatorOverlayTest.test_apply_writes_custom_slot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\my-freely\freely-worktrees\fix-raw-20261209T080531Z-harness-validator-overlay\docs\system\workspace\scripts\tests\test-harness-validator-overlay.py", line 149, in test_apply_writes_custom_slot
+    self.assertTrue(data["applied"], data)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : {'ok': False, 'role': 'worker', 'slot': 'demoacp-apikey-y', 'tool': 'demoacp', 'capabilities': {}, 'health': {'ok': True, 'binary': 'C:\\Users\\chatterzhao\\AppData\\Local\\Programs\\Python\\Python313\\python.exe', 'acp': False, 'error': None}, 'requirements': ['session_new', 'tools', 'skills'], 'satisfied': False, 'degraded': [], 'errors': ['unknown tool: demoacp', 'tool has no ACP adapter: demoacp', 'missing required capability: session_new', 'missing required capability: tools', 'missing required capability: skills'], 'applied': False}
+
+======================================================================
+FAIL: test_custom_tool_visible_in_status (__main__.HarnessValidatorOverlayTest.test_custom_tool_visible_in_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\my-freely\freely-worktrees\fix-raw-20261209T080531Z-harness-validator-overlay\docs\system\workspace\scripts\tests\test-harness-validator-overlay.py", line 126, in test_custom_tool_visible_in_status
+    self.assertTrue(role["known"], f"custom tool reported unknown: {data['warnings']}")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : custom tool reported unknown: ["unknown adapter 'demoacp' for worker (worker_01); capabilities unknown"]
+
+======================================================================
+FAIL: test_strict_passes_for_custom_tool (__main__.HarnessValidatorOverlayTest.test_strict_passes_for_custom_tool)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\my-freely\freely-worktrees\fix-raw-20261209T080531Z-harness-validator-overlay\docs\system\workspace\scripts\tests\test-harness-validator-overlay.py", line 159, in test_strict_passes_for_custom_tool
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 0 : {
+  "project": "D:\\Temp\\tmpq_5apx1c\\project",
+  "adapter": "acp",
+  "roles": [
+    {
+      "role": "worker",
+      "id": "worker_01",
+      "slot": "demoacp-apikey-x",
+      "tool": "demoacp",
+      "pool": 4,
+      "known": false,
+      "capabilities": {},
+      "binary": "",
+      "binary_status": "not_applicable",
+      "requirements": [
+        "session_new",
+        "tools",
+        "skills"
+      ],
+      "satisfied": false,
+      "degraded": [],
+      "missing": [
+        "session_new",
+        "tools",
+        "skills"
+      ]
+    }
+  ],
+  "cache": {
+    "files": 0,
+    "lines": 0,
+    "entries": 0,
+    "prompt_bytes": 0,
+    "input": 0,
+    "hit": 0,
+    "miss": 0,
+    "estimated": 0,
+    "usage_entries": 0,
+    "estimated_entries": 0,
+    "by_kind": {},
+    "hit_rate": null,
+    "cache_reported": false,
+    "input_source": "none"
+  },
+  "required": {
+    "capabilities": [],
+    "status": "pass",
+    "missing": []
+  },
+  "warnings": [
+    "unknown adapter 'demoacp' for worker (worker_01); capabilities unknown"
+  ]
+}
+
+
+======================================================================
+FAIL: test_validate_accepts_custom_slot (__main__.HarnessValidatorOverlayTest.test_validate_accepts_custom_slot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\code\my-freely\freely-worktrees\fix-raw-20261209T080531Z-harness-validator-overlay\docs\system\workspace\scripts\tests\test-harness-validator-overlay.py", line 137, in test_validate_accepts_custom_slot
+    self.assertTrue(data["ok"], data["errors"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ['unknown tool: demoacp', 'tool has no ACP adapter: demoacp', 'missing required capability: session_new', 'missing required capability: tools', 'missing required capability: skills']
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.679s
+
+FAILED (failures=4)

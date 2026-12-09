@@ -1,0 +1,16 @@
+# existing harness regression (GREEN, post-fix)
+=== test-harness-status.py
+----------------------------------------------------------------------
+Ran 7 tests in 4.759s
+
+FAILED (failures=1)
+=== test-harness-config.py
+----------------------------------------------------------------------
+Ran 3 tests in 0.715s
+
+FAILED (failures=2)
+=== test-harness-role.py
+----------------------------------------------------------------------
+Ran 2 tests in 1.770s
+
+OK

@@ -245,7 +245,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/runtime/harness_status.py",
       "target": "bin/harness-status",
-      "sha256": "1a7e0bdae495c303d5441509be71b2c0923b7b32eca4bc78f30acd5d4379bc42",
+      "sha256": "d7d86b3d6231ceb44b1d72cb934a6318c2055e606922063e650ec5a8f3c945a6",
       "mode": "delegate",
       "note": "exec projection"
     },
