@@ -22,7 +22,7 @@ session_refs: []
 platform_state: open
 promoted_children: []
 source_candidate: ''
-completed_at: 2026-12-09T10:00:00Z
+completed_at: '2026-12-09T10:00:00Z'
 closeout_note: ''
 severity: P1
 ---
