@@ -1,0 +1,6 @@
+test_validate_accepts_custom_slot (__main__.HarnessValidatorOverlayTest.test_validate_accepts_custom_slot) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.999s
+
+OK

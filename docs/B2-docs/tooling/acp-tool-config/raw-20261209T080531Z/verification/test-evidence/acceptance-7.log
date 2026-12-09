@@ -1,0 +1,12 @@
+test_apply_writes_custom_slot (__main__.HarnessValidatorOverlayTest.test_apply_writes_custom_slot) ... ok
+test_corrupt_overlay_is_skipped (__main__.HarnessValidatorOverlayTest.test_corrupt_overlay_is_skipped) ... ok
+test_custom_tool_visible_in_status (__main__.HarnessValidatorOverlayTest.test_custom_tool_visible_in_status) ... ok
+test_missing_query_module_falls_back (__main__.HarnessValidatorOverlayTest.test_missing_query_module_falls_back) ... ok
+test_no_overlay_matches_system_registry (__main__.HarnessValidatorOverlayTest.test_no_overlay_matches_system_registry) ... ok
+test_strict_passes_for_custom_tool (__main__.HarnessValidatorOverlayTest.test_strict_passes_for_custom_tool) ... ok
+test_validate_accepts_custom_slot (__main__.HarnessValidatorOverlayTest.test_validate_accepts_custom_slot) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.671s
+
+OK

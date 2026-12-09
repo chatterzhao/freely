@@ -1,0 +1,6 @@
+test_no_overlay_matches_system_registry (__main__.HarnessValidatorOverlayTest.test_no_overlay_matches_system_registry) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.104s
+
+OK

@@ -27,6 +27,7 @@ done
 
 CORE=(
   test-acp-tool-config.py
+  test-harness-validator-overlay.py
   test-ci-machine-independence.py
   test-example-runtime-parity.py
   test-guidance-text-single-source.py
@@ -122,6 +123,7 @@ CORE=(
 )
 CI_CORE=(
   test-acp-tool-config.py
+  test-harness-validator-overlay.py
   test-ci-machine-independence.py
   test-example-runtime-parity.py
   test-guidance-text-single-source.py

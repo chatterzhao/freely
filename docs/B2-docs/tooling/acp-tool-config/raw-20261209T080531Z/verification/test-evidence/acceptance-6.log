@@ -1,0 +1,7 @@
+test_corrupt_overlay_is_skipped (__main__.HarnessValidatorOverlayTest.test_corrupt_overlay_is_skipped) ... ok
+test_missing_query_module_falls_back (__main__.HarnessValidatorOverlayTest.test_missing_query_module_falls_back) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.810s
+
+OK
