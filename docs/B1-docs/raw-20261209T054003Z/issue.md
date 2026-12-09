@@ -62,3 +62,8 @@ dogfood raw-20261209T023737Z（Gitee IL1I5N / GitHub #5175）时发现。
 
 我看了 https://gitee.com/api/v5/swagger#/getV5ReposOwnerRepoPulls，state 参数支持 all, open,closed,merged。注意  https://gitee.com/api/v5/swagger 文档要使用 computer use 功能查看。其他方式看不到真实内容
 
+#### resolution-20261209T080200Z
+- status: adopted
+- reason: 采纳为 dropped 判定的官方文档锚点。该评论指出 Gitee v5 官方 Swagger 的 getV5ReposOwnerRepoPulls 明确列出 state 支持 all / open / closed / merged，直接推翻本 raw「all 非法」的前提。与本轮实测一致（state=all 返回 HTTP 200 且分页正确；state=bogus_value 返回 400 "state does not have a valid value"，证明枚举被校验且 all 在枚举内）。故本 raw 判定 dropped，不修改实现。
+- resolved_by: qoder-agent
+

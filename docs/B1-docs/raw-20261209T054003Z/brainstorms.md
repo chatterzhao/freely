@@ -58,6 +58,7 @@
    - **D（实测 · all 是唯一覆盖 merged 的取值）**：`state=closed` → `count=5, states={'closed': 5}`（**不含 merged**）；`state=open` → `count=0`。只有 `all` 同时覆盖 merged + closed。
    - **E（源码注释 · 端点限定）**：`platform-adapter.py:1204-1206` 原文：`raw-20261208T105104Z: Gitee v5 GET /search/issues rejects state=all (HTTP 400). Use two legal reads (open + closed)`；`platform-adapter.py:1169-1172` 原文：`raw-20261208T105122Z: Gitee v5 rejects state="all" with HTTP 400. An empty state is a single plain read covering open AND closed (verified against IL1A4W closed / IL1AFO open)`。两条均**显式限定 issues 端点**。
    - **F（源码 · 调用方依赖 all）**：`platform-adapter.py:2649` `prs = _list_prs_for_handler(handler, "all")`，docstring L2632 `"""Query all PRs (state=all) per platform, keep head refs containing raw-<key>."""` —— 上游 `find_prs_by_raw_key` 的契约就是 `all`。
+   - **G（官方文档 · 平台评论原文）**：`comment-platform-1`（platform / mirrored）原文：`我看了 https://gitee.com/api/v5/swagger#/getV5ReposOwnerRepoPulls，state 参数支持 all, open,closed,merged。` —— Gitee v5 官方 Swagger 的 `getV5ReposOwnerRepoPulls` **明确列出 `state` 支持 `all / open / closed / merged`**。这是独立于实测的权威文档锚点，直接推翻 raw 的「`all` 非法」前提。已按 `resolution-20261209T080200Z` 标记 `status: adopted`。
 
 2. **判定（五选一）**：**bug 不存在于 raw 指认的对象上** —— raw 把 `/search/issues` 的枚举约束错误迁移到 `/pulls`。raw 指认的「实现偏差」在 `/pulls` 上不存在；反而 raw 自己提出的修法会引入新 bug。
 
