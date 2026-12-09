@@ -6,7 +6,7 @@
 
 ## T-1 — RED：新增 AT 并确认基线红
 
-- [x] T-1.1 新增 `docs/system/workspace/scripts/tests/test-harness-validator-overlay.py`，隔离 `HOME` / `USERPROFILE` + 显式 `FREELY_PROJECT`，覆盖 AT-001..AT-006
+- [x] T-1.1 新增 `docs/system/workspace/scripts/tests/unit/t-harness-validator-overlay-01.py`，隔离 `HOME` / `USERPROFILE` + 显式 `FREELY_PROJECT`，覆盖 AT-001..AT-006
 - [x] T-1.2 在未改动的基线上执行，确认 AT-001..AT-004 失败（RED 成立），AT-005/AT-006 作为回归护栏记录基线结果
 - [x] T-1.3 把 RED 实际输出写回 `verification/pre-tests.md` 的 `actual_RED_output` 与 `red-green-status: red`
 

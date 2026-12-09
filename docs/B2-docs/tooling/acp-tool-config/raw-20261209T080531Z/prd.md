@@ -38,7 +38,7 @@
 
 改后：同一手法；异常回落 `{}`（保持既有「unknown tool」判定）。
 
-### 修改 3: 新增 AT `docs/system/workspace/scripts/tests/test-harness-validator-overlay.py`
+### 修改 3: 新增 AT `docs/system/workspace/scripts/tests/unit/t-harness-validator-overlay-01.py`
 
 端到端驱动真实 CLI（`bin/harness-status` / `bin/harness-select`），隔离 `HOME` / `USERPROFILE` + 显式 `FREELY_PROJECT`，覆盖：自定义工可见、`validate` 通过、`apply` 落盘、`--strict` 不失败、无 overlay 零回归、坏 overlay 不崩、`tool-registry-query.py` 缺失回落。
 

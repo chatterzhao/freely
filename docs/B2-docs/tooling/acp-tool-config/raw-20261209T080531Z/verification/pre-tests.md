@@ -20,7 +20,7 @@
 - required_evidence: 子进程 stdout 的 JSON 断言通过，日志落 verification/test-evidence/acceptance-1.log
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/tooling/acp-tool-config/raw-20261209T080531Z/verification/test-evidence/acceptance-1.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-harness-validator-overlay.py HarnessValidatorOverlayTest.test_custom_tool_visible_in_status -v
+- test_command: python3 docs/system/workspace/scripts/tests/unit/t-harness-validator-overlay-01.py HarnessValidatorOverlayTest.test_custom_tool_visible_in_status -v
 - expected_output: OK（Ran 1 test，exit 0）
 - expected_RED_output: FAILED (failures=1) —— AssertionError: custom tool 'demoacp' reported known=False / unknown adapter warning present（基线校验器直读系统 registry，overlay 不可见）
 - actual_RED_output: FAILED (failures=1) —— AssertionError: custom tool reported unknown: ["unknown adapter 'demoacp' for worker (worker_01); capabilities unknown"]
@@ -45,7 +45,7 @@
 - required_evidence: JSON 断言通过，日志落 verification/test-evidence/acceptance-2.log
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/tooling/acp-tool-config/raw-20261209T080531Z/verification/test-evidence/acceptance-2.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-harness-validator-overlay.py HarnessValidatorOverlayTest.test_validate_accepts_custom_slot -v
+- test_command: python3 docs/system/workspace/scripts/tests/unit/t-harness-validator-overlay-01.py HarnessValidatorOverlayTest.test_validate_accepts_custom_slot -v
 - expected_output: OK（Ran 1 test，exit 0）
 - expected_RED_output: FAILED (failures=1) —— errors 含 "unknown tool: demoacp" 与 "tool has no ACP adapter: demoacp"，health.acp is False
 - actual_RED_output: FAILED (failures=1) —— AssertionError: False is not true : ['unknown tool: demoacp', 'tool has no ACP adapter: demoacp', 'missing required capability: session_new', 'missing required capability: tools', 'missing required capability: skills']
@@ -70,7 +70,7 @@
 - required_evidence: JSON + 文件内容断言通过，日志落 verification/test-evidence/acceptance-3.log
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/tooling/acp-tool-config/raw-20261209T080531Z/verification/test-evidence/acceptance-3.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-harness-validator-overlay.py HarnessValidatorOverlayTest.test_apply_writes_custom_slot -v
+- test_command: python3 docs/system/workspace/scripts/tests/unit/t-harness-validator-overlay-01.py HarnessValidatorOverlayTest.test_apply_writes_custom_slot -v
 - expected_output: OK（Ran 1 test，exit 0）
 - expected_RED_output: FAILED (failures=1) —— applied is False 且 agent-table.toml 未被修改（apply 因 validate 失败直接短路）
 - actual_RED_output: FAILED (failures=1) —— AssertionError: applied=False，errors=['unknown tool: demoacp', 'tool has no ACP adapter: demoacp', ...]，health.acp=False，agent-table.toml 未被修改
@@ -95,7 +95,7 @@
 - required_evidence: 子进程 exit code + JSON 断言通过，日志落 verification/test-evidence/acceptance-4.log
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/tooling/acp-tool-config/raw-20261209T080531Z/verification/test-evidence/acceptance-4.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-harness-validator-overlay.py HarnessValidatorOverlayTest.test_strict_passes_for_custom_tool -v
+- test_command: python3 docs/system/workspace/scripts/tests/unit/t-harness-validator-overlay-01.py HarnessValidatorOverlayTest.test_strict_passes_for_custom_tool -v
 - expected_output: OK（Ran 1 test，exit 0）
 - expected_RED_output: FAILED (failures=1) —— 子进程 returncode == 3，roles[0].binary_status == "not_applicable"
 - actual_RED_output: FAILED (failures=1) —— AssertionError: 3 != 0（--strict 退出 3），roles[0].binary_status=not_applicable
@@ -120,7 +120,7 @@
 - required_evidence: 断言通过，日志落 verification/test-evidence/acceptance-5.log
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/tooling/acp-tool-config/raw-20261209T080531Z/verification/test-evidence/acceptance-5.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-harness-validator-overlay.py HarnessValidatorOverlayTest.test_no_overlay_matches_system_registry -v
+- test_command: python3 docs/system/workspace/scripts/tests/unit/t-harness-validator-overlay-01.py HarnessValidatorOverlayTest.test_no_overlay_matches_system_registry -v
 - expected_output: OK（Ran 1 test，exit 0）
 - expected_RED_output: not_applicable —— 该断言在基线上也成立（基线本来就直读系统 registry），不构成 RED；RED 由 AT-001..AT-004 承担，本条是防回归护栏
 - actual_RED_output: OK（Ran 1 test）—— 基线同样通过（基线本就直读系统 registry），本条为防回归护栏
@@ -145,7 +145,7 @@
 - required_evidence: 断言通过，日志落 verification/test-evidence/acceptance-6.log
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/tooling/acp-tool-config/raw-20261209T080531Z/verification/test-evidence/acceptance-6.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-harness-validator-overlay.py HarnessValidatorOverlayTest.test_corrupt_overlay_is_skipped HarnessValidatorOverlayTest.test_missing_query_module_falls_back -v
+- test_command: python3 docs/system/workspace/scripts/tests/unit/t-harness-validator-overlay-01.py HarnessValidatorOverlayTest.test_corrupt_overlay_is_skipped HarnessValidatorOverlayTest.test_missing_query_module_falls_back -v
 - expected_output: OK（Ran 2 tests，exit 0）
 - expected_RED_output: test_corrupt_overlay_is_skipped 在基线上同样通过（`_overlay` 已具备坏文件降级）；test_missing_query_module_falls_back 在基线上通过（基线不依赖该模块）。两条均为回归护栏，不构成 RED
 - actual_RED_output: OK（Ran 2 tests）—— 基线同样通过（`_overlay` 已具备坏文件降级；基线不依赖 query 模块），本条为防回归护栏
@@ -165,12 +165,12 @@
 - target_lane: premerge-integration
 - promotion_gate: develop_merge
 - task_refs: T-5
-- case_design: 在 test-pre-merge-20261209T080531Z-* 工位跑 test-harness-validator-overlay.py 全量 + 既有 test-harness-status.py / test-harness-config.py / test-harness-role.py，确认本 issue AT 全绿且既有 harness 测试无新增失败（Windows 基线已知失败项：test-harness-status 1 项、test-harness-config 2 项、test-harness-e2e 1 项为环境性失败，不得增加）
+- case_design: 在 test-pre-merge-20261209T080531Z-* 工位跑 unit/t-harness-validator-overlay-01.py 全量 + 既有 test-harness-status.py / test-harness-config.py / test-harness-role.py，确认本 issue AT 全绿且既有 harness 测试无新增失败（Windows 基线已知失败项：test-harness-status 1 项、test-harness-config 2 项、test-harness-e2e 1 项为环境性失败，不得增加）
 - target_environment: test-pre-merge-20261209T080531Z-harness-validator-overlay
 - required_evidence: test-gate 在 test-pre-merge 工位绑定 HEAD 的真实执行结果 + owner review 记录
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/tooling/acp-tool-config/raw-20261209T080531Z/verification/test-evidence/acceptance-7.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-harness-validator-overlay.py -v
+- test_command: python3 docs/system/workspace/scripts/tests/unit/t-harness-validator-overlay-01.py -v
 - expected_output: OK（本 issue 全部用例通过，exit 0）
 - expected_RED_output: FAILED —— AT-001..AT-004 在基线上必然失败
 - actual_RED_output: FAILED (failures=4) —— Ran 7 tests，AT-001..AT-004 在基线上失败

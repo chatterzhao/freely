@@ -10,7 +10,7 @@ test_validate_accepts_custom_slot (__main__.HarnessValidatorOverlayTest.test_val
 FAIL: test_apply_writes_custom_slot (__main__.HarnessValidatorOverlayTest.test_apply_writes_custom_slot)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\code\my-freely\freely-worktrees\fix-raw-20261209T080531Z-harness-validator-overlay\docs\system\workspace\scripts\tests\test-harness-validator-overlay.py", line 149, in test_apply_writes_custom_slot
+  File "D:\code\my-freely\freely-worktrees\fix-raw-20261209T080531Z-harness-validator-overlay\docs\system\workspace\scripts\tests\unit/t-harness-validator-overlay-01.py", line 149, in test_apply_writes_custom_slot
     self.assertTrue(data["applied"], data)
     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: False is not true : {'ok': False, 'role': 'worker', 'slot': 'demoacp-apikey-y', 'tool': 'demoacp', 'capabilities': {}, 'health': {'ok': True, 'binary': 'C:\\Users\\chatterzhao\\AppData\\Local\\Programs\\Python\\Python313\\python.exe', 'acp': False, 'error': None}, 'requirements': ['session_new', 'tools', 'skills'], 'satisfied': False, 'degraded': [], 'errors': ['unknown tool: demoacp', 'tool has no ACP adapter: demoacp', 'missing required capability: session_new', 'missing required capability: tools', 'missing required capability: skills'], 'applied': False}
@@ -19,7 +19,7 @@ AssertionError: False is not true : {'ok': False, 'role': 'worker', 'slot': 'dem
 FAIL: test_custom_tool_visible_in_status (__main__.HarnessValidatorOverlayTest.test_custom_tool_visible_in_status)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\code\my-freely\freely-worktrees\fix-raw-20261209T080531Z-harness-validator-overlay\docs\system\workspace\scripts\tests\test-harness-validator-overlay.py", line 126, in test_custom_tool_visible_in_status
+  File "D:\code\my-freely\freely-worktrees\fix-raw-20261209T080531Z-harness-validator-overlay\docs\system\workspace\scripts\tests\unit/t-harness-validator-overlay-01.py", line 126, in test_custom_tool_visible_in_status
     self.assertTrue(role["known"], f"custom tool reported unknown: {data['warnings']}")
     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: False is not true : custom tool reported unknown: ["unknown adapter 'demoacp' for worker (worker_01); capabilities unknown"]
@@ -28,7 +28,7 @@ AssertionError: False is not true : custom tool reported unknown: ["unknown adap
 FAIL: test_strict_passes_for_custom_tool (__main__.HarnessValidatorOverlayTest.test_strict_passes_for_custom_tool)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\code\my-freely\freely-worktrees\fix-raw-20261209T080531Z-harness-validator-overlay\docs\system\workspace\scripts\tests\test-harness-validator-overlay.py", line 159, in test_strict_passes_for_custom_tool
+  File "D:\code\my-freely\freely-worktrees\fix-raw-20261209T080531Z-harness-validator-overlay\docs\system\workspace\scripts\tests\unit/t-harness-validator-overlay-01.py", line 159, in test_strict_passes_for_custom_tool
     self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 3 != 0 : {
@@ -90,7 +90,7 @@ AssertionError: 3 != 0 : {
 FAIL: test_validate_accepts_custom_slot (__main__.HarnessValidatorOverlayTest.test_validate_accepts_custom_slot)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\code\my-freely\freely-worktrees\fix-raw-20261209T080531Z-harness-validator-overlay\docs\system\workspace\scripts\tests\test-harness-validator-overlay.py", line 137, in test_validate_accepts_custom_slot
+  File "D:\code\my-freely\freely-worktrees\fix-raw-20261209T080531Z-harness-validator-overlay\docs\system\workspace\scripts\tests\unit/t-harness-validator-overlay-01.py", line 137, in test_validate_accepts_custom_slot
     self.assertTrue(data["ok"], data["errors"])
     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: False is not true : ['unknown tool: demoacp', 'tool has no ACP adapter: demoacp', 'missing required capability: session_new', 'missing required capability: tools', 'missing required capability: skills']
