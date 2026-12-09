@@ -5411,3 +5411,20 @@
 - issue_path: docs/B2-docs/ibm/scan-platform-adapter/raw-20261209T104351Z/issues/I-20261209T104351Z-A.md
 ### completed_issues
 1. `I-20261209T104351Z-A`
+## M-20261209T080840Z-A
+- title: fix — freely init 发现 overlay 工具
+- status: active
+### candidate_issues
+1. `C-20261209T080840Z-A`
+- milestone: M-20261209T080840Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T080840Z-A`
+- promoted_issue_path: docs/B2-docs/config/acp-tool-config/raw-20261209T080840Z/issues/I-20261209T080840Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T080840Z/candidates.md#C-20261209T080840Z-A
+### committed_issues
+1. `I-20261209T080840Z-A`
+- milestone: M-20261209T080840Z-A
+- phase_state: in_dev
+- issue_path: docs/B2-docs/config/acp-tool-config/raw-20261209T080840Z/issues/I-20261209T080840Z-A.md
+
+### completed_issues
