@@ -5355,7 +5355,8 @@
 ### committed_issues
 1. `I-20261209T083444Z-A`
 - milestone: M-20261209T083444Z-A
-- phase_state: in_dev
+- status: completed
+- completed_at: 2026-12-09T10:50:00Z
 - issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261209T083444Z/issues/I-20261209T083444Z-A.md
-
 ### completed_issues
+1. `I-20261209T083444Z-A`
