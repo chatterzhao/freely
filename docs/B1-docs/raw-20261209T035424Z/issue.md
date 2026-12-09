@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/skills/skill-merge-compat/raw-20261209T035424
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-09T03:54:24Z'
-updated_at: '2026-12-09T17:51:32+08:00'
+updated_at: '2026-12-09T10:10:20Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261209T035424Z-A
 source_candidate: ''
