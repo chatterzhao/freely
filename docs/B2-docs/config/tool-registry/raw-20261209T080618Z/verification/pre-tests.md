@@ -57,6 +57,7 @@
 - target_environment: fix/raw-20261209T080618Z-acp-args-multielement
 - required_evidence: 直接调用查询脚本断言 stdout 为空白分隔参数
 - blocker_taxonomy: execution_pending_or_failed
+1. 运行 `python3 docs/system/workspace/scripts/tests/unit/test-acp-args-multielement-query-01.py`，断言 3 项单元测试通过（多元素空白分隔、argv 拆分、单元素回归）。
 
 ## Integration
 - acceptance_target: overlay 声明 → 查询层 → shell read -ra / Python split 的端到端参数流
@@ -64,6 +65,7 @@
 - target_environment: test-pre-merge-20261209T080618Z-acp-args-multielement
 - required_evidence: test-acp-tool-config.py 全绿
 - blocker_taxonomy: execution_pending_or_failed
+1. 在 test-pre-merge 工位运行 `python3 docs/system/workspace/scripts/tests/test-acp-tool-config.py`，断言 overlay 声明的多元素 acp.args 经查询层输出后为两个独立参数。
 
 ## End-to-End
 - acceptance_target: 多元素 acp.args 不再产生非法单 argv（以查询输出与消费层拆分为代理）
@@ -71,7 +73,9 @@
 - target_environment: test-pre-merge-20261209T080618Z-acp-args-multielement → develop merge chain
 - required_evidence: guarded merge receipts
 - blocker_taxonomy: execution_pending_or_failed
+1. 由 pr-create-guarded / pr-merge-guarded 的 dry-run 与正式门禁收据证明该改动可沿 fix → develop 晋级，无绕过。
 
 ## Real-Environment
 - real_environment_status: pass
 - real_environment_reason: 消费层为纯字符串拆分，查询输出对齐后无需真实 ACP server 即可验证参数边界；真实 ACP 启动属于下游工具环境，不在本修复边界
+1. 以 test-gate run 的 EVIDENCE_SHA256 与 pre-tests 两条 acceptance 的真实输出作替身证据；真实 ACP server 启动属下游环境。
