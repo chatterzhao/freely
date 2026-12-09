@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/ibm/scan-platform-adapter/raw-20261209T104351
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-09T10:43:51Z'
-updated_at: '2026-12-09T18:58:00+08:00'
+updated_at: '2026-12-09T11:06:43Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261209T104351Z-A
 source_candidate: ''
