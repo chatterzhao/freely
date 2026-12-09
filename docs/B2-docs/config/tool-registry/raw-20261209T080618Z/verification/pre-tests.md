@@ -21,10 +21,10 @@
 - expected_output: `[ok] TC14 multi-element acp.args output is space-separated`，全部用例 PASS
 - expected_RED_output: `[FAIL] TC14 multi-element acp.args output is space-separated :: val='--acp,--dangerously-skip-permissions'`
 - actual_RED_output: `[FAIL] TC14 multi-element acp.args output is space-separated :: val='--acp,--dangerously-skip-permissions'`；`[FAIL] TC14 multi-element acp.args splits into 2 argv :: argv=['--acp,--dangerously-skip-permissions']`；SUMMARY: 18 ok, 2 failed
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
+- actual_output: `[ok] TC14 multi-element acp.args output is space-separated` / `[ok] TC14 multi-element acp.args splits into 2 argv` / SUMMARY: 20 ok, 0 failed
+- evidence_file: docs/B2-docs/config/tool-registry/raw-20261209T080618Z/verification/test-evidence/acceptance-1.log
+- red-green-status: green
+- status: passed
 - red_how: fix — 在基线代码上运行新增的多元素用例，确认输出仍为逗号串而失败，证明 bug 存在
 
 ### acceptance-2
@@ -45,10 +45,10 @@
 - expected_output: `[ok] TC15 single-element acp.args unchanged (opencode/cline)`，全部用例 PASS
 - expected_RED_output: 单元素用例在基线即通过（回归保护，非缺陷复现）
 - actual_RED_output: `[ok] TC15 single-element acp.args unchanged (opencode)` / `[ok] TC15 single-element acp.args unchanged (cline)`
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: red
-- status: pending
+- actual_output: `[ok] TC15 single-element acp.args unchanged (opencode)` / `[ok] TC15 single-element acp.args unchanged (cline)` / SUMMARY: 20 ok, 0 failed
+- evidence_file: docs/B2-docs/config/tool-registry/raw-20261209T080618Z/verification/test-evidence/acceptance-2.log
+- red-green-status: green
+- status: passed
 - red_how: fix — 回归保护用例在基线通过属预期；缺陷复现由 AT-001 承担
 
 ## Unit

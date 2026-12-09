@@ -1,0 +1,22 @@
+  [ok] TC1 project .freely adds [demo-acp]
+  [ok] TC1b project tool field readable
+  [ok] TC10 nested [demo-acp.acp].binary readable
+  [ok] TC2 project whole-block overrides system [opencode]
+  [ok] TC2b whole-block drops system-only field (not deep merge)
+  [ok] TC3 home ~/.freely adds [home-acp]
+  [ok] TC4 project beats home for a shared tool
+  [ok] TC4b home beats system where project is silent
+  [ok] TC5 legacy ~/.freely/tool-registry.toml still merged
+  [ok] TC6 corrupt project overlay skipped (no crash, system intact)
+  [ok] TC7 no overlay == system tools only
+  [ok] TC11 --keys lists overlay tool's keys
+  [ok] TC12 `_`-prefixed key skipped, [extra-acp] still merged
+  [ok] TC13 cwd-ancestor .freely discovery (no FREELY_PROJECT)
+  [ok] TC14 multi-element acp.args output is space-separated
+  [ok] TC14 multi-element acp.args splits into 2 argv
+  [ok] TC15 single-element acp.args unchanged (opencode)
+  [ok] TC15 single-element acp.args unchanged (cline)
+  [ok] TC8 tool-registry.toml.example exists with builtins
+  [ok] TC9 .gitignore covers .freely/ (user config untracked)
+
+SUMMARY: 20 ok, 0 failed
