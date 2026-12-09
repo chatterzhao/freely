@@ -1,0 +1,8 @@
+test_conflict_marker_guard_fails_closed (__main__.DevelopSyncIdempotencyTests.test_conflict_marker_guard_fails_closed) ... ok
+test_pr_create_step1b_uses_ff_only_for_checked_out_base (__main__.DevelopSyncIdempotencyTests.test_pr_create_step1b_uses_ff_only_for_checked_out_base) ... ok
+test_pr_merge_has_duplicate_merge_guard (__main__.DevelopSyncIdempotencyTests.test_pr_merge_has_duplicate_merge_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.016s
+
+OK

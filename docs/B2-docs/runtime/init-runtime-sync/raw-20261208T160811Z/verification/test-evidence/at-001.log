@@ -1,0 +1,7 @@
+test_AT001_syncs_required_dirs (__main__.InitRuntimeSyncTests.test_AT001_syncs_required_dirs) ... ok
+test_AT002_selfhost_skipped (__main__.InitRuntimeSyncTests.test_AT002_selfhost_skipped) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.010s
+
+OK

@@ -1,0 +1,7 @@
+test_AT001_setsid_launch (__main__.DbDaemonDetachTests.test_AT001_setsid_launch) ... ok
+test_AT002_fallback_present (__main__.DbDaemonDetachTests.test_AT002_fallback_present) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.012s
+
+OK

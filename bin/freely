@@ -45,6 +45,14 @@ if [[ "${1:-}" == "meta" ]]; then
   shift
   exec python3 "$ROOT_DIR/bin/meta" "$@"
 fi
+if [[ "${1:-}" == "auth" ]]; then
+  shift
+  exec python3 "$ROOT_DIR/docs/system/workspace/scripts/sync/platform_credentials.py" "$@"
+fi
+if [[ "${1:-}" == "check-python-deps" ]]; then
+  shift
+  exec python3 "$ROOT_DIR/docs/system/workspace/scripts/commands/check_python_deps.py" "$@"
+fi
 if [[ "${1:-}" == "check-entry-links" ]]; then
   shift
   exec python3 "$ROOT_DIR/docs/system/workspace/scripts/commands/check_entry_links.py" "$@"

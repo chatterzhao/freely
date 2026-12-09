@@ -4874,3 +4874,363 @@
 - completed_at: 2026-12-08T15:20:00Z
 - issue_path: docs/B2-docs/tooling/impl-in-bin-batch2/raw-20261128T123607Z/issues/I-20261128T123607Z-A.md
 ### completed_issues
+
+
+## M-20261208T152050Z-A
+- title: feat — 能力面文档目录
+- status: active
+### candidate_issues
+1. `C-20261208T152050Z-A`
+- milestone: M-20261208T152050Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T152050Z-A`
+- promoted_issue_path: docs/B2-docs/docs/project-docs/raw-20261208T152050Z/issues/I-20261208T152050Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T152050Z/candidates.md#C-20261208T152050Z-A
+### committed_issues
+1. `I-20261208T152050Z-A`
+- milestone: M-20261208T152050Z-A
+- status: completed
+- completed_at: '2026-12-08T15:25:00Z'
+- issue_path: docs/B2-docs/docs/project-docs/raw-20261208T152050Z/issues/I-20261208T152050Z-A.md
+## M-20261208T152209Z-A
+- title: fix — 声明 Python 运行时依赖
+- status: active
+### candidate_issues
+1. `C-20261208T152209Z-A`
+- milestone: M-20261208T152209Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T152209Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/python-deps/raw-20261208T152209Z/issues/I-20261208T152209Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T152209Z/candidates.md#C-20261208T152209Z-A
+### committed_issues
+1. `I-20261208T152209Z-A`
+- milestone: M-20261208T152209Z-A
+- status: completed
+- completed_at: 2026-12-08T15:30:00Z
+- issue_path: docs/B2-docs/runtime/python-deps/raw-20261208T152209Z/issues/I-20261208T152209Z-A.md
+### completed_issues
+
+## M-20261208T153138Z-A
+- title: fix — doctor UX
+- status: active
+### candidate_issues
+1. `C-20261208T153138Z-A`
+- milestone: M-20261208T153138Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T153138Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/doctor-ux/raw-20261208T153138Z/issues/I-20261208T153138Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T153138Z/candidates.md#C-20261208T153138Z-A
+### committed_issues
+1. `I-20261208T153138Z-A`
+- milestone: M-20261208T153138Z-A
+- status: completed
+- completed_at: 2026-12-08T15:40:00Z
+- issue_path: docs/B2-docs/runtime/doctor-ux/raw-20261208T153138Z/issues/I-20261208T153138Z-A.md
+### completed_issues
+
+
+## M-20261208T152157Z-A
+- title: feat — 专职 pr-merge lane 调度
+- status: active
+### candidate_issues
+1. `C-20261208T152157Z-A`
+- milestone: M-20261208T152157Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T152157Z-A`
+- promoted_issue_path: docs/B2-docs/worktree-lifecycle/merge-lane/raw-20261208T152157Z/issues/I-20261208T152157Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T152157Z/candidates.md#C-20261208T152157Z-A
+### committed_issues
+1. `I-20261208T152157Z-A`
+- milestone: M-20261208T152157Z-A
+- status: completed
+- completed_at: '2026-12-08T15:45:00Z'
+- issue_path: docs/B2-docs/worktree-lifecycle/merge-lane/raw-20261208T152157Z/issues/I-20261208T152157Z-A.md
+## M-20261208T154228Z-A
+- title: fix — init 同步 agent-roles
+- status: active
+### candidate_issues
+1. `C-20261208T154228Z-A`
+- milestone: M-20261208T154228Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T154228Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-agent-roles/raw-20261208T154228Z/issues/I-20261208T154228Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T154228Z/candidates.md#C-20261208T154228Z-A
+### committed_issues
+1. `I-20261208T154228Z-A`
+- milestone: M-20261208T154228Z-A
+- status: completed
+- completed_at: 2026-12-08T15:50:00Z
+- issue_path: docs/B2-docs/runtime/init-agent-roles/raw-20261208T154228Z/issues/I-20261208T154228Z-A.md
+### completed_issues
+
+
+
+## M-20261208T155539Z-A
+- title: fix — doctor 源码模式豁免
+- status: active
+### candidate_issues
+1. `C-20261208T155539Z-A`
+- milestone: M-20261208T155539Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T155539Z-A`
+- promoted_issue_path: docs/B2-docs/gate/doctor-source-mode/raw-20261208T155539Z/issues/I-20261208T155539Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T155539Z/candidates.md#C-20261208T155539Z-A
+### committed_issues
+1. `I-20261208T155539Z-A`
+- milestone: M-20261208T155539Z-A
+- status: completed
+- completed_at: '2026-12-08T16:00:00Z'
+- issue_path: docs/B2-docs/gate/doctor-source-mode/raw-20261208T155539Z/issues/I-20261208T155539Z-A.md
+## M-20261208T155032Z-A
+- title: fix — self-host init hook 同步
+- status: active
+### candidate_issues
+1. `C-20261208T155032Z-A`
+- milestone: M-20261208T155032Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T155032Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/selfhost-init/raw-20261208T155032Z/issues/I-20261208T155032Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T155032Z/candidates.md#C-20261208T155032Z-A
+### committed_issues
+1. `I-20261208T155032Z-A`
+- milestone: M-20261208T155032Z-A
+- status: completed
+- completed_at: 2026-12-08T16:00:00Z
+- issue_path: docs/B2-docs/runtime/selfhost-init/raw-20261208T155032Z/issues/I-20261208T155032Z-A.md
+### completed_issues
+
+## M-20261208T155929Z-A
+- title: fix — init master 分支提示
+- status: active
+### candidate_issues
+1. `C-20261208T155929Z-A`
+- milestone: M-20261208T155929Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T155929Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-default-branch/raw-20261208T155929Z/issues/I-20261208T155929Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T155929Z/candidates.md#C-20261208T155929Z-A
+### committed_issues
+1. `I-20261208T155929Z-A`
+- milestone: M-20261208T155929Z-A
+- status: completed
+- completed_at: 2026-12-08T16:10:00Z
+- issue_path: docs/B2-docs/runtime/init-default-branch/raw-20261208T155929Z/issues/I-20261208T155929Z-A.md
+### completed_issues
+## M-20261208T145938Z-A
+- title: fix — develop ref 同步根因修复与残留冲突标记检测
+- status: active
+### candidate_issues
+1. `C-20261208T145938Z-A`
+- milestone: M-20261208T145938Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T145938Z-A`
+- promoted_issue_path: docs/B2-docs/worktree/develop-ref-sync/raw-20261208T145938Z/issues/I-20261208T145938Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T145938Z/candidates.md#C-20261208T145938Z-A
+### committed_issues
+
+### completed_issues
+1. `I-20261208T145938Z-A`
+- milestone: M-20261208T145938Z-A
+- status: completed
+- completed_at: '2026-12-08T15:30:00Z'
+- issue_path: docs/B2-docs/worktree/develop-ref-sync/raw-20261208T145938Z/issues/I-20261208T145938Z-A.md
+
+
+## M-20261208T160811Z-A
+- title: fix — init 同步运行时工具
+- status: active
+### candidate_issues
+1. `C-20261208T160811Z-A`
+- milestone: M-20261208T160811Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T160811Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261208T160811Z/issues/I-20261208T160811Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T160811Z/candidates.md#C-20261208T160811Z-A
+### committed_issues
+1. `I-20261208T160811Z-A`
+- milestone: M-20261208T160811Z-A
+- status: completed
+- completed_at: 2026-12-08T16:20:00Z
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261208T160811Z/issues/I-20261208T160811Z-A.md
+### completed_issues
+
+## M-20261104T080145Z-A
+- title: fix — ACP bridge 实现标识与 fallback 失败暴露
+- status: active
+### candidate_issues
+1. `C-20261104T080145Z-A`
+- milestone: M-20261104T080145Z-A
+- status: promoted
+- promoted_issue_id: `I-20261104T080145Z-A`
+- promoted_issue_path: docs/B2-docs/acp/acp-bridge-fallback-observability/raw-20261104T080145Z/issues/I-20261104T080145Z-A.md
+- source_candidate: docs/B1-docs/raw-20261104T080145Z/candidates.md#C-20261104T080145Z-A
+### committed_issues
+1. `I-20261104T080145Z-A`
+- milestone: M-20261104T080145Z-A
+- status: completed
+- completed_at: 2026-12-08T16:20:00Z
+- issue_path: docs/B2-docs/acp/acp-bridge-fallback-observability/raw-20261104T080145Z/issues/I-20261104T080145Z-A.md
+### completed_issues
+1. `I-20261104T080145Z-A`
+- milestone: M-20261104T080145Z-A
+- status: completed
+- completed_at: 2026-12-08T16:20:00Z
+- issue_path: docs/B2-docs/acp/acp-bridge-fallback-observability/raw-20261104T080145Z/issues/I-20261104T080145Z-A.md
+
+## M-20261208T161439Z-A
+- title: fix — doctor install_state 源码模式
+- status: active
+### candidate_issues
+1. `C-20261208T161439Z-A`
+- milestone: M-20261208T161439Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T161439Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/doctor-install-state/raw-20261208T161439Z/issues/I-20261208T161439Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T161439Z/candidates.md#C-20261208T161439Z-A
+### committed_issues
+1. `I-20261208T161439Z-A`
+- milestone: M-20261208T161439Z-A
+- status: completed
+- completed_at: 2026-12-08T16:30:00Z
+- issue_path: docs/B2-docs/runtime/doctor-install-state/raw-20261208T161439Z/issues/I-20261208T161439Z-A.md
+### completed_issues
+## M-20261208T162331Z-A
+- title: feat — 凭据就绪与 auth 引导
+- status: active
+### candidate_issues
+1. `C-20261208T162331Z-A`
+- milestone: M-20261208T162331Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T162331Z-A`
+- promoted_issue_path: docs/B2-docs/platform/credential-readiness/raw-20261208T162331Z/issues/I-20261208T162331Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T162331Z/candidates.md#C-20261208T162331Z-A
+### committed_issues
+1. `I-20261208T162331Z-A`
+- milestone: M-20261208T162331Z-A
+- status: completed
+- completed_at: '2026-12-08T16:30:00Z'
+- issue_path: docs/B2-docs/platform/credential-readiness/raw-20261208T162331Z/issues/I-20261208T162331Z-A.md
+## M-20261208T162158Z-A
+- title: fix — db daemon 会话脱离
+- status: active
+### candidate_issues
+1. `C-20261208T162158Z-A`
+- milestone: M-20261208T162158Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T162158Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/db-daemon-detach/raw-20261208T162158Z/issues/I-20261208T162158Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T162158Z/candidates.md#C-20261208T162158Z-A
+### committed_issues
+1. `I-20261208T162158Z-A`
+- milestone: M-20261208T162158Z-A
+- status: completed
+- completed_at: 2026-12-08T16:40:00Z
+- issue_path: docs/B2-docs/runtime/db-daemon-detach/raw-20261208T162158Z/issues/I-20261208T162158Z-A.md
+### completed_issues
+
+## M-20261208T162814Z-A
+- title: fix — db socket 主仓锚定
+- status: active
+### candidate_issues
+1. `C-20261208T162814Z-A`
+- milestone: M-20261208T162814Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T162814Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/db-socket-root/raw-20261208T162814Z/issues/I-20261208T162814Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T162814Z/candidates.md#C-20261208T162814Z-A
+### committed_issues
+1. `I-20261208T162814Z-A`
+- milestone: M-20261208T162814Z-A
+- status: completed
+- completed_at: 2026-12-08T16:50:00Z
+- issue_path: docs/B2-docs/runtime/db-socket-root/raw-20261208T162814Z/issues/I-20261208T162814Z-A.md
+### completed_issues
+
+
+
+## M-20261104T080139Z-A
+- title: feat — agent 角色 schema
+- status: active
+### candidate_issues
+1. `C-20261104T080139Z-A`
+- milestone: M-20261104T080139Z-A
+- status: promoted
+- promoted_issue_id: `I-20261104T080139Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/agent-roles-schema/raw-20261104T080139Z/issues/I-20261104T080139Z-A.md
+- source_candidate: docs/B1-docs/raw-20261104T080139Z/candidates.md#C-20261104T080139Z-A
+### committed_issues
+1. `I-20261104T080139Z-A`
+- milestone: M-20261104T080139Z-A
+- status: completed
+- completed_at: '2026-12-08T16:50:00Z'
+- issue_path: docs/B2-docs/runtime/agent-roles-schema/raw-20261104T080139Z/issues/I-20261104T080139Z-A.md
+## M-20261208T163522Z-A
+- title: feat — 多平台凭据发现
+- status: active
+### candidate_issues
+1. `C-20261208T163522Z-A`
+- milestone: M-20261208T163522Z-A
+- status: promoted
+- promoted_issue_id: `I-20261208T163522Z-A`
+- promoted_issue_path: docs/B2-docs/platform/auth-discovery/raw-20261208T163522Z/issues/I-20261208T163522Z-A.md
+- source_candidate: docs/B1-docs/raw-20261208T163522Z/candidates.md#C-20261208T163522Z-A
+### committed_issues
+1. `I-20261208T163522Z-A`
+- milestone: M-20261208T163522Z-A
+- status: completed
+- completed_at: 2026-12-08T17:00:00Z
+- issue_path: docs/B2-docs/platform/auth-discovery/raw-20261208T163522Z/issues/I-20261208T163522Z-A.md
+### completed_issues
+
+## M-20261201T084708Z-A
+- title: fix — sync-tooling 变量安全
+- status: active
+### candidate_issues
+1. `C-20261201T084708Z-A`
+- milestone: M-20261201T084708Z-A
+- status: promoted
+- promoted_issue_id: `I-20261201T084708Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/sync-tooling-windows/raw-20261201T084708Z/issues/I-20261201T084708Z-A.md
+- source_candidate: docs/B1-docs/raw-20261201T084708Z/candidates.md#C-20261201T084708Z-A
+### committed_issues
+1. `I-20261201T084708Z-A`
+- milestone: M-20261201T084708Z-A
+- status: completed
+- completed_at: 2026-12-08T17:20:00Z
+- issue_path: docs/B2-docs/runtime/sync-tooling-windows/raw-20261201T084708Z/issues/I-20261201T084708Z-A.md
+### completed_issues
+
+## M-20261104T080132Z-A
+- title: fix — session 状态原子写与 corrupt 判定
+- status: active
+### candidate_issues
+1. `C-20261104T080132Z-A`
+- milestone: M-20261104T080132Z-A
+- status: promoted
+- promoted_issue_id: `I-20261104T080132Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/state-atomic/raw-20261104T080132Z/issues/I-20261104T080132Z-A.md
+- source_candidate: docs/B1-docs/raw-20261104T080132Z/candidates.md#C-20261104T080132Z-A
+### committed_issues
+### completed_issues
+1. `I-20261104T080132Z-A`
+- milestone: M-20261104T080132Z-A
+- status: completed
+- completed_at: '2026-12-08T16:20:00Z'
+- issue_path: docs/B2-docs/runtime/state-atomic/raw-20261104T080132Z/issues/I-20261104T080132Z-A.md
+## M-20261104T080305Z-A
+- title: refactor — 通用文档迁移与坏数据扫描
+- status: active
+### candidate_issues
+1. `C-20261104T080305Z-A`
+- milestone: M-20261104T080305Z-A
+- status: promoted
+- promoted_issue_id: `I-20261104T080305Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/docs-migration/raw-20261104T080305Z/issues/I-20261104T080305Z-A.md
+- source_candidate: docs/B1-docs/raw-20261104T080305Z/candidates.md#C-20261104T080305Z-A
+### committed_issues
+1. `I-20261104T080305Z-A`
+- milestone: M-20261104T080305Z-A
+- status: completed
+- completed_at: 2026-12-08T17:10:00Z
+- issue_path: docs/B2-docs/tooling/docs-migration/raw-20261104T080305Z/issues/I-20261104T080305Z-A.md
+### completed_issues
