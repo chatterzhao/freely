@@ -483,6 +483,8 @@
   <text x="65" y="3719" fill="#333">close-merged</text>
   <rect id="epic-runtime" x="35" y="3732" width="730" height="746" fill="#e0f2f1" stroke="#00695c" stroke-width="2" rx="4"/>
   <text x="50" y="3748" font-size="14" font-weight="bold" fill="#00695c">runtime</text>
+  <rect id="story-acp-session-usage-accounting" x="55" y="4462" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4475" fill="#333">acp-session-usage-accounting</text>
   <rect id="story-sync-tooling-windows" x="55" y="4450" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4463" fill="#333">sync-tooling-windows</text>
   <rect id="story-db-socket-root" x="55" y="4452" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
