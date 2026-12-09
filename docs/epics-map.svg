@@ -675,7 +675,7 @@
   <text x="65" y="1249" fill="#333">cross-raw-governance</text>
     <rect id="story-docs-migration" x="55" y="4778" width="690" height="18" fill="#fff" stroke="#666" stroke-width="1" rx="2"/>
   <text x="65" y="4791" fill="#333">docs-migration</text>
-<rect id="epic-docs" x="35" y="5000" width="730" height="90" fill="#e8eaf6" stroke="#3949ab" stroke-width="2" rx="4"/>
+<rect id="epic-docs" x="35" y="5000" width="730" height="88" fill="#e8eaf6" stroke="#3949ab" stroke-width="2" rx="4"/>
   <text x="50" y="5016" font-size="14" font-weight="bold" fill="#3949ab">docs</text>
   <rect id="story-entry-doc" x="55" y="5020" width="690" height="18" fill="#fff" stroke="#3949ab" stroke-width="1" rx="2"/>
   <text x="65" y="5033" fill="#333">entry-doc</text>
