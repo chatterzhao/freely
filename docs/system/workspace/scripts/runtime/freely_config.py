@@ -132,6 +132,16 @@ def write_config_toml(project: str, data: dict[str, Any]) -> None:
     path = config_toml_path(project)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(dict_to_toml(data), encoding="utf-8")
+    if not data:
+        # raw-20261209T065642Z: a bare init-toml must not drop the annotated
+        # example (platform/role documentation); seed from the template.
+        template = Path(__file__).resolve().parents[5] / "templates" / "config.toml.example"
+        if template.is_file():
+            path.write_text(template.read_text(encoding="utf-8"), encoding="utf-8")
+        else:
+            path.write_text("", encoding="utf-8")
+    else:
+        path.write_text(dict_to_toml(data), encoding="utf-8")
 
 
 def upsert_config_toml(project: str, key: str, value: str) -> None:

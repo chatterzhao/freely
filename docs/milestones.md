@@ -5500,3 +5500,21 @@
 - issue_path: docs/B2-docs/platform/doing-claims/raw-20261209T104357Z/issues/I-20261209T104357Z-A.md
 
 ### completed_issues
+
+## M-20261209T065642Z-A
+- title: fix — init 按 origin 推导平台角色
+- status: active
+### candidate_issues
+1. `C-20261209T065642Z-A`
+- milestone: M-20261209T065642Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T065642Z-A`
+- promoted_issue_path: docs/B2-docs/config/platform-roles/raw-20261209T065642Z/issues/I-20261209T065642Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T065642Z/candidates.md#C-20261209T065642Z-A
+### committed_issues
+1. `I-20261209T065642Z-A`
+- milestone: M-20261209T065642Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/config/platform-roles/raw-20261209T065642Z/issues/I-20261209T065642Z-A.md
+
+### completed_issues
