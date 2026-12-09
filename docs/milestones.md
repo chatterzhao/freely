@@ -5304,6 +5304,21 @@
 - issue_path: docs/B2-docs/git-worktree/branch-pr/raw-20261209T023737Z/issues/I-20261209T023737Z-A.md
 
 ### completed_issues
+## M-20261209T035424Z-A
+- title: fix — availability-manager SKILL.md references 断链修复
+- status: active
+### candidate_issues
+1. `C-20261209T035424Z-A`
+- milestone: M-20261209T035424Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T035424Z-A`
+- promoted_issue_path: docs/B2-docs/skills/skill-merge-compat/raw-20261209T035424Z/issues/I-20261209T035424Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T035424Z/candidates.md#C-20261209T035424Z-A
+### committed_issues
+1. `I-20261209T035424Z-A`
+- milestone: M-20261209T035424Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/skills/skill-merge-compat/raw-20261209T035424Z/issues/I-20261209T035424Z-A.md
 
 ## M-20261209T084530Z-A
 - title: fix — merge 锁陈旧持有者回收（跨平台存活判据）
@@ -5359,3 +5374,57 @@
 - issue_path: docs/B2-docs/config/tool-registry/raw-20261209T080904Z/issues/I-20261209T080904Z-A.md
 
 ### completed_issues
+## M-20261209T032431Z-A
+- title: docs — CONSTITUTION §7 ACP 对齐
+- status: active
+### candidate_issues
+1. `C-20261209T032431Z-A`
+- milestone: M-20261209T032431Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T032431Z-A`
+- promoted_issue_path: docs/B2-docs/docs/governance-alignment/raw-20261209T032431Z/issues/I-20261209T032431Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T032431Z/candidates.md#C-20261209T032431Z-A
+### committed_issues
+1. `I-20261209T032431Z-A`
+- milestone: M-20261209T032431Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/docs/governance-alignment/raw-20261209T032431Z/issues/I-20261209T032431Z-A.md
+
+### completed_issues
+## M-20261209T083444Z-A
+- title: fix — replica 副本跨状态发现 + 未登记副本诊断
+- status: active
+### candidate_issues
+1. `C-20261209T083444Z-A`
+- milestone: M-20261209T083444Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T083444Z-A`
+- promoted_issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261209T083444Z/issues/I-20261209T083444Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T083444Z/candidates.md#C-20261209T083444Z-A
+### committed_issues
+1. `I-20261209T083444Z-A`
+- milestone: M-20261209T083444Z-A
+- status: completed
+- completed_at: 2026-12-09T10:50:00Z
+- issue_path: docs/B2-docs/platform/raw-replica-reconciliation/raw-20261209T083444Z/issues/I-20261209T083444Z-A.md
+### completed_issues
+1. `I-20261209T083444Z-A`
+
+## M-20261209T104351Z-A
+- title: fix — scan 平台 issue 只按标题区分 [RAW-*]/[I-*]
+- status: active
+### candidate_issues
+1. `C-20261209T104351Z-A`
+- milestone: M-20261209T104351Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T104351Z-A`
+- promoted_issue_path: docs/B2-docs/ibm/scan-platform-adapter/raw-20261209T104351Z/issues/I-20261209T104351Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T104351Z/candidates.md#C-20261209T104351Z-A
+### committed_issues
+1. `I-20261209T104351Z-A`
+- milestone: M-20261209T104351Z-A
+- status: completed
+- completed_at: 2026-12-09T11:10:00Z
+- issue_path: docs/B2-docs/ibm/scan-platform-adapter/raw-20261209T104351Z/issues/I-20261209T104351Z-A.md
+### completed_issues
+1. `I-20261209T104351Z-A`
