@@ -1,0 +1,11 @@
+### GREEN @ 2026-12-09T10:59:51Z
+PASS: [RAW-*] title yields raw key
+PASS: [I-*] title yields None
+PASS: [I-*] title referencing raw- still None
+PASS: legacy title fallback finds raw-*
+PASS: title without any raw ref has no key
+PASS: [RAW-*] indexed
+PASS: [I-*] not indexed as a raw
+
+All scan title-only association checks passed
+rc=0

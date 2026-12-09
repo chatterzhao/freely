@@ -379,9 +379,29 @@ def parse_frontmatter(text: str) -> dict:
 
 
 def extract_raw_key(text: str) -> str | None:
-    """Extract raw-{timestamp} key from text (title + body)."""
+    """Extract raw-{timestamp} key from arbitrary text."""
     m = re.search(r"(?:^|\W)(raw-(\d{8}T\d{4,6}Z))", text, re.MULTILINE | re.IGNORECASE)
     return m.group(2) if m else None
+
+_RAW_TITLE_PREFIX = re.compile(r"^\s*\[RAW-(\d{8}T\d{4,6}Z)\]", re.IGNORECASE)
+_LINKED_TITLE_PREFIX = re.compile(r"^\s*\[?I-", re.IGNORECASE)
+
+def platform_issue_raw_key(title: str) -> str | None:
+    """Raw key for a PLATFORM issue from its TITLE only (never the body).
+
+    `[I-*]` issues are B2 process products of a raw (their frontmatter/body
+    reference `raw-...`), so scanning the body mis-binds them as that raw's
+    replica (raw-20261209T104351Z). Recognise the stable title prefixes:
+    `[RAW-<key>]` -> raw, `[I-...]` -> linked (None). Legacy unprefixed titles
+    fall back to a title-only `raw-*` search.
+    """
+    text = str(title or "")
+    m = _RAW_TITLE_PREFIX.match(text)
+    if m:
+        return m.group(1)
+    if _LINKED_TITLE_PREFIX.match(text):
+        return None
+    return extract_raw_key(text)
 
 def find_worktree(project: Path, raw_key: str) -> Path | None:
     """Find worktree path whose branch/dir name contains the raw key."""
@@ -529,7 +549,7 @@ def _build_raw_key_index(platform_issues: dict[str, dict]) -> dict[str, dict[str
     for platform_issue_key, info in platform_issues.items():
         issue_id = str(info.get("issue_id", platform_issue_key))
         title = info.get("title", "")
-        raw_key = extract_raw_key(title)
+        raw_key = platform_issue_raw_key(title)
         if raw_key:
             if raw_key not in index:
                 index[raw_key] = {}
@@ -807,7 +827,7 @@ def scan(project: Path) -> dict:
 
     # From platform OPEN issues
     for num, pi in platform_issues.items():
-        rk = extract_raw_key(pi.get("title", "") + "\n" + pi.get("body", ""))
+        rk = platform_issue_raw_key(pi.get("title", ""))
         if rk:
             all_keys.add(rk)
 
@@ -825,7 +845,7 @@ def scan(project: Path) -> dict:
         wt_exists = wt is not None
         raw_on_develop = raw_issue is not None
         platform_open = any(
-            extract_raw_key(pi.get("title", "") + "\n" + pi.get("body", "")) == raw_key
+            platform_issue_raw_key(pi.get("title", "")) == raw_key
             for pi in platform_issues.values()
         )
 
@@ -1069,7 +1089,7 @@ def scan(project: Path) -> dict:
     # ── 1c: Platform-only issues without local raw dir ──────────
     # Scan all platform OPEN issues and flag those with no local file.
     for num, pi in platform_issues.items():
-        rk = extract_raw_key(pi.get("title", "") + "\n" + pi.get("body", ""))
+        rk = platform_issue_raw_key(pi.get("title", ""))
         if not rk:
             continue
         if rk in seen_keys:
