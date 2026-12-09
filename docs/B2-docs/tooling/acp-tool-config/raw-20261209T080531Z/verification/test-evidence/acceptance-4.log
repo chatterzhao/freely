@@ -1,0 +1,6 @@
+test_strict_passes_for_custom_tool (__main__.HarnessValidatorOverlayTest.test_strict_passes_for_custom_tool) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.644s
+
+OK

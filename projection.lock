@@ -155,6 +155,14 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/quality/docs-migrate.py",
+      "target": "bin/docs",
+      "sha256": "d95b832cd22ab0b5e099d6b7650b3b92736eec8428775105ba747065916be7c8",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/docs_validate.py",
       "target": "bin/docs-validate",
       "sha256": "03bc5546fdb5f70567010b98a4c8ffc35db4ecffc398b79343f6961709130398",
@@ -245,7 +253,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/runtime/harness_status.py",
       "target": "bin/harness-status",
-      "sha256": "455fe00fb01fae19577a75548d026c1fb07d7e1c82fe74e8781a2685b5a4da00",
+      "sha256": "4c9b4fa477ec92159e0d908571e3812ee300c12cbf4107781d94515031a52dbf",
       "mode": "delegate",
       "note": "exec projection"
     },

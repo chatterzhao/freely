@@ -1,0 +1,6 @@
+test_apply_writes_custom_slot (__main__.HarnessValidatorOverlayTest.test_apply_writes_custom_slot) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.683s
+
+OK

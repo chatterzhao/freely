@@ -8,6 +8,7 @@ does the registry declare, and is cache data reported or only estimated?
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 import re
@@ -18,6 +19,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[5]
 REGISTRY_PATH = REPO_ROOT / "docs" / "system" / "workspace" / "tools" / "tool-registry.toml"
+_QUERY_PATH = Path(__file__).resolve().parent / "tool-registry-query.py"
 # Fork capability is resolved from registry declarations via the shared
 # helper in harness_config (raw-20261209T080904Z). No hardcoded tool map.
 _RUNTIME_DIR = str(Path(__file__).resolve().parent)
@@ -40,7 +42,19 @@ def load_toml(path: Path) -> dict:
 
 
 def load_registry() -> dict:
-    return load_toml(REGISTRY_PATH)
+    """Effective registry: the same assembly the runtime uses.
+
+    Resolving through tool-registry-query.py keeps validators and runtime from
+    disagreeing about overlay tools. Anything unreadable falls back to the
+    system registry alone, which is what this returned before overlays existed.
+    """
+    try:
+        spec = importlib.util.spec_from_file_location("tool_registry_query", _QUERY_PATH)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module._resolve_registry(str(REGISTRY_PATH))
+    except Exception:
+        return load_toml(REGISTRY_PATH)
 
 
 def registry_tool(registry: dict, tool: str) -> dict:
