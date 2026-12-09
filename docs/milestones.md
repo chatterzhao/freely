@@ -5482,3 +5482,21 @@
 - issue_path: docs/B2-docs/git-worktree/branch-pr/raw-20261209T113234Z/issues/I-20261209T113234Z-A.md
 
 ### completed_issues
+
+## M-20261209T104357Z-A
+- title: fix — doing 归属判定与授权释放
+- status: active
+### candidate_issues
+1. `C-20261209T104357Z-A`
+- milestone: M-20261209T104357Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T104357Z-A`
+- promoted_issue_path: docs/B2-docs/platform/doing-claims/raw-20261209T104357Z/issues/I-20261209T104357Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T104357Z/candidates.md#C-20261209T104357Z-A
+### committed_issues
+1. `I-20261209T104357Z-A`
+- milestone: M-20261209T104357Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/doing-claims/raw-20261209T104357Z/issues/I-20261209T104357Z-A.md
+
+### completed_issues
