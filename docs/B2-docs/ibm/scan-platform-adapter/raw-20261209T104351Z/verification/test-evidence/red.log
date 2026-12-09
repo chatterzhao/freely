@@ -1,0 +1,9 @@
+### RED @ 2026-12-09T10:59:44Z (pre-fix)
+Traceback (most recent call last):
+  File "/workspace/freely-worktrees/fix-raw-20261209T104351Z-scan-title-only-raw-key/docs/system/workspace/scripts/tests/test-scan-title-only-raw-key.py", line 79, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/workspace/freely-worktrees/fix-raw-20261209T104351Z-scan-title-only-raw-key/docs/system/workspace/scripts/tests/test-scan-title-only-raw-key.py", line 42, in main
+    f = mod.platform_issue_raw_key
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'task_lifecycle_scan' has no attribute 'platform_issue_raw_key'
