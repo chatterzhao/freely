@@ -19,6 +19,7 @@ from platform_roles import resolve_roles
 from raw_metadata_contract import read_issue
 from raw_reconciliation import inline_comment_texts, non_canonical_title_diagnostic, reconcile
 from raw_title_contract import find_local_heading
+from replica_registry import unregistered_replica_diagnostics
 
 
 def _load_adapter():
@@ -133,6 +134,21 @@ def main() -> int:
         primary_platform=roles.primary,
         intake_platforms=roles.intake,
     )
+    # raw-20261209T083444Z: a replica that exists on a configured platform but
+    # is absent from the document's platform_ids used to collapse into a silent
+    # "skipped" during issue-sync update, so a stale/closed copy could drift
+    # forever. Surface it as a first-class, fail-closed diagnostic.
+    if local_path.is_file():
+        _meta, _ = read_issue(local_path)
+        _platform_ids = _meta.get("platform_ids") or {}
+        unregistered = unregistered_replica_diagnostics(configured, replicas, _platform_ids)
+        for item in unregistered:
+            item = dict(item)
+            item["suggested_command"] = f"freely issue-sync update {args.raw_key}"
+            receipt["diagnostics"].append(item)
+        if unregistered:
+            receipt["ok"] = False
+            receipt["decision"] = "block"
     if roles.diagnostics:
         # A misconfigured role is a configuration fact, not silent degradation
         # (LAWS.md 4f/4g). Fail closed and surface the reason.
