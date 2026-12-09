@@ -1,0 +1,8 @@
+PASS: label names normalized
+PASS: gitee record carries labels
+PASS: github record carries labels
+PASS: default excludes doing
+PASS: explicit doing label includes doing
+PASS: explicit non-doing label does not implicitly exclude doing
+
+All scan label-filter checks passed
