@@ -1,0 +1,24 @@
+### GREEN @ 2026-12-09T09:09:39Z (fix applied)
+
+## python3 test-merge-lock-stale-reclaim.py
+PASS: pr-merge-guarded defines _merge_lock_pid_alive
+PASS: liveness probe consults ps -p
+PASS: dead pid is reported not alive
+PASS: live pid is reported alive
+PASS: acquire_merge_lock block is present
+PASS: lock path calls the portable liveness helper
+PASS: lock path does not use bare kill -0 on the lock pid
+PASS: stale reclaim helper exists
+PASS: stale reclaim writes an audit log
+PASS: release_merge_lock removes lock metadata
+
+All merge-lock stale-reclaim checks passed
+rc=0
+
+## bash test-pr-merge-lock-queue
+[PASS] AT-001 second session waited 1s then acquired the merge lock
+[PASS] AT-002 timed out after 3s with explicit message + dry-run guidance
+[PASS] AT-002 live lock untouched by timing-out second session
+[PASS] AT-003 --dry-run acquired no lock and produced no lock side effect
+[PASS] AT-004 dead-holder lock reclaimed immediately (0s) with audit record
+rc=0

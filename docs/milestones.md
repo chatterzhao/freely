@@ -5286,3 +5286,21 @@
 - issue_path: docs/B2-docs/git-worktree/branch-pr/raw-20261209T023737Z/issues/I-20261209T023737Z-A.md
 
 ### completed_issues
+
+## M-20261209T084530Z-A
+- title: fix — merge 锁陈旧持有者回收（跨平台存活判据）
+- status: active
+### candidate_issues
+1. `C-20261209T084530Z-A`
+- milestone: M-20261209T084530Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T084530Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/branch-pr/raw-20261209T084530Z/issues/I-20261209T084530Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T084530Z/candidates.md#C-20261209T084530Z-A
+### committed_issues
+1. `I-20261209T084530Z-A`
+- milestone: M-20261209T084530Z-A
+- phase_state: in_dev
+- issue_path: docs/B2-docs/git-worktree/branch-pr/raw-20261209T084530Z/issues/I-20261209T084530Z-A.md
+
+### completed_issues
