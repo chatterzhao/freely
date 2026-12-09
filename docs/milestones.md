@@ -5320,6 +5320,24 @@
 - phase_state: completed
 - issue_path: docs/B2-docs/skills/skill-merge-compat/raw-20261209T035424Z/issues/I-20261209T035424Z-A.md
 
+## M-20261209T080930Z-A
+- title: fix — ACP usage 字段命名兼容（camelCase 工具上下文追踪失效）
+- status: active
+### candidate_issues
+1. `C-20261209T080930Z-A`
+- milestone: M-20261209T080930Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T080930Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/acp-session-usage-accounting/raw-20261209T080930Z/issues/I-20261209T080930Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T080930Z/candidates.md#C-20261209T080930Z-A
+### committed_issues
+1. `I-20261209T080930Z-A`
+- milestone: M-20261209T080930Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/acp-session-usage-accounting/raw-20261209T080930Z/issues/I-20261209T080930Z-A.md
+
+### completed_issues
+
 ## M-20261209T084530Z-A
 - title: fix — merge 锁陈旧持有者回收（跨平台存活判据）
 - status: active
@@ -5357,6 +5375,23 @@
 
 ### completed_issues
 
+## M-20261209T080904Z-A
+- title: fix — fork 能力改由 registry 声明驱动
+- status: active
+### candidate_issues
+1. `C-20261209T080904Z-A`
+- milestone: M-20261209T080904Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T080904Z-A`
+- promoted_issue_path: docs/B2-docs/config/tool-registry/raw-20261209T080904Z/issues/I-20261209T080904Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T080904Z/candidates.md#C-20261209T080904Z-A
+### committed_issues
+1. `I-20261209T080904Z-A`
+- milestone: M-20261209T080904Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/config/tool-registry/raw-20261209T080904Z/issues/I-20261209T080904Z-A.md
+
+### completed_issues
 ## M-20261209T032431Z-A
 - title: docs — CONSTITUTION §7 ACP 对齐
 - status: active

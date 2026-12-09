@@ -55,6 +55,22 @@ def _roles(project: Path) -> list[dict]:
     return out
 
 
+def fork_mode_for(tool: str, entry: dict, kinds: set[str]) -> str:
+    """Resolve fork capability from registry declarations (raw-20261209T080904Z).
+
+    `session.fork_mode` is the explicit override (used to record empirically
+    known degraded paths). Otherwise `session.supports_fork` plus a `fork`
+    launch kind yields `native`; a tool without either is `unsupported`.
+    """
+    session = entry.get("session") if isinstance(entry.get("session"), dict) else {}
+    declared = str(session.get("fork_mode", "")).strip().lower()
+    if declared in ("native", "degraded", "unsupported"):
+        return declared
+    if session.get("supports_fork") is False or "fork" not in kinds:
+        return "unsupported"
+    return "native"
+
+
 def _capabilities(tool: str, registry: dict) -> dict:
     entry = registry.get(tool, {}) if isinstance(registry.get(tool), dict) else {}
     if not entry:
@@ -63,7 +79,7 @@ def _capabilities(tool: str, registry: dict) -> dict:
     adapters = entry.get("adapters") if isinstance(entry.get("adapters"), dict) else {}
     launch = str(adapters.get("launch_kinds", {}).get("acp", "")) if isinstance(adapters.get("launch_kinds"), dict) else ""
     kinds = {x.strip() for x in launch.split(",") if x.strip()}
-    fork = {"claude": "native", "opencode": "native", "codex": "degraded", "cline": "degraded"}.get(tool, "degraded" if "fork" in kinds else "unsupported")
+    fork = fork_mode_for(tool, entry, kinds)
     return {"session_new": "fresh" in kinds, "resume": "resume" in kinds, "fork": fork,
             "tools": True, "skills": True, "usage": "unknown", "cache": "unknown", "mcp": "unknown"}
 
