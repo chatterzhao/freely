@@ -30,6 +30,15 @@ git -C "$REPO" add f
 git -C "$REPO" commit -qm init
 LOCK="$REPO/.git/freely-merge-lock"
 
+# The guard sources projection-gate.sh from PROJECT_ROOT. Mirror that one file
+# into the throwaway repo so this test keeps its isolated git dir while still
+# exercising the real merge-lock code path.
+mkdir -p "$REPO/docs/system/workspace/scripts/worktree"
+cp "$ROOT_DIR/docs/system/workspace/scripts/worktree/projection-gate.sh" \
+   "$REPO/docs/system/workspace/scripts/worktree/"
+git -C "$REPO" add docs/system/workspace/scripts/worktree/projection-gate.sh
+git -C "$REPO" commit -qm "test fixture: projection-gate"
+
 fail=0
 note() { printf '%s\n' "$*"; }
 
@@ -95,5 +104,33 @@ else
   note "[FAIL] AT-003 --dry-run mutated/removed the holder lock"; fail=1
 fi
 rm -f "$LOCK/pid"; rmdir "$LOCK" 2>/dev/null || true
+
+# ── AT-004: dead-holder lock is reclaimed immediately + audited ────────────
+# raw-20261209T084530Z: a dead pid must never queue the whole repo. This
+# reaps a child (so the pid is definitively gone), seeds the lock with it,
+# and expects the guard to reclaim before the queue timeout.
+true & DEADPID=$!
+wait "$DEADPID" 2>/dev/null || true
+mkdir -p "$LOCK"; printf '%s\n' "$DEADPID" >"$LOCK/pid"
+date +%s >"$LOCK/started_at"
+git -C "$REPO" rev-parse develop >"$LOCK/develop_ref"
+AUDIT="$REPO/.git/freely-merge-lock-audit.log"
+rm -f "$AUDIT"
+t004_start=$(date +%s)
+t004_out="$(PROJECT_ROOT="$REPO" MERGE_LOCK_TIMEOUT=20 MERGE_LOCK_INTERVAL=1 \
+  bash "$GUARD" develop feature/raw-20261209T084530Z-x 2>&1 || true)"
+t004_elapsed=$(( $(date +%s) - t004_start ))
+if [[ "$t004_elapsed" -lt 5 ]] \
+   && grep -q 'merge lock acquired' <<<"$t004_out" \
+   && grep -qiE 'stale|死锁|自动清理' <<<"$t004_out" \
+   && grep -q "$DEADPID" "$AUDIT" 2>/dev/null; then
+  note "[PASS] AT-004 dead-holder lock reclaimed immediately (${t004_elapsed}s) with audit record"
+else
+  note "[FAIL] AT-004 dead-holder lock was not reclaimed/audited (elapsed=${t004_elapsed}s)"; fail=1
+  printf '%s\n' "$t004_out" | sed 's/^/    /' >&2
+  [[ -f "$AUDIT" ]] || echo "    (missing audit log: $AUDIT)" >&2
+fi
+rm -f "$LOCK/pid" "$LOCK/started_at" "$LOCK/develop_ref"
+rmdir "$LOCK" 2>/dev/null || rm -rf "$LOCK" 2>/dev/null || true
 
 exit "$fail"
