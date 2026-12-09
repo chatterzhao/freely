@@ -117,11 +117,10 @@
 - expected_output: [PASS] AT-001/002/003/004
 - expected_RED_output: 无（回归项）；若锁回收在测试工位失效则 FAIL
 - actual_RED_output: 不适用（premerge lane 在 dev GREEN 后执行）
-- actual_output: (待 test-pre-merge 执行后填写)
-- evidence_file: (待 test-pre-merge 执行后填写)
-- red-green-status: pending
-- status: pending
-- blocker: execution_pending_or_failed
+- actual_output: 2026-12-09T09:10:34Z 在 test-pre-merge 工位复跑两条命令：test-merge-lock-stale-reclaim.py rc=0，test-pr-merge-lock-queue [PASS] AT-001/002/003/004 rc=0
+- evidence_file: docs/B2-docs/git-worktree/branch-pr/raw-20261209T084530Z/verification/test-evidence/green.log
+- red-green-status: green
+- status: passed
 - red_how: dev 分支 GREEN 后 merge 到 test-pre-merge，按 pre-tests 在该 lane 复跑
 
 ## Unit

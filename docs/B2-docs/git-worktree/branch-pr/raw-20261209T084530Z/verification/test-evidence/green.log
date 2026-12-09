@@ -22,3 +22,7 @@ rc=0
 [PASS] AT-003 --dry-run acquired no lock and produced no lock side effect
 [PASS] AT-004 dead-holder lock reclaimed immediately (0s) with audit record
 rc=0
+
+## premerge lane @ 2026-12-09T09:10:34Z (test-pre-merge worktree)
+test-merge-lock-stale-reclaim.py: rc=0 (All merge-lock stale-reclaim checks passed)
+test-pr-merge-lock-queue: rc=0 ([PASS] AT-001/002/003/004)
