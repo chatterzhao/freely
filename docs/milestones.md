@@ -5570,3 +5570,22 @@
 - issue_path: docs/B2-docs/config/tool-registry/raw-20261209T080757Z/issues/I-20261209T080757Z-A.md
 
 ### completed_issues
+
+## M-20261209T084620Z-A
+- title: fix — doc_schema 解析 YAML 块序列
+- status: active
+### candidate_issues
+1. `C-20261209T084620Z-A`
+- milestone: M-20261209T084620Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T084620Z-A`
+- promoted_issue_path: docs/B2-docs/quality/doc-schema/raw-20261209T084620Z/issues/I-20261209T084620Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T084620Z/candidates.md#C-20261209T084620Z-A
+### committed_issues
+1. `I-20261209T084620Z-A`
+- milestone: M-20261209T084620Z-A
+- status: completed
+- completed_at: 2026-12-09T13:05:00Z
+- issue_path: docs/B2-docs/quality/doc-schema/raw-20261209T084620Z/issues/I-20261209T084620Z-A.md
+### completed_issues
+1. `I-20261209T084620Z-A`
