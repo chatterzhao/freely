@@ -8,7 +8,11 @@ platform_ids:
   gitee:
     issue_id: IL1N4A
     url: https://gitee.com/zhaoquan/freely/issues/IL1N4A
-    synced_at: ''
+    synced_at: '2026-12-09T11:36:19Z'
+  github:
+    issue_id: '5192'
+    url: https://github.com/chatterzhao/freely/issues/5192
+    synced_at: '2026-12-09T11:36:19Z'
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/config/acp-tool-config/raw-20261209T080840Z/issues/I-20261209T080840Z-A.md
 last_synced_comment_at: {}
