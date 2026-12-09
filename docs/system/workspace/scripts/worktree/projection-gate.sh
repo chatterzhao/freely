@@ -32,6 +32,9 @@ PROJECTION_DRIFT
 
 release_merge_lock() {
   local lock_dir; lock_dir="$(merge_lock_dir)"
-  rm -f "$lock_dir/pid" 2>/dev/null || true
+  # Remove every metadata file acquire_merge_lock may have written; otherwise
+  # rmdir fails and an already-finished merge leaves a lock-shaped directory
+  # behind (raw-20261209T084530Z).
+  rm -f "$lock_dir/pid" "$lock_dir/started_at" "$lock_dir/develop_ref" 2>/dev/null || true
   rmdir "$lock_dir" 2>/dev/null || true
 }
