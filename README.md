@@ -239,6 +239,7 @@ docs/
   LAWS.md                    操作规则
   PROJECT_INTENT.md          产品方向
   system/workspace/          Freely 能力真源：runtime、skills、agents、hooks、A2A
+  project-docs/              能力面索引（链接到各权威文档，不重复内容）
   B1-docs/                   预研、candidate、对比研究
   B2-docs/                   正式 issue、PRD、pre-tests、code-review
 src/                         TUI/GUI

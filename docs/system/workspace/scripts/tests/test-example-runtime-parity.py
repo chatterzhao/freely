@@ -120,7 +120,7 @@ def check_guidance() -> None:
     report("guidance", ok, detail)
 
 
-# ── AT-003: AGENTS.md.example H2 + content anchors ───────────────────────
+# ── AT-003: AGENTS.md.example H2 + content anchors + exact parity ────────
 def check_agents() -> None:
     runtime = read("AGENTS.md")
     example = read("docs/system/workspace/AGENTS.md.example")
@@ -133,11 +133,21 @@ def check_agents() -> None:
         "IBM Framework 路由",
     ]
     missing_anchor = [a for a in anchors if a not in example]
-    ok = not missing_h2 and not missing_anchor
+    # raw-20261209T032410Z: example must be a byte-for-byte copy of the root
+    # AGENTS.md (older rule only pin H2 headings + a few anchors, which let a
+    # 4-line content drift plus a duplicate directory line slip through silent).
+    exact = runtime == example
+    dup_runtime = runtime.count("- `docs/B2-docs/`")
+    dup_example = example.count("- `docs/B2-docs/`")
+    ok = (not missing_h2 and not missing_anchor and exact
+          and dup_runtime <= 1 and dup_example <= 1)
     detail = (
-        f"agents.example parity: ok missing_headings=0 missing_anchors=0"
+        f"agents.example parity: ok missing_headings=0 missing_anchors=0 "
+        f"exact=ok dup={(dup_runtime, dup_example)}"
         if ok
-        else f"agents.example parity: FAIL missing_headings={len(missing_h2)} {missing_h2[:5]} missing_anchors={missing_anchor}"
+        else f"agents.example parity: FAIL missing_headings={len(missing_h2)} "
+             f"{missing_h2[:5]} missing_anchors={missing_anchor} "
+             f"exact={'ok' if exact else 'FAIL'} dup_runtime={dup_runtime} dup_example={dup_example}"
     )
     report("agents", ok, detail)
 
