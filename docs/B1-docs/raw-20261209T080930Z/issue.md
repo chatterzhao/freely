@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/runtime/acp-session-usage-accounting/raw-2026
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-09T08:09:31Z'
-updated_at: '2026-12-09T10:25:55Z'
+updated_at: '2026-12-09T11:01:26Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261209T080930Z-A
 source_candidate: ''
