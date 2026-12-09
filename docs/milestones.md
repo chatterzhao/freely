@@ -1,6 +1,6 @@
 ## M-20261130T150738Z-A
 - title: fix — freely-package 缺 tool-boundary-bootstrap 时补齐占位并告警
-- status: active
+- status: completed
 ### candidate_issues
 1. `C-20261130T150738Z-A`
 - milestone: M-20261130T150738Z-A
@@ -9,10 +9,13 @@
 - promoted_issue_path: docs/B2-docs/runtime/package-bootstrap-guidance/raw-20261130T150738Z/issues/I-20261130T150738Z-A.md
 - source_candidate: docs/B1-docs/raw-20261130T150738Z/candidates.md#C-20261130T150738Z-A
 ### committed_issues
+### completed_issues
 1. `I-20261130T150738Z-A`
 - milestone: M-20261130T150738Z-A
-- status: in_dev
+- status: completed
+- completed_at: 2026-12-09T07:02:05Z
 - issue_path: docs/B2-docs/runtime/package-bootstrap-guidance/raw-20261130T150738Z/issues/I-20261130T150738Z-A.md
+
 ## M-20261208T112238Z-A
 - title: fix — absorbed 待关平台 issue 窄放行解除死锁
 - status: active

@@ -89,6 +89,11 @@ Windows Git Bash 下验证 UTF-8 契约（raw-20261130T095609Z）时发现；与
 
 影响：合并本身 rc=0 且 develop 已推双平台，但本机安装态未刷新，后续 `freely` 命令仍来自旧包。请在本 raw 的修复中保证 bootstrap 种子文件在打包/安装态刷新时可靠存在（或与 allowlist 对齐），不要把错误降级为静默成功。
 
+#### resolution-20261209T070205Z
+- status: adopted
+- reason: 已由 I-20261130T150738Z-A 落地并在 test-pre-merge 工位验证：缺 `.freely/tool-boundary-bootstrap.md` 时生成占位并打印 WARNING，打包 rc=0；未知 allowlist 缺失仍 fail-closed。同步 develop f54765dd2 后重跑回归 6/6 PASS。
+- resolved_by: dsh-agent
+
 
 ### comment-20261207T044402Z
 - source: system
