@@ -176,10 +176,10 @@ orchestrator 启动 AI CLI
 
 ## 工作流
 
-1. 先读 [provider-setup.md](references/provider-setup.md)，确认主 provider 路径。
-2. 再读 [mcp-install.md](references/mcp-install.md)，安装或校验 `codex-cli` MCP。
-3. 再读 [runtime-policy.md](references/runtime-policy.md)，决定 `auto/step` 模式下的权限映射和 `codex` / `codex-reply` 路由。
-4. 最后按 [verification-checklist.md](references/verification-checklist.md) 做端到端验证。
+1. 先读 [merged-provider-setup.md](references/merged-provider-setup.md)，确认主 provider 路径。
+2. 再读 [merged-mcp-install.md](references/merged-mcp-install.md)，安装或校验 `codex-cli` MCP。
+3. 再读 [merged-runtime-policy.md](references/merged-runtime-policy.md)，决定 `auto/step` 模式下的权限映射和 `codex` / `codex-reply` 路由。
+4. 最后按 [merged-verification-checklist.md](references/merged-verification-checklist.md) 做端到端验证。
 
 ## 不负责
 
@@ -198,7 +198,7 @@ orchestrator 启动 AI CLI
 
 ## References
 
-- [provider-setup.md](references/provider-setup.md)
-- [mcp-install.md](references/mcp-install.md)
-- [runtime-policy.md](references/runtime-policy.md)
-- [verification-checklist.md](references/verification-checklist.md)
+- [merged-provider-setup.md](references/merged-provider-setup.md)
+- [merged-mcp-install.md](references/merged-mcp-install.md)
+- [merged-runtime-policy.md](references/merged-runtime-policy.md)
+- [merged-verification-checklist.md](references/merged-verification-checklist.md)
