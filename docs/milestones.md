@@ -5318,10 +5318,8 @@
 ### committed_issues
 1. `I-20261209T080930Z-A`
 - milestone: M-20261209T080930Z-A
-- phase_state: in_dev
+- phase_state: completed
 - issue_path: docs/B2-docs/runtime/acp-session-usage-accounting/raw-20261209T080930Z/issues/I-20261209T080930Z-A.md
-
-### completed_issues
 
 ### completed_issues
 
