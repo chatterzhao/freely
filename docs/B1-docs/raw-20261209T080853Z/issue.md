@@ -15,10 +15,12 @@ platform_ids:
     synced_at: ''
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/platform/long-path-io/raw-20261209T080853Z/issues/I-20261209T080853Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-09T13:12:58Z'
+  gitee: '2026-12-09T13:12:58Z'
 hash: ''
 created_at: '2026-12-09T08:08:53Z'
-updated_at: '2026-12-09T21:06:43+08:00'
+updated_at: '2026-12-09T13:12:58Z'
 intake_id: ''
 author: platform
 channel: github
@@ -28,7 +30,7 @@ promoted_children:
 - I-20261209T080853Z-A
 source_candidate: ''
 completed_at: '2026-12-09T13:15:00Z'
-closeout_note: 'absorbed into I-20261209T080853Z-A'
+closeout_note: absorbed into I-20261209T080853Z-A
 severity: P1
 ---
 
@@ -97,3 +99,11 @@ FileNotFoundError: [Errno 2] No such file or directory:
 为 raw-20261209T075227Z（docs-migrate CLI 入口）做 B1 预研时发现。若先补 CLI 入口而不修本条，等于把一个在 Windows 上必崩、且会静默漏检的命令暴露给使用者，故本条应**先于** raw-20261209T075227Z 落地（依赖排序）。
 
 > **Freely 治理**：这是 raw issue `raw-20261209T080853Z`。实现前请用 `wt-create --raw-key 20261209T080853Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+
+### comment-20261209T131258Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261209T080853Z-A"]
+
+拆解为以下任务:
+1. [I-20261209T080853Z-A](will-be-updated)
