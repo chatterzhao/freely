@@ -5357,6 +5357,23 @@
 
 ### completed_issues
 
+## M-20261209T032431Z-A
+- title: docs — CONSTITUTION §7 ACP 对齐
+- status: active
+### candidate_issues
+1. `C-20261209T032431Z-A`
+- milestone: M-20261209T032431Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T032431Z-A`
+- promoted_issue_path: docs/B2-docs/docs/governance-alignment/raw-20261209T032431Z/issues/I-20261209T032431Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T032431Z/candidates.md#C-20261209T032431Z-A
+### committed_issues
+1. `I-20261209T032431Z-A`
+- milestone: M-20261209T032431Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/docs/governance-alignment/raw-20261209T032431Z/issues/I-20261209T032431Z-A.md
+
+### completed_issues
 ## M-20261209T083444Z-A
 - title: fix — replica 副本跨状态发现 + 未登记副本诊断
 - status: active

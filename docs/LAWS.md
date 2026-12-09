@@ -401,8 +401,8 @@ merge receipt 字段（写入 protected-branch merge commit message）：
 ## 7. AI 执行模式
 
 判定规则：
-1. AI 规格符合 `tool:model:mode`。
-2. `mode` 语义不被破坏（`auto`/`step`）。
+1. AI 执行规格由 `AGENT_AI_TOOL`(工具+slot)、`AI_MODE`(`auto`/`step`)、`task_mode`(`auto`/`wait`/`listen`) 与 adapter policy 组成。
+2. `AI_MODE` 与 `task_mode` 语义不被破坏，二者是独立轴。
 
 最小验收证据：
 - 运行配置与模式记录
