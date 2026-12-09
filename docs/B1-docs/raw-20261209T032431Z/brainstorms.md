@@ -8,7 +8,7 @@
 - 矛盾清单：宪法仍列 codex/kiro-cli/iflow 为支持工具，而真源已迁到 4 个 ACP family + alias；`mode` 已拆成 `AI_MODE` 与 `task_mode` 两轴。
 - 二元决策：继续。宪法只写 What/Why，工具细节归 LAWS/tools.md。
 - Q1 生命周期/治理元数据修复；Q2 与 tools.md 共享职责，宪法不维护工具清单；Q3 无反设计；Q4 门禁测字段存在，补文档契约测试钉住语义。
-- 平台广搜：gitee IL1J23 / github #5177，同一 claim，无其它覆盖者。
+- 平台广搜：gitee IL1J23（https://gitee.com/zhaoquan/freely/issues/IL1J23）与 github #5177（https://github.com/chatterzhao/freely/issues/5177）为同一 claim 的双副本，无其它 open issue 覆盖；可证伪断言「宪法工具清单已与 capability 真源同步」经原文比对**证伪**（§7 仍列 codex/kiro-cli/iflow）。
 
 ## 1. 决策
 方案 A（采用）：改写 CONSTITUTION §7 为 ACP-adapter 模型，只写行为边界；§9 与 LAWS §7 同步术语。
