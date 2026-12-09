@@ -5299,7 +5299,7 @@
 ### committed_issues
 1. `I-20261209T035424Z-A`
 - milestone: M-20261209T035424Z-A
-- phase_state: in_dev
+- phase_state: completed
 - issue_path: docs/B2-docs/skills/skill-merge-compat/raw-20261209T035424Z/issues/I-20261209T035424Z-A.md
 
 ### completed_issues
