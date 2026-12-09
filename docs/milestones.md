@@ -5374,7 +5374,8 @@
 ### committed_issues
 1. `I-20261209T104351Z-A`
 - milestone: M-20261209T104351Z-A
-- phase_state: in_dev
+- status: completed
+- completed_at: 2026-12-09T11:10:00Z
 - issue_path: docs/B2-docs/ibm/scan-platform-adapter/raw-20261209T104351Z/issues/I-20261209T104351Z-A.md
-
 ### completed_issues
+1. `I-20261209T104351Z-A`
