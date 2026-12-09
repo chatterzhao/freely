@@ -528,9 +528,35 @@ def extract_platform_ids(text: str) -> dict[str, str]:
     return ids
 
 
-def get_platform_open_issues(project: Path) -> dict[str, dict]:
+def filter_open_issues_by_label(platform_issues: dict[str, dict], label: str | None = None) -> dict[str, dict]:
+    """Filter platform open issues for scan candidate selection.
+
+    raw-20261209T104345Z: default excludes issues carrying the `doing` label
+    (already claimed on another device). An explicit label filters by that
+    label only — no implicit doing exclusion — so `--label doing` can list
+    claimed issues.
+    """
+    def names(info: dict) -> list[str]:
+        out = []
+        for item in (info.get("labels") or []):
+            name = item.get("name", "") if isinstance(item, dict) else item
+            name = str(name or "").strip().lower()
+            if name:
+                out.append(name)
+        return out
+
+    if label:
+        needle = label.strip().lower()
+        return {k: v for k, v in platform_issues.items() if needle in names(v)}
+    return {k: v for k, v in platform_issues.items() if "doing" not in names(v)}
+
+
+def get_platform_open_issues(project: Path, label: str | None = None) -> dict[str, dict]:
     try:
-        return _get_pa(project).list_open_issue_records()
+        records = _get_pa(project).list_open_issue_records()
+        if "__degraded__" in records:
+            return records
+        return filter_open_issues_by_label(records, label)
     except Exception as exc:
         return {"__degraded__": {"platform": "adapter", "error": str(exc)[:200]}}
 
@@ -742,7 +768,7 @@ def read_issues_dir(project: Path) -> list[dict]:
 
 # ── Main scan logic ──────────────────────────────────────────────────
 
-def scan(project: Path) -> dict:
+def scan(project: Path, label: str | None = None) -> dict:
     """Run the full scan and return structured result."""
     timer = Timer()
     items: list[dict] = []
@@ -771,7 +797,7 @@ def scan(project: Path) -> dict:
     timer.mark("head_check")
 
     configured_platforms = _detect_platforms(project)
-    platform_issues = get_platform_open_issues(project)
+    platform_issues = get_platform_open_issues(project, label)
     platform_health = "ok"
     platform_degraded_reason = ""
     if "__degraded__" in platform_issues:
@@ -1218,9 +1244,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--project", required=True)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--label", default=None,
+                    help="Filter scan candidates by label; default excludes doing-labeled issues")
     args = ap.parse_args()
     project = Path(args.project)
-    result = scan(project)
+    result = scan(project, args.label)
 
     output_flags = ["--json"] if args.json else []
     if "--json" in output_flags or "-j" in output_flags:

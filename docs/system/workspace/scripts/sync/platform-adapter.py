@@ -52,6 +52,34 @@ def is_identity_title(title: object, raw_key: str) -> bool:
     return bool(pattern.match(str(title or "")))
 
 
+def issue_label_names(raw_labels) -> list[str]:
+    """Normalize GitHub label objects / Gitee label names to lowercase names.
+
+    raw-20261209T104345Z: the read channel used to drop labels, while the
+    `doing` claim truth lives in labels. Every open-issue record must carry
+    them in one canonical shape so consumers (scan) can filter reliably.
+    """
+    names: list[str] = []
+    for item in (raw_labels or []):
+        name = item.get("name", "") if isinstance(item, dict) else item
+        name = str(name or "").strip().lower()
+        if name and name not in names:
+            names.append(name)
+    return names
+
+
+def open_issue_record(platform: str, issue: dict) -> dict:
+    """Single record shape for all open-issue read paths (GraphQL/REST/CLI)."""
+    state = issue.get("state", "open") or "open"
+    return {
+        "platform": platform,
+        "title": issue.get("title", "") or "",
+        "body": issue.get("body", "") or "",
+        "state": str(state).upper(),
+        "labels": issue_label_names(issue.get("labels")),
+    }
+
+
 _SCRIPTS_DIR = _ADAPTER_DIR.parent
 _RUNTIME_DIR = _SCRIPTS_DIR / "runtime"
 _LIFECYCLE_DIR = _SCRIPTS_DIR / "lifecycle"
@@ -955,12 +983,7 @@ class GitHubHandler(PlatformHandler):
                 number = str(issue.get("number", ""))
                 if not number:
                     continue
-                records[number] = {
-                    "platform": self.name,
-                    "title": issue.get("title", "") or "",
-                    "body": issue.get("body", "") or "",
-                    "state": (issue.get("state", "open") or "open").upper(),
-                }
+                records[number] = open_issue_record(self.name, issue)
         return records
 
     def list_open_issues(self):
@@ -977,12 +1000,10 @@ class GitHubHandler(PlatformHandler):
         for attempt in range(2):
             try:
                 r = run_text(["gh", "issue", "list", "--repo", repo, "--state", "open", "--limit", "1000",
-                                    "--json", "number,title,body,state"], capture_output=True, text=True, timeout=30)
+                                    "--json", "number,title,body,state,labels"], capture_output=True, text=True, timeout=30)
                 if r.returncode == 0 and r.stdout.strip():
                     self.read_health = {"ok": True, "error": "", "partial": False}
-                    return {str(issue["number"]): {"platform": self.name, "title": issue.get("title", ""),
-                                                   "body": issue.get("body", ""),
-                                                   "state": issue.get("state", "OPEN")}
+                    return {str(issue["number"]): open_issue_record(self.name, issue)
                             for issue in json.loads(r.stdout or "[]")}
                 errors.append((r.stderr or "empty response")[:180])
             except Exception as exc:
@@ -1375,12 +1396,7 @@ class GiteeHandler(PlatformHandler):
                                         "error": "gitee CLI list returned a non-list"}
                     return {}
                 for issue in batch:
-                    records[str(issue.get("number", issue.get("id", "")))] = {
-                        "platform": self.name,
-                        "title": issue.get("title", ""),
-                        "body": issue.get("body", ""),
-                        "state": issue.get("state", "OPEN"),
-                    }
+                    records[str(issue.get("number", issue.get("id", "")))] = open_issue_record(self.name, issue)
                 if len(batch) < 100:
                     break
             return records
