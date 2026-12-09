@@ -5464,3 +5464,20 @@
 - issue_path: docs/B2-docs/skills/skill-merge-compat/raw-20261209T035444Z/issues/I-20261209T035444Z-A.md
 
 ### completed_issues
+
+## M-20261209T080723Z-A
+- title: fix — registry permission.mechanism 运行时接线 + bridge_socket_suffix 移除
+- status: active
+### candidate_issues
+1. `C-20261209T080723Z-A`
+- milestone: M-20261209T080723Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T080723Z-A`
+- source_candidate: docs/B1-docs/raw-20261209T080723Z/candidates.md#C-20261209T080723Z-A
+### committed_issues
+1. `I-20261209T080723Z-A`
+- milestone: M-20261209T080723Z-A
+- phase_state: in_progress
+- issue_path: docs/B2-docs/tooling/acp-permission-mechanism/raw-20261209T080723Z/issues/I-20261209T080723Z-A.md
+
+### completed_issues

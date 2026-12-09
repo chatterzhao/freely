@@ -14659,6 +14659,11 @@ _ensure_acp_bridge_running() {
 
   # Determine the correct ACP binary for the given tool via registry
 
+  # registry permission.mechanism (raw-20261209T080723Z): when a tool declares
+  # session_set_mode, the bridge must call session/set_mode for any binary.
+  local _perm_mechanism=""
+  _perm_mechanism="$(_tool_registry_get "$base_tool" "permission.mechanism" 2>/dev/null || true)"
+
   # Read ACP binary and args from tool registry (single source of truth)
   local _reg_bin; _reg_bin="$(_tool_registry_get "$base_tool" "acp.binary" 2>/dev/null || true)"
   if [[ -n "$_reg_bin" ]]; then
@@ -14848,9 +14853,9 @@ _ensure_acp_bridge_running() {
   # Use --foreground (no fork) + & to avoid child-process lifecycle issues
   local bridge_log; bridge_log="$(run_dir_for_project "$project")/acp-bridge-${base_tool}.log"
   if [[ ${#_bridge_env[@]} -gt 0 ]]; then
-    env "${_bridge_env[@]}" python3 "$bridge_script" start --project "$project" --base-tool "$base_tool" --acp-bin "$acp_bin" ${_acp_args:+--acp-args "${_acp_args[*]}"} --foreground </dev/null >>"$bridge_log" 2>&1 &
+    env "${_bridge_env[@]}" python3 "$bridge_script" start --project "$project" --base-tool "$base_tool" --acp-bin "$acp_bin" ${_acp_args:+--acp-args "${_acp_args[*]}"} ${_perm_mechanism:+--permission-mechanism "$_perm_mechanism"} --foreground </dev/null >>"$bridge_log" 2>&1 &
   else
-    python3 "$bridge_script" start --project "$project" --base-tool "$base_tool" --acp-bin "$acp_bin" ${_acp_args:+--acp-args "${_acp_args[*]}"} --foreground </dev/null >>"$bridge_log" 2>&1 &
+    python3 "$bridge_script" start --project "$project" --base-tool "$base_tool" --acp-bin "$acp_bin" ${_acp_args:+--acp-args "${_acp_args[*]}"} ${_perm_mechanism:+--permission-mechanism "$_perm_mechanism"} --foreground </dev/null >>"$bridge_log" 2>&1 &
   fi
   disown "$!" 2>/dev/null || true
   # Note: bridge writes its own PID file during start_server, don't overwrite it
