@@ -45,6 +45,9 @@ import sys
 import time
 import threading
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling acp_usage (raw-20261209T080930Z)
+from acp_usage import normalize_usage  # noqa: E402
+from acp_permission import should_set_mode  # noqa: E402
 BRIDGE_TIMEOUT = int(os.environ.get("ACP_BRIDGE_SESSION_TIMEOUT", "1800"))
 ACP_IDLE_TIMEOUT = int(os.environ.get("ACP_BRIDGE_IDLE_TIMEOUT", "180"))
 ACP_IDLE_SHUTDOWN_GRACE = int(os.environ.get("ACP_BRIDGE_IDLE_SHUTDOWN_GRACE", "30"))
@@ -138,11 +141,12 @@ class AcpBridge:
     """Relays JSON-RPC between Unix socket clients and claude-agent-acp stdin/stdout."""
 
     def __init__(self, project, acp_bin="claude-agent-acp", log_file=None, acp_args=None,
-                 base_tool=""):
+                 base_tool="", permission_mechanism=""):
         self.project = project
         self.acp_bin = acp_bin
         self.acp_args = acp_args or []  # tool-specific ACP server args (e.g. "acp" for opencode)
         self.base_tool = base_tool
+        self.permission_mechanism = permission_mechanism or ""  # raw-20261209T080723Z
         self.log_file = log_file or _log_file(project, base_tool)
         self.server_proc = None
         self.server_lock = threading.Lock()
@@ -440,13 +444,11 @@ class AcpBridge:
 
     def _track_context_ratio(self, result):
         """Extract usage stats from session/prompt result and write to marker file."""
-        usage = result.get("usage") or {}
-        # Supports both Anthropic and DeepSeek cache field names
-        total_tokens = usage.get("total_tokens") or 0
+        usage = normalize_usage(result.get("usage") or {})
+        total_tokens = usage["total_tokens"]
         if total_tokens <= 0:
             return
-        # Context window: try model_context_window from usage, fall back to estimate
-        context_window = usage.get("model_context_window") or 0
+        context_window = usage["model_context_window"]
         if context_window <= 0:
             # If the result includes models info, try to locate it
             models = result.get("models") or {}
@@ -580,11 +582,6 @@ class AcpBridge:
                     self.clients.remove(sock)
                 self.client_sessions.pop(sock, None)
 
-    @property
-    def _is_claude_acp(self) -> bool:
-        """session/set_mode is claude-agent-acp specific. opencode/codex don't support it."""
-        return "claude-agent-acp" in self.acp_bin or self.acp_bin == "claude-agent-acp"
-
     def session_new(self, session_id=None, cwd=None):
         """Create a new ACP session."""
         params = {"cwd": cwd or self.project, "mcpServers": []}
@@ -592,7 +589,7 @@ class AcpBridge:
             params["sessionId"] = session_id
         result = self._send_request("session/new", params, timeout=30)
         sid = result.get("sessionId", "")
-        if self._is_claude_acp:
+        if should_set_mode(self.permission_mechanism, self.acp_bin):
             try:
                 self._send_request("session/set_mode",
                     {"sessionId": sid, "modeId": ACP_PERMISSION_MODE}, timeout=10)
@@ -622,7 +619,7 @@ class AcpBridge:
             params["prompt"] = prompt
         result = self._send_request("session/resume", params, timeout=30)
         sid = result.get("sessionId", "")
-        if self._is_claude_acp:
+        if should_set_mode(self.permission_mechanism, self.acp_bin):
             try:
                 self._send_request("session/set_mode",
                     {"sessionId": sid, "modeId": ACP_PERMISSION_MODE}, timeout=10)
@@ -880,7 +877,7 @@ def cmd_start(args):
         acp_bin = resolved
 
     acp_args = args.acp_args.split() if args.acp_args else None
-    bridge = AcpBridge(project, acp_bin, log_file, acp_args, base_tool=base_tool)
+    bridge = AcpBridge(project, acp_bin, log_file, acp_args, base_tool=base_tool, permission_mechanism=getattr(args, "permission_mechanism", "") or "")
 
     # Daemonize: fork and run socket server in background.
     # start_server() writes the PID file — must happen AFTER fork so the
@@ -973,6 +970,7 @@ def main():
     p_start.add_argument("--base-tool", default="", help="Base tool name for per-tool socket/pid naming (e.g. opencode, claude, codex)")
     p_start.add_argument("--acp-bin")
     p_start.add_argument("--acp-args", help="Tool-specific ACP server arguments (space-separated, e.g. 'acp' for opencode)")
+    p_start.add_argument("--permission-mechanism", default="", help="registry permission.mechanism (raw-20261209T080723Z)")
     p_start.add_argument("--log-file")
     p_start.add_argument("--foreground", action="store_true")
 

@@ -150,6 +150,7 @@ Freely 是一个自主循环运行器：
 
 - `README.md`（项目入口和运行手册）
 - `docs/`（治理 + B1-docs）
+- `docs/project-docs/`（能力面索引：链接到各能力/治理文档，不重复内容）
 - `src/`（主要实现代码）
 - `.env/`（环境模板/脚本/配置片段，版本化）
 - `.env.example`（必需的环境变量模板，不含密钥）
@@ -169,18 +170,18 @@ Freely 仓库在“研究优先阶段”有临时覆盖约束：
 
 ## 7. AI 执行模式
 
-AI 规格格式：`tool:model:mode`
+Freely 通过 ACP adapter 统一接入外部 AI 工具。宪法只约束行为边界；工具族、registry alias、adapter 策略与具体清单由 `docs/system/workspace/tools.md` 与 `docs/system/workspace/tools/tool-registry.toml` 定义，不在宪法内维护。
 
-- `mode=auto`
-  - 非交互式执行路径
-  - 工具支持时使用自动批准路径
-- `mode=step`
-  - 交互式/批准路径
+- 当前工具与 slot 真相是 `.freely/agent-table.toml` 的 `AGENT_AI_TOOL`（`AI_TOOL` 已移除，由 load_config 派生）。
+- adapter 由 `AGENT_AI_TOOL_ADAPTER_POLICY` 与 `AGENT_AI_TOOL_ADAPTER` 决定，默认 `acp`；`direct` 仅属遗留兼容。
+- canonical ACP family 与其 registry alias 以 `tools.md` / `tool-registry.toml` 为准。
 
-支持的工具有：
-- `codex`
-- `kiro-cli`
-- `iflow`
+执行方式分两类：
+
+- `AI_MODE=auto`：非交互式执行路径，工具支持时使用自动批准路径。
+- `AI_MODE=step`：交互式/批准路径。
+
+`task_mode`（`auto`/`wait`/`listen`）与 `AI_MODE` 是两个独立轴，不得混用。
 
 ## 8. 恢复策略（硬性要求）
 

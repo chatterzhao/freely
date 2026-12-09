@@ -17,8 +17,8 @@ supersedes: [freely-tool-cc-codex-mcp-runtime]
 
 ## 触发条件
 
-1. **启动时**：`freely-auto-loop-orchestrator` 启动 AI CLI 前，注入正确的环境变量
-2. **限流时**：监控 AI CLI 输出检测到限流信号
+1. **启动时**：`freely-auto-loop-orchestrator` 启动 ACP 会话前，按 `AGENT_AI_TOOL`（工具+slot）与 adapter policy 解析当前工具族与 slot
+2. **限流时**：监控 AI 输出检测到限流信号，进入 slot-first / cross-tool recovery
 3. **凭证失效**：检测到认证失败或 token 过期
 
 ## 核心流程
@@ -26,43 +26,39 @@ supersedes: [freely-tool-cc-codex-mcp-runtime]
 ### 1. 启动注入
 
 ```
-freely-auto-loop-orchestrator 准备启动 AI CLI
+freely-auto-loop-orchestrator 准备启动 ACP 会话
     ↓
 调用 skill:freely-ai-cli-availability-manager
     ↓
-读取当前活跃 account 配置
+读取 .freely/agent-table.toml 的 AGENT_AI_TOOL（当前 tool+slot）
     ↓
-注入环境变量（如 CODEX_HOME, IFLOW_apiKey）
+按 tool-registry.toml 解析 ACP family / alias / adapter policy（默认 acp）
     ↓
-返回环境变量列表给 orchestrator
+返回 tool+slot+adapter 解析结果给 orchestrator
     ↓
-orchestrator 启动 AI CLI
+orchestrator 经 acp-bridge 启动 ACP 会话
 ```
 
 ### 2. 限流检测与切换（关键流程）
 
-**重要**：已运行的进程无法动态切换账号，必须重启进程。
+**重要**：availability 真相是 agent-table 的 `AGENT_AI_TOOL` + slot-first recovery + `AI_FALLBACK_TOOLS` cross-tool fallback，不是手工 SIGTERM + 换 env + fork。统一 recovery contract 由 runtime 拥有，不按 rate-limit/auth/network 分叉多套 switch 方法。
 
 ```
-监控 AI CLI 输出
+监控 AI 输出
     ↓
 匹配限流模式（见 references/limit-patterns.md）
     ↓
-记录当前会话 ID 和进度到 recovery
+记录当前 tool+slot 与进度到 recovery
     ↓
-标记当前 account 为"冷却中"
+当前工具 slot family 内寻找下一个可用 slot（slot-first）
     ↓
-发送 SIGTERM 终止进程（优雅终止）
+同工具 slot 全耗尽 → 从 AI_FALLBACK_TOOLS 最左侧重新扫描其他工具（cross-tool）
     ↓
-等待进程退出（最多 5 秒，超时 SIGKILL）
+每进入一个 fallback tool，先扫该工具自己的 slot family
     ↓
-选择下一个可用 account
+按会话恢复策略经 ACP fork/resume 恢复
     ↓
-注入新环境变量
-    ↓
-尝试恢复会话（见会话恢复策略）
-    ↓
-继续循环
+全部不可用 → no-launch，earliest-reset 写成显式 tool + slot waiting truth
 ```
 
 ### 3. 会话恢复策略
@@ -70,22 +66,21 @@ orchestrator 启动 AI CLI
 按优先级尝试：
 
 ```
-1. fork/continue 当前会话（推荐）
-   - codex: CODEX_HOME=~/.codex-new codex fork <session-id>
-   - iflow: IFLOW_apiKey=new-key iflow -c
-   
-2. resume 最近会话
-   - codex: CODEX_HOME=~/.codex-new codex resume --last
-   - iflow: IFLOW_apiKey=new-key iflow -r
-   
-3. 启动全新会话
+1. 经 ACP `session/fork` 续接当前会话（推荐）
+   - claude family（claude-agent-acp）：ACP session/fork
+   - codex family（codex-acp）：ACP session/fork
+   - 注意：cc / cc-use-codex-cli / kiro-cli / iflow / claude-code 是 claude family 的 registry alias，不提供独立 tool-native 切号/恢复语义
+2. 经 ACP `session/resume` 恢复最近会话
+3. 启动全新 ACP 会话（session/new）
    - 从 recovery 文件恢复上下文
+
+> 会话 fork/resume 由 ACP adapter 提供；Freely 不把 iflow/kiro 的 tool-native CLI resume 语义当作 canonical。
 ```
 
 **注意事项**：
-- codex 切换 `CODEX_HOME` 后，会话文件可能不在新目录
-- 建议配置共享会话目录（见 references/process-lifecycle.md）
-- iflow 切换 `IFLOW_*` 变量不影响会话位置，优势明显
+- alias 不是独立工具族；切号/恢复以 `AGENT_AI_TOOL` 解析出的 family 与 slot 为准
+- adapter 由 `AGENT_AI_TOOL_ADAPTER_POLICY` / `AGENT_AI_TOOL_ADAPTER` 决定，默认 acp；direct 仅遗留兼容
+- 工具族与 alias 清单以 tools.md / tool-registry.toml 为准
 
 ### 4. 凭证失效处理
 
@@ -106,7 +101,7 @@ orchestrator 启动 AI CLI
 
 ## 输入
 
-- `tool`: AI CLI 工具名称（codex/iflow/kiro）
+- `tool`: ACP 工具族或 registry alias（从 `AGENT_AI_TOOL` 解析；如 claude/codex/opencode/cline 及 alias）
 - `action`: `inject` | `switch` | `status`
 - `account`: 可选，指定 account 名称
 - `session_id`: 可选，当前会话 ID（用于恢复）
@@ -176,10 +171,10 @@ orchestrator 启动 AI CLI
 
 ## 工作流
 
-1. 先读 [provider-setup.md](references/provider-setup.md)，确认主 provider 路径。
-2. 再读 [mcp-install.md](references/mcp-install.md)，安装或校验 `codex-cli` MCP。
-3. 再读 [runtime-policy.md](references/runtime-policy.md)，决定 `auto/step` 模式下的权限映射和 `codex` / `codex-reply` 路由。
-4. 最后按 [verification-checklist.md](references/verification-checklist.md) 做端到端验证。
+1. 先读 [merged-provider-setup.md](references/merged-provider-setup.md)，确认主 provider 路径。
+2. 再读 [merged-mcp-install.md](references/merged-mcp-install.md)，安装或校验 `codex-cli` MCP。
+3. 再读 [merged-runtime-policy.md](references/merged-runtime-policy.md)，决定 `auto/step` 模式下的权限映射和 `codex` / `codex-reply` 路由。
+4. 最后按 [merged-verification-checklist.md](references/merged-verification-checklist.md) 做端到端验证。
 
 ## 不负责
 
@@ -198,7 +193,7 @@ orchestrator 启动 AI CLI
 
 ## References
 
-- [provider-setup.md](references/provider-setup.md)
-- [mcp-install.md](references/mcp-install.md)
-- [runtime-policy.md](references/runtime-policy.md)
-- [verification-checklist.md](references/verification-checklist.md)
+- [merged-provider-setup.md](references/merged-provider-setup.md)
+- [merged-mcp-install.md](references/merged-mcp-install.md)
+- [merged-runtime-policy.md](references/merged-runtime-policy.md)
+- [merged-verification-checklist.md](references/merged-verification-checklist.md)

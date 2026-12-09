@@ -32,6 +32,7 @@ RULE_HELP = {
     "CP-005": "bash must be resolved portably (wbs.bash()); bare bash hits Windows WSL launcher",
     "CP-006": "subprocess output decoding must specify errors= (e.g. errors='replace')",
     "CP-007": "text-mode open() must pin encoding='utf-8' (Windows defaults to GBK) [contract rule: staged for rollout after 36 legacy .py findings are cleared]",
+    "CP-008": "Windows >260-char paths need the \\?\ extended prefix; use util/longpath_io instead of Path.read_text/write_text/exists (contract: docs/CROSS_PLATFORM_CONTRACT.md)",
 }
 
 
@@ -206,6 +207,20 @@ def check_utf8(lines: list[str]) -> list[int]:
     return hits
 
 
+# CP-008 rollout: enforced on files already migrated to longpath_io. Adding a
+# file here turns on the check for it without failing legacy files globally.
+CP008_ENFORCED = {"docs/system/workspace/scripts/quality/docs-migrate.py"}
+
+
+def check_longpath_io(lines: list[str], rel: str = "") -> list[int]:
+    """CP-008: direct Path I/O on enforced files must use the longpath helper."""
+    if rel not in CP008_ENFORCED:
+        return []
+    return [i for i, line in enumerate(lines, 1)
+            if "safe_io." not in line and "longpath_io." not in line
+            and re.search(r"\.(read_text|write_text|exists)\(", line)]
+
+
 CHECKS = (
     ("CP-001", check_temp),
     ("CP-002", check_pythonpath),
@@ -213,6 +228,7 @@ CHECKS = (
     ("CP-004", check_kill),
     ("CP-005", check_shell_exec),
     ("CP-006", check_decode),
+    ("CP-008", check_longpath_io),
     # CP-007 (UTF-8 open) is a single-source CONTRACT rule with tests, but is
     # intentionally NOT in the active scan set: 36 legacy .py findings would
     # block every PR. Enabling it is tracked separately (no rule is weakened).
@@ -317,7 +333,8 @@ def scan(project: Path, only: set[str] | None = None,
             targets.append((rel, read_lines(path)))
     for rel, lines in targets:
         for rule, check in CHECKS:
-            for line_no in check(lines):
+            hits = check(lines, rel) if rule == "CP-008" else check(lines)
+            for line_no in hits:
                 source = lines[line_no - 1] if line_no <= len(lines) else ""
                 if _allowed(source, rule):
                     continue

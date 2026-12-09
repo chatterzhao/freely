@@ -46,14 +46,13 @@ def _registry() -> dict:
 
 
 def _tool(slot: str, registry: dict) -> str:
-    head = re.split(r"-(?:apikey|account)-", slot, maxsplit=1)[0].strip().lower()
-    for name, entry in registry.items():
-        if not isinstance(entry, dict):
-            continue
-        aliases = [str(x).lower() for x in entry.get("aliases", [])]
-        if head == name.lower() or head in aliases or any(head.startswith(a + "-") for a in aliases + [name.lower()]):
-            return name.lower()
-    return head
+    # raw-20261209T080757Z: longest registered prefix (incl. aliases), shared
+    # with the runtime wrapper and query CLI.
+    _runtime_dir = str(Path(__file__).resolve().parent)
+    if _runtime_dir not in sys.path:
+        sys.path.insert(0, _runtime_dir)
+    from slot_base_tool import resolve_base_tool
+    return resolve_base_tool(slot, registry)
 
 
 def _roles(project: Path) -> list[dict]:
@@ -69,6 +68,22 @@ def _roles(project: Path) -> list[dict]:
     return out
 
 
+def fork_mode_for(tool: str, entry: dict, kinds: set[str]) -> str:
+    """Resolve fork capability from registry declarations (raw-20261209T080904Z).
+
+    `session.fork_mode` is the explicit override (used to record empirically
+    known degraded paths). Otherwise `session.supports_fork` plus a `fork`
+    launch kind yields `native`; a tool without either is `unsupported`.
+    """
+    session = entry.get("session") if isinstance(entry.get("session"), dict) else {}
+    declared = str(session.get("fork_mode", "")).strip().lower()
+    if declared in ("native", "degraded", "unsupported"):
+        return declared
+    if session.get("supports_fork") is False or "fork" not in kinds:
+        return "unsupported"
+    return "native"
+
+
 def _capabilities(tool: str, registry: dict) -> dict:
     entry = registry.get(tool, {}) if isinstance(registry.get(tool), dict) else {}
     if not entry:
@@ -77,7 +92,7 @@ def _capabilities(tool: str, registry: dict) -> dict:
     adapters = entry.get("adapters") if isinstance(entry.get("adapters"), dict) else {}
     launch = str(adapters.get("launch_kinds", {}).get("acp", "")) if isinstance(adapters.get("launch_kinds"), dict) else ""
     kinds = {x.strip() for x in launch.split(",") if x.strip()}
-    fork = {"claude": "native", "opencode": "native", "codex": "degraded", "cline": "degraded"}.get(tool, "degraded" if "fork" in kinds else "unsupported")
+    fork = fork_mode_for(tool, entry, kinds)
     return {"session_new": "fresh" in kinds, "resume": "resume" in kinds, "fork": fork,
             "tools": True, "skills": True, "usage": "unknown", "cache": "unknown", "mcp": "unknown"}
 

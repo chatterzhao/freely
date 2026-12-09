@@ -1,0 +1,8 @@
+test_all_relative_links_exist (__main__.TestSkillReferenceIntegrity.test_all_relative_links_exist) ... ok
+test_merged_names_referenced (__main__.TestSkillReferenceIntegrity.test_merged_names_referenced) ... ok
+test_no_legacy_names (__main__.TestSkillReferenceIntegrity.test_no_legacy_names) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

@@ -1,0 +1,14 @@
+[acp-bridge] {"event": "acp_impl", "acp_impl": "legacy", "reason": "sdk_import_error: No module named 'acp'", "fallback_to": "legacy", "unavailable": true, "call_failure": false, "error_code": ""}
+[acp-bridge] acp_fallback metric: +1 (sdk_unavailable)
+[acp-bridge] CLAUDE_CODE_PERMISSION_MODE not set — using 'default' permission mode. Set FREELY_ACP_BYPASS_PERMISSIONS=1 to opt in to bypassPermissions.
+[acp-bridge] {"event": "acp_impl", "acp_impl": "legacy", "reason": "sdk_import_error: No module named 'acp'", "fallback_to": "legacy", "unavailable": true, "call_failure": false, "error_code": ""}
+[acp-bridge] acp_fallback metric: +1 (sdk_unavailable)
+[acp-bridge] CLAUDE_CODE_PERMISSION_MODE not set — using 'default' permission mode. Set FREELY_ACP_BYPASS_PERMISSIONS=1 to opt in to bypassPermissions.
+[acp-bridge] {"event": "acp_impl", "acp_impl": "legacy", "reason": "sdk_import_error: No module named 'acp'", "fallback_to": "legacy", "unavailable": true, "call_failure": false, "error_code": ""}
+[acp-bridge] acp_fallback metric: +1 (sdk_unavailable)
+[acp-bridge] CLAUDE_CODE_PERMISSION_MODE not set — using 'default' permission mode. Set FREELY_ACP_BYPASS_PERMISSIONS=1 to opt in to bypassPermissions.
+[FAIL] AT001 at001 — TypeError: AcpBridge.__init__() got an unexpected keyword argument 'permission_mechanism'
+[FAIL] AT002 at002 — TypeError: AcpBridge.__init__() got an unexpected keyword argument 'permission_mechanism'
+[FAIL] AT003 at003 — TypeError: AcpBridge.__init__() got an unexpected keyword argument 'permission_mechanism'
+[FAIL] AT004 at004 — AssertionError: registry still has bridge_socket_suffix
+SUMMARY: 0 ok, 4 failed

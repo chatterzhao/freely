@@ -29,6 +29,15 @@ class DocSchemaTests(unittest.TestCase):
         errors = m.validate_pre_tests("- surface_kind: bogus\n- target_lane: bogus\n")
         self.assertEqual(len(errors), 2)
 
+    def test_AT005_block_sequence_parsed_as_list(self):
+        schema = m.load_schema("pre-tests")
+        self.assertEqual(schema["required_sections"],
+                         ["Unit", "Integration", "End-to-End", "Real-Environment"])
+        self.assertEqual(schema["adequacy_required_fields"],
+                         ["surface_kind", "target_lane", "promotion_gate"])
+        self.assertEqual(schema["adequacy_hint_fields"], ["task_refs", "case_design"])
+        self.assertEqual(len(schema["not_applicable_reasons"]), 5)
+
     def test_AT004_batch_validate_runs(self):
         import subprocess
         import sys

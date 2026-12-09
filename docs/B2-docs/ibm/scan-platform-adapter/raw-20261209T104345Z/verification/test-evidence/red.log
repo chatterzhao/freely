@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/root/job-envs/sandboxes/deepseek-harness-1796557773/freely-worktrees/fix-raw-20261209T104345Z-scan-label-doing-filter/docs/system/workspace/scripts/tests/test-scan-label-filter.py", line 93, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/root/job-envs/sandboxes/deepseek-harness-1796557773/freely-worktrees/fix-raw-20261209T104345Z-scan-label-doing-filter/docs/system/workspace/scripts/tests/test-scan-label-filter.py", line 47, in main
+    names = pa.issue_label_names([{"name": "Doing"}, "KIND/RAW", {"name": ""}])
+            ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'platform_adapter' has no attribute 'issue_label_names'

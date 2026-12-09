@@ -155,6 +155,14 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/quality/docs-migrate.py",
+      "target": "bin/docs",
+      "sha256": "d95b832cd22ab0b5e099d6b7650b3b92736eec8428775105ba747065916be7c8",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/docs_validate.py",
       "target": "bin/docs-validate",
       "sha256": "03bc5546fdb5f70567010b98a4c8ffc35db4ecffc398b79343f6961709130398",
@@ -245,7 +253,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/runtime/harness_status.py",
       "target": "bin/harness-status",
-      "sha256": "d7d86b3d6231ceb44b1d72cb934a6318c2055e606922063e650ec5a8f3c945a6",
+      "sha256": "4c9b4fa477ec92159e0d908571e3812ee300c12cbf4107781d94515031a52dbf",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -293,7 +301,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-create-guarded",
       "target": "bin/pr-create-guarded",
-      "sha256": "d8fd71ef216222cbc9723f506c4320b2214a3c635e05f8bbe447222320742d14",
+      "sha256": "160c5094ca4c43f39f0fe29996bd97ab6f10d2fb49cc4d68256edf9d376d5d9d",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -301,7 +309,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-merge-guarded",
       "target": "bin/pr-merge-guarded",
-      "sha256": "2f18760c9044cfa7a5321a638f39cebc20e7ee32b44554ca70f34d6dd878cf6a",
+      "sha256": "dc69da2dbc9bfba729d44b6806050ebcc2a3106bab9e20e5716aef5232750dfd",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -613,7 +621,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-close",
       "target": "bin/wt-close",
-      "sha256": "932a4fe51a61c332c24163e08d58dec485c9c312dc546c8a432a0ece54dfe08f",
+      "sha256": "c25d761c25121e996797e7d04786bf7c3d787b58cbfb830eca0514f2cad20495",
       "mode": "delegate",
       "note": "exec projection"
     },

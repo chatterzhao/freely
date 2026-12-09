@@ -37,6 +37,19 @@ CP-007 为契约规则，已交付断言与规则定义，待存量 `.py` 违规
    仓库通过 `runtime/utf8-env.sh` 统一 locale。判据：CP-006/CP-007。
 5. **锁 / 进程 / 临时文件**：`fcntl` 有 Windows 回退、pid 检查用 `ps -p`、
    临时文件用 literal `/tmp` 模板。判据：CP-001/CP-003/CP-004。
+   **陈旧锁回收**（raw-20261209T084530Z）：锁持有者判活必须用 `ps -p`/`process_alive`，
+   不得以裸 `kill -0` 作为唯一判据（MSYS 会把死 pid 误判为存活）；回收必须二次确认
+   （pid 文件未变 + 判死）并写可审计日志，禁止仅凭一次探测直接删除锁目录。
+
+## 路径长度（Windows MAX_PATH）— CP-008
+
+- Windows 下 Python 的 `pathlib` / 内建 `open` 不会自动应用 `core.longpaths`：
+  绝对路径超过 260 字符时 `read_text` / `write_text` 抛 `FileNotFoundError`，
+  `Path.exists()` 静默返回 `False`（fail-open，治理扫描会漏检）。
+- 绝对路径超过 260 字符时，Python 文件 I/O 必须使用 `\\?\` 扩展长度前缀；
+  统一走 `docs/system/workspace/scripts/util/longpath_io.py`（POSIX 原样透传）。
+- `chdir` + 相对路径与 8.3 短名均不是可移植回退（内部仍解析为绝对路径 / 短名可能被禁用）。
+- 规则唯一真源是本段；实现与门禁引用本规则，不重复写规则正文。
 
 ## 如何执行
 

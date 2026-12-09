@@ -20,6 +20,9 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "util"))
+import longpath_io as safe_io  # CP-008: Windows long-path-safe I/O
+
 ROOT = Path(__file__).resolve().parents[5]
 B1 = ROOT / "docs/B1-docs"
 B2 = ROOT / "docs/B2-docs"
@@ -35,7 +38,7 @@ def md_files():
 
 
 def read_fm(path):
-    text = path.read_text(encoding="utf-8")
+    text = safe_io.read_text(path)
     m = FM_RE.match(text)
     if not m:
         return None, text
@@ -86,31 +89,31 @@ def cmd_migrate(args):
     changed = []
     originals = {}
     for p in chosen:
-        text = p.read_text(encoding="utf-8")
+        text = safe_io.read_text(p)
         new = replace_field(text, args.field, args.from_value, args.to_value)
         if new is not None and new != text:
             rel = str(p.relative_to(ROOT))
             originals[rel] = text
-            p.write_text(new, encoding="utf-8")
+            safe_io.write_text(p, new)
             changed.append(rel)
     payload["changed"] = changed
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
-    MANIFEST.write_text(json.dumps({"originals": originals,
-                                    "migrated": changed, "meta": payload}, ensure_ascii=False, indent=2), encoding="utf-8")
+    safe_io.write_text(MANIFEST, json.dumps({"originals": originals,
+                                            "migrated": changed, "meta": payload}, ensure_ascii=False, indent=2))
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     return 0
 
 
 def cmd_rollback():
-    if not MANIFEST.exists():
+    if not safe_io.exists(MANIFEST):
         print(json.dumps({"status": "no_manifest", "path": str(MANIFEST)}, ensure_ascii=False))
         return 1
-    data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    data = json.loads(safe_io.read_text(MANIFEST))
     restored = []
     for rel, original in data.get("originals", {}).items():
         target = ROOT / rel
-        if target.is_file():
-            target.write_text(original, encoding="utf-8")
+        if safe_io.is_file(target):
+            safe_io.write_text(target, original)
             restored.append(rel)
     print(json.dumps({"status": "rollback", "restored": restored}, ensure_ascii=False, indent=2))
     return 0
@@ -123,7 +126,14 @@ def cmd_scan(args):
     total = 0
     for p in md_files():
         total += 1
-        fields, _ = read_fm(p)
+        try:
+            fields, _ = read_fm(p)
+        except OSError as exc:
+            # raw-20261209T080853Z: a single unreadable (e.g. Windows MAX_PATH)
+            # file must be reported, never crash the scan or silently skip it.
+            bad.append({"file": str(p.relative_to(ROOT)), "reason": "io_error",
+                        "detail": str(exc)[:200]})
+            continue
         if not fields:
             bad.append({"file": str(p.relative_to(ROOT)), "reason": "missing_frontmatter"})
         elif not (fields.get("local_id") or fields.get("issue_id") or fields.get("candidate_id")):

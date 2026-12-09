@@ -1,0 +1,23 @@
+### GREEN @ 2026-12-09T10:45:23Z (fix applied)
+PASS: raw marker is [RAW-<key>]
+PASS: non-raw marker is [<id>]
+PASS: match finds raw replica by marker
+PASS: match rejects unrelated title
+PASS: unregistered gitee replica reported
+PASS: diagnostic scope/code correct
+PASS: diagnostic carries observed issue id
+PASS: both registered -> no diagnostic
+PASS: missing replica is not 'unregistered'
+PASS: gitee discovery uses --state all
+PASS: gitee discovery paginates
+PASS: gitee discovery no longer open-only
+PASS: gate imports unregistered helper
+PASS: gate fails closed on unregistered replica
+
+All replica discovery checks passed
+rc=0
+
+## gate smoke raw-20261209T023737Z
+ok False
+ - github content_diverged
+ - gitee unregistered_replica

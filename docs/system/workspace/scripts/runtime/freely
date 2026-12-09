@@ -121,20 +121,15 @@ _validate_base_tool_from_slot() {
   local _v_slot="${1:-}" _v_caller="${2:-unknown}"
   [[ -n "$_v_slot" ]] || return 0
 
-  # Check slot naming convention: {base_tool}-apikey|account-{name}
-  if ! echo "$_v_slot" | grep -qE '^[a-z]+-(apikey|account)-'; then
+  # raw-20261209T080757Z: base_tool is resolved from registered tools/aliases
+  # via longest-prefix match; hyphens/digits/underscores are allowed in the
+  # tool name. An unresolvable base still fails below with the supported list.
+  local _v_bt; _v_bt="$(_slot_base_tool "$_v_slot")"
+  if [[ -z "$_v_bt" ]]; then
     log_error "Slot naming convention violation: $_v_slot (caller=$_v_caller)"
-    log_error ""
-    log_error "Expected format: {base_tool}-apikey|account-{name}"
-    log_error "  Examples: claude-apikey-ds-pro-auto, opencode-apikey-ds-flash-auto, cline-account-ds-flash-free-auto"
-    log_error ""
-    log_error "Fix:"
-    log_error "  1. Check agent-table.toml slot field spelling"
-    log_error "  2. The ~/.ai-auth/ directory name must follow this convention"
+    log_error "Expected format: {registered_base_tool}-apikey|account-{name}"
     exit 1
   fi
-
-  local _v_bt="${_v_slot%%-*}"
   if ! _tool_is_registered "$_v_bt" 2>/dev/null; then
     local _v_supported
     _v_supported="$(_tool_registry_tools 2>/dev/null | tr '\n' ', ' | sed 's/, $//')"
@@ -151,6 +146,12 @@ _validate_base_tool_from_slot() {
     log_error "  Check: ls ~/.ai-auth/"
     exit 1
   fi
+}
+
+# raw-20261209T080757Z: resolve slot base_tool against the registered tool
+# names/aliases (longest prefix), not a hardcoded [a-z]+ regex.
+_slot_base_tool() {
+  python3 "$TOOL_REGISTRY_QUERY" "$TOOL_REGISTRY" --base-tool "$1" 2>/dev/null
 }
 
 _tool_is_registered() {
@@ -14659,6 +14660,11 @@ _ensure_acp_bridge_running() {
 
   # Determine the correct ACP binary for the given tool via registry
 
+  # registry permission.mechanism (raw-20261209T080723Z): when a tool declares
+  # session_set_mode, the bridge must call session/set_mode for any binary.
+  local _perm_mechanism=""
+  _perm_mechanism="$(_tool_registry_get "$base_tool" "permission.mechanism" 2>/dev/null || true)"
+
   # Read ACP binary and args from tool registry (single source of truth)
   local _reg_bin; _reg_bin="$(_tool_registry_get "$base_tool" "acp.binary" 2>/dev/null || true)"
   if [[ -n "$_reg_bin" ]]; then
@@ -14848,9 +14854,9 @@ _ensure_acp_bridge_running() {
   # Use --foreground (no fork) + & to avoid child-process lifecycle issues
   local bridge_log; bridge_log="$(run_dir_for_project "$project")/acp-bridge-${base_tool}.log"
   if [[ ${#_bridge_env[@]} -gt 0 ]]; then
-    env "${_bridge_env[@]}" python3 "$bridge_script" start --project "$project" --base-tool "$base_tool" --acp-bin "$acp_bin" ${_acp_args:+--acp-args "${_acp_args[*]}"} --foreground </dev/null >>"$bridge_log" 2>&1 &
+    env "${_bridge_env[@]}" python3 "$bridge_script" start --project "$project" --base-tool "$base_tool" --acp-bin "$acp_bin" ${_acp_args:+--acp-args "${_acp_args[*]}"} ${_perm_mechanism:+--permission-mechanism "$_perm_mechanism"} --foreground </dev/null >>"$bridge_log" 2>&1 &
   else
-    python3 "$bridge_script" start --project "$project" --base-tool "$base_tool" --acp-bin "$acp_bin" ${_acp_args:+--acp-args "${_acp_args[*]}"} --foreground </dev/null >>"$bridge_log" 2>&1 &
+    python3 "$bridge_script" start --project "$project" --base-tool "$base_tool" --acp-bin "$acp_bin" ${_acp_args:+--acp-args "${_acp_args[*]}"} ${_perm_mechanism:+--permission-mechanism "$_perm_mechanism"} --foreground </dev/null >>"$bridge_log" 2>&1 &
   fi
   disown "$!" 2>/dev/null || true
   # Note: bridge writes its own PID file during start_server, don't overwrite it
@@ -21386,6 +21392,23 @@ CFG_EXISTS
   if [[ -z "$_platforms" ]]; then
     _platforms="$(detect_repo_platforms "$project")"
     [[ -z "$_platforms" ]] || { upsert_config_key "$project" FREELY_REPO_PLATFORMS "$_platforms"; log_info "detected FREELY_REPO_PLATFORMS=$_platforms from git remotes"; }
+    # raw-20261209T065642Z: origin is the authoritative platform. Derive
+    # primary/intake from it unless the user already configured roles.
+    _roles="$(detect_repo_platform_roles "$project")"
+    _primary="$(printf '%s
+' "$_roles" | sed -n 's/^primary=//p' | head -1 || true)"
+    _configured_primary="$(grep -E '^[[:space:]]*FREELY_PRIMARY_PLATFORM[[:space:]]*=' "$project/.freely/config.toml" 2>/dev/null | sed 's/^[^=]*=[[:space:]]*"\?//;s/"[[:space:]]*$//' | head -1 || true)"
+    if [[ -n "$_primary" && -z "$_configured_primary" ]]; then
+      upsert_config_key "$project" FREELY_PRIMARY_PLATFORM "$_primary"
+      local _intake="" _p
+      IFS=',' read -ra _plats <<<"$_platforms"
+      for _p in "${_plats[@]}"; do
+        [[ "$_p" == "$_primary" ]] && continue
+        _intake="${_intake:+${_intake},}$_p"
+      done
+      [[ -n "$_intake" ]] && upsert_config_key "$project" FREELY_INTAKE_PLATFORMS "$_intake"
+      log_info "derived platform roles: primary=$_primary intake=${_intake:-<none>} from origin remote"
+    fi
   fi
   if [[ -z "$_platforms" ]]; then
     cat >&2 <<'PLATFORM_GATE'
@@ -21476,7 +21499,7 @@ sys.exit(1)
     local _t
     while IFS= read -r _t; do
       [[ -n "$_t" ]] && _all_tools+=("$_t")
-    done < <(python3 "$registry_query" "$registry" "_list_tools" "" 2>/dev/null || grep '^\[[a-z]' "$registry" 2>/dev/null | sed 's/^\[//;s/\]$//' | grep -v '\.' | sort -u || true)
+    done < <(python3 "$registry_query" "$registry" --list 2>/dev/null || grep '^\[[a-z]' "$registry" 2>/dev/null | sed 's/^\[//;s/\]$//' | grep -v '\.' | sort -u || true)
 
     [[ ${#_all_tools[@]} -gt 0 ]] || { log_warn "no tools found in registry"; return 0; }
 

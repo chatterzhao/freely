@@ -52,6 +52,34 @@ def is_identity_title(title: object, raw_key: str) -> bool:
     return bool(pattern.match(str(title or "")))
 
 
+def issue_label_names(raw_labels) -> list[str]:
+    """Normalize GitHub label objects / Gitee label names to lowercase names.
+
+    raw-20261209T104345Z: the read channel used to drop labels, while the
+    `doing` claim truth lives in labels. Every open-issue record must carry
+    them in one canonical shape so consumers (scan) can filter reliably.
+    """
+    names: list[str] = []
+    for item in (raw_labels or []):
+        name = item.get("name", "") if isinstance(item, dict) else item
+        name = str(name or "").strip().lower()
+        if name and name not in names:
+            names.append(name)
+    return names
+
+
+def open_issue_record(platform: str, issue: dict) -> dict:
+    """Single record shape for all open-issue read paths (GraphQL/REST/CLI)."""
+    state = issue.get("state", "open") or "open"
+    return {
+        "platform": platform,
+        "title": issue.get("title", "") or "",
+        "body": issue.get("body", "") or "",
+        "state": str(state).upper(),
+        "labels": issue_label_names(issue.get("labels")),
+    }
+
+
 _SCRIPTS_DIR = _ADAPTER_DIR.parent
 _RUNTIME_DIR = _SCRIPTS_DIR / "runtime"
 _LIFECYCLE_DIR = _SCRIPTS_DIR / "lifecycle"
@@ -955,12 +983,7 @@ class GitHubHandler(PlatformHandler):
                 number = str(issue.get("number", ""))
                 if not number:
                     continue
-                records[number] = {
-                    "platform": self.name,
-                    "title": issue.get("title", "") or "",
-                    "body": issue.get("body", "") or "",
-                    "state": (issue.get("state", "open") or "open").upper(),
-                }
+                records[number] = open_issue_record(self.name, issue)
         return records
 
     def list_open_issues(self):
@@ -977,12 +1000,10 @@ class GitHubHandler(PlatformHandler):
         for attempt in range(2):
             try:
                 r = run_text(["gh", "issue", "list", "--repo", repo, "--state", "open", "--limit", "1000",
-                                    "--json", "number,title,body,state"], capture_output=True, text=True, timeout=30)
+                                    "--json", "number,title,body,state,labels"], capture_output=True, text=True, timeout=30)
                 if r.returncode == 0 and r.stdout.strip():
                     self.read_health = {"ok": True, "error": "", "partial": False}
-                    return {str(issue["number"]): {"platform": self.name, "title": issue.get("title", ""),
-                                                   "body": issue.get("body", ""),
-                                                   "state": issue.get("state", "OPEN")}
+                    return {str(issue["number"]): open_issue_record(self.name, issue)
                             for issue in json.loads(r.stdout or "[]")}
                 errors.append((r.stderr or "empty response")[:180])
             except Exception as exc:
@@ -1375,12 +1396,7 @@ class GiteeHandler(PlatformHandler):
                                         "error": "gitee CLI list returned a non-list"}
                     return {}
                 for issue in batch:
-                    records[str(issue.get("number", issue.get("id", "")))] = {
-                        "platform": self.name,
-                        "title": issue.get("title", ""),
-                        "body": issue.get("body", ""),
-                        "state": issue.get("state", "OPEN"),
-                    }
+                    records[str(issue.get("number", issue.get("id", "")))] = open_issue_record(self.name, issue)
                 if len(batch) < 100:
                     break
             return records
@@ -1508,6 +1524,44 @@ def _claim_platforms() -> list[str]:
 # must never write: an eager `claim-doing` used as a query used to acquire the
 # task as a side effect and block the real wt-create.
 
+def get_session_id() -> str:
+    """Best-effort current session identity (raw-20261209T104357Z).
+
+    Degrade: explicit env -> stable ancestor (pid+starttime) -> "none".
+    Used for self-vs-other ownership decisions; "none" means undetermined
+    and callers must default to self rather than stealing a claim.
+    """
+    for key in ("FREELY_SESSION_ID", "CODEBUDDY_SESSION_ID", "CLAUDE_SESSION_ID"):
+        value = str(os.environ.get(key, "") or "").strip()
+        if value:
+            return value
+    try:
+        pid = os.getpid()
+        with open(f"/proc/{pid}/stat", encoding="utf-8") as fh:
+            fields = fh.read().split()
+        starttime = fields[21] if len(fields) > 21 else "?"
+        return f"ancestor:{pid}:{starttime}"
+    except (OSError, ValueError, IndexError):
+        return "none"
+
+
+def claim_ownership_decision(raw_key: str) -> tuple[bool, str]:
+    """Is the current process the owner of a local doing claim?
+
+    Returns (is_self, reason). No local record -> not self. Both session ids
+    available -> equality decides. Undetermined -> default self (same-machine
+    multi-agent is not further differentiated).
+    """
+    rec = read_local_ownership(raw_key)
+    if rec is None:
+        return False, "no_local_claim"
+    recorded = str(rec.get("session", "") or "").strip()
+    current = get_session_id()
+    if not recorded or recorded == "none" or current == "none":
+        return True, "undetermined_default_self"
+    return (recorded == current), ("same_session" if recorded == current else "other_session")
+
+
 def _doing_claims_dir() -> Path:
     root = Path(os.environ.get("FREELY_PROJECT_ROOT", os.getcwd()))
     return root / ".freely" / "doing-claims"
@@ -1588,8 +1642,7 @@ def write_local_ownership(raw_key: str, *, session: str = "", agent: str = "",
     lease = _claim_lease_fields()
     rec = {
         "raw_key": raw_key,
-        "session": str(session or os.environ.get("CODEBUDDY_SESSION_ID")
-                       or os.environ.get("CLAUDE_SESSION_ID") or ""),
+        "session": str(session or get_session_id()),
         "agent": str(agent or os.environ.get("FREELY_AGENT", "")),
         "device": str(device or os.environ.get("FREELY_DEVICE", "")),
         "harness": str(os.environ.get("FREELY_HARNESS")
@@ -1737,8 +1790,7 @@ def wt_claim_decision(raw_key: str) -> tuple[dict, int]:
     status = doing_status(raw_key)
     holders = status.get("holders", [])
     local = status.get("local") or {}
-    current_session = (os.environ.get("CODEBUDDY_SESSION_ID")
-                       or os.environ.get("CLAUDE_SESSION_ID") or "")
+    current_session = get_session_id()
     local_session = str(local.get("session", "") or "")
     expired = claim_is_expired(local)
     if holders:
@@ -1766,12 +1818,19 @@ def wt_claim_decision(raw_key: str) -> tuple[dict, int]:
             "message": "claim incomplete (degraded); proceeding with sync-debt"}, 1
 
 
-def release_doing(raw_key: str) -> dict:
+def release_doing(raw_key: str, *, human_authorized: bool = False, reason: str = "") -> dict:
     """Remove the `doing` label from the authoritative claim set (wt-close / dropped).
 
     Mirrors ``claim_doing``: with roles configured, only the primary ever
-    carries the label, so release must only touch the primary.
+    carries the label, so release must only touch the primary. Ownership is
+    checked first (raw-20261209T104357Z): a claim that is not demonstrably
+    ours may only be released with explicit human authorization.
     """
+    is_self, ownership_reason = claim_ownership_decision(raw_key)
+    if not is_self and not human_authorized:
+        return {"released": [], "blocked": True, "ownership": ownership_reason,
+                "reason": "not_owner; pass --human-authorized --reason '<original words>' to override",
+                "failures": {"ownership": "unauthorized_release"}}
     platforms = _claim_platforms()
     released: list[str] = []
     degraded: list[str] = []
@@ -1790,7 +1849,9 @@ def release_doing(raw_key: str) -> dict:
             released.append(platform)
         else:
             failures[platform] = result
-    return {"released": released, "failures": failures, "degraded": degraded}
+    return {"released": released, "failures": failures, "degraded": degraded,
+            "ownership": ownership_reason, "human_authorized": bool(human_authorized),
+            "reason": str(reason)}
 
 
 def close_issue(local_id: str, platform_ids: dict = None, close_reason: str = "", comment_body: str = "") -> dict[str, dict]:
@@ -3394,9 +3455,12 @@ if __name__ == "__main__":
         raise SystemExit(0 if rec else 1)
     elif len(a) > 1 and a[1] == "doing-abandon":
         key = a[2] if len(a) > 2 else ""
-        ok = abandon_local_ownership(key)
+        # Decide ownership BEFORE removing the local record, otherwise the
+        # release gate would see "no local claim" and refuse (raw-20261209T104357Z).
+        is_self, _ownership = claim_ownership_decision(key)
         # also release the platform label so the task returns to the pool
-        rel = release_doing(key)
+        rel = release_doing(key, human_authorized=is_self)
+        ok = abandon_local_ownership(key)
         print(json.dumps({"local_removed": ok, "release": rel}, indent=2, ensure_ascii=False))
         raise SystemExit(0 if not rel.get("failures") else 1)
     elif len(a) > 1 and a[1] == "claim-doing":
@@ -3404,7 +3468,13 @@ if __name__ == "__main__":
         print(json.dumps(result, indent=2, ensure_ascii=False))
         raise SystemExit(0 if result.get("acquired") else (3 if result.get("claimed") else 1))
     elif len(a) > 1 and a[1] == "release-doing":
-        result = release_doing(a[2] if len(a) > 2 else "")
+        key = a[2] if len(a) > 2 else ""
+        authorized = "--human-authorized" in a
+        reason = ""
+        if "--reason" in a:
+            i = a.index("--reason")
+            reason = a[i + 1] if i + 1 < len(a) else ""
+        result = release_doing(key, human_authorized=authorized, reason=reason)
         print(json.dumps(result, indent=2, ensure_ascii=False))
         raise SystemExit(0 if not result.get("failures") else 1)
     elif len(a) > 1 and a[1] == "issue-write-one":

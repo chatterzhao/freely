@@ -20,10 +20,12 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[5]
 REGISTRY_PATH = REPO_ROOT / "docs" / "system" / "workspace" / "tools" / "tool-registry.toml"
 _QUERY_PATH = Path(__file__).resolve().parent / "tool-registry-query.py"
-# run-acp-prompt.py tries session/fork for every ACP tool and degrades to
-# session/new when the tool rejects it. The registry declares fork support, but
-# codex/cline are known to take the degraded path.
-FORK_MODE = {"claude": "native", "opencode": "native", "codex": "degraded", "cline": "degraded"}
+# Fork capability is resolved from registry declarations via the shared
+# helper in harness_config (raw-20261209T080904Z). No hardcoded tool map.
+_RUNTIME_DIR = str(Path(__file__).resolve().parent)
+if _RUNTIME_DIR not in sys.path:
+    sys.path.insert(0, _RUNTIME_DIR)
+from harness_config import fork_mode_for
 CACHE_RE = re.compile(
     r"\[CACHE\].*?launch_kind=(\S+).*?prompt_bytes=(\d+).*?input=(\d+).*?cache_hit=(\d+).*?cache_miss=(\d+)"
 )
@@ -114,7 +116,7 @@ def capabilities_for(tool: str, entry: dict) -> dict:
     return {
         "session_new": "fresh" in kinds,
         "resume": "resume" in kinds and bool(session.get("supports_resume", True)),
-        "fork": FORK_MODE.get(tool, "degraded" if "fork" in kinds else False),
+        "fork": fork_mode_for(tool, entry, kinds),
         "stream": True,
         "interrupt": True,
         "tools": True,

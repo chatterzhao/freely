@@ -125,6 +125,16 @@ def main():
                 print(name)
         return
 
+    # raw-20261209T080757Z: resolve a slot's base_tool against the effective
+    # (overlay-layered) registry, replacing hardcoded [a-z]+ parsing.
+    if len(sys.argv) == 4 and sys.argv[2] == "--base-tool":
+        _runtime_dir = str(Path(__file__).resolve().parent)
+        if _runtime_dir not in sys.path:
+            sys.path.insert(0, _runtime_dir)
+        from slot_base_tool import resolve_base_tool
+        print(resolve_base_tool(sys.argv[3], data))
+        return
+
     tool = sys.argv[2]
 
     # Resolve alias
@@ -149,7 +159,11 @@ def main():
         if isinstance(value, bool):
             print("true" if value else "false")
         elif isinstance(value, list):
-            print(",".join(str(v) for v in value))
+            # raw-20261209T080618Z: both consumers split on whitespace
+            # (freely's `read -ra`, acp-bridge.py's `.split()`). Join with
+            # spaces so multi-element acp.args reach the ACP server as
+            # separate argv instead of one comma-glued illegal argument.
+            print(" ".join(str(v) for v in value))
         elif value is None:
             print("")
             sys.exit(1)

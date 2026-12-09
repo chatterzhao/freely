@@ -217,21 +217,47 @@ _gitee_find_by_local_id() {
   else
     search_prefix="[${local_id}]"
   fi
-  local result
-  result=$(python3 "$ROOT_DIR/docs/system/workspace/scripts/runtime/gitee-issue.py" \
-    --repo "${GITEE_REPO:-}" list --state open --per-page 50 2>/dev/null | \
-    python3 -c "
-import sys,json
-issues=json.load(sys.stdin)
+  # raw-20261209T083444Z: search EVERY state, not just `open`. A raw replica
+  # that was already closed (or whose title drifted) used to be invisible here,
+  # so `issue-sync update` reported the platform as `skipped` and the stale copy
+  # could never be reconciled -> permanent `content_diverged` deadlock. Paginate
+  # so a replica beyond the first page is still found. The caller registers the
+  # hit via `_update_platform_ids`.
+  local page=1 per_page=100 max_pages=30 out count num
+  while [[ "$page" -le "$max_pages" ]]; do
+    out=$(python3 "$ROOT_DIR/docs/system/workspace/scripts/runtime/gitee-issue.py" \
+      --repo "${GITEE_REPO:-}" list --state all --page "$page" --per-page "$per_page" 2>/dev/null || true)
+    num=$(SEARCH_PREFIX="$search_prefix" python3 -c "
+import sys,json,os
+prefix=os.environ.get('SEARCH_PREFIX','')
+try:
+    issues=json.load(sys.stdin)
+except Exception:
+    issues=[]
+if isinstance(issues, dict):
+    issues=issues.get('items') or []
 for i in issues:
-    if '${search_prefix}' in i.get('title',''):
+    if prefix and prefix in (i.get('title','') or ''):
         print(i.get('number', i.get('id','')))
         break
-" 2>/dev/null || true)
-  if [[ -n "$result" && "$result" != "null" ]]; then
-    echo "$result"
-    return 0
-  fi
+" <<<"$out" 2>/dev/null || true)
+    if [[ -n "$num" && "$num" != "null" ]]; then
+      echo "$num"
+      return 0
+    fi
+    count=$(COUNT_JSON="$out" python3 -c "
+import os,json
+try:
+    issues=json.loads(os.environ.get('COUNT_JSON','[]'))
+except Exception:
+    issues=[]
+if isinstance(issues, dict):
+    issues=issues.get('items') or []
+print(len(issues))
+" 2>/dev/null || echo 0)
+    [[ "${count:-0}" -lt "$per_page" ]] && break
+    page=$((page + 1))
+  done
   return 1
 }
 

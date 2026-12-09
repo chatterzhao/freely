@@ -62,7 +62,6 @@ binary = "claude-agent-acp"
 args = []
 install_method = "npm"
 download_url = "npm:@anthropic-ai/claude-agent-acp"
-bridge_socket_suffix = "acp"
 
 [claude.permission]
 mechanism = "session_set_mode"      # apply via ACP session/set_mode RPC
@@ -92,6 +91,7 @@ api_base_url = { path = "env.ANTHROPIC_BASE_URL" }
 
 [claude.session]
 supports_fork = true
+fork_mode = "native"
 supports_resume = true
 id_format = "uuid"
 directory_template = "${HOME}/.claude/projects/{slug}"
@@ -170,7 +170,6 @@ install_method = "github_release"
 download_url = "https://github.com/zed-industries/codex-acp/releases/download/v{version}/codex-acp-{version}-{triplet}.tar.gz"
 download_version = "0.15.0"
 download_repo = "zed-industries/codex-acp"
-bridge_socket_suffix = "acp"
 
 [codex.permission]
 mechanism = "slot_config_toml"
@@ -199,6 +198,7 @@ api_base_url = { path = "openai_base_url" }
 
 [codex.session]
 supports_fork = true
+fork_mode = "degraded"
 supports_resume = true
 id_format = "uuid"
 directory_template = "${CODEX_HOME:-$HOME/.codex}/sessions"
@@ -273,7 +273,6 @@ binary = "opencode"
 args = ["acp"]
 install_method = "npm"
 download_url = "npm:@anthropic-ai/opencode"
-bridge_socket_suffix = "opencode"
 
 [opencode.permission]
 mechanism = "env_var"
@@ -302,6 +301,7 @@ reasoning_effort = { path = "reasoning_effort" }
 
 [opencode.session]
 supports_fork = true
+fork_mode = "native"
 supports_resume = true
 id_format = "ses_xxx"
 directory_template = "${HOME}/.opencode/sessions"
@@ -374,7 +374,6 @@ binary = "cline"
 args = ["--acp"]                    # native ACP via @agentclientprotocol/sdk over stdio/ndjson
 install_method = "npm"
 download_url = "npm:cline"
-bridge_socket_suffix = "cline"
 
 [cline.permission]
 mechanism = "cli_flag"              # --yolo bypasses confirmations in non-interactive mode
@@ -407,6 +406,7 @@ reasoning_effort = { path = "thinking" }
 
 [cline.session]
 supports_fork = true
+fork_mode = "degraded"
 supports_resume = true
 id_format = "timestamp_nanoid"                   # e.g. 1782208464405_m02bu (13位时间戳_5字符nanoid)
 directory_template = "${HOME}/.cline/data/sessions"
