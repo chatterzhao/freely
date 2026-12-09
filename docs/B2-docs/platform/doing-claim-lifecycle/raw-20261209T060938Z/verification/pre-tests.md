@@ -12,12 +12,12 @@
 - target_lane: feature-local
 - promotion_gate: develop_merge
 - task_refs: T-002
-- case_design: 运行 test-doing-release-session-gate.py 覆盖 session 归属四场景
+- case_design: 运行 test-doing-claim-ownership.py 覆盖 session 归属四场景
 - target_environment: test-pre-merge-20261209T060938Z-doing-session-ownership-absorb-adopt
 - required_evidence: 测试通过
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/platform/doing-claim-lifecycle/raw-20261209T060938Z/verification/test-evidence/acceptance-1.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-doing-release-session-gate.py
+- test_command: python3 docs/system/workspace/scripts/tests/test-doing-claim-ownership.py
 - expected_output: `Ran 6 tests ... OK`
 - expected_RED_output: 基线无 session 门禁
 - actual_RED_output: 由 develop 的 RED 证据记录（本 PR 为治理收口）
@@ -65,7 +65,7 @@
 - target_environment: test-pre-merge-20261209T060938Z-doing-session-ownership-absorb-adopt
 - required_evidence: 测试通过
 - blocker_taxonomy: execution_pending_or_failed
-1. 运行 test-doing-release-session-gate.py。
+1. 运行 test-doing-claim-ownership.py。
 
 ## End-to-End
 - acceptance_target: 治理收口沿 PR 晋级
