@@ -20,7 +20,8 @@ author: platform
 channel: github
 session_refs: []
 platform_state: open
-promoted_children: []
+promoted_children:
+  - I-20261209T080618Z-A
 source_candidate: ''
 completed_at: '2026-12-09T10:00:00Z'
 closeout_note: ''
