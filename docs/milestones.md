@@ -5298,9 +5298,9 @@
 - promoted_issue_path: docs/B2-docs/tooling/acp-tool-config/raw-20261209T080531Z/issues/I-20261209T080531Z-A.md
 - source_candidate: docs/B1-docs/raw-20261209T080531Z/candidates.md#C-20261209T080531Z-A
 ### committed_issues
-1. `I-20261209T080531Z-A`
-- milestone: M-20261209T080531Z-A
-- phase_state: done_b2_ibm
-- issue_path: docs/B2-docs/tooling/acp-tool-config/raw-20261209T080531Z/issues/I-20261209T080531Z-A.md
 
 ### completed_issues
+1. `I-20261209T080531Z-A`
+- milestone: M-20261209T080531Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/tooling/acp-tool-config/raw-20261209T080531Z/issues/I-20261209T080531Z-A.md

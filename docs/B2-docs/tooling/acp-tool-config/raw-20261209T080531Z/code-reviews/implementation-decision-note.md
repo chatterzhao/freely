@@ -1,13 +1,14 @@
 ---
 issue_id: I-20261209T080531Z-A
 issue_path: docs/B2-docs/tooling/acp-tool-config/raw-20261209T080531Z/issues/I-20261209T080531Z-A.md
-phase_state: in_dev
+phase_state: completed
 ---
 
 # Implementation Decision Note
 
 - issue_id: I-20261209T080531Z-A
 - issue_path: docs/B2-docs/tooling/acp-tool-config/raw-20261209T080531Z/issues/I-20261209T080531Z-A.md
+- verdict: pass
 
 ## Implementation Decision Note
 
