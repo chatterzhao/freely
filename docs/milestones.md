@@ -9,13 +9,12 @@
 - promoted_issue_path: docs/B2-docs/docs/entry-doc/raw-20261209T032410Z/issues/I-20261209T032410Z-A.md
 - source_candidate: docs/B1-docs/raw-20261209T032410Z/candidates.md#C-20261209T032410Z-A
 ### committed_issues
+### completed_issues
 1. `I-20261209T032410Z-A`
 - milestone: M-20261209T032410Z-A
 - status: completed
 - completed_at: 2026-12-09T09:40:00Z
 - issue_path: docs/B2-docs/docs/entry-doc/raw-20261209T032410Z/issues/I-20261209T032410Z-A.md
-### completed_issues
-1. `I-20261209T032410Z-A`
 
 ## M-20261130T150738Z-A
 - title: fix — freely-package 缺 tool-boundary-bootstrap 时补齐占位并告警
