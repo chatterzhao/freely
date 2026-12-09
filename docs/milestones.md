@@ -5499,6 +5499,22 @@
 
 ### completed_issues
 
+1. `I-20261209T080723Z-A`
+
+## M-20261209T080723Z-A
+- title: fix — registry permission.mechanism 运行时接线 + bridge_socket_suffix 移除
+- status: active
+### candidate_issues
+1. `C-20261209T080723Z-A`
+- milestone: M-20261209T080723Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T080723Z-A`
+- source_candidate: docs/B1-docs/raw-20261209T080723Z/candidates.md#C-20261209T080723Z-A
+### committed_issues
+1. `I-20261209T080723Z-A`
+- milestone: M-20261209T080723Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/tooling/acp-permission-mechanism/raw-20261209T080723Z/issues/I-20261209T080723Z-A.md
 ## M-20261209T113234Z-A
 - title: fix — update-ref 判据改为「主管工位 checkout」
 - status: active

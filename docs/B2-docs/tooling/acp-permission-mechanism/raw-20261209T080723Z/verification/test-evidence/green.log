@@ -1,0 +1,16 @@
+[acp-bridge] {"event": "acp_impl", "acp_impl": "legacy", "reason": "sdk_import_error: No module named 'acp'", "fallback_to": "legacy", "unavailable": true, "call_failure": false, "error_code": ""}
+[acp-bridge] acp_fallback metric: +1 (sdk_unavailable)
+[acp-bridge] CLAUDE_CODE_PERMISSION_MODE not set — using 'default' permission mode. Set FREELY_ACP_BYPASS_PERMISSIONS=1 to opt in to bypassPermissions.
+[acp-bridge] WARNING: session sid-123... permission mode is 'default', not 'bypassPermissions'. Tool calls may require approval and could hang.
+[acp-bridge] {"event": "acp_impl", "acp_impl": "legacy", "reason": "sdk_import_error: No module named 'acp'", "fallback_to": "legacy", "unavailable": true, "call_failure": false, "error_code": ""}
+[acp-bridge] acp_fallback metric: +1 (sdk_unavailable)
+[acp-bridge] CLAUDE_CODE_PERMISSION_MODE not set — using 'default' permission mode. Set FREELY_ACP_BYPASS_PERMISSIONS=1 to opt in to bypassPermissions.
+[acp-bridge] {"event": "acp_impl", "acp_impl": "legacy", "reason": "sdk_import_error: No module named 'acp'", "fallback_to": "legacy", "unavailable": true, "call_failure": false, "error_code": ""}
+[acp-bridge] acp_fallback metric: +1 (sdk_unavailable)
+[acp-bridge] CLAUDE_CODE_PERMISSION_MODE not set — using 'default' permission mode. Set FREELY_ACP_BYPASS_PERMISSIONS=1 to opt in to bypassPermissions.
+[acp-bridge] WARNING: session sid-123... permission mode is 'default', not 'bypassPermissions'. Tool calls may require approval and could hang.
+[PASS] AT001 at001 — 
+[PASS] AT002 at002 — 
+[PASS] AT003 at003 — 
+[PASS] AT004 at004 — 
+SUMMARY: 4 ok, 0 failed
