@@ -1,0 +1,6 @@
+[FAIL] AT001 at001 — AssertionError: bin/docs missing
+[FAIL] AT002 at002 — AssertionError: freely docs --help rc=2:   ▸ freely [dev]
+usage: freely docs validate [--json]
+
+[FAIL] AT003 at003 — AssertionError: legacy unit failed: 
+SUMMARY: 0 ok, 3 failed
