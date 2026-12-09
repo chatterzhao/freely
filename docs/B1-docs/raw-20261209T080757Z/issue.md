@@ -14,14 +14,14 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-09T08:07:58Z'
-updated_at: '2026-12-09T12:13:42Z'
+updated_at: '2026-12-09T12:19:23Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
-  - I-20261209T080757Z-A
+- I-20261209T080757Z-A
 source_candidate: ''
 completed_at: '2026-12-09T12:20:00Z'
 closeout_note: ''
