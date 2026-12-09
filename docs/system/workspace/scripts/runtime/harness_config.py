@@ -32,14 +32,13 @@ def _registry() -> dict:
 
 
 def _tool(slot: str, registry: dict) -> str:
-    head = re.split(r"-(?:apikey|account)-", slot, maxsplit=1)[0].strip().lower()
-    for name, entry in registry.items():
-        if not isinstance(entry, dict):
-            continue
-        aliases = [str(x).lower() for x in entry.get("aliases", [])]
-        if head == name.lower() or head in aliases or any(head.startswith(a + "-") for a in aliases + [name.lower()]):
-            return name.lower()
-    return head
+    # raw-20261209T080757Z: longest registered prefix (incl. aliases), shared
+    # with the runtime wrapper and query CLI.
+    _runtime_dir = str(Path(__file__).resolve().parent)
+    if _runtime_dir not in sys.path:
+        sys.path.insert(0, _runtime_dir)
+    from slot_base_tool import resolve_base_tool
+    return resolve_base_tool(slot, registry)
 
 
 def _roles(project: Path) -> list[dict]:
