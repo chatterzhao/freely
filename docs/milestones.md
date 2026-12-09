@@ -1,6 +1,6 @@
 ## M-20261130T150738Z-A
 - title: fix — freely-package 缺 tool-boundary-bootstrap 时补齐占位并告警
-- status: completed
+- status: active
 ### candidate_issues
 1. `C-20261130T150738Z-A`
 - milestone: M-20261130T150738Z-A
