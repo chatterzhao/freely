@@ -5304,6 +5304,21 @@
 - issue_path: docs/B2-docs/git-worktree/branch-pr/raw-20261209T023737Z/issues/I-20261209T023737Z-A.md
 
 ### completed_issues
+## M-20261209T035424Z-A
+- title: fix — availability-manager SKILL.md references 断链修复
+- status: active
+### candidate_issues
+1. `C-20261209T035424Z-A`
+- milestone: M-20261209T035424Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T035424Z-A`
+- promoted_issue_path: docs/B2-docs/skills/skill-merge-compat/raw-20261209T035424Z/issues/I-20261209T035424Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T035424Z/candidates.md#C-20261209T035424Z-A
+### committed_issues
+1. `I-20261209T035424Z-A`
+- milestone: M-20261209T035424Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/skills/skill-merge-compat/raw-20261209T035424Z/issues/I-20261209T035424Z-A.md
 
 ## M-20261209T080930Z-A
 - title: fix — ACP usage 字段命名兼容（camelCase 工具上下文追踪失效）
