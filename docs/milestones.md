@@ -5624,3 +5624,19 @@
 - issue_path: docs/B2-docs/platform/long-path-io/raw-20261209T080853Z/issues/I-20261209T080853Z-A.md
 ### completed_issues
 1. `I-20261209T080853Z-A`
+## M-20261209T075227Z-A
+- title: fix — docs-migrate.py CLI 入口补齐
+- status: active
+### candidate_issues
+1. `C-20261209T075227Z-A`
+- milestone: M-20261209T075227Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T075227Z-A`
+- source_candidate: docs/B1-docs/raw-20261209T075227Z/candidates.md#C-20261209T075227Z-A
+### committed_issues
+1. `I-20261209T075227Z-A`
+- milestone: M-20261209T075227Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/command-wrapper/docs-migrate-cli/raw-20261209T075227Z/issues/I-20261209T075227Z-A.md
+
+### completed_issues
