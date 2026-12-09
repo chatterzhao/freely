@@ -10,6 +10,7 @@
 - testing_layer: unit
 - target_environment: feature worktree (fix/raw-20261209T080723Z-permission-mechanism-wiring)
 - required_evidence: 测试脚本 --only at001 输出 SUMMARY: N ok, 0 failed
+- artifact_ref: docs/B2-docs/tooling/acp-permission-mechanism/raw-20261209T080723Z/verification/test-evidence/green.log
 - evidence_level: mock
 - test_command: python3 docs/system/workspace/scripts/tests/test-permission-mechanism-wiring.py --only at001
 - expected_output: SUMMARY: 4 ok, 0 failed
@@ -29,6 +30,7 @@
 - testing_layer: unit
 - target_environment: feature worktree
 - required_evidence: --only at002 输出 SUMMARY: 2 ok, 0 failed
+- artifact_ref: docs/B2-docs/tooling/acp-permission-mechanism/raw-20261209T080723Z/verification/test-evidence/green.log
 - evidence_level: mock
 - test_command: python3 docs/system/workspace/scripts/tests/test-permission-mechanism-wiring.py --only at002
 - expected_output: SUMMARY: 2 ok, 0 failed
@@ -48,6 +50,7 @@
 - testing_layer: unit
 - target_environment: feature worktree
 - required_evidence: --only at003 输出 SUMMARY: 4 ok, 0 failed
+- artifact_ref: docs/B2-docs/tooling/acp-permission-mechanism/raw-20261209T080723Z/verification/test-evidence/green.log
 - evidence_level: mock
 - test_command: python3 docs/system/workspace/scripts/tests/test-permission-mechanism-wiring.py --only at003
 - expected_output: SUMMARY: 4 ok, 0 failed
@@ -67,7 +70,8 @@
 - testing_layer: unit
 - target_environment: feature worktree
 - required_evidence: --only at004 输出 SUMMARY: 5 ok, 0 failed
-- evidence_level: real
+- artifact_ref: docs/B2-docs/tooling/acp-permission-mechanism/raw-20261209T080723Z/verification/test-evidence/green.log
+- evidence_level: mock
 - test_command: python3 docs/system/workspace/scripts/tests/test-permission-mechanism-wiring.py --only at004
 - expected_output: SUMMARY: 5 ok, 0 failed
 - expected_RED_output: bridge_socket_suffix 仍存在 / freely 未接线 / 无 should_set_mode
@@ -84,6 +88,7 @@
 - testing_layer: unit
 - target_environment: feature worktree
 - required_evidence: 4 条 AT 全绿
+- artifact_ref: docs/B2-docs/tooling/acp-permission-mechanism/raw-20261209T080723Z/verification/test-evidence/green.log
 - blocker_taxonomy: execution_pending_or_failed
 1. AT-001 overlay 读取 + session/new set_mode
 2. AT-002 session/resume set_mode
@@ -95,6 +100,7 @@
 - testing_layer: integration
 - target_environment: feature worktree
 - required_evidence: --only at001 内嵌 overlay 读取断言通过
+- artifact_ref: docs/B2-docs/tooling/acp-permission-mechanism/raw-20261209T080723Z/verification/test-evidence/green.log
 - blocker_taxonomy: execution_pending_or_failed
 1. 项目 overlay 整块覆盖不改语义
 
@@ -103,6 +109,7 @@
 - testing_layer: end-to-end
 - target_environment: test-pre-merge-20261209T080723Z-permission-mechanism-wiring
 - required_evidence: pre 工位 4 条 AT 全绿
+- artifact_ref: docs/B2-docs/tooling/acp-permission-mechanism/raw-20261209T080723Z/verification/test-evidence/green.log
 - blocker_taxonomy: execution_pending_or_failed
 1. merge dev → 重跑测试脚本
 
