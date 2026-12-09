@@ -92,6 +92,7 @@ api_base_url = { path = "env.ANTHROPIC_BASE_URL" }
 
 [claude.session]
 supports_fork = true
+fork_mode = "native"
 supports_resume = true
 id_format = "uuid"
 directory_template = "${HOME}/.claude/projects/{slug}"
@@ -199,6 +200,7 @@ api_base_url = { path = "openai_base_url" }
 
 [codex.session]
 supports_fork = true
+fork_mode = "degraded"
 supports_resume = true
 id_format = "uuid"
 directory_template = "${CODEX_HOME:-$HOME/.codex}/sessions"
@@ -302,6 +304,7 @@ reasoning_effort = { path = "reasoning_effort" }
 
 [opencode.session]
 supports_fork = true
+fork_mode = "native"
 supports_resume = true
 id_format = "ses_xxx"
 directory_template = "${HOME}/.opencode/sessions"
@@ -407,6 +410,7 @@ reasoning_effort = { path = "thinking" }
 
 [cline.session]
 supports_fork = true
+fork_mode = "degraded"
 supports_resume = true
 id_format = "timestamp_nanoid"                   # e.g. 1782208464405_m02bu (13位时间戳_5字符nanoid)
 directory_template = "${HOME}/.cline/data/sessions"
