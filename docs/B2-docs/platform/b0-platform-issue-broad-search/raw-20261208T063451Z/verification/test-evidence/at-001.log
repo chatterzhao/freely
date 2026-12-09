@@ -1,0 +1,11 @@
+test_AT002_no_hit_is_ok_not_unknown (__main__.BroadSearchTests.test_AT002_no_hit_is_ok_not_unknown) ... ok
+test_AT002_unified_results_dedup_and_unknown (__main__.BroadSearchTests.test_AT002_unified_results_dedup_and_unknown) ... ok
+test_AT001_gitee_explicit_or (__main__.CompileIntentTests.test_AT001_gitee_explicit_or) ... ok
+test_AT001_gitee_space_join_no_literal_plus (__main__.CompileIntentTests.test_AT001_gitee_space_join_no_literal_plus) ... ok
+test_AT001_github_and_join_and_repo_qualifier (__main__.CompileIntentTests.test_AT001_github_and_join_and_repo_qualifier) ... ok
+test_AT001_github_explicit_or (__main__.CompileIntentTests.test_AT001_github_explicit_or) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK

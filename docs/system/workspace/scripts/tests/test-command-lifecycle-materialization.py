@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 import importlib.util
+import os
+os.environ["FREELY_CLOSEOUT_TEST_BYPASS"] = "unit-test:isolated materialization contract"
 import tempfile
 import unittest
 from pathlib import Path

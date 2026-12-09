@@ -1,0 +1,10 @@
+test_finalize_uses_primary_child (__main__.FalseClosureTests.test_finalize_uses_primary_child)
+promote-finalize must resolve and verify the I-* via _primary_child. ... ok
+test_primary_child_is_reused (__main__.FalseClosureTests.test_primary_child_is_reused)
+The canonical existence check comes from raw_lifecycle_effects. ... ok
+test_rejection_is_before_close (__main__.FalseClosureTests.test_rejection_is_before_close) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

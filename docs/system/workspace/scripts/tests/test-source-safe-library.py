@@ -29,6 +29,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import windows_test_support as wbs  # raw-20261207T095011Z: no WSL shim
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[4]
@@ -105,13 +106,13 @@ def behavior_checks(src: Path, tmp: Path) -> None:
 
     happy = _mk_sandbox(src, tmp / "happy", drop_lib=False)
     r = subprocess.run(
-        ["bash", "-c", f'source "{happy}"; echo "MARKER err=${{FREELY_LIB_LOAD_ERROR:-none}}"'],
+        [wbs.bash(), "-c", f'source "{happy}"; echo "MARKER err=${{FREELY_LIB_LOAD_ERROR:-none}}"'],
         capture_output=True, text=True, timeout=120)
     expect("MARKER err=none" in r.stdout,
            f"source succeeds on the happy path (out={r.stdout.strip()[:60]!r})")
 
     r2 = subprocess.run(
-        ["bash", "-c",
+        [wbs.bash(), "-c",
          f'set +e; before="$(set +o)"; source "{happy}"; after="$(set +o)"; '
          '[ "$before" = "$after" ] && echo OPTIONS_UNCHANGED || echo OPTIONS_CHANGED'],
         capture_output=True, text=True, timeout=120)
@@ -120,7 +121,7 @@ def behavior_checks(src: Path, tmp: Path) -> None:
 
     broken = _mk_sandbox(src, tmp / "broken", drop_lib=True)
     r3 = subprocess.run(
-        ["bash", "-c",
+        [wbs.bash(), "-c",
          f'source "{broken}"; rc=$?; echo "SURVIVED rc=$rc err=${{FREELY_LIB_LOAD_ERROR:-none}}"'],
         capture_output=True, text=True, timeout=120)
     survived = "SURVIVED" in r3.stdout
@@ -129,7 +130,7 @@ def behavior_checks(src: Path, tmp: Path) -> None:
     expect(survived and got_rc and got_rc.group(1) != "0" and has_error,
            f"missing library returns a code and keeps the caller alive (out={r3.stdout.strip()[:70]!r})")
 
-    r4 = subprocess.run(["bash", str(broken)], capture_output=True, text=True, timeout=120)
+    r4 = subprocess.run(wbs.bash_args(broken), capture_output=True, text=True, timeout=120)
     expect(r4.returncode == 1,
            f"direct execution still exits 1 when a library is missing (rc={r4.returncode})")
 

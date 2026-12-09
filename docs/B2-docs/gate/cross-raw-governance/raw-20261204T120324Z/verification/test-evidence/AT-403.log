@@ -1,0 +1,10 @@
+AT-403 — active raw is NOT exempted (reverse guard)
+test_command: python3 docs/system/workspace/scripts/tests/test-cross-raw-governance-repair.py
+
+RED (baseline stub already returns None; guard holds):
+  [ok] AT-403 active raw is NOT exempted (got None)
+SUMMARY: 6 ok, 3 failed (RED driven by AT-401/402/406)
+
+GREEN (this worktree):
+  [ok] AT-403 active raw is NOT exempted (got None)
+SUMMARY: 9 ok, 0 failed

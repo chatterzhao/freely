@@ -200,6 +200,12 @@
    - `promoted`：不允许缺下一环；必须已经 materialize 为一个或多个 `I-{issue-id}*`
    - `absorbed`：允许不新开独立 issue，但必须明确写出吸收它的 owner issue 或等价 canonical owner
    - `dropped`：允许不进入下一环，但必须写清 `decision_reason`
+2a-raw. raw issue `phase_state` 终态语义（本章为唯一事实源）：
+   - `absorbed`：诉求已被某个 milestone-owned `I-*` 承接；`absorbed_into` 必须指向真实 `I-*`，并写 `completed_at`；不得只改 frontmatter 而不关闭双平台副本。
+   - `dropped`：前提被推翻或诉求已被覆盖且无 I-* owner；必须写 `closeout_note` 与 `completed_at`，并用 `freely comment` 把证据留到双平台。
+   - 平台关闭只允许在 `absorbed|dropped` 终态进行；`proposed` 不得直接关平台。
+   - 终态判定与本地记录必须随分支 commit → pr-create → pr-merge 持久化到 `develop`；工位删除后不得仅凭机器本地缓存作为真相。
+   - `doc only`（`FREELY_SKIP_IBM_GATE` 的变更类型）不是 issue 处置态，不能代替 `absorbed|dropped`。
 2b. active unresolved candidate 的 milestone 放置也属于硬性治理要求：
    - `proposed | needs_research | blocked` 不得保持 `milestone: unassigned`、`pending://milestone-binding`，也不得挂入已 `completed` 的 milestone
    - `candidates.md.milestone` 必须与 `docs/milestones.md` 中实际承接它的 `M-*` 一致

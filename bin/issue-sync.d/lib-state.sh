@@ -86,14 +86,17 @@ raise SystemExit(0 if (replicas.get(sys.argv[1]) if sys.argv[1] else any(replica
 
 # True when the platform holds NO OPEN replica of this local id (readable + clean).
 _no_open_replicas() {
-  local local_id="$1" rc=0
+  local local_id="$1" rc=0 kind="linked"
   case "$local_id" in
-    I-*) ;;
+    I-*) kind="linked" ;;
+    # raw-20261208T113006Z: raw replicas must be verified too, otherwise the
+    # batch closeout skip treats every raw as already closed (false absence).
+    raw-*) kind="raw" ;;
     *) return 0 ;;
   esac
   FREELY_PROJECT_ROOT="$ROOT_DIR" python3 \
     "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" \
-    verify-local-id "$local_id" >/dev/null 2>&1 || rc=$?
+    verify-local-id "$local_id" "$kind" >/dev/null 2>&1 || rc=$?
   [[ "$rc" == "0" ]]
 }
 

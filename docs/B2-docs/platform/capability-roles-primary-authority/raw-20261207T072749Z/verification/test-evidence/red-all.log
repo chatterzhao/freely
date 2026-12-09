@@ -1,0 +1,25 @@
+# RED evidence — captured BEFORE implementation (raw-20261207T072749Z)
+# command: python3 docs/system/workspace/scripts/tests/test-platform-capability-roles.py
+FAIL platform_roles module importable — platform_roles.py missing
+FAIL at-002: role-aware reconcile() available — reconcile() got an unexpected keyword argument 'primary_platform'
+FAIL intake unknown does not block — unavailable
+FAIL intake unknown recorded as debt — []
+FAIL intake unknown surfaced as degraded — []
+FAIL at-003: role-aware reconcile() available — reconcile() got an unexpected keyword argument 'primary_platform'
+FAIL intake divergence does not block — unavailable
+ok   intake divergence has no content_diverged diagnostic
+FAIL at-004-pending: role-aware reconcile() available — reconcile() got an unexpected keyword argument 'primary_platform'
+FAIL primary missing + intake present => allow — unavailable
+FAIL pending_migration flag set — {'ok': None, 'decision': 'unavailable', 'debt': [], 'degraded': [], 'diagnostics': []}
+FAIL pending_migration recorded as debt — []
+FAIL at-004-none: role-aware reconcile() available — reconcile() got an unexpected keyword argument 'primary_platform'
+FAIL primary + intake both missing => block — unavailable
+FAIL at-005: role-aware reconcile() available — reconcile() got an unexpected keyword argument 'primary_platform'
+FAIL primary unreadable => fail-closed — unavailable
+FAIL primary unreadable => block decision — unavailable
+ok   legacy: unknown replica blocks (no role config)
+ok   legacy: allow_degraded still works
+ok   legacy: no pending_migration field
+FAIL non-dict handler result preserved as unknown — {}
+FAIL unknown entry carries status=unknown — {}
+SUMMARY: 4 ok, 2 failed

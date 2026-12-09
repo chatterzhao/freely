@@ -359,6 +359,34 @@
         "task-lifecycle-scan.py"
       ]
     },
+    "FREELY_PRIMARY_PLATFORM": {
+      "type": "str",
+      "default": "",
+      "scope": "runtime-posture",
+      "required": false,
+      "consumers": ["freely", "platform-adapter.py", "raw-reconciliation-gate.py"]
+    },
+    "FREELY_INTAKE_PLATFORMS": {
+      "type": "str",
+      "default": "",
+      "scope": "runtime-posture",
+      "required": false,
+      "consumers": ["freely", "platform-adapter.py", "raw-reconciliation-gate.py"]
+    },
+    "FREELY_CI_PLATFORM": {
+      "type": "str",
+      "default": "",
+      "scope": "runtime-posture",
+      "required": false,
+      "consumers": ["freely", "platform-adapter.py"]
+    },
+    "FREELY_CI_REQUIRED": {
+      "type": "str",
+      "default": "0",
+      "scope": "runtime-posture",
+      "required": false,
+      "consumers": ["freely", "platform-adapter.py"]
+    },
     "FREELY_SECURITY_REVIEW_POLICY": {
       "type": "str",
       "default": "advisory-on-high-risk-or-uncertainty",

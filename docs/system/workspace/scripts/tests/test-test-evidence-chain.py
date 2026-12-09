@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import windows_test_support as wbs  # raw-20261207T095011Z: no WSL shim
 
 OK = 0
 BAD = 0
@@ -116,8 +117,8 @@ def behavior_checks(project: Path):
             f'LAST_TESTED_COMMIT="{head}"\n'
         )
         result = subprocess.run(
-            ["bash", str(gate_script), "--project", str(fixture),
-             "--worktree-path", str(fixture)],
+            wbs.bash_args(gate_script,  "--project", str(fixture),
+             "--worktree-path", str(fixture)),
             capture_output=True, text=True,
         )
         combined = result.stdout + result.stderr
@@ -180,8 +181,8 @@ def behavior_checks(project: Path):
                    "--command", "true", "--exit-code", "0",
                    "--evidence", evidence_file, "--head", head)
         result = subprocess.run(
-            ["bash", str(gate_script), "--project", str(fixture),
-             "--worktree-path", str(fixture)],
+            wbs.bash_args(gate_script,  "--project", str(fixture),
+             "--worktree-path", str(fixture)),
             capture_output=True, text=True,
         )
         expect(result.returncode == 0,
@@ -190,7 +191,7 @@ def behavior_checks(project: Path):
         # 7) aggregate runner
         runner = project / "bin/test-all"
         if runner.is_file():
-            agg = subprocess.run(["bash", str(runner), "--ci"],
+            agg = subprocess.run(wbs.bash_args(runner,  "--ci"),
                                  capture_output=True, text=True, cwd=str(project))
             expect(agg.returncode == 0 and "known-broken" in (agg.stdout + agg.stderr).lower(),
                    f"bin/test-all --ci passes with an explicit known-broken list (rc={agg.returncode})")

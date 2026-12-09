@@ -1,0 +1,4 @@
+ok   pre-commit.sh guards pretests-gate with MERGE_HEAD skip
+ok   merge completion skips pretests-gate
+ok   non-merge commit runs pretests-gate
+SUMMARY: 3 ok, 0 failed

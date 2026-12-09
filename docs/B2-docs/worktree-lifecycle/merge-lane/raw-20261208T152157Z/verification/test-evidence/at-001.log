@@ -1,0 +1,8 @@
+=== RED (baseline) ===
+SUMMARY: 0 ok, 4 failed
+=== GREEN ===
+  [ok] stop_after default
+  [ok] pickup without doing
+  [ok] takeover eligible
+  [ok] skip active doing
+SUMMARY: 4 ok, 0 failed

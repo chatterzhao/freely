@@ -45,6 +45,60 @@ if [[ "${1:-}" == "meta" ]]; then
   shift
   exec python3 "$ROOT_DIR/bin/meta" "$@"
 fi
+if [[ "${1:-}" == "auth" ]]; then
+  shift
+  exec python3 "$ROOT_DIR/docs/system/workspace/scripts/sync/platform_credentials.py" "$@"
+fi
+if [[ "${1:-}" == "check-python-deps" ]]; then
+  shift
+  exec python3 "$ROOT_DIR/docs/system/workspace/scripts/commands/check_python_deps.py" "$@"
+fi
+if [[ "${1:-}" == "check-entry-links" ]]; then
+  shift
+  exec python3 "$ROOT_DIR/docs/system/workspace/scripts/commands/check_entry_links.py" "$@"
+fi
+if [[ "${1:-}" == "check-probe-bridge" ]]; then
+  shift
+  exec python3 "$ROOT_DIR/docs/system/workspace/scripts/commands/check_probe_bridge.py" "$@"
+fi
+if [[ "${1:-}" == "check-stale-artifacts" ]]; then
+  shift
+  exec "$ROOT_DIR/bin/check-stale-artifacts" "$@"
+fi
+if [[ "${1:-}" == "docs" ]]; then
+  shift
+  if [[ "${1:-}" == "check-usage" ]]; then
+    shift
+    exec python3 "$ROOT_DIR/docs/system/workspace/scripts/commands/usage_check.py" "$@"
+  fi
+  if [[ "${1:-}" == "validate" ]]; then
+    shift
+    exec "$ROOT_DIR/bin/docs-validate" "$@"
+  fi
+  echo "usage: freely docs validate [--json]" >&2
+  exit 2
+fi
+if [[ "${1:-}" == "commands" ]]; then
+  shift
+  exec "$ROOT_DIR/bin/commands" "$@"
+fi
+if [[ "${1:-}" == "issue-adopt" ]]; then
+  shift
+  exec python3 "$ROOT_DIR/docs/system/workspace/scripts/lifecycle/issue-adopt.py" "$@"
+fi
+
+# thin command: guided platform access-token setup (gitee issue IL0H31)
+if [[ "${1:-}" == "credentials-setup" ]]; then
+  shift
+  exec bash "$ROOT_DIR/docs/system/workspace/scripts/runtime/credentials-setup.sh" "$@"
+fi
+
+# thin command: adopt an existing platform PR into a compliant local worktree
+# (raw-20261208T124327Z). The full lifecycle stays on the standard guarded path.
+if [[ "${1:-}" == "wt-adopt-pr" ]]; then
+  shift
+  exec bash "$ROOT_DIR/docs/system/workspace/scripts/worktree/wt-adopt-pr" "$@"
+fi
 
 # ── PATH setup for development ──
 # When working from a checkout, put this repository's bin first in PATH:

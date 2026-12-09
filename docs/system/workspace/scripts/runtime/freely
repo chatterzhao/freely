@@ -43,6 +43,12 @@ if [[ ! -f "$RUNTIME_COMMON_LIB" ]]; then
 fi
 source "$RUNTIME_COMMON_LIB"
 
+# ── Atomic env state writer (raw-20261104T080132Z) ──
+ATOMIC_ENV_LIB="$SELF_ROOT/docs/system/workspace/scripts/runtime/atomic-env.sh"
+if [[ -f "$ATOMIC_ENV_LIB" ]]; then
+  source "$ATOMIC_ENV_LIB"
+fi
+
 # Record a library-load failure without an `exit` literal in the load section.
 # Direct execution runs under `set -e`, so the trailing `false` ends the process
 # with status 1 exactly like the old `exit 1`; a sourced caller instead gets
@@ -1099,6 +1105,9 @@ Usage:
   freely raw-issue-pull --raw-key <key> [--project <abs_path>] [--target <dir>]
   freely feedback --title <text> --body <text> [--severity P0|P1|P2]   (create raw issue on all configured repo platforms)
   freely issue-sync <args>...                   (delegate to bin/issue-sync)
+  freely doing-status <raw_key>                (read-only: who holds the doing claim)
+  freely doing-handoff <raw_key> --to <session> [--agent <agent>]  (transfer local claim)
+  freely doing-abandon <raw_key>               (release local claim + platform doing)
   freely status [--project <abs_path>] [--view baseline|live|fleet|all]
   freely harness-status [--project <abs_path>] [--json] [--require <caps>]
   freely live-status [--project <abs_path>]
@@ -1106,6 +1115,7 @@ Usage:
   freely wt-fleet-status [--project <abs_path>]
   freely test-lane <lane> -- <command...>
   freely check-epics-map [--project <abs_path>]
+  freely check-cross-platform [--project <abs_path>] [--staged] [--changed-only] [--base <branch>]
   freely develop-push status [--project <abs_path>]
   freely develop-push attempt [--project <abs_path>]
   freely develop-push defer [--project <abs_path>] --reason <post_merge_acceptance|cleanup_followthrough|remote_delivery_hold> [--note <text>]
@@ -1258,6 +1268,12 @@ validate_project_branch_names() {
     log_error ""
     log_error "freely 支持: fix/raw-{ts}-{slug}  feature/raw-{ts}-{slug}  hotfix/*  test-pre-merge-*  develop  main"
     log_error ""
+    if grep -qx "master" <<< "$bad_branches"; then
+      log_error "检测到 git 默认分支 master：freely 主仓只支持 main。最简修复（在终端执行）:"
+      log_error "  git -C "$repo_root" branch -m master main"
+      log_error "确认无影响后再重新运行 freely init。"
+      log_error ""
+    fi
     log_error "修复步骤（将旧分支转为合规工位）:"
     local _ts; _ts=$(date -u +"%Y%m%dT%H%MZ")
     while IFS= read -r branch; do
@@ -4532,6 +4548,7 @@ load_config() {
     _my_id="$(_resolve_current_agent_id "$PROJECT_ROOT" || true)"
     if [[ -z "$_my_id" && "${FREELY_READONLY_VIEW:-0}" != "1" ]]; then
       log_error "agent-table: unable to resolve agent identity (agent_working empty) — fail-closed"
+      log_error "下一步：在 $PROJECT_ROOT/.freely/agent-table.toml 配置 manager/worker/reviewer 的 AI slot，并在 ~/.ai-auth/<slot> 放置凭据；然后运行 'freely doctor --project $PROJECT_ROOT' 复查。"
       return 1
     fi
 
@@ -6176,8 +6193,23 @@ sync_repo_hook_assets_from_source() {
   target_hooks="$target_project/.githooks"
   [[ -d "$source_hooks" ]] || return 0
 
+  # raw-20261208T155032Z: self-host init has source == target. The old
+  # rm-then-copy deleted the source before copying (hooks all shown as D).
+  # Short-circuit identity, and stage through a temp dir so a failed copy
+  # never destroys existing hooks.
+  local _src_root _dst_root _tmp_hooks
+  _src_root="$(cd "$source_project" && pwd -P 2>/dev/null || printf '%s' "$source_project")"
+  _dst_root="$(cd "$target_project" && pwd -P 2>/dev/null || printf '%s' "$target_project")"
+  [[ "$_src_root" == "$_dst_root" ]] && return 0
+  _tmp_hooks="${target_hooks}.tmp.$$"
+  rm -rf "$_tmp_hooks"
+  if ! cp -R "$source_hooks" "$_tmp_hooks"; then
+    rm -rf "$_tmp_hooks"
+    log_error "hook sync failed: copy $source_hooks -> $_tmp_hooks; existing hooks preserved"
+    return 1
+  fi
   rm -rf "$target_hooks"
-  cp -R "$source_hooks" "$target_hooks"
+  mv "$_tmp_hooks" "$target_hooks"
   while IFS= read -r hook_file; do
     chmod +x "$hook_file"
   done < <(find "$target_hooks" -type f | sort)
@@ -6211,6 +6243,34 @@ sync_project_tooling_from_source() {
 	  mkdir -p "$(dirname "$target_cfg")"
 	  cp "$source_cfg" "$target_cfg"
 	  rewrite_synced_project_config_for_target "$source_project" "$target_project"
+	  # raw-20261208T160811Z: a fresh project needs the runtime tool dirs.
+	  # Identity resolution imports agent_working from the project-local
+	  # scripts tree; without these dirs doctor always fail-closes.
+	  local _src_root _dst_root _tool_rel _tool_src _tool_dst
+	  _src_root="$(cd "$source_project" && pwd -P 2>/dev/null || printf '%s' "$source_project")"
+	  _dst_root="$(cd "$target_project" && pwd -P 2>/dev/null || printf '%s' "$target_project")"
+	  if [[ "$_src_root" != "$_dst_root" ]]; then
+	    for _tool_rel in bin docs/system/workspace/scripts docs/system/workspace/agents; do
+	      _tool_src="$source_project/$_tool_rel"
+	      _tool_dst="$target_project/$_tool_rel"
+	      [[ -d "$_tool_src" ]] || continue
+	      mkdir -p "$(dirname "$_tool_dst")"
+	      rm -rf "$_tool_dst"
+	      cp -R "$_tool_src" "$_tool_dst" || {
+	        log_error "tooling sync failed: $_tool_rel; project may be incomplete"
+	        return 1
+	      }
+	    done
+	  fi
+	  # raw-20261208T154228Z: A2A AgentCard derives skills from agent-roles.toml.
+	  # Without it the target project starts A2A with empty skills and an
+	  # non-compliant AgentCard. Sync it with the rest of the tooling.
+	  local _roles_src="$source_project/docs/system/workspace/agents/agent-roles.toml"
+	  local _roles_dst="$target_project/docs/system/workspace/agents/agent-roles.toml"
+	  if [[ -f "$_roles_src" ]]; then
+	    mkdir -p "$(dirname "$_roles_dst")"
+	    cp "$_roles_src" "$_roles_dst"
+	  fi
 	  # ── Agent-table: bind via agent_working only (NOT config) ──
 	  # AGENT_AI_TOOL resolved by load_config from agent-table at startup.
 	  # No config writes needed — agent-table IS the single source of truth.
@@ -6235,12 +6295,12 @@ sync_project_tooling_from_source() {
 	    # Atomic assign via agent_working; use returned agent_id for slot (no second assign).
 	    _next_worker=$(python3 -c "
 import sys
-sys.path.insert(0, '${PROJECT_ROOT}/docs/system/workspace/scripts/runtime')
+sys.path.insert(0, '${PROJECT_ROOT:-$source_project}/docs/system/workspace/scripts/runtime')
 from agent_working import agent_next_free_and_assign, AgentWorkingError
 from raw_key_canon import canonicalize_raw_key
 rk = canonicalize_raw_key('${_worker_raw_key}')
 try:
-    r = agent_next_free_and_assign('${PROJECT_ROOT}', 'worker', 10, rk)
+    r = agent_next_free_and_assign('${PROJECT_ROOT:-$source_project}', 'worker', 10, rk)
 except AgentWorkingError as e:
     print(f'ERROR:{e}', file=sys.stderr)
     raise SystemExit(2)
@@ -6257,12 +6317,12 @@ print(r.get('agent_id') or '')
 	        log_error "agent-table: no slot for assigned $_next_worker (fail-closed)"
 	        python3 -c "
 import sys
-sys.path.insert(0, '${PROJECT_ROOT}/docs/system/workspace/scripts/runtime')
+sys.path.insert(0, '${PROJECT_ROOT:-$source_project}/docs/system/workspace/scripts/runtime')
 from agent_working import agent_release_all, AgentWorkingError
 from raw_key_canon import canonicalize_raw_key
 rk = canonicalize_raw_key('${_worker_raw_key}')
 try:
-    agent_release_all('${PROJECT_ROOT}', rk)
+    agent_release_all('${PROJECT_ROOT:-$source_project}', rk)
 except AgentWorkingError as e:
     print(str(e), file=sys.stderr)
     raise SystemExit(1)
@@ -6279,15 +6339,15 @@ except AgentWorkingError as e:
 	      # Enrich worktree/slot — fail-closed (no || true swallow)
 	      if ! python3 -c "
 import sys
-sys.path.insert(0, '${PROJECT_ROOT}/docs/system/workspace/scripts/runtime')
+sys.path.insert(0, '${PROJECT_ROOT:-$source_project}/docs/system/workspace/scripts/runtime')
 from agent_working import agent_assign, agent_release_all, AgentWorkingError
 from raw_key_canon import canonicalize_raw_key
 rk = canonicalize_raw_key('${_worker_raw_key}')
 try:
-    agent_assign('${PROJECT_ROOT}', rk, 'worker', '$_next_worker', worktree='${target_project}', slot='${_worker_slot}')
+    agent_assign('${PROJECT_ROOT:-$source_project}', rk, 'worker', '$_next_worker', worktree='${target_project}', slot='${_worker_slot}')
 except AgentWorkingError as e:
     try:
-        agent_release_all('${PROJECT_ROOT}', rk)
+        agent_release_all('${PROJECT_ROOT:-$source_project}', rk)
     except Exception:
         pass
     print(f'agent_assign failed: {e}', file=sys.stderr)
@@ -8744,15 +8804,16 @@ write_workcell_state() {
   # workcell-state.env records daemon runtime status only.
   # Worker closeout context lives in worker-verification-contract.env
   # (written by manager on worker launch) and is read directly from there.
-  cat >"$state_file" <<EOF
-DESIRED_RUNTIME_STATE="$desired_state"
-LAST_SUPERVISOR_STATE="$supervisor_state"
-LAST_AI_STATE="$ai_state"
-LAST_EXIT_REASON="$exit_reason"
-LAST_ENTRYPOINT_MODE="$entrypoint_mode"
-LAST_ROLE_HINT="$role_hint"
-LAST_STATE_UPDATED_AT="$updated_at"
-EOF
+  # raw-20261104T080132Z: bare `cat >` could leave a half-written state file
+  # on crash. Use the shared atomic writer with provenance fields.
+  atomic_write_env "$state_file" \
+    "DESIRED_RUNTIME_STATE=\"$desired_state\"" \
+    "LAST_SUPERVISOR_STATE=\"$supervisor_state\"" \
+    "LAST_AI_STATE=\"$ai_state\"" \
+    "LAST_EXIT_REASON=\"$exit_reason\"" \
+    "LAST_ENTRYPOINT_MODE=\"$entrypoint_mode\"" \
+    "LAST_ROLE_HINT=\"$role_hint\"" \
+    "LAST_STATE_UPDATED_AT=\"$updated_at\""
 }
 
 # ── test-gate: single writer for test evidence ───────────────────────────
@@ -8836,8 +8897,8 @@ EOF
 ### 工位与分支
 - 创建工位: `wt-create --raw-key <key> --source <source> --kind fix|feature --slug <slug>`
 - 分支命名: `fix/raw-{ts}-{slug}` 或 `feature/raw-{ts}-{slug}`
-- 合并链: `fix/feature → test-pre-merge-* → develop`
-- test-pre-merge-* 是临时测试面，用完即删
+- 合并链: `pr-create-guarded → pr-review-guarded → pr-merge-guarded`（fix/feature → develop）
+- test-pre-merge-* 是临时测试面，仅提供测试证据，不作为 develop 的 merge source，用完即删
 
 ### 门禁
 - `merge-guarded` — 保护分支合并
@@ -8906,7 +8967,13 @@ print(h)" 2>/dev/null || true)
   mkdir -p "$project/.freely/run"
   _rotate_log "$project/.freely/run/db-daemon.log"
 
-  python3 "$daemon_py" start --project "$project" --foreground </dev/null >>"$project/.freely/run/db-daemon.log" 2>&1 &
+  # raw-20261208T162158Z: detach into its own session so a caller exiting
+  # (or being killed by timeout/pkill) cannot SIGTERM the db daemon.
+  if command -v setsid >/dev/null 2>&1; then
+    setsid python3 "$daemon_py" start --project "$project" --foreground </dev/null >>"$project/.freely/run/db-daemon.log" 2>&1 &
+  else
+    python3 "$daemon_py" start --project "$project" --foreground </dev/null >>"$project/.freely/run/db-daemon.log" 2>&1 &
+  fi
   local daemon_pid=$!
   disown "$daemon_pid"
 
@@ -13531,7 +13598,7 @@ from agent_working import agent_next_free_and_assign, AgentWorkingError
 from raw_key_canon import canonicalize_raw_key
 rk = canonicalize_raw_key('${_worker_raw_key}')
 try:
-    r = agent_next_free_and_assign('${PROJECT_ROOT}', 'worker', int('${_worker_pool:-10}' or 10), rk)
+    r = agent_next_free_and_assign('${PROJECT_ROOT:-$source_project}', 'worker', int('${_worker_pool:-10}' or 10), rk)
 except AgentWorkingError as e:
     print('', end='')
     raise SystemExit(2)
@@ -13567,7 +13634,7 @@ from agent_working import agent_assign, agent_release_all, AgentWorkingError
 from raw_key_canon import canonicalize_raw_key
 rk = canonicalize_raw_key('${_worker_raw_key}')
 try:
-    agent_assign('${PROJECT_ROOT}', rk, 'worker', '${_worker_agent_id}', worktree='${target_project}', slot='${_worker_slot}')
+    agent_assign('${PROJECT_ROOT:-$source_project}', rk, 'worker', '${_worker_agent_id}', worktree='${target_project}', slot='${_worker_slot}')
 except AgentWorkingError as e:
     try:
         agent_release_all('${PROJECT_ROOT}', rk)
@@ -18364,7 +18431,7 @@ manager_hygiene_alerts() {
 }
 
 manager_runtime_recover_workers_if_needed() {
-  local project="$1" repo_root wt_path branch desired_state role_hint exit_reason supervisor_state recovered latest_continuity_file normalized_project normalized_wt_path
+  local project="$1" repo_root wt_path branch desired_state role_hint exit_reason supervisor_state recovered=0 latest_continuity_file normalized_project normalized_wt_path
   local worker_signature worker_prompt_file terminal_kind terminal_exit_reason handoff_prompt_file allow_terminal_handoff_absorb terminal_intake_id
   local skip_continuity_recovery="${2:-false}"
   repo_root="$(git -C "$project" rev-parse --show-toplevel 2>/dev/null || true)"
@@ -21184,6 +21251,18 @@ cmd_init() {
   local project="" intent="" constitution="" tool_adapter_arg="" tool_adapter_policy_arg="" reasoning_effort="" force="false" accept_default_autonomy="false" auto_mode="false" reset_mode="false"
   while [[ $# -gt 0 ]]; do
     case "$1" in
+      --help|-h)
+        cat <<'INIT_HELP'
+freely init — 初始化项目（受保护操作，需 --force+--reason 才写已存在项目）
+  --project <abs_path>     目标项目根
+  --intent <abs_file>      PROJECT_INTENT.md 路径
+  --constitution <abs_file> CONSTITUTION.md 路径
+  --tool-adapter <name>     AI CLI 适配器
+  --auto                    跳过交互确认
+  --force --reason <text>   受控覆盖（需业务理由）
+  --help                    显示本帮助
+INIT_HELP
+        return 0 ;;
       --reset) reset_mode="true"; shift ;;
       --project) project="$(abs_path_or_fail "${2:-}")"; shift 2 ;;
       --intent) intent="$(abs_path_or_fail "${2:-}")"; shift 2 ;;
@@ -21616,7 +21695,13 @@ EOF
 
   # Start daemon (auto-creates all tables on first start)
   if ! python3 "$cli" --project "$project" db.ping >/dev/null 2>&1; then
+    # raw-20261208T162158Z: detach into its own session so a caller exiting
+  # (or being killed by timeout/pkill) cannot SIGTERM the db daemon.
+  if command -v setsid >/dev/null 2>&1; then
+    setsid python3 "$daemon_py" start --project "$project" --foreground </dev/null >>"$project/.freely/run/db-daemon.log" 2>&1 &
+  else
     python3 "$daemon_py" start --project "$project" --foreground </dev/null >>"$project/.freely/run/db-daemon.log" 2>&1 &
+  fi
     local _pid=$!
     disown "$_pid"
     for _ in $(seq 1 50); do
@@ -21683,6 +21768,10 @@ cmd_sync_tooling() {
 
   [[ -n "$source_project" ]] || { log_error "missing --source-project"; usage; exit 1; }
   project="$(resolve_project_or_fail "$project" 1)"
+  # raw-20261130T153553Z: worker-assign paths interpolate PROJECT_ROOT under
+  # set -u. The sync-tooling entry is a legitimate non-main-worktree caller,
+  # so bind it to --project before descending into those paths.
+  export PROJECT_ROOT="${PROJECT_ROOT:-$project}"
   sync_project_tooling_from_source "$source_project" "$project"
 }
 
@@ -24769,6 +24858,14 @@ cmd_doctor() {
   local cfg=""
   while [[ $# -gt 0 ]]; do
     case "$1" in
+      --help|-h)
+        cat <<'DOCTOR_HELP'
+freely doctor — 只读诊断项目运行时状态
+  --project <abs_path>   目标项目根（默认当前目录）
+  --help                 显示本帮助
+失败时先看 .freely/run/ 下日志；AI slot 未配置属预期 fail-closed，不是 bug。
+DOCTOR_HELP
+        return 0 ;;
       --project) project="$(abs_path_or_fail "${2:-}")"; shift 2 ;;
       *) log_error "unknown arg: $1"; usage; exit 1 ;;
     esac
@@ -24824,6 +24921,10 @@ cmd_doctor() {
     _isc_out="$(python3 "$_isc" --project "$project" --json 2>&1)" || _isc_rc=$?
     if [[ "$_isc_rc" -eq 0 ]]; then
       echo "install_state: ok"
+    elif git -C "$ROOT_DIR" rev-parse --git-dir >/dev/null 2>&1; then
+      # raw-20261208T161439Z: source checkout has no packaged activation by design.
+      echo "install_state: not_applicable (source checkout)"
+      echo "  dev 模式无需 install_state；如需验证安装版，运行 freely-package --version auto --activate"
     else
       echo "install_state: MISMATCH"
       printf '%s\n' "$_isc_out"
@@ -25177,38 +25278,23 @@ HELP
     }
 
     local_id="raw-${raw_key}"
-    local _issue_file="$SELF_ROOT/docs/B1-docs/${local_id}/issue.md"
+    local _py="python3"; command -v "$_py" >/dev/null 2>&1 || _py="python"; local _issue_file="$SELF_ROOT/docs/B1-docs/${local_id}/issue.md"
 
     if [[ ! -f "$_issue_file" ]]; then
-      local _discovered; _discovered=$(python3 "$SELF_ROOT/docs/system/workspace/scripts/sync/platform-adapter.py" search "$raw_key" 2>/dev/null) || { log_error "platform discovery failed for raw-$raw_key"; return 1; }
+      # Discovery maps adapter issue_number into platform_ids via the shared module.
+      local _discovered; _discovered=$("$_py" "$SELF_ROOT/docs/system/workspace/scripts/sync/platform-adapter.py" search "$raw_key" 2>/dev/null) || { log_error "platform discovery failed for raw-$raw_key"; return 1; }
       _issue_file=$(mktemp /tmp/freely-feedback-edit-issue.XXXXXX) || return 1
-      printf -- "---\nschema_version: '1'\nlocal_id: %s\nkind: raw\nplatform_ids: %s\n---\n\nworkflow_kind: raw\n\n" "$local_id" "$(python3 -c "import sys,json; d=json.load(sys.stdin); print(json.dumps({p:{'issue_id':str(i.get('issue_number',''))} for p,i in d.items() if i.get('issue_number')}) if any(i.get('issue_number') for i in d.values()) else '{}')" <<<"$_discovered")" >"$_issue_file"
-      [[ "$(python3 -c "import sys,json; d=json.load(sys.stdin); print(any(i.get('issue_number') for i in d.values()))" <<<"$_discovered")" == "True" ]] || { log_error "no platform replica found for raw-$raw_key"; rm -f "$_issue_file"; return 1; }
+      printf '%s' "$_discovered" | "$_py" "$SELF_ROOT/docs/system/workspace/scripts/sync/feedback_edit_discovery.py" "$local_id" >"$_issue_file" || { log_error "no platform replica found for raw-$raw_key"; rm -f "$_issue_file"; return 1; }
     fi
 
     # Extract platform_ids and kind from local issue.md YAML frontmatter
     local _fm_data _platform_ids_json _issue_kind
-    _fm_data=$(python3 -c "
-import sys, json
-with open('$_issue_file') as f:
-    content = f.read()
-parts = content.split('---\n', 2)
-if len(parts) < 2:
-    print(json.dumps({'error': 'no frontmatter'}))
-    sys.exit(1)
-import yaml
-fm = yaml.safe_load(parts[1]) or {}
-print(json.dumps({
-    'platform_ids': fm.get('platform_ids', {}),
-    'kind': fm.get('kind', 'raw')
-}))
-" 2>&1) || {
-      log_error "failed to read issue frontmatter: $_fm_data"
-      return 1
+    _fm_data=$("$_py" "$SELF_ROOT/docs/system/workspace/scripts/sync/feedback_edit_discovery.py" --read-frontmatter "$_issue_file" 2>&1) || {
+      log_error "failed to read issue frontmatter: $_fm_data"; return 1
     }
 
-    _platform_ids_json=$(echo "$_fm_data" | python3 -c "import sys,json; print(json.dumps(json.load(sys.stdin)['platform_ids']))" 2>/dev/null)
-    _issue_kind=$(echo "$_fm_data" | python3 -c "import sys,json; print(json.load(sys.stdin).get('kind','raw'))" 2>/dev/null)
+    _platform_ids_json=$(echo "$_fm_data" | "$_py" -c "import sys,json; print(json.dumps(json.load(sys.stdin)['platform_ids']))" 2>/dev/null)
+    _issue_kind=$(echo "$_fm_data" | "$_py" -c "import sys,json; print(json.load(sys.stdin).get('kind','raw'))" 2>/dev/null)
 
     [[ -n "$_platform_ids_json" && "$_platform_ids_json" != "{}" ]] || {
       log_error "no platform_ids found in local issue.md — has the issue been synced to a platform?"
@@ -25216,21 +25302,13 @@ print(json.dumps({
     }
 
     # Keep strict metadata intact when replacing the human-readable body.
+    # Project through the shared platform_body contract so the platform copy
+    # keeps its invisible HTML-comment header and real workflow_kind instead
+    # of a YAML frontmatter regression (raw-20261207T125145Z).
     local _platform_body=""
     if [[ -n "$has_body" ]]; then
-      _platform_body=$(python3 - "$_issue_file" "$edit_body" <<'PYEOF'
-import re
-import sys
-
-file_path, new_body = sys.argv[1:]
-content = open(file_path, encoding="utf-8").read()
-parts = content.split("---\n", 2)
-if len(parts) < 3:
-    raise SystemExit("local issue has no frontmatter")
-match = re.search(r"^workflow_kind:\s*(fix|feature)\s*$", parts[2], re.MULTILINE)
-workflow_kind = match.group(1) if match else "unknown"
-print(f"---\n{parts[1]}---\n\nworkflow_kind: {workflow_kind}\n\n{new_body}")
-PYEOF
+      _platform_body=$("$_py" "$SELF_ROOT/docs/system/workspace/scripts/sync/feedback_edit_discovery.py" \
+        --build-platform-body "$_issue_file" "$local_id" "${edit_title:-}" "$edit_body" \
       ) || { log_error "failed to preserve raw metadata for edit"; return 1; }
     fi
 
@@ -25239,7 +25317,7 @@ PYEOF
     # platform-adapter.pull_raw_issue(). Historical issues are never rewritten
     # — this applies only to a title the operator explicitly passes via --title.
     if [[ -n "$has_title" && "$_issue_kind" == "raw" ]]; then
-      edit_title=$(python3 - "$SELF_ROOT/docs/system/workspace/scripts/sync" "$raw_key" "$edit_title" <<'PY'
+      edit_title=$("$_py" - "$SELF_ROOT/docs/system/workspace/scripts/sync" "$raw_key" "$edit_title" <<'PY'
 import sys
 sys.path.insert(0, sys.argv[1])
 from raw_title_contract import canonical_raw_title
@@ -27068,6 +27146,36 @@ cmd_pretests_retirement_gate() {
   exec bash "$SELF_ROOT/bin/pretests-retirement-gate" "$@"
 }
 
+# Platform credential readiness + auth guidance (raw-20261208T162331Z).
+# Read-only: prints each configured platform's credential state and the
+# canonical BLOCKING hint when missing. Does not implement OAuth browser flow.
+cmd_auth() {
+  local _platform="${1:-}"
+  python3 - "$_platform" <<'PY'
+import os, sys
+import importlib.util
+_root = os.environ.get("FREELY_PROJECT_ROOT") or os.getcwd()
+_p = os.path.join(_root, "docs/system/workspace/scripts/sync/platform-adapter.py")
+sys.path.insert(0, os.path.dirname(_p))
+_spec = importlib.util.spec_from_file_location("platform_adapter", _p)
+pa = importlib.util.module_from_spec(_spec)
+sys.modules["platform_adapter"] = pa
+_spec.loader.exec_module(pa)
+credential_readiness, credentials_doctor = pa.credential_readiness, pa.credentials_doctor
+platform = sys.argv[1]
+if platform:
+    r = credentials_doctor(platform)
+    print(f"{platform}: {'READY' if r['ok'] else 'BLOCKING'} ({r['source'] or 'no credential'})")
+    if r['hint']:
+        print(r['hint'])
+else:
+    for p, r in credential_readiness().items():
+        print(f"{p}: {'READY' if r['ok'] else 'BLOCKING'} ({r['source'] or 'no credential'})")
+        if r['hint']:
+            print(r['hint'])
+PY
+}
+
 main() {
   local cmd="${1:-}"
   if [[ "$cmd" == "--help" || "$cmd" == "-h" ]]; then
@@ -27081,6 +27189,7 @@ main() {
     set-tool) cmd_set_tool "$@" ;;
     sync-tooling) cmd_sync_tooling "$@" ;;
     doctor) cmd_doctor "$@" ;;
+    auth) cmd_auth "$@" ;;
     security-review-brief) cmd_security_review_brief "$@" ;;
     chat) cmd_chat "$@" ;;
     comment) cmd_comment "$@" ;;
@@ -27123,6 +27232,9 @@ main() {
     security-review-brief) cmd_security_review_brief "$@" ;;
     task-source-scan) cmd_task_source_scan "$@" ;;
     issue-sync) cmd_issue_sync "$@" ;;
+    doing-status) exec "$SELF_ROOT/bin/freely-doing" status "$@" ;;
+    doing-handoff) exec "$SELF_ROOT/bin/freely-doing" handoff "$@" ;;
+    doing-abandon) exec "$SELF_ROOT/bin/freely-doing" abandon "$@" ;;
     raw-issue-pull) cmd_raw_issue_pull "$@" ;;
     harness-status) exec "$SELF_ROOT/bin/harness-status" "$@" ;;
     status) cmd_status "$@" ;;
@@ -27131,6 +27243,7 @@ main() {
     wt-fleet-status) exec "$SELF_ROOT/bin/wt-fleet-status" "$@" ;;
     test-lane) exec "$SELF_ROOT/bin/test-lane" "$@" ;;
     check-epics-map) exec "$SELF_ROOT/bin/check-epics-map" "$@" ;;
+    check-cross-platform) exec "$SELF_ROOT/bin/check-cross-platform" "$@" ;;
     develop-push) cmd_develop_push "$@" ;;
     wt-create) cmd_wt_create "$@" ;;
     pr-create-guarded) cmd_pr_create_guarded "$@" ;;

@@ -27,6 +27,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+import windows_test_support as wbs  # raw-20261207T095011Z: no WSL shim
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[4]
@@ -99,7 +100,7 @@ def _run_lock(src: Path, proj: Path, wait_secs: int = 1) -> subprocess.Completed
         FREELY_PROJECT_START_LOCK_STALE_SECS="90",
         FREELY_PROJECT_START_LOCK_WAIT_INTERVAL_SECS="1",
     )
-    return subprocess.run([ "bash", "-c", LOCK_SCRIPT], env=env,
+    return subprocess.run([wbs.bash(), "-c", LOCK_SCRIPT], env=env,
                           capture_output=True, text=True, timeout=120)
 
 
@@ -148,7 +149,7 @@ def lock_checks(src: Path, tmp_root: Path) -> None:
     lock = _lock_dir(proj)
     lock.mkdir()
     holder = subprocess.Popen(
-        ["bash", "-c", f'source "{freestyle}"; sleep 30'],
+        [wbs.bash(), "-c", f'source "{freestyle}"; sleep 30'],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         (lock / "state.env").write_text(

@@ -1,0 +1,11 @@
+# Audited side-effect contract for pr-merge-guarded (raw-20261104T080251Z)
+name: pr-merge-guarded
+inputs: ["target-branch", "source-branch", "--dry-run"]
+exit_codes: ["0=success", "1=gate blocked", "2=usage"]
+platform_writes: ["github:pull-request:close", "gitee:pull-request:close", "github:develop:push", "gitee:develop:push"]
+file_writes: ["docs/B1-docs", "docs/B2-docs", "docs/milestones.md"]
+issues_closed: true
+gates: ["pr-gate", "governance-merge-gate", "raw-reconciliation", "develop-clean"]
+dry_run: true
+idempotency: idempotent-on-merged-pr
+audit_status: audited

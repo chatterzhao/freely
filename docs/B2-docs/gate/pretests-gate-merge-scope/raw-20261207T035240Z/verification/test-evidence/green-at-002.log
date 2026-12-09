@@ -1,0 +1,2 @@
+ok   merge completion skips pretests-gate
+ok   non-merge commit runs pretests-gate

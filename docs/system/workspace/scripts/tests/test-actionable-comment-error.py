@@ -118,9 +118,16 @@ _fm_get() {{
   esac
 }}
 _raw_effect() {{ :; }}
+# Isolate the document-path lookup too: cmd-promote-finalize.sh resolves the
+# raw doc via _issue_file_for (lib-frontmatter.sh). In this isolated harness we
+# do not source the whole library, so stub it with a deterministic path.
+_issue_file_for() {{ echo "$ISSUES_DIR/raw-$1.md"; }}
 cmd_comment() {{ echo called >> "{calls}"; _synced_state="{{'github': 'x'}}"; }}
 cmd_close() {{ :; }}
 source "{root / 'bin/issue-sync.d/cmd-promote-finalize.sh'}"
+# Override AFTER source (the script defines it at top level). Isolated harness:
+# the closeout gate is covered by its own unit test.
+_assert_closeout_legal() {{ :; }}
 cmd_promote_finalize raw-20261127T110239Z
 cmd_promote_finalize raw-20261127T110239Z
 '''

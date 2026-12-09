@@ -48,6 +48,15 @@ B1_IBM 是 IBM Framework 第一阶段。I（Input）由 `freely wt-create` 命�
 
 > **dropped 的举证责任（raw-20261114T095625Z）**：dropped 只允许两种理由——「前提被推翻」或「诉求已被其他 issue/实现覆盖」。判 dropped 必须给出**覆盖者证据**（具体 issue / 实现路径与原文），**禁止**以「研究耗时长 / 历史文档多 / 方向看起来复杂」为由。dropped 的研究结论必须用 `freely comment --issue <raw> --file ...` 留到双平台，避免工位删除后证据丢失。
 
+**raw issue 终态三收束（评审后必须选一；raw-20261205T062047Z）**：
+
+- **继续**：诉求需要实现 → candidate promoted → 进入 milestone / B2 / dev。
+- **absorbed**：诉求已被某个 `I-*` 承接（含新建 owner issue）→ 写 `absorbed_into=I-*` 与 `completed_at`，并留本地 brainstorms 记录。
+- **dropped**：前提被推翻，或诉求已被其它 issue/实现覆盖且无 I-* owner → 写 `closeout_note` 与 `completed_at`，并用 `freely comment` 把证据留到双平台。
+- **终态不变式**：每条 raw issue 必须收敛到 `absorbed|dropped`，且必须留下**本地可搜索记录**（`brainstorms.md` §0 + raw 元数据），并随分支 commit → pr-create → pr-merge 持久化到 `develop`；工位删除后不得丢失。
+- **落地顺序**：改 `phase_state` → 提交 B1 文档走 pr-create → merge 持久化 → `freely issue-sync promote-finalize <raw>` 关闭双平台副本（缺凭证时显式记 sync-debt）。
+- **禁止**：把 `doc only`（`FREELY_SKIP_IBM_GATE` 的变更类型）当处置态；用 `wt-close --platform-only` 或裸关平台而不落本地记录。
+
 **B0：设计意图审计（先于发散，必做；raw-20261114T031605Z / 广搜增强 raw-20261114T095625Z）**
 
 > 四层审查与 review L0 回答「下层是否忠于上层」「实现是否偏离项目」；
@@ -65,7 +74,21 @@ B1_IBM 是 IBM Framework 第一阶段。I（Input）由 `freely wt-create` 命�
 4. **矛盾清单**：列出「哪两份文档说法冲突、哪份已过期/被后续实现取代」，作为 §0 的强制字段。
 5. **二元决策**：P0 结论必须显式写「继续（附方向）」或「dropped（附覆盖它的问题与证据）」，禁止模糊收纳；dropped 按本节举证责任执行并留痕。
 
+#### B0 前置扩展：平台 open issue 广搜 + 多 issue 治理（raw-20261208T063451Z）
+
+本地广搜之外，必须在**当前仓库的两个平台**上按同一组关键词主动检索 open issue：
+
+1. **平台 open issue 广搜表**：执行 `python3 docs/system/workspace/scripts/sync/platform-adapter.py search-all <关键词...>`（或调用 `search_all_platform_open_issue()`），逐平台记录 `platform / issue_id / title / url / 命中关键词 / state`。每个平台独立返回 `ok` 或 `unknown`；`unknown` 表示读取失败，**不得当作「无命中」**。
+2. **issue 即 claim**：每条命中的平台 issue 视为**待证伪断言**，不是事实。在表中写「可证伪断言」与「验证结果（支持/推翻/未决）」，并附 URL 与原文引用。
+3. **多 issue 治理表（三态）**：把命中 issue 与当前 raw 的关系归类并给出治理动作：
+   - **完全合并 / 重复**：同一 claim → 收敛到唯一 owner（继续则 `absorbed_into=I-*`，不做则 `dropped` + 举证），其余 issue 用 `freely comment` 留指向后关闭；
+   - **部分覆盖**：保留各自 issue，用 `freely feedback edit` 写明负责范围与交叉引用，禁止静默重叠；
+   - **依赖排序**：把 `depends_on` / `blocked_by` 升为候选文档正式字段（本地权威 + 平台 comment 镜像），据此排 milestone / candidate 顺序。
+4. **治理动作追问**：§0 结尾必须显式回答「治理动作是什么」——继续 / absorbed / dropped / edit 范围 / 依赖排序，并附 issue URL + 原文证据。沿用 B0 哲学：不新增可被空文本绕过的强制字段门禁，以结构化表格 + 自检钉住。
+
 > 刻意不做硬门禁：以上是**研究动作与结构化表格**，由 AT 钉住模板与自检，不设强制字段门禁（补空文本即可绕过）。纯文档 typo 类 raw 可写「不适用 + 理由」，但不得跳过广搜的思考。
+>
+> **关单前置（raw-20261208T074051Z）**：研究阶段不设字段门禁，但**任何平台关单**（含 dropped）必须先有已提交的 B1 终态记录——由 `lifecycle/raw_closeout_gate.py` fail-closed 执行。B1 终态记录是关单的可复现理由：它让后续人和 AI 在没有平台凭证时也能重建「为什么这样关」，避免重复立项或无理由重启；缺少它时任何平台关闭都不合法。
 
 四行实质内容：
 

@@ -1,0 +1,8 @@
+test_AT001_requirements_declared (__main__.PythonDepsTests.test_AT001_requirements_declared) ... ok
+test_AT002_module_mapping (__main__.PythonDepsTests.test_AT002_module_mapping) ... ok
+test_AT003_checker_reports_declared (__main__.PythonDepsTests.test_AT003_checker_reports_declared) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

@@ -108,6 +108,14 @@ def close_platforms(arguments: list[str]) -> int:
     # here too, never after the platform has already been written.
     close_reason = _close_reason_for(metadata)
 
+    # Phase 1b — B1 terminal-record gate (raw-20261208T074051Z): a raw may only
+    # be closed on platforms with a committed B1 absorbed/dropped record that
+    # is on develop or on an open PR to develop. This upgrades the old
+    # metadata-only gate; no platform write happens on failure.
+    from raw_closeout_gate import assert_legal_raw_close
+    local_id_for_gate = str(metadata.get("local_id") or f"raw-{Path(file_path).parent.name}")
+    assert_legal_raw_close(local_id_for_gate, root_dir, require_committed=True)
+
     # Phase 2 — perform the platform write.
     adapter = Path(root_dir) / "docs/system/workspace/scripts/sync/platform-adapter.py"
     environment = dict(os.environ, FREELY_PROJECT_ROOT=root_dir)

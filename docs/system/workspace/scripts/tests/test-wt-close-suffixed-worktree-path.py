@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import windows_test_support as wbs  # raw-20261207T095011Z: no WSL shim
 
 KEY = "20261201T094858Z"
 
@@ -83,7 +84,7 @@ def at002() -> int:
         )
         sp = Path(td) / "run.sh"
         sp.write_text(script, encoding="utf-8")
-        r = subprocess.run(["bash", str(sp)], capture_output=True, text=True, timeout=120)
+        r = subprocess.run(wbs.bash_args(sp), capture_output=True, text=True, timeout=120)
         out = (r.stdout or "") + (r.stderr or "")
         expected_issues = str(suffixed / "docs/B1-docs")
         expected_file = suffixed / "docs/B1-docs" / f"raw-{KEY}" / "issue.md"

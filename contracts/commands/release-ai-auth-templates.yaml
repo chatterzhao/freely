@@ -1,0 +1,11 @@
+# Manifest for bin/release-ai-auth-templates (scaffolded; set audit_status=audited after review)
+name: release-ai-auth-templates
+inputs: []
+exit_codes: []
+platform_writes: []
+file_writes: []
+issues_closed: false
+gates: []
+dry_run: false
+idempotency: unknown
+audit_status: scaffolded

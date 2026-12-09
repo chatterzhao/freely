@@ -104,8 +104,19 @@ cmd_batch() {
       raw)
         local phase_state; phase_state=$(_fm_get "$issue_file" "phase_state")
         if [[ "$phase_state" == "absorbed" || "$phase_state" == "dropped" ]]; then
-          echo "[issue-sync] batch: close $local_id (phase_state=$phase_state)"
-          cmd_close "$local_id" "completed" || _batch_fail=$((_batch_fail + 1))
+          # raw-20261208T113006Z: a raw whose replicas are already closed has
+          # nothing left to close. Do not re-enter the strict closeout gate —
+          # it demands an open PR, which in turn requires this raw to be closed
+          # (mutual deadlock). Verify live replicas so a stale cache never
+          # certifies a false absence.
+          local _raw_pstate; _raw_pstate=$(_fm_get "$issue_file" "platform_state")
+          if [[ "$_raw_pstate" == "closed" ]] && _no_open_replicas "$local_id"; then
+            echo "[issue-sync] batch: skip close $local_id (platform replicas already closed)"
+            _skipped=$((_skipped + 1))
+          else
+            echo "[issue-sync] batch: close $local_id (phase_state=$phase_state)"
+            cmd_close "$local_id" "completed" || _batch_fail=$((_batch_fail + 1))
+          fi
         elif ! _already_on_platform "$issue_file" "github" 2>/dev/null; then
           echo "[issue-sync] batch: create $local_id (raw, not on platform)"
           cmd_create "$local_id" || _batch_fail=$((_batch_fail + 1))

@@ -1,0 +1,8 @@
+test_AT001_full_manifest_coverage (__main__.CommandManifestTests.test_AT001_full_manifest_coverage) ... ok
+test_AT002_high_risk_commands_audited (__main__.CommandManifestTests.test_AT002_high_risk_commands_audited) ... ok
+test_AT003_manifest_fields_present (__main__.CommandManifestTests.test_AT003_manifest_fields_present) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.008s
+
+OK

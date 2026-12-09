@@ -1,0 +1,11 @@
+# Manifest for bin/test-wt-create-source-local (scaffolded; set audit_status=audited after review)
+name: test-wt-create-source-local
+inputs: []
+exit_codes: []
+platform_writes: []
+file_writes: []
+issues_closed: false
+gates: []
+dry_run: false
+idempotency: unknown
+audit_status: scaffolded
