@@ -15,10 +15,12 @@ platform_ids:
     synced_at: ''
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/ibm/scan-platform-adapter/raw-20261209T104345Z/issues/I-20261209T104345Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-09T12:26:53Z'
+  gitee: '2026-12-09T12:26:53Z'
 hash: ''
 created_at: '2026-12-09T10:43:45Z'
-updated_at: '2026-12-09T10:43:45Z'
+updated_at: '2026-12-09T12:26:53Z'
 intake_id: ''
 author: platform
 channel: gitee
@@ -28,7 +30,7 @@ promoted_children:
 - I-20261209T104345Z-A
 source_candidate: ''
 completed_at: '2026-12-09T12:27:00Z'
-closeout_note: 'absorbed into I-20261209T104345Z-A'
+closeout_note: absorbed into I-20261209T104345Z-A
 severity: P2
 ---
 
@@ -55,3 +57,10 @@ freely 自驱（scan）找 issue 时经 `list_open_issue_records()` 获取平台
 - Gitee/GitHub 两侧 labels 都能带出。
 
 > **Freely 治理**：这是 raw issue `raw-20261209T104345Z`。实现前请用 `wt-create --raw-key 20261209T104345Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+### comment-20261209T122652Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261209T104345Z-A"]
+
+拆解为以下任务:
+1. [I-20261209T104345Z-A](will-be-updated)
