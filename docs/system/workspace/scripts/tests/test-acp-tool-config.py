@@ -182,6 +182,26 @@ def main() -> int:
         check("TC13 cwd-ancestor .freely discovery (no FREELY_PROJECT)",
               rc == 0 and "cwd-acp" in tools, f"rc={rc} tools={sorted(tools)}")
 
+        # TC14: multi-element acp.args must be space-separated (raw-20261209T080618Z)
+        proj, home = base / "p14", base / "h14"
+        write(proj / ".freely" / "acp-tool-config.toml",
+              '[qoder]\n[qoder.acp]\nargs = ["--acp", "--dangerously-skip-permissions"]\n')
+        rc, val = field(proj, home, "qoder", "acp.args")
+        check("TC14 multi-element acp.args output is space-separated",
+              rc == 0 and val == "--acp --dangerously-skip-permissions",
+              f"val={val!r}")
+        check("TC14 multi-element acp.args splits into 2 argv",
+              rc == 0 and val.split() == ["--acp", "--dangerously-skip-permissions"],
+              f"argv={val.split()!r}")
+
+        # TC15: single-element acp.args unchanged (regression guard)
+        rc, val = field(proj, home, "opencode", "acp.args")
+        check("TC15 single-element acp.args unchanged (opencode)",
+              rc == 0 and val == "acp", f"val={val!r}")
+        rc, val = field(proj, home, "cline", "acp.args")
+        check("TC15 single-element acp.args unchanged (cline)",
+              rc == 0 and val == "--acp", f"val={val!r}")
+
         # TC8: shipped reference template present + documents every builtin
         ex = EXAMPLE.read_text(encoding="utf-8") if EXAMPLE.is_file() else ""
         check("TC8 tool-registry.toml.example exists with builtins",

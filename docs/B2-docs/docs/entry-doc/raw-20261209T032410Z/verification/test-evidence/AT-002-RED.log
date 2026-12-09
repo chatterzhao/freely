@@ -1,0 +1,7 @@
+$ python3 docs/system/workspace/scripts/tests/test-project-docs.py
+  [ok] index
+  [FAIL] links — missing=['../contracts/', 'bin/issue-sync', 'docs/system/workspace/scripts/runtime/freely', 'docs/system/workspace/scripts/sync/platform-adapter.py', 'docs/system/workspace/skills/', 'templates/credentials.env.example']
+  [FAIL] registered — found=[]
+  [FAIL] materialize_dir — found `docs/B1-docs/` materialise
+SUMMARY: 1 ok, 3 failed
+rc=1

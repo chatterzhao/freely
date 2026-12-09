@@ -146,7 +146,7 @@ docs/B1-docs/
 | `raw-{key}` | `key` = UTC 创建时间戳，如 `20260505T101010Z` | feedback / 平台扫描 | 对外联络的平台 issue |
 | `C-{key}-{suffix}` | 继承 raw key，加后缀 A/B/C… | B1 预研 | 候选 issue。一个 raw 可拆为多个 C-* |
 | `M-{key}-{suffix}` | 与 C-* 同名 | B1 里程碑编排 | 进入里程碑的候选。未被丢弃的 C-* |
-| `I-{key}-{suffix}` | 与 M-* 同名 | B2 物化 | 当前里程碑正在开发的正式 issue。由 B2 skill 物化到 `docs/B1-docs/` |
+| `I-{key}-{suffix}` | 与 M-* 同名 | B2 物化 | 当前里程碑正在开发的正式 issue。由 B2 skill 物化到 `docs/B2-docs/` |
 
 **关键规则**：
 - `{key}` 从 raw issue 取（`raw-` 前缀之后的部分）

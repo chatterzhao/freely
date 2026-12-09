@@ -1,0 +1,4 @@
+$ python3 docs/system/workspace/scripts/tests/test-example-runtime-parity.py --check agents
+[agents] ok — agents.example parity: ok missing_headings=0 missing_anchors=0 exact=ok dup=(1, 1)
+SUMMARY: 1 ok, 0 failed
+rc=0

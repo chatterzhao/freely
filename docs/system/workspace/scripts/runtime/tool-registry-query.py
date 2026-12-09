@@ -149,7 +149,11 @@ def main():
         if isinstance(value, bool):
             print("true" if value else "false")
         elif isinstance(value, list):
-            print(",".join(str(v) for v in value))
+            # raw-20261209T080618Z: both consumers split on whitespace
+            # (freely's `read -ra`, acp-bridge.py's `.split()`). Join with
+            # spaces so multi-element acp.args reach the ACP server as
+            # separate argv instead of one comma-glued illegal argument.
+            print(" ".join(str(v) for v in value))
         elif value is None:
             print("")
             sys.exit(1)
