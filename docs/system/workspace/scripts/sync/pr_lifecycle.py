@@ -154,3 +154,77 @@ def aggregate_results(
         "platforms": details,
         "primary_platform": primary_platform,
     }
+
+
+def assess_existing_prs(local_head, matches, is_ancestor):
+    """Classify PRs that share a raw key against the local candidate head.
+
+    Ownership is decided by commit ancestry, never by branch name:
+      - head_sha is an ancestor of local_head (equal/behind)  -> "mine"
+      - head_sha is NOT an ancestor (diverged)                -> "others"
+      - head_sha missing / ancestry unknown                   -> "unknown"
+
+    decision:
+      - "block"   if any match is "others" (someone else already owns this raw)
+      - "unknown" if no "others" but ownership cannot be determined (fail-closed)
+      - "proceed" otherwise (no matches, or every match is mine)
+    """
+    mine, others, unknown = [], [], []
+    for match in matches or []:
+        annotated = dict(match)
+        head_sha = (match.get("head_sha") or "").strip()
+        if not head_sha:
+            annotated["ownership"] = "unknown"
+            unknown.append(annotated)
+            continue
+        try:
+            is_anc = bool(is_ancestor(head_sha, local_head))
+        except Exception:
+            annotated["ownership"] = "unknown"
+            unknown.append(annotated)
+            continue
+        if is_anc:
+            annotated["ownership"] = "mine"
+            mine.append(annotated)
+        else:
+            annotated["ownership"] = "others"
+            others.append(annotated)
+    if others:
+        decision = "block"
+    elif unknown:
+        decision = "unknown"
+    else:
+        decision = "proceed"
+    return {"decision": decision, "mine": mine, "others": others, "unknown": unknown}
+
+
+def render_existing_pr_guidance(raw_key, matches):
+    """Operator guidance when the same raw key already has a PR.
+
+    Kept next to assess_existing_prs so the decision and the hint stay a single
+    source (same principle as recovery_for_plan / #4250).
+    """
+    lines = ["检测到 raw-%s 已存在 PR（平台/编号/状态/head.sha）：" % raw_key]
+    for m in matches or []:
+        lines.append(
+            "- %s/#%s state=%s head.sha=%s head_ref=%s url=%s"
+            % (
+                m.get("platform", "?"),
+                m.get("number", "?"),
+                m.get("state", "?"),
+                m.get("head_sha", "?"),
+                m.get("head_ref", "?"),
+                m.get("url", ""),
+            )
+        )
+    lines += [
+        "- 若判定为「我的」：确认内容后继续 append 到该 PR（pr-create 正常流程）。",
+        "- 若判定为「别人的」：",
+        "  1) 对方实现完整无缺陷 → 丢弃本地重复工位：",
+        '     freely wt-close --raw-key %s --force --discard-unmerged --reason "等价实现已由他人 PR 合入"' % raw_key,
+        "  2) 对方实现有缺陷/不完整 → 不覆盖对方；用 feedback 新建 raw 修复：",
+        '     freely feedback --kind fix --title "fix: ..." --body "引用原 raw-%s 与具体缺陷"' % raw_key,
+        "     再丢弃本地旧工位：",
+        '     freely wt-close --raw-key %s --force --discard-unmerged --reason "已由 feedback 新 raw 承接"' % raw_key,
+    ]
+    return "\n".join(lines)

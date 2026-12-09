@@ -2558,6 +2558,145 @@ def pr_create_with_claim(raw_key: str, branch: str, base: str, title: str, body:
     return {"decision": "claimed", "pr": pr}
 
 
+def extract_raw_key(branch: str):
+    """Extract the stable raw-<key> timestamp from a worktree branch name.
+
+    freely forces fix/feature branches to embed the raw key (fix/raw-<key>-<slug>).
+    The key is the stable identity; the slug is a variable (raw-20261209T023737Z).
+    """
+    import re as _re
+    m = _re.search(r"raw-(\d{8}T\d{6}Z)", branch or "")
+    return m.group(1) if m else None
+
+
+def _list_prs_for_handler(handler, state: str = "all"):
+    """Return all PRs on a platform handler across states (open/merged/closed).
+
+    Reuses the handler's own repo detection / API client / auth env instead of
+    re-implementing platform I/O. Raises on read failure so callers fail closed.
+    """
+    name = getattr(handler, "name", "")
+    if name == "github":
+        repo = handler._repo()
+        if not repo:
+            raise RuntimeError("github: repo unresolved")
+        r = run_text(
+            ["gh", "pr", "list", "--repo", repo, "--state", state, "--limit", "300",
+             "--json", "number,state,headRefName,headRefOid,url,mergedAt,title"],
+            capture_output=True, text=True, env=_plain_cli_env(),
+        )
+        if r.returncode != 0:
+            raise RuntimeError((r.stderr or "gh pr list failed").strip()[:300])
+        data = json.loads(r.stdout or "[]")
+        out = []
+        for p in data:
+            st = str(p.get("state", "")).lower()
+            out.append({
+                "platform": "github",
+                "number": str(p.get("number", "")),
+                "state": st,
+                "head_ref": p.get("headRefName", "") or "",
+                "head_sha": p.get("headRefOid", "") or "",
+                "url": p.get("url", "") or "",
+                "merged": st == "merged" or bool(p.get("mergedAt")),
+                "title": p.get("title", "") or "",
+            })
+        return out
+    if name == "gitee":
+        out = []
+        for page in range(1, 6):
+            _, pulls = handler._api("GET", "/pulls",
+                                    {"state": state, "per_page": "100", "page": str(page)})
+            if not pulls:
+                break
+            for p in pulls:
+                h = p.get("head") or {}
+                st = str(p.get("state", "")).lower()
+                out.append({
+                    "platform": "gitee",
+                    "number": str(p.get("number", "")),
+                    "state": st,
+                    "head_ref": h.get("ref", "") or "",
+                    "head_sha": h.get("sha", "") or "",
+                    "url": p.get("html_url", "") or "",
+                    "merged": st == "merged" or bool(p.get("merged_at")),
+                    "title": p.get("title", "") or "",
+                })
+            if len(pulls) < 100:
+                break
+        return out
+    raise RuntimeError("list_prs unsupported for platform %r" % (name,))
+
+
+def find_prs_by_raw_key(raw_key: str, platforms=None):
+    """Query all PRs (state=all) per platform, keep head refs containing raw-<key>.
+
+    Returns {"ok", "error", "matches", "platform_health"}. A read failure on any
+    platform sets ok=False (fail-closed as unknown/debt); it is never "no PR".
+    """
+    plats = platforms if platforms is not None else configured_platforms()
+    matches = []
+    health = {}
+    errors = []
+    needle = "raw-%s" % raw_key
+    for platform in plats:
+        handler = _handler_for(platform)
+        if handler is None:
+            health[platform] = {"ok": False, "error": "no handler"}
+            errors.append("%s: no handler" % platform)
+            continue
+        try:
+            prs = _list_prs_for_handler(handler, "all")
+            health[platform] = {"ok": True, "error": ""}
+            for pr in prs:
+                if needle in (pr.get("head_ref") or ""):
+                    matches.append(pr)
+        except Exception as exc:
+            health[platform] = {"ok": False, "error": str(exc)[:300]}
+            errors.append("%s: %s" % (platform, str(exc)[:200]))
+    return {"ok": not errors, "error": "; ".join(errors),
+            "matches": matches, "platform_health": health}
+
+
+def existing_pr_gate(branch: str, local_head: str, platforms=None,
+                     is_ancestor=None, finder=None):
+    """Check A: block pr-create when the same raw key already has a foreign PR.
+
+    decision: "proceed" (no match / all mine) | "block" (foreign PR) |
+    "unknown" (platform read failed or ownership undeterminable -> fail-closed).
+    """
+    from pr_lifecycle import assess_existing_prs, render_existing_pr_guidance
+    raw_key = extract_raw_key(branch)
+    if not raw_key:
+        return {"decision": "proceed", "reason": "no_raw_key", "matches": []}
+    if is_ancestor is None:
+        def is_ancestor(left, right):
+            return run_text(
+                ["git", "merge-base", "--is-ancestor", left, right],
+                capture_output=True,
+            ).returncode == 0
+    read = (finder or find_prs_by_raw_key)(raw_key, platforms)
+    if not read.get("ok"):
+        return {
+            "decision": "unknown",
+            "raw_key": raw_key,
+            "error": read.get("error", "platform read failed"),
+            "platform_health": read.get("platform_health", {}),
+            "matches": read.get("matches", []),
+        }
+    assessment = assess_existing_prs(local_head, read.get("matches", []), is_ancestor)
+    decision = assessment["decision"]
+    result = {
+        "decision": decision,
+        "raw_key": raw_key,
+        "matches": assessment["others"] if decision == "block" else read.get("matches", []),
+        "assessment": assessment,
+    }
+    if decision == "block":
+        result["guidance"] = render_existing_pr_guidance(raw_key, assessment["others"])
+    return result
+
+
 def guarded_pr_update(
     branch: str, base: str = "develop", title: str = "", body: str = ""
 ) -> dict:
@@ -2597,6 +2736,30 @@ def guarded_pr_update(
             capture_output=True,
         ).returncode == 0
 
+    # --- Check A (raw-20261209T023737Z): existing PR by raw key, before any push ---
+    _raw_key = extract_raw_key(branch)
+    _existing_gate = {"decision": "proceed"}
+    if _raw_key:
+        _existing_gate = existing_pr_gate(branch, local_head, platforms, is_ancestor)
+        if _existing_gate.get("decision") == "block":
+            return {
+                "success": False,
+                "stage": "existing_pr_check",
+                "decision": "block",
+                "raw_key": _raw_key,
+                "existing_prs": _existing_gate.get("matches", []),
+                "guidance": _existing_gate.get("guidance", ""),
+            }
+        if _existing_gate.get("decision") == "unknown":
+            return {
+                "success": False,
+                "stage": "existing_pr_check",
+                "decision": "unknown",
+                "raw_key": _raw_key,
+                "error": _existing_gate.get("error", "platform read failed"),
+                "recovery": "平台读取失败按 unknown/debt fail-closed；恢复网络/认证后重试。",
+            }
+
     for platform in platforms:
         handler = _handler_for(platform)
         if not handler:
@@ -2620,11 +2783,16 @@ def guarded_pr_update(
         configured_platforms=platforms, observations=observations
     )
     if not plan["safe_to_execute"]:
+        # Check B (raw-20261209T023737Z): when a same-key foreign PR exists, the
+        # fail-closed recovery is the same disposal guidance, not a generic sync hint.
+        _recovery = recovery_for_plan(plan)
+        if _existing_gate.get("decision") == "block" and _existing_gate.get("guidance"):
+            _recovery = _existing_gate["guidance"]
         return {
             "success": False,
             "stage": "plan",
             "plan": plan,
-            "recovery": recovery_for_plan(plan),
+            "recovery": _recovery,
         }
 
     results = {}
