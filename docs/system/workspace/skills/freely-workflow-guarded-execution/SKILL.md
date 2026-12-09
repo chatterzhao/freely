@@ -111,7 +111,7 @@ hotfix/*          → main + develop
 | 原 feature 工位 | 做法 |
 |---|---|
 | **还在** | 直接在 feature 工位上走完整流程：`freely-doc-B1_IBM-execution` skill → `freely-doc-B2_IBM-execution` skill → `freely-test-RED-execution` skill → `freely-dev-loop-execution` skill → `freely-test-execution` skill |
-| **已退役（已合并/已删）** | 用 `freely wt-create --kind fix` 命令创建 fix 工位 |
+| **已退役（已合并/已删）** | 用 `freely wt-create --raw-key <key> --source platform --kind fix --slug <slug>` 命令创建 fix 工位 |
 
 ### 再判严重程度
 
@@ -143,7 +143,7 @@ hotfix/*          → main + develop
 | 你的状态 | 做法 |
 |---------|------|
 | 还没有 raw issue | 不创建新的。用 `freely comment --issue raw-{key} "..."` 命令把新发现追加到已有 raw issue |
-| 已有 raw issue，和已有的重复 | 用 `freely wt-close <branch> --platform-only` 命令关掉自己这个的平台 issue，用 `freely comment` 命令追加到已有的 |
+| 已有 raw issue，和已有的重复 | 用 `freely wt-close --raw-key <key> --platform-only` 命令关掉自己这个的平台 issue，用 `freely comment` 命令追加到已有的 |
 
 **没找到相似的 raw issue：**
 
@@ -349,6 +349,7 @@ GREEN 判定标准和详细步骤见 `skill:freely-test-execution`。
 - **`freely-doc-B1_IBM-execution` skill 必须有根因分析**，不修表面症状。
 - **`freely-doc-B2_IBM-execution` skill 必须有 pre-tests**，覆盖全部改动面的测试方案，端到端优先。
 - **`freely-test-RED-execution` skill 不可跳过**。不通过 RED 不允许写实现代码。
+- **代码交付前必须通过 cross-platform gate**：`freely check-cross-platform`（规则见 `docs/CROSS_PLATFORM_CONTRACT.md`，唯一真源）。违反 CP-001~006 不得提 PR。
 - **原 feature 工位还在就直接在上面修**，不新建工位。
 - `freely pr-create-guarded` 命令和 `freely pr-merge-guarded` 命令是提 PR 和合并的唯一合法入口。
 - `freely pr-merge-guarded` 命令必须在 develop 分支执行。

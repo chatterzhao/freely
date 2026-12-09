@@ -1,0 +1,9 @@
+test_AT001_legacy_falls_back_to_phase_state (__main__.RawStateProjectionTests.test_AT001_legacy_falls_back_to_phase_state) ... ok
+test_AT001_platform_state_used_for_projection (__main__.RawStateProjectionTests.test_AT001_platform_state_used_for_projection) ... ok
+test_AT002_absorbed_open_is_not_divergent (__main__.RawStateProjectionTests.test_AT002_absorbed_open_is_not_divergent) ... ok
+test_AT003_platform_fact_still_blocks (__main__.RawStateProjectionTests.test_AT003_platform_fact_still_blocks) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.009s
+
+OK

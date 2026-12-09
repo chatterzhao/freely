@@ -40,7 +40,7 @@ cmd_update() {
   gitee_id=$(_gitee_resolve_issue_number "$file" "$local_id")
   if [[ -n "${GITEE_REPO:-}" && -n "$gitee_id" ]]; then
     echo "[issue-sync] Gitee: updating $gitee_id"
-    if _gitee_update "$gitee_id" "$title" "$body" >/dev/null; then
+    if _gitee_update "$gitee_id" "$title" "$body" "$labels" >/dev/null; then
       gitee_result="success"
     else
       gitee_result="failure"

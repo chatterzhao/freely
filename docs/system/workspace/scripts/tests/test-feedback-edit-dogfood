@@ -1,0 +1,152 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../../.." && pwd -P)"
+DEV_DIR="${ROOT_DIR/test-pre-merge-/fix-raw-}"
+FREELY="${FREELY_BIN:-$ROOT_DIR/bin/freely}"
+PY_BIN="${FREELY_PYTHON:-python3}"; command -v "$PY_BIN" >/dev/null 2>&1 || PY_BIN="python"
+TMP_DIR="${TMPDIR:-/tmp}"; TMP_DIR="$(mktemp -d "$TMP_DIR/freely-feedback-edit-dogfood.XXXXXX")"
+EVID="$ROOT_DIR/docs/B2-docs/command-wrapper/feedback-edit-platform-discovery/raw-20261206T081327Z/verification/test-evidence"
+KEY=""
+
+cleanup() {
+  set +e
+  local _py="$PY_BIN" close_ok=1
+  if [[ -n "$KEY" ]]; then
+    local doc="$DEV_DIR/docs/B1-docs/raw-$KEY/issue.md"
+    local discovery
+    discovery=$("$_py" "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" search "$KEY" 2>/dev/null || true)
+    if [[ -n "$discovery" ]]; then
+      printf '%s' "$discovery" >"$TMP_DIR/discovery.json"
+      mkdir -p "$(dirname "$doc")"
+      "$_py" - "$TMP_DIR/discovery.json" "$doc" <<'PYEOF'
+import json
+import sys
+
+payload_path, path = sys.argv[1:]
+with open(payload_path, encoding="utf-8") as f:
+    payload = json.load(f)
+ids = {}
+for platform, value in payload.items():
+    number = value.get("issue_number")
+    if not number:
+        continue
+    url = value.get("url") or ""
+    if not url:
+        base = ("https://github.com/chatterzhao/freely/issues/" if platform == "github"
+                else "https://gitee.com/zhaoquan/freely/issues/")
+        url = base + str(number)
+    ids[platform] = {"issue_id": str(number), "url": url, "synced_at": "2026-12-06T18:00:00Z"}
+front = {
+    "schema_version": "1",
+    "local_id": path.split("/")[-2].replace("\\", "/").split("/")[-1],
+    "kind": "raw",
+    "phase_state": "dropped",
+    "absorbed_into": "",
+    "platform_ids": ids,
+    "primary_platform": "github" if "github" in ids else next(iter(ids), ""),
+    "canonical_issue_path": "",
+    "last_synced_comment_at": {},
+    "hash": "",
+    "created_at": "2026-12-06T00:00:00Z",
+    "updated_at": "2026-12-06T00:00:00Z",
+    "intake_id": "",
+    "author": "platform",
+    "channel": "github",
+    "session_refs": [],
+    "platform_state": "open",
+    "promoted_children": [],
+    "source_candidate": "",
+    "completed_at": "2026-12-06T00:00:00Z",
+    "closeout_note": "temporary dogfood fixture for feedback edit discovery; no delivery scope",
+    "severity": "P2",
+}
+import yaml
+with open(path, "w", encoding="utf-8") as f:
+    f.write("---\n" + yaml.safe_dump(front, sort_keys=False, allow_unicode=True) + "---\n\n# temporary dogfood fixture\n")
+PYEOF
+      # Always close through the dev worktree wrapper: it owns the raw issue
+      # and honours --project. A test-pre-merge wrapper may report success
+      # without a platform write when invoked from the protected worktree.
+      local close_rc=1 search_rc=1
+      if (cd "$DEV_DIR" && "$DEV_DIR/bin/freely" issue-sync --project "$DEV_DIR" close "raw-$KEY") >"$TMP_DIR/close.log" 2>&1; then
+        close_rc=0
+      fi
+      if [[ $close_rc -eq 0 ]]; then
+        "$PY_BIN" - "$TMP_DIR/discovery.json" "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" <<'PYEOF'
+import json
+import subprocess
+import sys
+
+discovery_path, adapter = sys.argv[1:]
+with open(discovery_path, encoding="utf-8") as handle:
+    data = json.load(handle)
+states = {}
+for platform, info in data.items():
+    number = info.get("issue_number") if isinstance(info, dict) else None
+    if not number:
+        continue
+    result = subprocess.run(
+        [sys.executable, adapter, "get-issue-state", platform, str(number)],
+        capture_output=True, text=True,
+    )
+    states[platform] = result.stdout.strip().lower()
+bad = {p: s for p, s in states.items() if s not in ("closed", "absent")}
+if not states or bad:
+    print(f"[FAIL] dogfood replicas not closed: {bad or 'no states'}", file=sys.stderr)
+    raise SystemExit(1)
+PYEOF
+        [[ $? -eq 0 ]] && close_ok=0
+      fi
+      { echo "== close raw-$KEY =="; cat "$TMP_DIR/close.log"; } >>"$EVID/dogfood-close-final.log" 2>/dev/null || true
+      if [[ $close_ok -eq 0 ]]; then
+        rm -rf "$(dirname "$doc")"
+      else
+        echo "[FAIL] dogfood cleanup failed for raw-$KEY" >&2
+      fi
+    fi
+  fi
+  rm -rf "$TMP_DIR"
+  [[ $close_ok -eq 0 ]] || exit 1
+}
+trap cleanup EXIT
+
+cd "$ROOT_DIR"
+create_out=$("$FREELY" feedback --title "fix: dogfood feedback edit discovery" --body "## 根因
+临时验证无本地 raw 文档时的 feedback edit。
+
+## 影响
+仅用于本 lane 的 dogfood 测试。
+
+## 修复方案
+测试后关闭。" --kind fix 2>&1)
+KEY=$(printf '%s\n' "$create_out" | tail -1 | sed 's/^raw-//')
+[[ "$KEY" =~ ^[0-9]{8}T[0-9]{6}Z$ ]] || { echo "$create_out" >&2; echo "[FAIL] cannot resolve temporary raw key" >&2; exit 1; }
+
+# Platform search indexes can lag right after creation; warm up before edit.
+for _attempt in 1 2 3; do
+  _probe=$("$PY_BIN" "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" search "$KEY" 2>/dev/null || true)
+  if printf '%s' "$_probe" | "$PY_BIN" -c 'import sys,json; d=json.load(sys.stdin); assert d and all(v.get("issue_number") for v in d.values())' 2>/dev/null; then
+    break
+  fi
+  sleep 2
+done
+
+if ! "$FREELY" feedback edit --raw-key "$KEY" --title "fix: dogfood feedback edit discovery updated" --body "## 根因
+更新后的临时验证内容。
+
+## 影响
+仅用于本 lane 的 dogfood 测试。
+
+## 修复方案
+测试后关闭。" >"$TMP_DIR/edit.log" 2>&1; then
+  echo "[FAIL] feedback edit should succeed without a local raw document" >&2
+  cat "$TMP_DIR/edit.log" >&2
+  exit 1
+fi
+grep -q 'issue updated' "$TMP_DIR/edit.log" || { cat "$TMP_DIR/edit.log" >&2; exit 1; }
+
+discovery=$("$PY_BIN" "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" search "$KEY" 2>/dev/null)
+printf '%s' "$discovery" | "$PY_BIN" -c 'import sys,json; d=json.load(sys.stdin); assert all(v.get("issue_number") for v in d.values()), d; assert all("updated" in v.get("title","") for v in d.values()), d'
+
+echo "OK: feedback edit dogfood"

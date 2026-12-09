@@ -14,6 +14,40 @@ MSG
 fi
 
 
+# ── Residual conflict markers: fail-closed on staged content ──
+# raw-20261208T145938Z: mechanical conflict resolution used to leave
+# `<<<<<<<`/`>>>>>>>` in committed files, needing事后 cleanup commits.
+_PROJECT_ROOT_HOOKS="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+_CM_GUARD=""
+if [[ -n "$_PROJECT_ROOT_HOOKS" ]]; then
+  _CM_GUARD="$_PROJECT_ROOT_HOOKS/docs/system/workspace/hooks/conflict-marker-guard.sh"
+fi
+if [[ -n "${_CM_GUARD:-}" && -f "$_CM_GUARD" ]]; then
+  _cm_files="$(git diff --cached --name-only --diff-filter=ACM 2>/dev/null || true)"
+  if [[ -n "$_cm_files" ]]; then
+    # Avoid mapfile (bash 4+) — macOS ships bash 3.2.
+    while IFS= read -r _cm_file; do
+      [[ -n "$_cm_file" ]] || continue
+      [[ -f "$_cm_file" ]] || continue
+      if ! bash "$_CM_GUARD" "$_cm_file"; then
+        echo "[HOOK] Resolve conflict markers before committing." >&2
+        exit 1
+      fi
+    done <<< "$_cm_files"
+  fi
+fi
+
+# ── Projection integrity: truth/copy drift must not be committed ──
+_PROJ_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+_PROJ_VERIFY="$_PROJ_ROOT/docs/system/workspace/scripts/quality/projection_verify.py"
+if [[ -n "$_PROJ_ROOT" && -f "$_PROJ_VERIFY" ]]; then
+  if ! python3 "$_PROJ_VERIFY" verify --project "$_PROJ_ROOT"; then
+    echo "[HOOK] BLOCKED: projection drift — sync copies then re-run:" >&2
+    echo "  freely projections record --sync" >&2
+    exit 1
+  fi
+fi
+
 # ── Fleet audit: detect orphaned managed branches ──
 _fleet_audit_orphans() {
   local branch worktree_path issue_count=0
@@ -356,10 +390,19 @@ MSG
       echo "[HOOK] BLOCKED: ./bin/pretests-gate missing (environment unusable)." >&2
       exit 2
     fi
-    set +e
-    pretests_output="$(./bin/pretests-gate --staged-only 2>&1)"
-    pretests_rc=$?
-    set -e
+    # A merge-completion commit (MERGE_HEAD present) stages foreign, already
+    # committed develop content in addition to this branch's own diff. Re-scanning
+    # the whole tree here blocks the merge on debt the feature author did not
+    # introduce (raw-20261207T035240Z). The feature's own completion was already
+    # gated when it was first committed in the non-merge `completed` commit.
+    if git rev-parse -q --verify MERGE_HEAD >/dev/null 2>&1; then
+      pretests_rc=0
+    else
+      set +e
+      pretests_output="$(./bin/pretests-gate --staged-only 2>&1)"
+      pretests_rc=$?
+      set -e
+    fi
     if [[ "$pretests_rc" -ne 0 ]]; then
       cat <<MSG
 [HOOK] Commit blocked: staged issue completion does not satisfy bound pre-tests evidence.

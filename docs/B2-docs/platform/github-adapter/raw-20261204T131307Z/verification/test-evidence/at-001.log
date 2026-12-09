@@ -1,0 +1,9 @@
+test_AT001_rest_uses_bearer_token_not_gh (__main__.GithubRestFallbackTests.test_AT001_rest_uses_bearer_token_not_gh) ... ok
+test_AT002_rest_read_failure_is_unknown (__main__.GithubRestFallbackTests.test_AT002_rest_read_failure_is_unknown) ... ok
+test_AT003_gh_still_preferred_when_available (__main__.GithubRestFallbackTests.test_AT003_gh_still_preferred_when_available) ... ok
+test_AT003_search_issues_rest_fallback (__main__.GithubRestFallbackTests.test_AT003_search_issues_rest_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

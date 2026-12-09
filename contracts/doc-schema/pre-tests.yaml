@@ -1,0 +1,28 @@
+# Canonical schema for docs/B2-docs/**/verification/pre-tests.md
+# raw-20261104T080236Z: this file is the single source of truth for enums that
+# used to be duplicated in pretests-gate, the B2 skill and LAWS.md.
+schema: pre-tests
+required_sections:
+  - Unit
+  - Integration
+  - End-to-End
+  - Real-Environment
+adequacy_required_fields:
+  - surface_kind
+  - target_lane
+  - promotion_gate
+adequacy_hint_fields:
+  - task_refs
+  - case_design
+surface_kinds: [unit, integration, end_to_end, real_environment, post_merge_followthrough]
+target_lanes: [feature-local, premerge-integration, post-merge-followthrough]
+promotion_gates: [completion, develop_merge, retirement]
+evidence_levels: [mock, integration, real_env, post_merge_dogfood]
+red_green_statuses: [pending, red, green, not_applicable]
+acceptance_statuses: [pass, passed, not_applicable]
+not_applicable_reasons:
+  - change_not_touching_this_layer
+  - no_executable_boundary_at_this_layer
+  - protected_environment_only
+  - human_observation_only
+  - covered_by_more_realistic_required_surface

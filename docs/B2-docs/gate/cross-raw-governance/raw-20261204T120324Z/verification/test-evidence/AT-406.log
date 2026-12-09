@@ -1,0 +1,12 @@
+AT-406 — GATE 1b actually calls the helper (wiring assertion)
+test_command: python3 docs/system/workspace/scripts/tests/test-cross-raw-governance-repair.py
+
+RED (baseline source has no helper call):
+  [FAIL] AT-406 GATE 1b block calls cross_raw_governance_repair_reason
+SUMMARY: 6 ok, 3 failed
+
+GREEN (this worktree):
+  [ok] AT-406 GATE 1b block marker found
+  [ok] AT-406 GATE 1b block calls cross_raw_governance_repair_reason
+  [ok] AT-406 GATE 1b block records a warning on exemption
+SUMMARY: 9 ok, 0 failed

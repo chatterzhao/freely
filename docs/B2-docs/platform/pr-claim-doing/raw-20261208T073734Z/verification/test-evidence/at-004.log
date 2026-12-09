@@ -1,0 +1,14 @@
+test_gitee_create_pr_transparent_labels (__main__.GiteeLabelsTests.test_gitee_create_pr_transparent_labels) ... ok
+test_acquired (__main__.PrCreateWithClaimTests.test_acquired) ... ok
+test_claimed (__main__.PrCreateWithClaimTests.test_claimed) ... ok
+test_degraded (__main__.PrCreateWithClaimTests.test_degraded) ... ok
+test_github_two_step_order (__main__.PrCreateWithClaimTests.test_github_two_step_order) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+[PASS] AT-001 second session waited 1s then acquired the merge lock
+[PASS] AT-002 timed out after 2s with explicit message + dry-run guidance
+[PASS] AT-002 live lock untouched by timing-out second session
+[PASS] AT-003 --dry-run acquired no lock and produced no lock side effect

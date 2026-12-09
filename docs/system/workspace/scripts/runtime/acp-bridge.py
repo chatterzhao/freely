@@ -7,18 +7,34 @@ Set FREELY_ACP_LEGACY_FALLBACK=1 to force legacy mode (same as USE_SDK=0).
 """
 
 import os, sys
+import json as _json
 
-_use_legacy = os.environ.get("FREELY_ACP_LEGACY_FALLBACK", "0") == "1" or               os.environ.get("FREELY_ACP_USE_SDK", "1") == "0"
+# acp_impl observability (raw-20261104T080145Z): unavailable -> fallback;
+# call_failure -> surface error_code, never silent fallback.
+_META = os.environ.get("FREELY_ACP_IMPL_METADATA", os.path.join(os.path.dirname(__file__), "..", "..", ".freely", "run", "acp-impl-meta.jsonl"))
 
+def _record_acp_impl(impl, reason="", fallback_to="", unavailable=False, call_failure=False, error_code=""):
+    rec = {"acp_impl": impl, "reason": reason, "fallback_to": fallback_to, "unavailable": unavailable, "call_failure": call_failure, "error_code": error_code}
+    try:
+        os.makedirs(os.path.dirname(_META), exist_ok=True)
+        with open(_META, "a", encoding="utf-8") as fh: fh.write(_json.dumps(rec, ensure_ascii=False) + "\n")
+    except OSError: pass
+    print("[acp-bridge] " + _json.dumps({"event": "acp_impl", **rec}), file=sys.stderr)
+_use_legacy = os.environ.get("FREELY_ACP_LEGACY_FALLBACK", "0") == "1" or os.environ.get("FREELY_ACP_USE_SDK", "1") == "0"
 if not _use_legacy:
     try:
-        from acp import Agent  # noqa: check SDK availability
-        _v2_path = os.path.join(os.path.dirname(__file__), "acp_bridge_v2.py")
-        if os.path.exists(_v2_path):
-            os.execv(sys.executable, [sys.executable, _v2_path] + sys.argv[1:])
-    except ImportError:
-        print("[acp-bridge] agent-client-protocol SDK not available, falling back to legacy", file=sys.stderr)
-
+        from acp import Agent  # noqa: availability check
+        _v2 = os.path.join(os.path.dirname(__file__), "acp_bridge_v2.py")
+        if os.path.exists(_v2):
+            _record_acp_impl("sdk", "sdk_available")
+            os.execv(sys.executable, [sys.executable, _v2] + sys.argv[1:])
+        _record_acp_impl("sdk", "sdk_v2_entry_missing", call_failure=True, error_code="ACP_SDK_V2_MISSING")
+        raise SystemExit("ACP_SDK_V2_MISSING")
+    except ImportError as exc:
+        _record_acp_impl("legacy", f"sdk_import_error: {exc}", fallback_to="legacy", unavailable=True)
+        print("[acp-bridge] acp_fallback metric: +1 (sdk_unavailable)", file=sys.stderr)
+else:
+    _record_acp_impl("legacy", "forced_by_env")
 import argparse
 import json
 import os

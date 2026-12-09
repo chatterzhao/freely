@@ -1,0 +1,16 @@
+GATE_SOURCE_ROOT=<this worktree: fix-raw-20261204T120324Z-cross-raw-governance-repair>
+python3 docs/system/workspace/scripts/tests/test-cross-raw-governance-repair.py
+
+=== HELPER: cross-raw governance repair classification ===
+  [ok] AT-401 terminal dropped raw is exempted (got 'cross-raw governance repair: historical terminal raw (dropped, platform_state: closed) stays terminal')
+  [ok] AT-402 terminal absorbed raw is exempted (got 'cross-raw governance repair: historical terminal raw (absorbed, platform_state: closed) stays terminal')
+  [ok] AT-403 active raw is NOT exempted (got None)
+  [ok] AT-404 revived raw is NOT exempted (got None)
+  [ok] AT-404 non-closed platform is NOT exempted (got None)
+  [ok] AT-405 changed promoted_children is NOT exempted (got None)
+=== WIRING: GATE 1b calls the helper ===
+  [ok] AT-406 GATE 1b block marker found
+  [ok] AT-406 GATE 1b block calls cross_raw_governance_repair_reason
+  [ok] AT-406 GATE 1b block records a warning on exemption
+SUMMARY: 9 ok, 0 failed
+EXIT=0

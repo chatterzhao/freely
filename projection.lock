@@ -37,7 +37,7 @@
       "kind": "hooks",
       "source": "docs/system/workspace/hooks/pre-commit.sh",
       "target": ".githooks/pre-commit",
-      "sha256": "ae55c9bc9ee5048a5a29d5314f405ebce88e05dfc6501ec095e210763cb7ff30",
+      "sha256": "962ed66dd315542c85b02c0e88a21ea787b28837d0a5246bb4ace520553b491a",
       "mode": "delegate",
       "note": "wrapper must exec this truth script"
     },
@@ -69,7 +69,7 @@
       "kind": "hooks",
       "source": "docs/system/workspace/hooks/reference-transaction.sh",
       "target": ".githooks/reference-transaction",
-      "sha256": "33a6f462a22f8e3685ef9d27b0f2063f9a227ef924add11097df9556e37a03a8",
+      "sha256": "a59b2f10f09ae266b53c33e5ab4382c88e272f7f556500f909c6cefd33528a41",
       "mode": "delegate",
       "note": "wrapper must exec this truth script"
     },
@@ -83,6 +83,14 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/agents/agent-table-query",
+      "target": "bin/agent-table-query",
+      "sha256": "ae8b9816ecaab4faed4a21ee32e331ef05ff651d49939723a4de0ab526da3957",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/runtime/ai-cli",
       "target": "bin/ai",
       "sha256": "c33a25e06b8ad2d1d63c2114b11af92263dda8297ad127f8837e4627b39dcd5d",
@@ -91,9 +99,25 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/runtime/cache-baseline",
+      "target": "bin/cache-baseline",
+      "sha256": "29ed050a7af1cf109b08e8ae0b911fb8a97887a95d3da5e51b61bb02959a6cb5",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/check-build-artifact-exposure",
       "target": "bin/check-build-artifact-exposure",
       "sha256": "dfb500ad118f80a8c647a4592701dfee058b86aef5cfc6bdc030b563adc98f31",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/quality/check_stale_artifacts.sh",
+      "target": "bin/check-stale-artifacts",
+      "sha256": "7024966b9667839985f9eea553773a212d09acca022575c3322b7af02c134517",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -115,9 +139,57 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/commands/command_manifest.py",
+      "target": "bin/commands",
+      "sha256": "b67f247f9ade0044a2c8820aeb1fe6d7e4e919ad2099b83ec7555d09ea614159",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/skills/deploy-skills",
       "target": "bin/deploy-skills",
-      "sha256": "156885e87538fb46fc99f852ea1802f04fda092df461fd45076d383b3de3eb38",
+      "sha256": "9a4c3a35e41f5bd99a3affaf6fe88998ad54b241d3ef5d504e43a833999db505",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/quality/docs_validate.py",
+      "target": "bin/docs-validate",
+      "sha256": "03bc5546fdb5f70567010b98a4c8ffc35db4ecffc398b79343f6961709130398",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/runtime/freely-cycle",
+      "target": "bin/freely-cycle",
+      "sha256": "f5a8380fdf55b5bbe2bf6cfdd96d80d6c7914f3788d62e951bc97c1911328f73",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/worktree/freely-review",
+      "target": "bin/freely-review",
+      "sha256": "e3cf025d4d11e0d15e51e5dffe7bc7ea53a823790f7e599876e55d1ca3cec737",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/runtime/freely-watchdog",
+      "target": "bin/freely-watchdog",
+      "sha256": "fc522e528d1d71c03b864e49c328f2dfb022f412254cb6f71be5a34b1c36e8c6",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/worktree/git-worktree-guard",
+      "target": "bin/git-worktree-guard",
+      "sha256": "8e2d74060b0f1b38413ea45cd552260671054484ce2702e70319dd2a1a74d05f",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -125,7 +197,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/runtime/gitee-issue.py",
       "target": "bin/gitee-issue",
-      "sha256": "1dbdb6b89ab7555588f099260e9eb5f6ee086aac0ea8c4bbcd0bce11c710c213",
+      "sha256": "0590ac90a44e13db74f267aaca5ab6423a413cb9ca017ceeeac812cccb28e358",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -149,7 +221,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/governance-merge-gate",
       "target": "bin/governance-merge-gate",
-      "sha256": "b69ee4794f8a28bf69842b1a8b00414dc6e287a5c557a55c5ada38fa2faab171",
+      "sha256": "ce19256fb9ebdd19f6ee7914589430b37233434e8d877b9b4fba8fe65c1e9dd6",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -187,6 +259,22 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/lifecycle/issue-adopt.py",
+      "target": "bin/issue-adopt",
+      "sha256": "cc68b98f681928bf2bfc7079c651703cefe908673be39f62e52dbcd2d3477c79",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/lifecycle/issue-index",
+      "target": "bin/issue-index",
+      "sha256": "18e68637d0cd42c0f0fef647c079cd6208741e16e1e258eb3b79c8b71c1aec50",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/sync/issue-sync-bootstrap",
       "target": "bin/issue-sync-bootstrap",
       "sha256": "7570a590c2f10a53ff42d4af66dabe1b5094675a82cf41b05a78420409b1a2ba",
@@ -205,7 +293,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-create-guarded",
       "target": "bin/pr-create-guarded",
-      "sha256": "d6168abfa63453df78e79456f338213bf032d21bae35cb83fdd9032ab55c33f4",
+      "sha256": "d8fd71ef216222cbc9723f506c4320b2214a3c635e05f8bbe447222320742d14",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -213,7 +301,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-merge-guarded",
       "target": "bin/pr-merge-guarded",
-      "sha256": "d183226dbf833750df8fc07d0c740c22a90bf81e204ecbe73c8d41d4ed159a8d",
+      "sha256": "2f18760c9044cfa7a5321a638f39cebc20e7ee32b44554ca70f34d6dd878cf6a",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -221,7 +309,15 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-review-guarded",
       "target": "bin/pr-review-guarded",
-      "sha256": "2b4007fc26de947bf516af14cd6aaaed0fb73e2e311727eb089ab368ae0126f6",
+      "sha256": "c33bf661cc864f521c84a5b22547fac72d87f713035c3f616c73b0ee2566530c",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
+      "source": "docs/system/workspace/scripts/runtime/pre-init-runtime",
+      "target": "bin/pre-init-runtime",
+      "sha256": "06e246f0e4aff9b18daa35a2e846e5ddd0fb044e5c71376c4b29d34d355922e4",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -229,7 +325,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/pretests-gate",
       "target": "bin/pretests-gate",
-      "sha256": "0158bdc28a9dae5a1ee154798ff51cd197a81b5398bc95d3253ba0f90e82a839",
+      "sha256": "033e035189ac91849bfc8320a05e9974e637a0351900d58e2e4201f7d77e7b2b",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -245,7 +341,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/projection_verify.py",
       "target": "bin/projections",
-      "sha256": "9485212f81e39cb859848df1dddc5732148a4c61c56447cd9316d7fdb2f37b0c",
+      "sha256": "cde68aa108ecdd620e8d5d99513df8ffe829d95c0fd1f71ed6fd388547b8e5dc",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -285,7 +381,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/tests/test-checkpoint-guard",
       "target": "bin/test-checkpoint-guard",
-      "sha256": "0d5a50755fe803f4b6dbe229dd1b2308208a957cd86408c12e0b6838154c89e6",
+      "sha256": "9e6cff813edaeade9d6b8e2b25a2502c3998aecf0c13832b5d81b4d497e69dd9",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -435,6 +531,14 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/tests/test-pre-merge-selfhost",
+      "target": "bin/test-pre-merge-selfhost",
+      "sha256": "67de0cb2917e6f6aab83bb53e8283888ff8ac11d9a963be0b2aff94352c20659",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/tests/test-pre-push-hook",
       "target": "bin/test-pre-push-hook",
       "sha256": "80cba79d2dde68cc347096876d6a3e47515f413c7478caf13c0febe51117486f",
@@ -499,9 +603,17 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/worktree/wt-adopt-pr",
+      "target": "bin/wt-adopt-pr",
+      "sha256": "fe21bf91d083f70836e0ede18641975907cd7109b26bae8ed00d7060a98fd906",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-close",
       "target": "bin/wt-close",
-      "sha256": "fa23716146cd5281bb8ea016b87d04ef4ea6891671cc35531d5b5f0bc9d639b1",
+      "sha256": "932a4fe51a61c332c24163e08d58dec485c9c312dc546c8a432a0ece54dfe08f",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -509,7 +621,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-create",
       "target": "bin/wt-create",
-      "sha256": "fcae12e739fa54b79790e20ab582b9f2f44d142163d3955ea2be8a5d5243638b",
+      "sha256": "8c39f157b19e00029dc7b976c745f8d39faac4b7db7abcc33982e45b47b12d03",
       "mode": "delegate",
       "note": "exec projection"
     },

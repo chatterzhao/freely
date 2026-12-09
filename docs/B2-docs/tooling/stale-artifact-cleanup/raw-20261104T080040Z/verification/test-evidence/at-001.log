@@ -1,0 +1,8 @@
+test_AT001_no_bak_files (__main__.StaleArtifactTests.test_AT001_no_bak_files) ... ok
+test_AT002_githooks_has_no_sh_copies (__main__.StaleArtifactTests.test_AT002_githooks_has_no_sh_copies) ... ok
+test_AT003_checker_passes (__main__.StaleArtifactTests.test_AT003_checker_passes) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.241s
+
+OK

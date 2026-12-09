@@ -1,0 +1,31 @@
+=== AT-003 RED (baseline develop) ===
+  [FAIL] example: github token URL: missing in credentials.env.example
+  [FAIL] example: gitee token URL: missing in credentials.env.example
+  [FAIL] example: github field: missing in credentials.env.example
+  [FAIL] example: gitee field: missing in credentials.env.example
+  [FAIL] example: chmod: missing in credentials.env.example
+  [FAIL] script: hidden input: no hidden read
+  [FAIL] script: chmod 600: no chmod 600
+  [FAIL] script: newline-safe rewrite: no dedupe+append
+  [FAIL] dispatch: bin/freely: no dispatch
+  [FAIL] adapter: doctor function: no credentials_doctor
+  [FAIL] adapter: gitee detection uses doctor: gitee not wired
+  [FAIL] adapter: github detection uses doctor: github not wired
+SUMMARY: 0 ok, 12 failed
+=== AT-003 GREEN (feature) ===
+  [ok] example: github token URL
+  [ok] example: gitee token URL
+  [ok] example: github field
+  [ok] example: gitee field
+  [ok] example: chmod
+  [ok] script: hidden input
+  [ok] script: chmod 600
+  [ok] script: newline-safe rewrite
+  [ok] dispatch: bin/freely
+  [ok] adapter: doctor function
+  [ok] adapter: gitee detection uses doctor
+  [ok] adapter: github detection uses doctor
+  [ok] doctor: github BLOCKING hint
+  [ok] doctor: gitee BLOCKING hint
+  [ok] doctor: token-only ok
+SUMMARY: 15 ok, 0 failed

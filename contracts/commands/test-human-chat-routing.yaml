@@ -1,0 +1,11 @@
+# Manifest for bin/test-human-chat-routing (scaffolded; set audit_status=audited after review)
+name: test-human-chat-routing
+inputs: []
+exit_codes: []
+platform_writes: []
+file_writes: []
+issues_closed: false
+gates: []
+dry_run: false
+idempotency: unknown
+audit_status: scaffolded

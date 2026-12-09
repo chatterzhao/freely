@@ -1,0 +1,11 @@
+# Manifest for bin/wt-status-all (scaffolded; set audit_status=audited after review)
+name: wt-status-all
+inputs: []
+exit_codes: []
+platform_writes: []
+file_writes: []
+issues_closed: false
+gates: []
+dry_run: false
+idempotency: unknown
+audit_status: scaffolded

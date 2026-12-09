@@ -109,12 +109,17 @@ PHASE
     if [[ -f "$_title_normalize" ]]; then
       python3 "$_title_normalize" --project "$ROOT_DIR" --raw-key "$_raw_key" || true
     fi
-    freely_wt_assert_raw_reconciled_readonly "$_raw_key" "$ROOT_DIR" || {
+    if ! freely_wt_assert_raw_reconciled_readonly "$_raw_key" "$ROOT_DIR"; then
+      # absorbed pending-close lane (raw-20261208T112238Z): the helper skips the
+      # LOCAL dimension only, so a failure here is a platform fact — never waive.
       echo "[PR-CREATE] raw replicas are inconsistent; resolve explicitly, then retry." >&2
       echo "[PR-CREATE] 判据：若本地 phase_state=absorbed 而平台 issue 仍 open，说明吸收未走 freely issue-sync promote-finalize" >&2
       echo "[PR-CREATE] 修复命令：freely issue-sync update <raw_key>；若本地 absorbed 且平台 open，再 freely issue-sync close <raw_key>（正向路径：freely issue-sync promote-finalize <raw_key>）" >&2
       exit 1
-    }
+    fi
+    if freely_wt_raw_absorbed_pending_close_lane "$_raw_key" "$ROOT_DIR"; then
+      echo "[PR-CREATE] raw replicas: skipped (absorbed pending platform close; sync-debt recorded) ✓"
+    fi
     echo "Step 0b/4: raw replicas reconciled ✓"
     fi
   fi
@@ -136,6 +141,48 @@ if [[ "$current_branch" == fix/raw-* || "$current_branch" == feature/raw-* ]]; t
   fi
 fi
 
+# ── Step 1b: sync local base ref to origin (concurrency-safe governance baseline) ──
+# The governance gate uses `--range $base..HEAD`. A stale local develop ref
+# makes other sessions' merged raws look like foreign issues in this PR
+# (raw-20261208T050226Z). Fast-forward the LOCAL ref to the just-fetched
+# origin ref under the same principle as pr-merge-guarded. This is a controlled
+# sync of the protected ref, not a rewrite: only fast-forward is allowed.
+echo "Step 1b/4: syncing local $base ref to origin/$base..."
+if git fetch origin "$base" 2>/dev/null; then
+  _origin_ref="refs/remotes/origin/$base"
+  if git rev-parse --verify --quiet "$_origin_ref" >/dev/null; then
+    _local_head="$(git rev-parse "$base" 2>/dev/null || true)"
+    _origin_head="$(git rev-parse "$_origin_ref")"
+    if [[ -n "$_local_head" ]] && git merge-base --is-ancestor "$_local_head" "$_origin_head" 2>/dev/null; then
+      # raw-20261208T145938Z: update-ref moves only the ref. When $base is the
+      # checked-out branch in the primary worktree, HEAD advances while the
+      # index/worktree stay put -> fake dirty files and a merge/stash retry
+      # loop. Use a real ff-only merge for the checked-out branch; keep
+      # update-ref for non-checked-out branches (pr-merge/wt-create pattern).
+      _current_branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+      _base_synced=0
+      if [[ "$_current_branch" == "$base" ]]; then
+        if ! git diff --quiet HEAD -- 2>/dev/null || ! git diff --cached --quiet 2>/dev/null; then
+          echo "  warning: $base worktree dirty; keeping local ref (gate uses local ref)" >&2
+        elif git merge --ff-only "$_origin_head" >/dev/null 2>&1; then
+          _base_synced=1
+        else
+          echo "  warning: cannot fast-forward checked-out $base; keeping local ref" >&2
+        fi
+      else
+        git update-ref "refs/heads/$base" "$_origin_head" && _base_synced=1
+      fi
+      if [[ "$_base_synced" -eq 1 ]]; then
+        echo "  local $base fast-forwarded to ${_origin_head:0:8}"
+      fi
+    elif [[ "$_local_head" != "$_origin_head" ]]; then
+      echo "  warning: local $base diverged from origin/$base; gate uses local ref" >&2
+    fi
+  fi
+else
+  echo "  warning: fetch origin $base failed; gate uses current local ref" >&2
+fi
+
 # ── Step 2a: epics-map alignment check ──
 echo "Step 2a/4: epics-map alignment..."
 if [[ -x "$ROOT_DIR/bin/check-epics-map" ]]; then
@@ -146,6 +193,22 @@ if [[ -x "$ROOT_DIR/bin/check-epics-map" ]]; then
   }
 else
   echo "[ERROR] check-epics-map not found — environment unusable (exit 2)" >&2
+  exit 2
+fi
+echo ""
+
+# ── Step 2x: cross-platform gate (fail-closed, same layer as epics-map) ──
+# Changed-only: only paths changed on this branch can introduce violations.
+# Single source: docs/CROSS_PLATFORM_CONTRACT.md + gate RULE_HELP.
+echo "Step 2b/4: cross-platform gate..."
+if [[ -x "$ROOT_DIR/bin/check-cross-platform" ]]; then
+  "$ROOT_DIR/bin/check-cross-platform" --project "$ROOT_DIR" --changed-only --base "$base" || {
+    echo ""
+    echo "cross-platform gate 未通过。请按 docs/CROSS_PLATFORM_CONTRACT.md 修复违规后重试。"
+    exit 1
+  }
+else
+  echo "[ERROR] check-cross-platform not found — environment unusable (exit 2)" >&2
   exit 2
 fi
 echo ""

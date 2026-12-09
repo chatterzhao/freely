@@ -81,8 +81,14 @@ _gh_close() {
 
 _gh_update() {
   local issue_number="$1" title="$2" body="$3" labels="$4"
-  _gh_write update "$issue_number" "$title" "$body" "$labels" >/dev/null 2>&1 || true
-  echo "ok"
+  # raw-20261207T072749Z §1.3: swallowing the write error and echoing ok
+  # made GitHub write failures undetectable, so `issue-sync update` reported
+  # success without writing.
+  # Mirror _gh_close: surface the real exit status to the caller.
+  if _gh_write update "$issue_number" "$title" "$body" "$labels" >/dev/null 2>&1; then
+    echo "ok"; return 0
+  fi
+  echo "fail"; return 1
 }
 
 # ── Gitee ops ────────────────────────────────────────────
@@ -100,7 +106,15 @@ _gitee_cli() {
 }
 
 _gitee_create()  { _gitee_cli create --title "${1:-}" --body "${2:-}"; }
-_gitee_update()  { _gitee_cli update "${1:-}" --title "${2:-}" --body "${3:-}"; }
+_gitee_update()  {
+  local num="${1:-}" title="${2:-}" body="${3:-}" labels="${4:-}"
+  local -a args=(update "$num" --title "$title" --body "$body")
+  # Preserve a cross-device `doing` claim: the document-derived labels never
+  # include it, and Gitee PATCH replaces the whole set (raw-20261208T080623Z).
+  [[ -n "$labels" ]] && args+=(--labels "$labels")
+  [[ -n "$labels" ]] && args+=(--preserve-doing)
+  _gitee_cli "${args[@]}"
+}
 _gitee_comment() { _gitee_cli comment "${1:-}" --body "${2:-}"; }
 
 _gitee_close() {

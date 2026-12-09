@@ -1,0 +1,9 @@
+test_AT001_mint_key_format (__main__.AdoptTests.test_AT001_mint_key_format) ... ok
+test_AT002_identity_detection (__main__.AdoptTests.test_AT002_identity_detection) ... ok
+test_AT003_adopt_creates_local_doc_and_renames (__main__.AdoptTests.test_AT003_adopt_creates_local_doc_and_renames) ... ok
+test_AT003_already_adopted_fails_closed (__main__.AdoptTests.test_AT003_already_adopted_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK

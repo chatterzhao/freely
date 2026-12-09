@@ -610,6 +610,80 @@ def select_repair_only_paths(paths: Iterable[str], args: argparse.Namespace) -> 
     return {p for p in paths if legacy_frontmatter_damaged(baseline_text(p, args))}
 
 
+_TERMINAL_RAW_PHASES = {"dropped", "absorbed"}
+
+
+def _flat_frontmatter(text: str) -> Dict[str, str]:
+    """Best-effort flat frontmatter read for historical lifecycle documents.
+
+    Deliberately plain-yaml only (like ``legacy_frontmatter_damaged``): the
+    gate must run on develop before any single-owner parser lands there.
+    Nested values are JSON-serialised so callers can compare them verbatim.
+    """
+    if not text.startswith("---"):
+        return {}
+    lines = text.split("\n")
+    closing = [i for i in range(1, len(lines)) if lines[i].strip() == "---"]
+    if not closing:
+        return {}
+    try:
+        data = yaml.safe_load("\n".join(lines[1:closing[0]])) or {}
+    except yaml.YAMLError:
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    flat: Dict[str, str] = {}
+    for key, value in data.items():
+        if isinstance(value, (dict, list)):
+            flat[str(key)] = json.dumps(value, sort_keys=True, ensure_ascii=False)
+        elif value is None:
+            flat[str(key)] = ""
+        else:
+            flat[str(key)] = str(value)
+    return flat
+
+
+def cross_raw_governance_repair_reason(
+    rel_path: str, args: argparse.Namespace
+) -> Optional[str]:
+    """Why a foreign-key issue doc is a supported cross-raw governance repair.
+
+    GATE 1b enforces one-raw-per-worktree. A branch may nonetheless repair a
+    *historical terminal* raw (#4833): that raw's issue doc was closed under a
+    different key, so a literal timestamp check deadlocks the repair while the
+    governance-only escape hatch forbids implementation paths.
+
+    The exemption is deliberately narrow and auditable:
+      * baseline frontmatter is a raw in a terminal state —
+        ``phase_state in {dropped, absorbed}`` and ``platform_state: closed``;
+      * the merge keeps it terminal (a repair must not revive a closed raw);
+      * ``promoted_children`` is unchanged (no new I-* may be smuggled in).
+
+    Everything else — including active raws and every implementation path —
+    stays under the normal gates. Returns ``None`` when the exemption does not
+    apply, otherwise a short reason suitable for a warning.
+    """
+    before = _flat_frontmatter(baseline_text(rel_path, args))
+    if before.get("kind") != "raw":
+        return None
+    if before.get("phase_state") not in _TERMINAL_RAW_PHASES:
+        return None
+    if before.get("platform_state", "").strip().lower() != "closed":
+        return None
+    try:
+        after = _flat_frontmatter(read_repo_text(rel_path))
+    except FileNotFoundError:
+        return None
+    if not after or after.get("phase_state") not in _TERMINAL_RAW_PHASES:
+        return None
+    if before.get("promoted_children", "") != after.get("promoted_children", ""):
+        return None
+    return (
+        f"cross-raw governance repair: historical terminal raw "
+        f"({before.get('phase_state')}, platform_state: closed) stays terminal"
+    )
+
+
 def parse_candidate_file(rel_path: str) -> List[CandidateRecord]:
     try:
         lines = read_repo_text(rel_path).splitlines(keepends=True)
@@ -1374,6 +1448,17 @@ def main() -> int:
                                         f"GATE 1: {issue_path} belongs to {iid}, not {branch_issue_key}, "
                                         f"but its baseline copy had damaged frontmatter that no lifecycle "
                                         f"could read — treated as a structural repair, not a second issue."
+                                    )
+                                    continue
+                                # #4833: a historical terminal raw may legitimately be repaired
+                                # from a different branch key. The helper only recognises a
+                                # baseline-dropped/absorbed + closed raw that stays terminal;
+                                # every foreign-key active raw is still rejected below.
+                                repair_reason = cross_raw_governance_repair_reason(issue_path, args)
+                                if repair_reason:
+                                    warnings.append(
+                                        f"GATE 1: {issue_path} belongs to {iid}, not {branch_issue_key}, "
+                                        f"but {repair_reason}; allowed as a supported cross-raw repair."
                                     )
                                     continue
                                 errors.append(_gate1_mismatch_msg(

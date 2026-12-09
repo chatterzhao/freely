@@ -15,6 +15,7 @@ SCRIPTS = HERE.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(SCRIPTS / "sync"))
 from issue_create_contract import platform_body
+from platform_roles import resolve_roles
 from raw_metadata_contract import read_issue
 from raw_reconciliation import inline_comment_texts, non_canonical_title_diagnostic, reconcile
 from raw_title_contract import find_local_heading
@@ -57,7 +58,12 @@ def _local_record(path: Path, raw_key: str) -> dict:
         # instead made any raw longer than that cap permanently content_diverged
         # (raw-20261204T124211Z), so the gate compares what a push would write.
         "body": platform_body(local_id, title, metadata, body),
-        "state": metadata.get("phase_state", ""),
+        # raw-20261208T110554Z: `phase_state` is the lifecycle state
+        # (proposed -> absorbed), not the platform mirror state. Using it here
+        # made every absorbed raw with an OPEN platform replica look divergent,
+        # deadlocking pr-create against the closeout gate's open-PR requirement.
+        # Legacy docs without `platform_state` keep the old fallback.
+        "state": metadata.get("platform_state") or metadata.get("phase_state", ""),
         "labels": labels,
         # platform_body() drops the comment channel from the body projection, so
         # the inline blocks must be handed over explicitly or the comment
@@ -66,7 +72,8 @@ def _local_record(path: Path, raw_key: str) -> dict:
     }
 
 
-def local_checks_enabled(require_local: bool, dropped_docs_only: bool) -> bool:
+def local_checks_enabled(require_local: bool, dropped_docs_only: bool,
+                         absorbed_pending_close: bool = False) -> bool:
     """Whether the LOCAL dimension participates in reconciliation.
 
     A dropped closeout document is judgment evidence, not a platform mirror:
@@ -75,7 +82,12 @@ def local_checks_enabled(require_local: bool, dropped_docs_only: bool) -> bool:
     so callers pass ``--dropped-docs-only`` to skip that dimension while every
     platform-to-platform fact stays fail-closed.
     """
-    return bool(require_local and not dropped_docs_only)
+    # absorbed-pending-close (raw-20261208T112238Z): the local mirror projects
+    # `closed` from absorbed while the platform issue is still open (platform
+    # close is gated on a PR to develop, which itself needs this gate to pass).
+    # Skip ONLY the local dimension; every platform-to-platform fact stays
+    # fail-closed. The caller records sync-debt by leaving the platform open.
+    return bool(require_local and not dropped_docs_only and not absorbed_pending_close)
 
 
 def main() -> int:
@@ -90,6 +102,12 @@ def main() -> int:
              "skip the LOCAL dimension; platform facts still block",
     )
     parser.add_argument(
+        "--absorbed-pending-close",
+        action="store_true",
+        help="absorbed raw whose platform issue is still open (pending close after "
+             "PR merge): skip ONLY the local dimension; platform facts still block",
+    )
+    parser.add_argument(
         "--allow-degraded",
         action="store_true",
         help="permit unreadable replicas, recording them as debt; facts still block",
@@ -99,21 +117,40 @@ def main() -> int:
     os.environ.setdefault("FREELY_PROJECT_ROOT", str(project))
     adapter = _load_adapter()
     local_path = project / "docs" / "B1-docs" / f"raw-{args.raw_key}" / "issue.md"
-    check_local = local_checks_enabled(args.require_local, args.dropped_docs_only)
+    check_local = local_checks_enabled(
+        args.require_local, args.dropped_docs_only, args.absorbed_pending_close
+    )
     local = _local_record(local_path, args.raw_key) if (check_local and local_path.is_file()) else None
     replicas = adapter.discover_raw_replicas(args.raw_key)
+    configured = adapter.configured_platforms()
+    roles = resolve_roles(configured, os.environ)
     receipt = reconcile(
         raw_key=args.raw_key,
-        configured_platforms=adapter.configured_platforms(),
+        configured_platforms=configured,
         replicas=replicas,
         local=local,
         allow_degraded=args.allow_degraded,
+        primary_platform=roles.primary,
+        intake_platforms=roles.intake,
     )
+    if roles.diagnostics:
+        # A misconfigured role is a configuration fact, not silent degradation
+        # (LAWS.md 4f/4g). Fail closed and surface the reason.
+        for detail in roles.diagnostics:
+            receipt["diagnostics"].append({
+                "scope": "configuration", "code": "role_config", "detail": detail,
+            })
+        receipt["ok"] = False
+        receipt["decision"] = "block"
     if args.dropped_docs_only:
         # Auditability: a read-only gate must record that it skipped a dimension,
         # never degrade silently.
         receipt["lane"] = "dropped-docs-only"
         receipt["local_checks"] = "skipped"
+    elif args.absorbed_pending_close:
+        receipt["lane"] = "absorbed-pending-close"
+        receipt["local_checks"] = "skipped"
+        receipt["sync_debt"] = "platform close pending after PR merge"
     # Title identity is a fact just like divergence, but it stays a separate
     # diagnostic: callers may normalise it externally and re-run this gate.
     for platform, replica in replicas.items():

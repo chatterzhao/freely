@@ -1,0 +1,17 @@
+GATE_SOURCE_ROOT=D:/code/my-freely/freely-worktrees/test-pre-merge-20261204T120324Z-cross-raw-governance-repair
+python3 docs/system/workspace/scripts/tests/test-cross-raw-governance-repair.py
+
+  [info] gate module unusable (AttributeError); running against a no-capability stub
+=== HELPER: cross-raw governance repair classification ===
+  [FAIL] AT-401 terminal dropped raw is exempted (got None)
+  [FAIL] AT-402 terminal absorbed raw is exempted (got None)
+  [ok] AT-403 active raw is NOT exempted (got None)
+  [ok] AT-404 revived raw is NOT exempted (got None)
+  [ok] AT-404 non-closed platform is NOT exempted (got None)
+  [ok] AT-405 changed promoted_children is NOT exempted (got None)
+=== WIRING: GATE 1b calls the helper ===
+  [ok] AT-406 GATE 1b block marker found
+  [FAIL] AT-406 GATE 1b block calls cross_raw_governance_repair_reason
+  [ok] AT-406 GATE 1b block records a warning on exemption
+SUMMARY: 6 ok, 3 failed
+EXIT=1

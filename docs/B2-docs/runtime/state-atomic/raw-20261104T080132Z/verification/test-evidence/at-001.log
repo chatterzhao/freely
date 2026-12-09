@@ -1,0 +1,8 @@
+test_atomic_write_fields (__main__.WorkcellStateAtomicTests.test_atomic_write_fields) ... ok
+test_corrupt_detection (__main__.WorkcellStateAtomicTests.test_corrupt_detection) ... ok
+test_workcell_writer_uses_atomic_helper (__main__.WorkcellStateAtomicTests.test_workcell_writer_uses_atomic_helper) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.035s
+
+OK

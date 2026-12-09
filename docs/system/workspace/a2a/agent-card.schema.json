@@ -1,0 +1,222 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Freely Worker Agent Card - A2A compatible with Freely extensions",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "JSON Schema 引用"
+    },
+    "name": {
+      "type": "string",
+      "description": "Agent 名称",
+      "examples": [
+        "Freely Worker",
+        "Freely Manager"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "description": "Agent 功能描述",
+      "examples": [
+        "Freely Worker Agent with worktree isolation"
+      ]
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Agent 服务 URL"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Agent 版本"
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "streaming": {
+          "type": "boolean",
+          "description": "是否支持 SSE 流式推送"
+        },
+        "pushNotifications": {
+          "type": "boolean",
+          "description": "是否支持推送通知"
+        },
+        "stateTransitions": {
+          "type": "boolean",
+          "description": "是否支持状态转换推送"
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "description": "Agent 支持的 skills 列表",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Skill ID",
+            "examples": [
+              "freely-workflow-guarded-execution",
+              "freely-workflow-guarded-execution"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Skill 名称"
+          },
+          "description": {
+            "type": "string",
+            "description": "Skill 描述"
+          },
+          "inputModes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "支持输入模式",
+            "examples": [
+              [
+                "text",
+                "json"
+              ]
+            ]
+          },
+          "outputModes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "支持输出模式"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      }
+    },
+    "authentication": {
+      "type": "object",
+      "description": "认证配置",
+      "properties": {
+        "schemes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "支持的认证方案"
+        }
+      }
+    },
+    "defaultErrorHandlingMode": {
+      "type": "string",
+      "enum": [
+        "text",
+        "developer",
+        "agentic"
+      ],
+      "description": "默认错误处理模式"
+    },
+    "freely": {
+      "type": "object",
+      "description": "Freely 扩展字段",
+      "properties": {
+        "agentType": {
+          "type": "string",
+          "enum": [
+            "manager",
+            "worker"
+          ],
+          "description": "Agent 类型"
+        },
+        "worktreeIsolation": {
+          "type": "boolean",
+          "description": "是否支持 worktree 隔离"
+        },
+        "worktreeRoot": {
+          "type": "string",
+          "description": "Worktree 根目录路径"
+        },
+        "supportedStates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "支持的 A2A 标准状态列表"
+        },
+        "a2aSchema": {
+          "type": "string",
+          "format": "uri",
+          "description": "A2A Task JSON Schema URL"
+        },
+        "supportedSkills": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Freely skill 列表"
+        },
+        "transport": {
+          "type": "string",
+          "enum": [
+            "unix-domain-socket",
+            "http"
+          ],
+          "description": "传输层类型"
+        },
+        "socketPath": {
+          "type": "string",
+          "description": "Unix Domain Socket 路径"
+        },
+        "runtime": {
+          "type": "object",
+          "description": "Freely runtime 配置",
+          "properties": {
+            "version": {
+              "type": "string",
+              "description": "Freely runtime 版本"
+            },
+            "tool": {
+              "type": "string",
+              "description": "AI CLI 工具类型"
+            },
+            "model": {
+              "type": "string",
+              "description": "AI 模型"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "step"
+              ],
+              "description": "执行模式"
+            }
+          }
+        },
+        "projectRoot": {
+          "type": "string",
+          "description": "托管项目根目录"
+        },
+        "branch": {
+          "type": "string",
+          "description": "当前分支"
+        }
+      },
+      "required": [
+        "agentType"
+      ]
+    }
+  },
+  "required": [
+    "name",
+    "description",
+    "url",
+    "version",
+    "capabilities",
+    "skills"
+  ]
+}
