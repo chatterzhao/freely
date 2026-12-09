@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/git-worktree/branch-pr/raw-20261209T084530Z/i
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-09T08:45:32Z'
-updated_at: '2026-12-09T09:20:00Z'
+updated_at: '2026-12-09T09:15:46Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261209T084530Z-A
 source_candidate: ''
