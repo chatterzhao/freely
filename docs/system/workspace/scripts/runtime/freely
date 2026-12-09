@@ -21386,6 +21386,23 @@ CFG_EXISTS
   if [[ -z "$_platforms" ]]; then
     _platforms="$(detect_repo_platforms "$project")"
     [[ -z "$_platforms" ]] || { upsert_config_key "$project" FREELY_REPO_PLATFORMS "$_platforms"; log_info "detected FREELY_REPO_PLATFORMS=$_platforms from git remotes"; }
+    # raw-20261209T065642Z: origin is the authoritative platform. Derive
+    # primary/intake from it unless the user already configured roles.
+    _roles="$(detect_repo_platform_roles "$project")"
+    _primary="$(printf '%s
+' "$_roles" | sed -n 's/^primary=//p' | head -1 || true)"
+    _configured_primary="$(grep -E '^[[:space:]]*FREELY_PRIMARY_PLATFORM[[:space:]]*=' "$project/.freely/config.toml" 2>/dev/null | sed 's/^[^=]*=[[:space:]]*"\?//;s/"[[:space:]]*$//' | head -1 || true)"
+    if [[ -n "$_primary" && -z "$_configured_primary" ]]; then
+      upsert_config_key "$project" FREELY_PRIMARY_PLATFORM "$_primary"
+      local _intake="" _p
+      IFS=',' read -ra _plats <<<"$_platforms"
+      for _p in "${_plats[@]}"; do
+        [[ "$_p" == "$_primary" ]] && continue
+        _intake="${_intake:+${_intake},}$_p"
+      done
+      [[ -n "$_intake" ]] && upsert_config_key "$project" FREELY_INTAKE_PLATFORMS "$_intake"
+      log_info "derived platform roles: primary=$_primary intake=${_intake:-<none>} from origin remote"
+    fi
   fi
   if [[ -z "$_platforms" ]]; then
     cat >&2 <<'PLATFORM_GATE'
