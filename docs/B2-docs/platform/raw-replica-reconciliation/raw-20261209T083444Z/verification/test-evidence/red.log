@@ -1,0 +1,6 @@
+### RED @ 2026-12-09T10:45:16Z (pre-fix)
+Traceback (most recent call last):
+  File "/workspace/freely-worktrees/fix-raw-20261209T083444Z-replica-labels-single-source/docs/system/workspace/scripts/tests/test-replica-discovery-unregistered.py", line 19, in <module>
+    import replica_registry as rr  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'replica_registry'
