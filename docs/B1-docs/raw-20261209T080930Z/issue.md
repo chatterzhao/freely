@@ -14,17 +14,18 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/5195
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
+canonical_issue_path: docs/B2-docs/runtime/acp-session-usage-accounting/raw-20261209T080930Z/issues/I-20261209T080930Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-09T08:09:31Z'
-updated_at: '2026-12-09T17:12:31+08:00'
+updated_at: '2026-12-09T10:25:55Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
 platform_state: open
-promoted_children: []
+promoted_children:
+- I-20261209T080930Z-A
 source_candidate: ''
 completed_at: ''
 closeout_note: ''
