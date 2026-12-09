@@ -1,0 +1,13 @@
+$ python3 docs/system/workspace/scripts/tests/test-doing-release-session-gate.py
+test_empty_session_matches_empty_record (__main__.ReleaseSessionGateTests.test_empty_session_matches_empty_record) ... ok
+test_foreign_session_blocks (__main__.ReleaseSessionGateTests.test_foreign_session_blocks) ... ok
+test_human_authorized_requires_reason (__main__.ReleaseSessionGateTests.test_human_authorized_requires_reason) ... ok
+test_human_authorized_takeover (__main__.ReleaseSessionGateTests.test_human_authorized_takeover) ... ok
+test_mine_release_removes_label (__main__.ReleaseSessionGateTests.test_mine_release_removes_label) ... ok
+test_no_local_record_blocks (__main__.ReleaseSessionGateTests.test_no_local_record_blocks) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.005s
+
+OK
+rc=0

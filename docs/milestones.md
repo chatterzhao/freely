@@ -1,3 +1,21 @@
+## M-20261209T060938Z-A
+- title: fix — doing 认领按 session 判归属，release-doing 补校验防抢
+- status: active
+### candidate_issues
+1. `C-20261209T060938Z-A`
+- milestone: M-20261209T060938Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T060938Z-A`
+- promoted_issue_path: docs/B2-docs/platform/doing-claim-lifecycle/raw-20261209T060938Z/issues/I-20261209T060938Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T060938Z/candidates.md#C-20261209T060938Z-A
+### committed_issues
+### completed_issues
+1. `I-20261209T060938Z-A`
+- milestone: M-20261209T060938Z-A
+- status: completed
+- completed_at: 2026-12-09T10:45:00Z
+- issue_path: docs/B2-docs/platform/doing-claim-lifecycle/raw-20261209T060938Z/issues/I-20261209T060938Z-A.md
+
 ## M-20261209T032410Z-A
 - title: fix — 治理文档与能力真源对齐（AGENTS.example / ibm-framework / project-docs）
 - status: active

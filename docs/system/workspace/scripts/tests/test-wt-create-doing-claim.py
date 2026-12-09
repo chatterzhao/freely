@@ -9,6 +9,8 @@ RED on develop baseline: platform-adapter has no claim_doing / doing-label
 add-remove capability at all (AttributeError on import-time access).
 """
 import importlib.util
+import os
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -87,7 +89,21 @@ class DoingClaimTests(unittest.TestCase):
         g = FakeHandler("gitee", "IL0NEM", ["doing", "severity/p2"])
         h = FakeHandler("github", "4843", ["doing"])
         self._wire([g, h])
-        result = pa.release_doing("20261205T084654Z")
+        # raw-20261209T060938Z: release-doing is now session-gated. A local
+        # ownership record whose session matches the current session must exist
+        # before the label may be removed (isolated in a temp project root so
+        # the test never writes the real repo's .freely/doing-claims/).
+        with tempfile.TemporaryDirectory(prefix="freely-claim-td-") as td:
+            old_root = os.environ.get("FREELY_PROJECT_ROOT")
+            os.environ["FREELY_PROJECT_ROOT"] = td
+            try:
+                pa.write_local_ownership("20261205T084654Z")
+                result = pa.release_doing("20261205T084654Z")
+            finally:
+                if old_root is None:
+                    os.environ.pop("FREELY_PROJECT_ROOT", None)
+                else:
+                    os.environ["FREELY_PROJECT_ROOT"] = old_root
         self.assertIn("gitee", result.get("released", []))
         self.assertIn("github", result.get("released", []))
         self.assertIn("doing", g.removed)

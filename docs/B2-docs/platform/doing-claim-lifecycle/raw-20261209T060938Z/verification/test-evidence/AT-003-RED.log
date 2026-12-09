@@ -1,0 +1,2 @@
+old test_release_removes_doing (no local record) would block under new gate
+rc=1

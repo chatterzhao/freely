@@ -1,0 +1,22 @@
+$ python3 test-wt-create-doing-claim.py && test-claim-lease-ttl.py && test-doing-status-readonly.py && test-wt-claim-decision-exit-code.py
+--- test-wt-create-doing-claim.py ---
+----------------------------------------------------------------------
+Ran 4 tests in 0.020s
+
+OK
+--- test-claim-lease-ttl.py ---
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+OK
+--- test-doing-status-readonly.py ---
+----------------------------------------------------------------------
+Ran 3 tests in 0.016s
+
+OK
+--- test-wt-claim-decision-exit-code.py ---
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+rc=0

@@ -1531,6 +1531,18 @@ def _audit_log(raw_key: str, action: str, detail: dict) -> None:
         pass
 
 
+def current_session() -> str:
+    """Single stable session identity (raw-20261209T060938Z).
+
+    Cross-device/cross-harness unique. Empty only when the runtime has not
+    injected a session (bare shell), in which case session-based ownership
+    cannot be distinguished across restarts but same-machine records still
+    match ("" == "").
+    """
+    return (os.environ.get("CODEBUDDY_SESSION_ID")
+            or os.environ.get("CLAUDE_SESSION_ID") or "")
+
+
 def read_local_ownership(raw_key: str) -> dict | None:
     path = _claim_file(raw_key)
     if not path.is_file():
@@ -1605,6 +1617,50 @@ def write_local_ownership(raw_key: str, *, session: str = "", agent: str = "",
     tmp.write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
     tmp.replace(path)
     _audit_log(raw_key, "claim", {"session": rec["session"], "agent": rec["agent"]})
+    return rec
+
+
+def takeover_local_ownership(raw_key: str, *, from_session: str, to_session: str,
+                             reason: str, authorized_by: str = "") -> dict:
+    """Atomically reassign local ownership (human-authorized takeover).
+
+    Rewrites the record to the new session with a from->to + reason trail and
+    keeps the platform `doing` label in place (still held, now by the new
+    holder) — a takeover is NOT a release-then-claim. Never deletes the prior
+    holder's branch/worktree/PR. A single tmp+replace write is atomic under
+    the same machine (raw-20261209T060938Z).
+    """
+    import datetime as _dt
+    prev = read_local_ownership(raw_key) or {}
+    lease = _claim_lease_fields()
+    now = _dt.datetime.now(_dt.timezone.utc).isoformat()
+    rec = {
+        "raw_key": raw_key,
+        "session": to_session,
+        "agent": str(os.environ.get("FREELY_AGENT", "")),
+        "device": str(os.environ.get("FREELY_DEVICE", "")),
+        "harness": str(os.environ.get("FREELY_HARNESS")
+                       or os.environ.get("AGENT_AI_TOOL") or ""),
+        "worktree": prev.get("worktree", ""),
+        "heartbeat_at": lease["heartbeat_at"],
+        "lease_expires_at": lease["lease_expires_at"],
+        "claimed_at": prev.get("claimed_at") or now,
+        "updated_at": now,
+        "takeover": {
+            "from_session": from_session,
+            "to_session": to_session,
+            "reason": reason,
+            "authorized_by": authorized_by,
+        },
+    }
+    path = _claim_file(raw_key)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(path)
+    _audit_log(raw_key, "takeover", {
+        "from_session": from_session, "to_session": to_session,
+        "reason": reason, "authorized_by": authorized_by})
     return rec
 
 
@@ -1766,12 +1822,47 @@ def wt_claim_decision(raw_key: str) -> tuple[dict, int]:
             "message": "claim incomplete (degraded); proceeding with sync-debt"}, 1
 
 
-def release_doing(raw_key: str) -> dict:
-    """Remove the `doing` label from the authoritative claim set (wt-close / dropped).
+def release_doing(raw_key: str, *, human_authorized: bool = False,
+                  reason: str = "", authorized_by: str = "") -> dict:
+    """Remove the `doing` label, gated by session ownership (raw-20261209T060938Z).
 
-    Mirrors ``claim_doing``: with roles configured, only the primary ever
-    carries the label, so release must only touch the primary.
+    Identity is session-only. `mine` = local record session == current session
+    (both may be empty, the degenerate same-machine case). Any other state is
+    "not mine" and is blocked unless `--human-authorized --reason` turns this
+    call into an atomic takeover (reassign to the current session, keep the
+    platform label, never delete the prior holder's branch/worktree/PR).
+
+    Platform read failures are `degraded` (debt), never a fabricated absence.
     """
+    local = read_local_ownership(raw_key)
+    local_session = str((local or {}).get("session", "") or "")
+    current = current_session()
+
+    if human_authorized:
+        if not (reason or "").strip():
+            return {"decision": "blocked", "code": "reason_required",
+                    "message": "--human-authorized requires --reason '人类原话'"}
+        reason = reason.strip()
+        authorized_by = (authorized_by or "").strip()
+        takeover_local_ownership(raw_key, from_session=local_session,
+                                 to_session=current, reason=reason,
+                                 authorized_by=authorized_by)
+        return {"decision": "takeover", "from_session": local_session,
+                "to_session": current, "reason": reason,
+                "authorized_by": authorized_by,
+                "message": "takeover recorded; platform doing label retained (atomic reassign)"}
+
+    if local is None:
+        return {"decision": "blocked", "code": "no_local_record",
+                "message": "no local doing record for this raw; the doing label was not "
+                           "placed by this session — refusing to remove it. If a human "
+                           "authorized a takeover, re-run with --human-authorized --reason '...'"}
+    if local_session != current:
+        return {"decision": "blocked", "code": "foreign_session",
+                "message": f"doing is held by session '{local_session}', not this session "
+                           f"('{current}'). Refusing to remove it. Wait for the holder to "
+                           "wt-close, or re-run with --human-authorized --reason '...'."}
+
     platforms = _claim_platforms()
     released: list[str] = []
     degraded: list[str] = []
@@ -1790,7 +1881,8 @@ def release_doing(raw_key: str) -> dict:
             released.append(platform)
         else:
             failures[platform] = result
-    return {"released": released, "failures": failures, "degraded": degraded}
+    return {"decision": "released", "released": released,
+            "failures": failures, "degraded": degraded}
 
 
 def close_issue(local_id: str, platform_ids: dict = None, close_reason: str = "", comment_body: str = "") -> dict[str, dict]:
@@ -3394,19 +3486,38 @@ if __name__ == "__main__":
         raise SystemExit(0 if rec else 1)
     elif len(a) > 1 and a[1] == "doing-abandon":
         key = a[2] if len(a) > 2 else ""
-        ok = abandon_local_ownership(key)
-        # also release the platform label so the task returns to the pool
+        # raw-20261209T060938Z: abandoning a claim is ownership-gated too. Call
+        # release_doing FIRST (it validates ownership via session, and removes
+        # the platform label only when mine), then clear the local record.
         rel = release_doing(key)
+        ok = False
+        if rel.get("decision") == "released":
+            ok = abandon_local_ownership(key)
         print(json.dumps({"local_removed": ok, "release": rel}, indent=2, ensure_ascii=False))
-        raise SystemExit(0 if not rel.get("failures") else 1)
+        raise SystemExit(0 if rel.get("decision") == "released" and not rel.get("failures") else 1)
     elif len(a) > 1 and a[1] == "claim-doing":
         result = claim_doing(a[2] if len(a) > 2 else "")
         print(json.dumps(result, indent=2, ensure_ascii=False))
         raise SystemExit(0 if result.get("acquired") else (3 if result.get("claimed") else 1))
     elif len(a) > 1 and a[1] == "release-doing":
-        result = release_doing(a[2] if len(a) > 2 else "")
+        key = a[2] if len(a) > 2 else ""
+        human = False
+        reason = ""
+        authorized_by = ""
+        i = 3
+        while i < len(a):
+            if a[i] == "--human-authorized":
+                human = True
+            elif a[i] == "--reason" and i + 1 < len(a):
+                reason = a[i + 1]; i += 1
+            elif a[i] == "--authorized-by" and i + 1 < len(a):
+                authorized_by = a[i + 1]; i += 1
+            i += 1
+        result = release_doing(key, human_authorized=human, reason=reason,
+                               authorized_by=authorized_by)
         print(json.dumps(result, indent=2, ensure_ascii=False))
-        raise SystemExit(0 if not result.get("failures") else 1)
+        raise SystemExit(0 if result.get("decision") in ("released", "takeover")
+                         and not result.get("failures") else 1)
     elif len(a) > 1 and a[1] == "issue-write-one":
         # #4166: single-platform write used by bin/issue-sync and
         # bin/issue-sync-bootstrap so no shell script calls `gh`/`gitee-issue.py`
