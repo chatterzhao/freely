@@ -20,12 +20,12 @@ last_synced_comment_at:
   gitee: '2026-12-09T12:59:57Z'
 hash: ''
 created_at: '2026-12-09T08:46:20Z'
-updated_at: '2026-12-09T12:59:57Z'
+updated_at: '2026-12-09T13:00:16Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261209T084620Z-A
 source_candidate: ''
