@@ -5446,3 +5446,21 @@
 - issue_path: docs/B2-docs/ibm/scan-platform-adapter/raw-20261209T104351Z/issues/I-20261209T104351Z-A.md
 ### completed_issues
 1. `I-20261209T104351Z-A`
+
+## M-20261209T035444Z-A
+- title: docs — availability-manager ACP 模型对齐
+- status: active
+### candidate_issues
+1. `C-20261209T035444Z-A`
+- milestone: M-20261209T035444Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T035444Z-A`
+- promoted_issue_path: docs/B2-docs/skills/skill-merge-compat/raw-20261209T035444Z/issues/I-20261209T035444Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T035444Z/candidates.md#C-20261209T035444Z-A
+### committed_issues
+1. `I-20261209T035444Z-A`
+- milestone: M-20261209T035444Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/skills/skill-merge-compat/raw-20261209T035444Z/issues/I-20261209T035444Z-A.md
+
+### completed_issues
