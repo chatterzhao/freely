@@ -16,7 +16,7 @@ import tempfile
 import tomllib
 import unittest
 
-ROOT = pathlib.Path(__file__).resolve().parents[5]
+ROOT = pathlib.Path(__file__).resolve().parents[6]
 RUNTIME = ROOT / "docs" / "system" / "workspace" / "scripts" / "runtime"
 STATUS = RUNTIME / "harness_status.py"
 SELECT = RUNTIME / "harness_select.py"
