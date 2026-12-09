@@ -1,0 +1,4 @@
+# GREEN: after initialising supervisor/watchdog/dispatcher_candidates="" and guarding AGENT_AI_TOOL
+$ bash docs/system/workspace/scripts/tests/test-daemon-stop-candidates-unbound.sh
+OK: daemon stop exited without unbound variable
+exit=0
