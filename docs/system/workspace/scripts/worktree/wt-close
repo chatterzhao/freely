@@ -1754,12 +1754,19 @@ if [[ "$branch" == test-pre-merge-* ]]; then
       local_sha=$(git rev-parse develop 2>/dev/null || echo "")
 
       if [[ "$local_sha" != "$authoritative_sha" ]]; then
-        if git diff --quiet HEAD 2>/dev/null; then
-          echo "wt-close: updating local develop to $(git rev-parse --short "$authoritative_sha")..."
+        _primary_wt="$(git worktree list --porcelain 2>/dev/null | awk '$1=="worktree"{wt=$2} $1=="HEAD" && $2 ~ /^[0-9a-f]{40}$/{print wt; exit}')"
+        _checked_out="$(git -C "$_primary_wt" rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+        if [[ "$_checked_out" == "develop" ]]; then
+          if git -C "$_primary_wt" diff --quiet HEAD -- 2>/dev/null && git -C "$_primary_wt" diff --cached --quiet 2>/dev/null; then
+            echo "wt-close: fast-forwarding checked-out develop to $(git rev-parse --short "$authoritative_sha")..."
+            git -C "$_primary_wt" merge --ff-only "$authoritative_sha" >/dev/null 2>&1
+            echo "wt-close: local develop synced ✓"
+          else
+            echo "wt-close: warning - checked-out develop is dirty, skipping local sync" >&2
+          fi
+        else
           git update-ref refs/heads/develop "$authoritative_sha"
           echo "wt-close: local develop synced ✓"
-        else
-          echo "wt-close: warning - local develop is dirty, skipping local sync" >&2
         fi
       fi
 
