@@ -75,7 +75,10 @@ if [[ "${1:-}" == "docs" ]]; then
     shift
     exec "$ROOT_DIR/bin/docs-validate" "$@"
   fi
-  echo "usage: freely docs validate [--json]" >&2
+  if [[ "${1:-}" == "migrate" || "${1:-}" == "scan" ]]; then
+    exec "$ROOT_DIR/bin/docs" "$@"
+  fi
+  echo "usage: freely docs {validate|migrate|scan|check-usage} [--json]" >&2
   exit 2
 fi
 if [[ "${1:-}" == "commands" ]]; then
