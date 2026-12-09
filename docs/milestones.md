@@ -5320,6 +5320,24 @@
 - phase_state: completed
 - issue_path: docs/B2-docs/skills/skill-merge-compat/raw-20261209T035424Z/issues/I-20261209T035424Z-A.md
 
+## M-20261209T080930Z-A
+- title: fix — ACP usage 字段命名兼容（camelCase 工具上下文追踪失效）
+- status: active
+### candidate_issues
+1. `C-20261209T080930Z-A`
+- milestone: M-20261209T080930Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T080930Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/acp-session-usage-accounting/raw-20261209T080930Z/issues/I-20261209T080930Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T080930Z/candidates.md#C-20261209T080930Z-A
+### committed_issues
+1. `I-20261209T080930Z-A`
+- milestone: M-20261209T080930Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/acp-session-usage-accounting/raw-20261209T080930Z/issues/I-20261209T080930Z-A.md
+
+### completed_issues
+
 ## M-20261209T084530Z-A
 - title: fix — merge 锁陈旧持有者回收（跨平台存活判据）
 - status: active
@@ -5357,6 +5375,40 @@
 
 ### completed_issues
 
+## M-20261209T080904Z-A
+- title: fix — fork 能力改由 registry 声明驱动
+- status: active
+### candidate_issues
+1. `C-20261209T080904Z-A`
+- milestone: M-20261209T080904Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T080904Z-A`
+- promoted_issue_path: docs/B2-docs/config/tool-registry/raw-20261209T080904Z/issues/I-20261209T080904Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T080904Z/candidates.md#C-20261209T080904Z-A
+### committed_issues
+1. `I-20261209T080904Z-A`
+- milestone: M-20261209T080904Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/config/tool-registry/raw-20261209T080904Z/issues/I-20261209T080904Z-A.md
+
+### completed_issues
+## M-20261209T032431Z-A
+- title: docs — CONSTITUTION §7 ACP 对齐
+- status: active
+### candidate_issues
+1. `C-20261209T032431Z-A`
+- milestone: M-20261209T032431Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T032431Z-A`
+- promoted_issue_path: docs/B2-docs/docs/governance-alignment/raw-20261209T032431Z/issues/I-20261209T032431Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T032431Z/candidates.md#C-20261209T032431Z-A
+### committed_issues
+1. `I-20261209T032431Z-A`
+- milestone: M-20261209T032431Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/docs/governance-alignment/raw-20261209T032431Z/issues/I-20261209T032431Z-A.md
+
+### completed_issues
 ## M-20261209T083444Z-A
 - title: fix — replica 副本跨状态发现 + 未登记副本诊断
 - status: active
@@ -5410,3 +5462,93 @@
 - milestone: M-20261209T104345Z-A
 - status: in_dev
 - issue_path: docs/B2-docs/ibm/scan-platform-adapter/raw-20261209T104345Z/issues/I-20261209T104345Z-A.md
+
+## M-20261209T035444Z-A
+- title: docs — availability-manager ACP 模型对齐
+- status: active
+### candidate_issues
+1. `C-20261209T035444Z-A`
+- milestone: M-20261209T035444Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T035444Z-A`
+- promoted_issue_path: docs/B2-docs/skills/skill-merge-compat/raw-20261209T035444Z/issues/I-20261209T035444Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T035444Z/candidates.md#C-20261209T035444Z-A
+### committed_issues
+1. `I-20261209T035444Z-A`
+- milestone: M-20261209T035444Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/skills/skill-merge-compat/raw-20261209T035444Z/issues/I-20261209T035444Z-A.md
+
+### completed_issues
+
+## M-20261209T113234Z-A
+- title: fix — update-ref 判据改为「主管工位 checkout」
+- status: active
+### candidate_issues
+1. `C-20261209T113234Z-A`
+- milestone: M-20261209T113234Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T113234Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/branch-pr/raw-20261209T113234Z/issues/I-20261209T113234Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T113234Z/candidates.md#C-20261209T113234Z-A
+### committed_issues
+1. `I-20261209T113234Z-A`
+- milestone: M-20261209T113234Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/git-worktree/branch-pr/raw-20261209T113234Z/issues/I-20261209T113234Z-A.md
+
+### completed_issues
+
+## M-20261209T104357Z-A
+- title: fix — doing 归属判定与授权释放
+- status: active
+### candidate_issues
+1. `C-20261209T104357Z-A`
+- milestone: M-20261209T104357Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T104357Z-A`
+- promoted_issue_path: docs/B2-docs/platform/doing-claims/raw-20261209T104357Z/issues/I-20261209T104357Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T104357Z/candidates.md#C-20261209T104357Z-A
+### committed_issues
+1. `I-20261209T104357Z-A`
+- milestone: M-20261209T104357Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/doing-claims/raw-20261209T104357Z/issues/I-20261209T104357Z-A.md
+
+### completed_issues
+
+## M-20261209T065642Z-A
+- title: fix — init 按 origin 推导平台角色
+- status: active
+### candidate_issues
+1. `C-20261209T065642Z-A`
+- milestone: M-20261209T065642Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T065642Z-A`
+- promoted_issue_path: docs/B2-docs/config/platform-roles/raw-20261209T065642Z/issues/I-20261209T065642Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T065642Z/candidates.md#C-20261209T065642Z-A
+### committed_issues
+1. `I-20261209T065642Z-A`
+- milestone: M-20261209T065642Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/config/platform-roles/raw-20261209T065642Z/issues/I-20261209T065642Z-A.md
+
+### completed_issues
+
+## M-20261209T080757Z-A
+- title: fix — slot base_tool 以 registry 为准
+- status: active
+### candidate_issues
+1. `C-20261209T080757Z-A`
+- milestone: M-20261209T080757Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T080757Z-A`
+- promoted_issue_path: docs/B2-docs/config/tool-registry/raw-20261209T080757Z/issues/I-20261209T080757Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T080757Z/candidates.md#C-20261209T080757Z-A
+### committed_issues
+1. `I-20261209T080757Z-A`
+- milestone: M-20261209T080757Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/config/tool-registry/raw-20261209T080757Z/issues/I-20261209T080757Z-A.md
+
+### completed_issues

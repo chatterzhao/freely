@@ -1,0 +1,14 @@
+raw-20261209T080930Z source-dir: /workspace/freely-worktrees/fix-raw-20261209T080930Z-usage-field-naming/docs/system/workspace/scripts/runtime
+[FAIL] AT-001 acp_usage.py exists — FileNotFoundError: [Errno 2] No such file or directory: '/workspace/freely-worktrees/fix-raw-20261209T080930Z-usage-field-naming/docs/system/workspace/scripts/runtime/acp_usage.py'
+[FAIL] AT-001 camelCase mapping — normalizer module missing
+[FAIL] AT-002 bridge ratio write — normalizer module missing
+[FAIL] AT-003 legacy regression — normalizer module missing
+[FAIL] AT-004 acp_usage.py is the declared single source
+[FAIL] AT-004 bridge imports normalize_usage
+[FAIL] AT-004 client imports normalize_usage
+[FAIL] AT-004 bridge calls normalize_usage
+[FAIL] AT-004 client calls normalize_usage
+[FAIL] AT-004 bridge no longer hardcodes usage.get("total_tokens")
+[FAIL] AT-004 client no longer hardcodes prompt_cache_hit_tokens fallback
+[FAIL] AT-004 client no longer hardcodes cache_read_input_tokens fallback
+SUMMARY: 0 ok, 12 failed

@@ -25,6 +25,13 @@ import time
 from abc import ABC, abstractmethod
 from pathlib import Path
 
+# Single source of truth for ACP usage key naming (raw-20261209T080930Z).
+# The path insert keeps direct execution and importlib-based tests identical.
+_RUNTIME_DIR = os.path.dirname(os.path.abspath(__file__))
+if _RUNTIME_DIR not in sys.path:
+    sys.path.insert(0, _RUNTIME_DIR)
+from acp_usage import normalize_usage  # noqa: E402
+
 
 # ── Transport abstraction ───────────────────────────────────────────
 
@@ -609,14 +616,15 @@ def main():
             prompt_kb = len(prompt_text.encode("utf-8")) / 1024
             print(f"[TIMING] transport_connect={(t_session - t_start):.1f}s session_new={0:.1f}s prompt_wait={(t_done - t_before):.1f}s total={(t_done - t_start):.1f}s prompt_size={prompt_kb:.1f}kb", flush=True)
 
-            usage = prompt_result.get("usage") or {}
+            # One normalizer for snake_case / OpenAI / camelCase families
+            # (raw-20261209T080930Z); total_tokens may be derived from input+output.
+            usage = normalize_usage(prompt_result.get("usage") or {})
             prompt_bytes = len(prompt_text.encode('utf-8'))
-            # Supports both Anthropic and DeepSeek cache field names
-            cache_hit = usage.get("cache_read_input_tokens") or usage.get("prompt_cache_hit_tokens") or 0
-            cache_miss = usage.get("cache_creation_input_tokens") or usage.get("prompt_cache_miss_tokens") or 0
-            input_tokens = usage.get("input_tokens") or usage.get("prompt_tokens") or 0
-            output_tokens = usage.get("output_tokens") or usage.get("completion_tokens") or 0
-            total_tokens = usage.get("total_tokens", 0)
+            cache_hit = usage["cache_read_input_tokens"]
+            cache_miss = usage["cache_creation_input_tokens"]
+            input_tokens = usage["input_tokens"]
+            output_tokens = usage["output_tokens"]
+            total_tokens = usage["total_tokens"]
             # Workaround: if no usage data, estimate from bytes (4 bytes ≈ 1 token for mixed CN/EN)
             if total_tokens == 0 and input_tokens == 0:
                 input_tokens = prompt_bytes // 4

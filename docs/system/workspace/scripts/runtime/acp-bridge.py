@@ -45,6 +45,8 @@ import sys
 import time
 import threading
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling acp_usage (raw-20261209T080930Z)
+from acp_usage import normalize_usage  # noqa: E402
 BRIDGE_TIMEOUT = int(os.environ.get("ACP_BRIDGE_SESSION_TIMEOUT", "1800"))
 ACP_IDLE_TIMEOUT = int(os.environ.get("ACP_BRIDGE_IDLE_TIMEOUT", "180"))
 ACP_IDLE_SHUTDOWN_GRACE = int(os.environ.get("ACP_BRIDGE_IDLE_SHUTDOWN_GRACE", "30"))
@@ -440,13 +442,11 @@ class AcpBridge:
 
     def _track_context_ratio(self, result):
         """Extract usage stats from session/prompt result and write to marker file."""
-        usage = result.get("usage") or {}
-        # Supports both Anthropic and DeepSeek cache field names
-        total_tokens = usage.get("total_tokens") or 0
+        usage = normalize_usage(result.get("usage") or {})
+        total_tokens = usage["total_tokens"]
         if total_tokens <= 0:
             return
-        # Context window: try model_context_window from usage, fall back to estimate
-        context_window = usage.get("model_context_window") or 0
+        context_window = usage["model_context_window"]
         if context_window <= 0:
             # If the result includes models info, try to locate it
             models = result.get("models") or {}
