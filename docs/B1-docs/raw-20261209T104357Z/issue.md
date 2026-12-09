@@ -14,14 +14,14 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-09T10:43:58Z'
-updated_at: '2026-12-09T11:52:59Z'
+updated_at: '2026-12-09T11:59:41Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
-  - I-20261209T104357Z-A
+- I-20261209T104357Z-A
 source_candidate: ''
 completed_at: '2026-12-09T12:00:00Z'
 closeout_note: ''
