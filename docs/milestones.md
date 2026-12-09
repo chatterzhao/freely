@@ -5606,6 +5606,24 @@
 ### completed_issues
 1. `I-20261209T084620Z-A`
 
+## M-20261209T080853Z-A
+- title: fix — 长路径安全 I/O（Windows MAX_PATH）
+- status: active
+### candidate_issues
+1. `C-20261209T080853Z-A`
+- milestone: M-20261209T080853Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T080853Z-A`
+- promoted_issue_path: docs/B2-docs/platform/long-path-io/raw-20261209T080853Z/issues/I-20261209T080853Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T080853Z/candidates.md#C-20261209T080853Z-A
+### committed_issues
+1. `I-20261209T080853Z-A`
+- milestone: M-20261209T080853Z-A
+- status: completed
+- completed_at: 2026-12-09T13:15:00Z
+- issue_path: docs/B2-docs/platform/long-path-io/raw-20261209T080853Z/issues/I-20261209T080853Z-A.md
+### completed_issues
+1. `I-20261209T080853Z-A`
 ## M-20261209T075227Z-A
 - title: fix — docs-migrate.py CLI 入口补齐
 - status: active
