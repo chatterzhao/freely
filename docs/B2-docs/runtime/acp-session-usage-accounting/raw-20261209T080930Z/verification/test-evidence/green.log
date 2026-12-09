@@ -10,3 +10,7 @@ SUMMARY: 11 ok, 0 failed
 ### at004
 [PASS] AT-004 client no longer hardcodes cache_read_input_tokens fallback
 SUMMARY: 8 ok, 0 failed
+### session-routing (integration)
+SUMMARY: 19 ok, 0 failed
+### unit wrapper
+SUMMARY: 1 ok, 0 failed
