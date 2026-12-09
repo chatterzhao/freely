@@ -884,9 +884,14 @@ do_initial_merge() {
       # files and a merge/stash retry loop. Use a real ff-only merge for the
       # checked-out branch; keep update-ref for non-checked-out branches
       # (wt-create/wt-close pattern).
-      _current_branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
-      if [[ "$_current_branch" == "$target" ]]; then
-        if ! git merge --ff-only "$_origin_head" >/dev/null 2>&1; then
+      _primary_wt="$(git worktree list --porcelain 2>/dev/null | awk '$1=="worktree"{wt=$2} $1=="HEAD" && $2 ~ /^[0-9a-f]{40}$/{print wt; exit}')"
+      _checked_out="$(git -C "$_primary_wt" rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+      if [[ "$_checked_out" == "$target" ]]; then
+        if ! git -C "$_primary_wt" diff --quiet HEAD -- 2>/dev/null || ! git -C "$_primary_wt" diff --cached --quiet 2>/dev/null; then
+          echo "[MERGE-GUARD] checked-out $target in primary worktree is dirty; refusing fast-forward" >&2
+          return 1
+        fi
+        if ! git -C "$_primary_wt" merge --ff-only "$_origin_head" >/dev/null 2>&1; then
           echo "[MERGE-GUARD] cannot fast-forward checked-out $target (dirty or diverged)" >&2
           return 1
         fi

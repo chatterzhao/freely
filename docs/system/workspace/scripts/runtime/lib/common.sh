@@ -51,3 +51,19 @@ detect_repo_platforms() {
   grep -qiE 'gitee\.com' <<<"$urls" && detected="${detected:+$detected,}gitee"
   printf '%s\n' "$detected"
 }
+
+# Derive platform capability roles from the user-chosen `origin` remote
+# (raw-20261209T065642Z). origin is the network-reachable authoritative repo;
+# other configured platforms become intake mirrors. CI stays explicit.
+detect_repo_platform_roles() {
+  local project="$1" url="" primary=""
+  url="$(git -C "$project" remote get-url origin 2>/dev/null || true)"
+  if grep -qiE 'github[.]com' <<<"$url"; then
+    primary="github"
+  elif grep -qiE 'gitee[.]com' <<<"$url"; then
+    primary="gitee"
+  fi
+  [[ -n "$primary" ]] || return 0
+  printf 'primary=%s
+' "$primary"
+}

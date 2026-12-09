@@ -5465,6 +5465,8 @@
 
 ### completed_issues
 
+1. `I-20261209T080723Z-A`
+
 ## M-20261209T080723Z-A
 - title: fix — registry permission.mechanism 运行时接线 + bridge_socket_suffix 移除
 - status: active
@@ -5477,7 +5479,76 @@
 ### committed_issues
 1. `I-20261209T080723Z-A`
 - milestone: M-20261209T080723Z-A
-- phase_state: in_progress
+- phase_state: completed
 - issue_path: docs/B2-docs/tooling/acp-permission-mechanism/raw-20261209T080723Z/issues/I-20261209T080723Z-A.md
+## M-20261209T113234Z-A
+- title: fix — update-ref 判据改为「主管工位 checkout」
+- status: active
+### candidate_issues
+1. `C-20261209T113234Z-A`
+- milestone: M-20261209T113234Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T113234Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/branch-pr/raw-20261209T113234Z/issues/I-20261209T113234Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T113234Z/candidates.md#C-20261209T113234Z-A
+### committed_issues
+1. `I-20261209T113234Z-A`
+- milestone: M-20261209T113234Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/git-worktree/branch-pr/raw-20261209T113234Z/issues/I-20261209T113234Z-A.md
+
+### completed_issues
+
+## M-20261209T104357Z-A
+- title: fix — doing 归属判定与授权释放
+- status: active
+### candidate_issues
+1. `C-20261209T104357Z-A`
+- milestone: M-20261209T104357Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T104357Z-A`
+- promoted_issue_path: docs/B2-docs/platform/doing-claims/raw-20261209T104357Z/issues/I-20261209T104357Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T104357Z/candidates.md#C-20261209T104357Z-A
+### committed_issues
+1. `I-20261209T104357Z-A`
+- milestone: M-20261209T104357Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/doing-claims/raw-20261209T104357Z/issues/I-20261209T104357Z-A.md
+
+### completed_issues
+
+## M-20261209T065642Z-A
+- title: fix — init 按 origin 推导平台角色
+- status: active
+### candidate_issues
+1. `C-20261209T065642Z-A`
+- milestone: M-20261209T065642Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T065642Z-A`
+- promoted_issue_path: docs/B2-docs/config/platform-roles/raw-20261209T065642Z/issues/I-20261209T065642Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T065642Z/candidates.md#C-20261209T065642Z-A
+### committed_issues
+1. `I-20261209T065642Z-A`
+- milestone: M-20261209T065642Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/config/platform-roles/raw-20261209T065642Z/issues/I-20261209T065642Z-A.md
+
+### completed_issues
+
+## M-20261209T080757Z-A
+- title: fix — slot base_tool 以 registry 为准
+- status: active
+### candidate_issues
+1. `C-20261209T080757Z-A`
+- milestone: M-20261209T080757Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T080757Z-A`
+- promoted_issue_path: docs/B2-docs/config/tool-registry/raw-20261209T080757Z/issues/I-20261209T080757Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T080757Z/candidates.md#C-20261209T080757Z-A
+### committed_issues
+1. `I-20261209T080757Z-A`
+- milestone: M-20261209T080757Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/config/tool-registry/raw-20261209T080757Z/issues/I-20261209T080757Z-A.md
 
 ### completed_issues
