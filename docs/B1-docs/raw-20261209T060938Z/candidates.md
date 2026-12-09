@@ -3,7 +3,7 @@ candidate_id: C-20261209T060938Z-A
 status: promoted
 source_raw: raw-20261209T060938Z
 created_at: 2026-12-09
-milestone: M-20261209T104357Z-A
+milestone: M-20261209T060938Z-A
 ---
 
 ## C-20261209T060938Z-A: doing 认领 session 归属
@@ -28,5 +28,5 @@ milestone: M-20261209T104357Z-A
   - verdict: pass
 - promoted_issue_id: I-20261209T060938Z-A
 - promoted_issue_path: docs/B2-docs/platform/doing-claim-lifecycle/raw-20261209T060938Z/issues/I-20261209T060938Z-A.md
-- milestone: M-20261209T104357Z-A
+- milestone: M-20261209T060938Z-A
 - session_refs: []
