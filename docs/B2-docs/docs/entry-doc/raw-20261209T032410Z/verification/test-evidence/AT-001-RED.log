@@ -1,0 +1,4 @@
+$ python3 docs/system/workspace/scripts/tests/test-example-runtime-parity.py --check agents
+[agents] FAIL — agents.example parity: FAIL missing_headings=0 [] missing_anchors=[] exact=FAIL dup_runtime=2 dup_example=2
+SUMMARY: 0 ok, 1 failed
+rc=1
