@@ -1,0 +1,82 @@
+test_diverged_guidance (__main__.TestAssessExistingPrs.test_diverged_guidance)
+AT-002: guidance carries both disposal branches (same source as decision). ... ERROR
+test_others_block (__main__.TestAssessExistingPrs.test_others_block)
+AT-001: a foreign (non-ancestor) PR with same raw key blocks. ... FAIL
+test_ownership (__main__.TestAssessExistingPrs.test_ownership)
+AT-003: ancestor PR => mine/proceed; non-ancestor => others/block. ... ERROR
+test_extract_raw_key (__main__.TestExistingPrGate.test_extract_raw_key) ... ERROR
+test_no_match_proceed (__main__.TestExistingPrGate.test_no_match_proceed) ... ERROR
+test_others_block_via_gate (__main__.TestExistingPrGate.test_others_block_via_gate) ... ERROR
+test_read_failure (__main__.TestExistingPrGate.test_read_failure)
+AT-004: platform read failure => unknown/fail-closed, never 'no PR'. ... ERROR
+
+======================================================================
+ERROR: test_diverged_guidance (__main__.TestAssessExistingPrs.test_diverged_guidance)
+AT-002: guidance carries both disposal branches (same source as decision).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/workspace/freely-worktrees/fix-raw-20261209T023737Z-pr-existing-pr-key-guard/docs/system/workspace/scripts/tests/test-guarded-pr-existing-pr-check.py", line 72, in test_diverged_guidance
+    guidance = self.lc.render_existing_pr_guidance("20261209T023737Z", [OTHERS_PR])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'pr_lifecycle' has no attribute 'render_existing_pr_guidance'
+
+======================================================================
+ERROR: test_ownership (__main__.TestAssessExistingPrs.test_ownership)
+AT-003: ancestor PR => mine/proceed; non-ancestor => others/block.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/workspace/freely-worktrees/fix-raw-20261209T023737Z-pr-existing-pr-key-guard/docs/system/workspace/scripts/tests/test-guarded-pr-existing-pr-check.py", line 79, in test_ownership
+    mine = self.lc.assess_existing_prs("localhead", [OTHERS_PR], lambda a, b: True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'pr_lifecycle' has no attribute 'assess_existing_prs'
+
+======================================================================
+ERROR: test_extract_raw_key (__main__.TestExistingPrGate.test_extract_raw_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/workspace/freely-worktrees/fix-raw-20261209T023737Z-pr-existing-pr-key-guard/docs/system/workspace/scripts/tests/test-guarded-pr-existing-pr-check.py", line 98, in test_extract_raw_key
+    self.ad.extract_raw_key("fix/raw-20261209T023737Z-pr-existing-pr-key-guard"),
+    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'platform_adapter' has no attribute 'extract_raw_key'
+
+======================================================================
+ERROR: test_no_match_proceed (__main__.TestExistingPrGate.test_no_match_proceed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/workspace/freely-worktrees/fix-raw-20261209T023737Z-pr-existing-pr-key-guard/docs/system/workspace/scripts/tests/test-guarded-pr-existing-pr-check.py", line 133, in test_no_match_proceed
+    res = self.ad.existing_pr_gate(
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'platform_adapter' has no attribute 'existing_pr_gate'
+
+======================================================================
+ERROR: test_others_block_via_gate (__main__.TestExistingPrGate.test_others_block_via_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/workspace/freely-worktrees/fix-raw-20261209T023737Z-pr-existing-pr-key-guard/docs/system/workspace/scripts/tests/test-guarded-pr-existing-pr-check.py", line 122, in test_others_block_via_gate
+    res = self.ad.existing_pr_gate(
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'platform_adapter' has no attribute 'existing_pr_gate'
+
+======================================================================
+ERROR: test_read_failure (__main__.TestExistingPrGate.test_read_failure)
+AT-004: platform read failure => unknown/fail-closed, never 'no PR'.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/workspace/freely-worktrees/fix-raw-20261209T023737Z-pr-existing-pr-key-guard/docs/system/workspace/scripts/tests/test-guarded-pr-existing-pr-check.py", line 110, in test_read_failure
+    res = self.ad.existing_pr_gate(
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'platform_adapter' has no attribute 'existing_pr_gate'
+
+======================================================================
+FAIL: test_others_block (__main__.TestAssessExistingPrs.test_others_block)
+AT-001: a foreign (non-ancestor) PR with same raw key blocks.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/workspace/freely-worktrees/fix-raw-20261209T023737Z-pr-existing-pr-key-guard/docs/system/workspace/scripts/tests/test-guarded-pr-existing-pr-check.py", line 59, in test_others_block
+    self.assertTrue(hasattr(self.lc, "assess_existing_prs"))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.108s
+
+FAILED (failures=1, errors=6)
