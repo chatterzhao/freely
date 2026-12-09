@@ -169,7 +169,7 @@
 - target_environment: test-pre-merge-20261209T080531Z-harness-validator-overlay
 - required_evidence: test-gate 在 test-pre-merge 工位绑定 HEAD 的真实执行结果 + owner review 记录
 - evidence_level: integration
-- artifact_ref: docs/B2-docs/tooling/acp-tool-config/raw-20261209T080531Z/code-reviews/pr-review-raw-20261209T080531Z.md
+- artifact_ref: docs/B2-docs/tooling/acp-tool-config/raw-20261209T080531Z/verification/test-evidence/acceptance-7.log
 - test_command: python3 docs/system/workspace/scripts/tests/test-harness-validator-overlay.py -v
 - expected_output: OK（本 issue 全部用例通过，exit 0）
 - expected_RED_output: FAILED —— AT-001..AT-004 在基线上必然失败
