@@ -68,7 +68,6 @@ MUST 强制在任何工作开始前遵守`freely-workflow-guarded-execution`这�
 - `docs/B1-docs/`
 - `docs/milestones.md`
 - `docs/B2-docs/`
-- `docs/B2-docs/`
 
 ### 2. Freely 开发完成后的能力目录
 
@@ -76,6 +75,7 @@ MUST 强制在任何工作开始前遵守`freely-workflow-guarded-execution`这�
 
 - `bin/`
 - `docs/system/`
+- `docs/project-docs/`
 - `src/`（如存在）
 - TUI / GUI / 前端 / Tauri / Rust runtime 对应实现目录（如存在）
 
@@ -264,6 +264,6 @@ Freely 必须在 Freely 治理规则下开发，不得有项目特定的例外�
 - `freely pr-merge-guarded` — 门禁合并
 - `freely governance-check` — 治理门禁检查
 - `freely wt-create` — 创建 fix|feature worktree
-- `freely-package` — 打包版本
+- `bin/freely-package` — 打包版本（bin 脚本，非 skill）
 - `freely issue-index` — Issue 索引管理
 - 这些命令通过 `freely <name>` 调用，底层脚本位于 `bin/` 目录

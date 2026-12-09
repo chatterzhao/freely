@@ -1,3 +1,21 @@
+## M-20261209T032410Z-A
+- title: fix — 治理文档与能力真源对齐（AGENTS.example / ibm-framework / project-docs）
+- status: active
+### candidate_issues
+1. `C-20261209T032410Z-A`
+- milestone: M-20261209T032410Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T032410Z-A`
+- promoted_issue_path: docs/B2-docs/docs/entry-doc/raw-20261209T032410Z/issues/I-20261209T032410Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T032410Z/candidates.md#C-20261209T032410Z-A
+### committed_issues
+### completed_issues
+1. `I-20261209T032410Z-A`
+- milestone: M-20261209T032410Z-A
+- status: completed
+- completed_at: 2026-12-09T09:40:00Z
+- issue_path: docs/B2-docs/docs/entry-doc/raw-20261209T032410Z/issues/I-20261209T032410Z-A.md
+
 ## M-20261130T150738Z-A
 - title: fix — freely-package 缺 tool-boundary-bootstrap 时补齐占位并告警
 - status: active
@@ -5305,3 +5323,21 @@
 - issue_path: docs/B2-docs/git-worktree/branch-pr/raw-20261209T084530Z/issues/I-20261209T084530Z-A.md
 ### completed_issues
 1. `I-20261209T084530Z-A`
+
+## M-20261209T080618Z-A
+- title: fix — acp.args 多元素分隔符统一
+- status: active
+### candidate_issues
+1. `C-20261209T080618Z-A`
+- milestone: M-20261209T080618Z-A
+- status: promoted
+- promoted_issue_id: `I-20261209T080618Z-A`
+- promoted_issue_path: docs/B2-docs/config/tool-registry/raw-20261209T080618Z/issues/I-20261209T080618Z-A.md
+- source_candidate: docs/B1-docs/raw-20261209T080618Z/candidates.md#C-20261209T080618Z-A
+### committed_issues
+1. `I-20261209T080618Z-A`
+- milestone: M-20261209T080618Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/config/tool-registry/raw-20261209T080618Z/issues/I-20261209T080618Z-A.md
+
+### completed_issues

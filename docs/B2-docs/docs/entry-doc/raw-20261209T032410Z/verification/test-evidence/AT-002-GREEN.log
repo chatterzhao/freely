@@ -1,0 +1,7 @@
+$ python3 docs/system/workspace/scripts/tests/test-project-docs.py
+  [ok] index
+  [ok] links
+  [ok] registered — found=['AGENTS.md', 'README.md', 'CONSTITUTION.md']
+  [ok] materialize_dir
+SUMMARY: 4 ok, 0 failed
+rc=0
