@@ -450,6 +450,8 @@
   <rect id="epic-platform" x="35" y="3484" width="730" height="188" fill="#e1f5fe" stroke="#0277bd" stroke-width="2" rx="4"/>
   <rect id="story-doing-claims" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3673" fill="#333">doing-claims</text>
+  <rect id="story-long-path-io" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3673" fill="#333">long-path-io</text>
   <text x="50" y="3500" font-size="14" font-weight="bold" fill="#0277bd">platform</text>
   <rect id="story-auth-discovery" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3673" fill="#333">auth-discovery</text>
