@@ -121,20 +121,15 @@ _validate_base_tool_from_slot() {
   local _v_slot="${1:-}" _v_caller="${2:-unknown}"
   [[ -n "$_v_slot" ]] || return 0
 
-  # Check slot naming convention: {base_tool}-apikey|account-{name}
-  if ! echo "$_v_slot" | grep -qE '^[a-z]+-(apikey|account)-'; then
+  # raw-20261209T080757Z: base_tool is resolved from registered tools/aliases
+  # via longest-prefix match; hyphens/digits/underscores are allowed in the
+  # tool name. An unresolvable base still fails below with the supported list.
+  local _v_bt; _v_bt="$(_slot_base_tool "$_v_slot")"
+  if [[ -z "$_v_bt" ]]; then
     log_error "Slot naming convention violation: $_v_slot (caller=$_v_caller)"
-    log_error ""
-    log_error "Expected format: {base_tool}-apikey|account-{name}"
-    log_error "  Examples: claude-apikey-ds-pro-auto, opencode-apikey-ds-flash-auto, cline-account-ds-flash-free-auto"
-    log_error ""
-    log_error "Fix:"
-    log_error "  1. Check agent-table.toml slot field spelling"
-    log_error "  2. The ~/.ai-auth/ directory name must follow this convention"
+    log_error "Expected format: {registered_base_tool}-apikey|account-{name}"
     exit 1
   fi
-
-  local _v_bt="${_v_slot%%-*}"
   if ! _tool_is_registered "$_v_bt" 2>/dev/null; then
     local _v_supported
     _v_supported="$(_tool_registry_tools 2>/dev/null | tr '\n' ', ' | sed 's/, $//')"
@@ -151,6 +146,12 @@ _validate_base_tool_from_slot() {
     log_error "  Check: ls ~/.ai-auth/"
     exit 1
   fi
+}
+
+# raw-20261209T080757Z: resolve slot base_tool against the registered tool
+# names/aliases (longest prefix), not a hardcoded [a-z]+ regex.
+_slot_base_tool() {
+  python3 "$TOOL_REGISTRY_QUERY" "$TOOL_REGISTRY" --base-tool "$1" 2>/dev/null
 }
 
 _tool_is_registered() {
