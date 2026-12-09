@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261209T104345Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261209T104345Z-A
 platform_ids:
   gitee:
     issue_id: IL1P09
@@ -14,7 +14,7 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/5208
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
+canonical_issue_path: docs/B2-docs/ibm/scan-platform-adapter/raw-20261209T104345Z/issues/I-20261209T104345Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-09T10:43:45Z'
@@ -24,7 +24,8 @@ author: platform
 channel: gitee
 session_refs: []
 platform_state: open
-promoted_children: []
+promoted_children:
+- I-20261209T104345Z-A
 source_candidate: ''
 completed_at: ''
 closeout_note: ''

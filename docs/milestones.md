@@ -5460,8 +5460,11 @@
 ### committed_issues
 1. `I-20261209T104345Z-A`
 - milestone: M-20261209T104345Z-A
-- status: in_dev
+- status: completed
+- completed_at: 2026-12-09T12:27:00Z
 - issue_path: docs/B2-docs/ibm/scan-platform-adapter/raw-20261209T104345Z/issues/I-20261209T104345Z-A.md
+### completed_issues
+1. `I-20261209T104345Z-A`
 
 ## M-20261209T035444Z-A
 - title: docs — availability-manager ACP 模型对齐
