@@ -697,4 +697,6 @@
   <text x="50" y="5156" font-size="14" font-weight="bold" fill="#1565c0">quality</text>
   <rect id="story-doc-schema" x="55" y="5160" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
   <text x="65" y="5173" fill="#333">doc-schema</text>
+  <rect id="story-long-path-io" x="55" y="5190" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="5203" fill="#333">long-path-io</text>
 </svg>
