@@ -1,0 +1,23 @@
+### RED @ 2026-12-09T09:09:33Z (pre-fix HEAD guard)
+
+## python3 test-merge-lock-stale-reclaim.py
+FAIL: pr-merge-guarded defines _merge_lock_pid_alive
+PASS: acquire_merge_lock block is present
+FAIL: lock path calls the portable liveness helper
+FAIL: lock path does not use bare kill -0 on the lock pid
+FAIL: stale reclaim helper exists
+FAIL: stale reclaim writes an audit log
+FAIL: release_merge_lock removes lock metadata — release_merge_lock() {
+  local lock_dir; lock_dir="$(merge_lock_dir)"
+  rm -f "$lock_dir/pid" 2>/dev/null || true
+  rmdir "$lock_dir" 2>/dev/null || true
+}
+
+6 check(s) failed
+
+## bash test-pr-merge-lock-queue
+[PASS] AT-001 second session waited 1s then acquired the merge lock
+[PASS] AT-002 timed out after 2s with explicit message + dry-run guidance
+[PASS] AT-002 live lock untouched by timing-out second session
+[PASS] AT-003 --dry-run acquired no lock and produced no lock side effect
+[FAIL] AT-004 dead-holder lock was not reclaimed/audited (elapsed=0s)

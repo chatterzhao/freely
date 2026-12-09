@@ -88,6 +88,59 @@ merge_lock_dir() {
   # Multiple worktrees share the main repo; the lock must protect the shared develop branch.
   printf '%s/freely-merge-lock\n' "$(git rev-parse --git-common-dir 2>/dev/null || git rev-parse --git-dir 2>/dev/null || echo "/tmp")"
 }
+merge_lock_audit_log() {
+  printf '%s/freely-merge-lock-audit.log\n' \
+    "$(git rev-parse --git-common-dir 2>/dev/null || git rev-parse --git-dir 2>/dev/null || echo "/tmp")"
+}
+_merge_lock_pid_alive() {
+  local pid="${1:-}"
+  # CP-004 (docs/CROSS_PLATFORM_CONTRACT.md): Git-Bash reports MSYS pids in
+  # $$, which `ps -p` agrees with; a bare `kill -0` can report a dead pid as
+  # alive there (raw-20261209T084530Z). `ps` is authoritative; `kill -0` is
+  # only a last-resort fallback when `ps` itself is unavailable.
+  [[ "$pid" =~ ^[0-9]+$ ]] || return 1
+  if command -v ps >/dev/null 2>&1; then
+    ps -p "$pid" >/dev/null 2>&1
+    return $?
+  fi
+  kill -0 "$pid" 2>/dev/null
+}
+_merge_lock_audit() {
+  # Append an auditable JSON line for every reclaim decision. The log lives in
+  # the git-common-dir so it survives worktree cleanup.
+  local action="$1" lock_pid="$2" lock_dir="$3" reason="$4"
+  local log; log="$(merge_lock_audit_log)"
+  local now age started develop_ref develop_now advanced ps_available="false"
+  command -v ps >/dev/null 2>&1 && ps_available="true"
+  now="$(date +%s 2>/dev/null || echo 0)"
+  started="$(cat "$lock_dir/started_at" 2>/dev/null || echo "")"
+  age="unknown"
+  if [[ "$started" =~ ^[0-9]+$ ]] && [[ "$now" =~ ^[0-9]+$ ]]; then
+    age=$((now - started))
+  fi
+  develop_ref="$(cat "$lock_dir/develop_ref" 2>/dev/null || echo "")"
+  develop_now="$(git rev-parse develop 2>/dev/null || true)"
+  advanced="unknown"
+  if [[ -n "$develop_ref" && -n "$develop_now" ]]; then
+    if [[ "$develop_ref" == "$develop_now" ]]; then advanced="false"; else advanced="true"; fi
+  fi
+  mkdir -p "$(dirname "$log")" 2>/dev/null || true
+  printf '{"ts":%s,"event":"%s","pid":"%s","reason":"%s","age_secs":"%s","develop_ref":"%s","develop_now":"%s","develop_advanced":"%s","ps_available":%s}\n' \
+    "${now:-0}" "$action" "$lock_pid" "$reason" "$age" "$develop_ref" "$develop_now" "$advanced" "$ps_available" \
+    >> "$log" 2>/dev/null || true
+}
+_reclaim_stale_merge_lock() {
+  # raw-20261209T084530Z: reclaiming must be a decision, not a side effect of
+  # one liveness probe. Re-read the pid file (the lock may have been re-taken
+  # between the first read and now) and require the process to still be dead.
+  local lock_dir="$1" lock_pid="${2:-}" reason="$3"
+  local recheck; recheck="$(cat "$lock_dir/pid" 2>/dev/null || true)"
+  [[ "$recheck" == "$lock_pid" ]] || return 1
+  _merge_lock_pid_alive "$lock_pid" && return 1
+  _merge_lock_audit "reclaim_stale_lock" "$lock_pid" "$lock_dir" "$reason"
+  rm -rf "$lock_dir"
+  return 0
+}
 acquire_merge_lock() {
   local lock_dir; lock_dir="$(merge_lock_dir)"
   local timeout="${MERGE_LOCK_TIMEOUT:-300}" interval="${MERGE_LOCK_INTERVAL:-2}" waited=0
@@ -96,7 +149,7 @@ acquire_merge_lock() {
     # Diagnose: is another merge genuinely running, or is this a stale lock?
     if [[ -f "$lock_pid_file" ]]; then
       lock_pid=$(cat "$lock_pid_file" 2>/dev/null || true)
-      if [[ -n "$lock_pid" ]] && kill -0 "$lock_pid" 2>/dev/null; then
+      if [[ -n "$lock_pid" ]] && _merge_lock_pid_alive "$lock_pid"; then
         # Bounded polling queue (raw-20261207T095916Z): a second session waits
         # for the live lock to free instead of fail-fast. `waited` now actually
         # accumulates; on timeout we abort with an explicit message + dry-run
@@ -134,7 +187,15 @@ TIMEOUT_LOCK
 ║  自动清理锁并继续。如果反复出现，检查是否有 merge 脚本异常退出。  ║
 ╚══════════════════════════════════════════════════════════════╝
 STALE_LOCK
-        rm -rf "$lock_dir"
+        if _reclaim_stale_merge_lock "$lock_dir" "$lock_pid" "pid_dead"; then
+          echo "[MERGE-GUARD] stale merge lock reclaimed (pid ${lock_pid:-unknown}); continuing." >&2
+          continue
+        fi
+        # The pid changed or came alive between read and reclaim: it is a live
+        # holder after all. Queue instead of stealing.
+        echo "[MERGE-GUARD] stale reclaim not confirmed; treating lock as live (pid ${lock_pid:-unknown})." >&2
+        sleep "$interval"
+        waited=$((waited + interval))
         continue
       fi
     else
@@ -148,12 +209,16 @@ STALE_LOCK
 ║  操作: 自动清理孤儿锁，继续本次 merge                           ║
 ╚══════════════════════════════════════════════════════════════╝
 ORPHAN_LOCK
+      _merge_lock_audit "reclaim_orphan_lock" "" "$lock_dir" "no_pid_file"
       rm -rf "$lock_dir"
       continue
     fi
   done
-  # Write PID so next waiter can diagnose
+  # Write PID so next waiter can diagnose. started_at/develop_ref give the
+  # stale-lock reclaim its second-confirmation evidence.
   echo $$ > "$lock_pid_file"
+  date +%s > "$lock_dir/started_at" 2>/dev/null || true
+  git rev-parse develop > "$lock_dir/develop_ref" 2>/dev/null || true
   echo "[MERGE-GUARD] merge lock acquired (waited ${waited}s)."
   trap 'release_merge_lock' EXIT
 }
