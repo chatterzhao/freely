@@ -1,0 +1,4 @@
+$ bash docs/system/workspace/scripts/tests/test-freely-package-generates-missing-bootstrap (case2 subset)
+=== CASE 2: unknown missing allowlist entry still fails closed ===
+  [ok] unknown missing entry still aborts (fail-closed)
+  [ok] log names the unknown missing entry

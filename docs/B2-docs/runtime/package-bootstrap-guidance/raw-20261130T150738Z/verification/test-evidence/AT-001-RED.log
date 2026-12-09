@@ -1,0 +1,12 @@
+$ bash docs/system/workspace/scripts/tests/test-freely-package-generates-missing-bootstrap
+=== CASE 1: missing known-generated bootstrap -> placeholder + WARNING + rc=0 ===
+  [FAIL] packaging still aborts (rc=1):   dir  templates/ (0 files)   dir  contracts/ (0 files)   [ERROR] missing file: .freely/tool-boundary-bootstrap.md [ERROR] 1 allowlist path(s) not found — packaging aborted 
+  [FAIL] output missing .freely/tool-boundary-bootstrap.md after packaging
+  [FAIL] log does not mention placeholder
+  [FAIL] log has no actionable fix command
+=== CASE 2: unknown missing allowlist entry still fails closed ===
+  [ok] unknown missing entry still aborts (fail-closed)
+  [ok] log names the unknown missing entry
+
+[FAIL] 4 of 6 checks failed
+rc=1

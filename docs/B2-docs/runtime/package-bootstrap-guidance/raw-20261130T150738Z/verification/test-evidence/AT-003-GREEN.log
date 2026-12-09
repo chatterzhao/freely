@@ -1,0 +1,2 @@
+$ grep -Eq "freely set-tool|freely init" bin/freely-package
+rc=0
