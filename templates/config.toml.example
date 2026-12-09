@@ -229,6 +229,14 @@ FREELY_NO_PROXY = ""            # 不走代理的地址 (逗号分隔)
 FREELY_REPO_PLATFORMS = ""
 
 # [可选] 平台能力角色（raw-20261207T072749Z）。
+# FREELY_REPO_PLATFORMS 只声明平台集合，不分主次；配置 PRIMARY/INTAKE/CI 后
+# 进入角色模式：REPO_PLATFORMS 仅作集合，权威判定以 PRIMARY 为准。
+#   PRIMARY   主仓：issue 事实、doing 认领、代码推送/PR/合并的唯一权威
+#   INTAKE    入口镜像：只做 issue 入口（尽力写），不推代码；留空=集合减去 PRIMARY
+#   CI        接收分支推送触发流水线；留空=不配置
+#   CI_REQUIRED 0(默认)=advisory 不阻塞；1=等待 check run
+# init 从 .git/config 的 origin remote 自动推导 PRIMARY，其余平台写入 INTAKE；
+# CI 始终显式配置。例：origin=gitee + REPO_PLATFORMS="gitee,github" → primary=gitee, intake=github。
 # 全部留空 = 保持今日语义：所有已配置平台均为权威，行为不变（opt-in）。
 # 配置 FREELY_PRIMARY_PLATFORM 后：
 #   - 主仓：issue 事实判定、认领 doing、代码推送/PR/合并的唯一权威
