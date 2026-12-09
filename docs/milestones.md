@@ -5459,7 +5459,7 @@
 ### committed_issues
 1. `I-20261209T080840Z-A`
 - milestone: M-20261209T080840Z-A
-- phase_state: in_dev
+- phase_state: completed
 - issue_path: docs/B2-docs/config/acp-tool-config/raw-20261209T080840Z/issues/I-20261209T080840Z-A.md
 
 ## M-20261209T104345Z-A
