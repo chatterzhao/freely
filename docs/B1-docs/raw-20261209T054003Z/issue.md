@@ -18,16 +18,22 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-09T05:40:07Z'
-updated_at: '2026-12-09T07:43:40Z'
+updated_at: '2026-12-09T09:03:45Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children: []
 source_candidate: ''
 completed_at: '2026-12-09T08:00:00Z'
-closeout_note: 'dropped：前提被推翻。实测 Gitee v5 GET /pulls 接受 state=all（HTTP 200，3 页 292 条唯一 PR，含 merged 99/closed 1），且 Gitee 校验该枚举（state=bogus_value 返回 400 "state does not have a valid value"），说明 all 是合法成员而非未定义行为。raw 主张的「不传 state 才是全部」为假：不传 state 返回 0 条（缺省=open）。raw 引用的 platform-adapter.py:1204 注释显式限定 /search/issues 端点，与 /pulls 是不同端点、不同枚举，类比不成立。按 raw 实现会使 find_prs_by_raw_key（契约 state=all，L2649）在 Gitee 侧退化为只查 open，静默漏检全部 merged PR——正是母 raw-20261209T023737Z 要防的失败模式。证据见 docs/B1-docs/raw-20261209T054003Z/brainstorms.md §0 锚点 A-F。'
+closeout_note: dropped：前提被推翻。实测 Gitee v5 GET /pulls 接受 state=all（HTTP 200，3 页 292
+  条唯一 PR，含 merged 99/closed 1），且 Gitee 校验该枚举（state=bogus_value 返回 400 "state does
+  not have a valid value"），说明 all 是合法成员而非未定义行为。raw 主张的「不传 state 才是全部」为假：不传 state 返回
+  0 条（缺省=open）。raw 引用的 platform-adapter.py:1204 注释显式限定 /search/issues 端点，与 /pulls
+  是不同端点、不同枚举，类比不成立。按 raw 实现会使 find_prs_by_raw_key（契约 state=all，L2649）在 Gitee 侧退化为只查
+  open，静默漏检全部 merged PR——正是母 raw-20261209T023737Z 要防的失败模式。证据见 docs/B1-docs/raw-20261209T054003Z/brainstorms.md
+  §0 锚点 A-F。
 severity: P2
 ---
 
