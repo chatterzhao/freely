@@ -24,6 +24,10 @@ def load_schema(name: str) -> dict:
             key, value = m.group(1), m.group(2).strip()
             if value.startswith("[") and value.endswith("]"):
                 out[key] = [x.strip() for x in value[1:-1].split(",") if x.strip()]
+            elif not value:
+                # raw-20261209T084620Z: a key with no inline value introduces a
+                # YAML block sequence; the following `- item` lines append to it.
+                out[key] = []
             else:
                 out[key] = value
             continue
