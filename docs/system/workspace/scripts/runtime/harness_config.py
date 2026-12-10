@@ -30,18 +30,21 @@ def _toml(path: Path) -> dict:
         return {}
 
 
-def _registry() -> dict:
+def _registry(project: str | Path | None = None) -> dict:
     """Effective registry: the same assembly the runtime uses.
 
     Resolving through tool-registry-query.py keeps validators and runtime from
-    disagreeing about overlay tools. Anything unreadable falls back to the
-    system registry alone, which is what this returned before overlays existed.
+    disagreeing about overlay tools. The explicit ``project`` is forwarded so
+    validate/apply resolve the same project overlay regardless of cwd.
+    Anything unreadable falls back to the system registry alone.
     """
     try:
         spec = importlib.util.spec_from_file_location("tool_registry_query", _QUERY_PATH)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        return module._resolve_registry(str(REGISTRY_PATH))
+        return module._resolve_registry(
+            str(REGISTRY_PATH), project=str(project) if project else None
+        )
     except Exception:
         return _toml(REGISTRY_PATH)
 
@@ -111,7 +114,7 @@ def _health(project: Path, tool: str, registry: dict) -> dict:
 
 def validate(project: str | Path, role: str, slot: str) -> dict:
     project = Path(project)
-    registry = _registry()
+    registry = _registry(project)
     role = str(role or "").strip()
     slot = str(slot or "").strip()
     errors = []

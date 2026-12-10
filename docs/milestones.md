@@ -5746,6 +5746,24 @@
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/scan/raw-20261210T105100Z/issues/I-20261210T105100Z-A.md
 
+## M-20261210T120250Z-A
+- title: fix — harness-status --project 参与 ACP overlay 解析
+- status: active
+### candidate_issues
+1. `C-20261210T120250Z-A`
+- milestone: M-20261210T120250Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T120250Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/harness-project-overlay/raw-20261210T120250Z/issues/I-20261210T120250Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T120250Z/candidates.md#C-20261210T120250Z-A
+### committed_issues
+1. `I-20261210T120250Z-A`
+- milestone: M-20261210T120250Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/harness-project-overlay/raw-20261210T120250Z/issues/I-20261210T120250Z-A.md
+
+### completed_issues
+1. `I-20261210T120250Z-A`
 ## M-20261210T112340Z-A
 - title: fix — platform-adapter B0 平台广搜崩溃
 - status: active
