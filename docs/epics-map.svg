@@ -609,6 +609,8 @@
   <text x="65" y="4481" fill="#333">package-bootstrap-guidance</text>
   <rect id="story-agent-roles-schema" x="55" y="4450" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4463" fill="#333">agent-roles-schema</text>
+  <rect id="story-harness-project-overlay" x="55" y="4460" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4473" fill="#333">harness-project-overlay</text>
   <rect id="epic-skills" x="35" y="4486" width="730" height="80" fill="#fff8e1" stroke="#f57f17" stroke-width="2" rx="4"/>
   <text x="50" y="4502" font-size="14" font-weight="bold" fill="#f57f17">skills</text>
   <rect id="story-skill-merge-compat" x="55" y="4512" width="690" height="18" fill="#fff" stroke="#f57f17" stroke-width="1" rx="2"/>
