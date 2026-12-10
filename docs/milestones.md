@@ -5777,6 +5777,6 @@
 ### committed_issues
 1. `I-20261210T050124Z-A`
 - milestone: M-20261210T050124Z-A
-- phase_state: done_b2_ibm
+- phase_state: in_verification
 - issue_path: docs/B2-docs/ibm/b2-governance/raw-20261210T050124Z/issues/I-20261210T050124Z-A.md
 ### completed_issues
