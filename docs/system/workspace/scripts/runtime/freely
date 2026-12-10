@@ -25301,19 +25301,19 @@ HELP
     }
 
     local_id="raw-${raw_key}"
-    local _py="python3"; command -v "$_py" >/dev/null 2>&1 || _py="python"; local _issue_file="$SELF_ROOT/docs/B1-docs/${local_id}/issue.md"
+    local _py="python3"; command -v "$_py" >/dev/null 2>&1 || _py="python"; local _issue_file="$SELF_ROOT/docs/B1-docs/${local_id}/issue.md" _tmp_issue=0
 
     if [[ ! -f "$_issue_file" ]]; then
       # Discovery maps adapter issue_number into platform_ids via the shared module.
       local _discovered; _discovered=$("$_py" "$SELF_ROOT/docs/system/workspace/scripts/sync/platform-adapter.py" search "$raw_key" 2>/dev/null) || { log_error "platform discovery failed for raw-$raw_key"; return 1; }
-      _issue_file=$(mktemp /tmp/freely-feedback-edit-issue.XXXXXX) || return 1
+      _issue_file=$(mktemp /tmp/freely-feedback-edit-issue.XXXXXX) || return 1; _tmp_issue=1
       printf '%s' "$_discovered" | "$_py" "$SELF_ROOT/docs/system/workspace/scripts/sync/feedback_edit_discovery.py" "$local_id" >"$_issue_file" || { log_error "no platform replica found for raw-$raw_key"; rm -f "$_issue_file"; return 1; }
     fi
 
     # Extract platform_ids and kind from local issue.md YAML frontmatter
     local _fm_data _platform_ids_json _issue_kind
     _fm_data=$("$_py" "$SELF_ROOT/docs/system/workspace/scripts/sync/feedback_edit_discovery.py" --read-frontmatter "$_issue_file" 2>&1) || {
-      log_error "failed to read issue frontmatter: $_fm_data"; return 1
+      log_error "failed to read issue frontmatter: $_fm_data"; if (( _tmp_issue )); then rm -f "$_issue_file"; fi; return 1
     }
 
     _platform_ids_json=$(echo "$_fm_data" | "$_py" -c "import sys,json; print(json.dumps(json.load(sys.stdin)['platform_ids']))" 2>/dev/null)
@@ -25321,24 +25321,20 @@ HELP
 
     [[ -n "$_platform_ids_json" && "$_platform_ids_json" != "{}" ]] || {
       log_error "no platform_ids found in local issue.md — has the issue been synced to a platform?"
+      if (( _tmp_issue )); then rm -f "$_issue_file"; fi
       return 1
     }
 
-    # Keep strict metadata intact when replacing the human-readable body.
-    # Project through the shared platform_body contract so the platform copy
-    # keeps its invisible HTML-comment header and real workflow_kind instead
-    # of a YAML frontmatter regression (raw-20261207T125145Z).
+    # Preserve platform metadata via shared platform_body contract (raw-20261207T125145Z).
     local _platform_body=""
     if [[ -n "$has_body" ]]; then
       _platform_body=$("$_py" "$SELF_ROOT/docs/system/workspace/scripts/sync/feedback_edit_discovery.py" \
         --build-platform-body "$_issue_file" "$local_id" "${edit_title:-}" "$edit_body" \
-      ) || { log_error "failed to preserve raw metadata for edit"; return 1; }
+      ) || { log_error "failed to preserve raw metadata for edit"; if (( _tmp_issue )); then rm -f "$_issue_file"; fi; return 1; }
     fi
+    if (( _tmp_issue )); then rm -f "$_issue_file"; fi
 
-    # Keep raw platform titles conformant on edit. Single truth:
-    # sync/raw_title_contract.py, shared with issue-sync._platform_title() and
-    # platform-adapter.pull_raw_issue(). Historical issues are never rewritten
-    # — this applies only to a title the operator explicitly passes via --title.
+    # Canonical raw title via sync/raw_title_contract.py for explicit --title only.
     if [[ -n "$has_title" && "$_issue_kind" == "raw" ]]; then
       edit_title=$("$_py" - "$SELF_ROOT/docs/system/workspace/scripts/sync" "$raw_key" "$edit_title" <<'PY'
 import sys
@@ -25373,8 +25369,8 @@ PY
       return 1
     fi
 
-    # Update local issue.md body if --body was provided
-    if [[ -n "$has_body" ]]; then
+    # Only write back a real local issue.md; discovery stubs are platform-only.
+    if [[ -n "$has_body" && $_tmp_issue -eq 0 ]]; then
       python3 - "$_issue_file" "$edit_body" <<'PYEOF'
 import re
 import sys
@@ -25391,6 +25387,8 @@ if len(parts) >= 3:
         f.write(new_content)
 PYEOF
       echo "[feedback] local issue.md body updated"
+    elif [[ -n "$has_body" ]]; then
+      echo "[feedback] no local issue.md (platform discovery); body updated on platforms only"
     fi
 
     echo "[feedback] issue updated: raw-${raw_key}"

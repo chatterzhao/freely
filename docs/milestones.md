@@ -5694,3 +5694,21 @@
 - issue_path: docs/B2-docs/hooks/protected-branch/raw-20261210T080507Z/issues/I-20261210T080507Z-A.md
 
 ### completed_issues
+
+## M-20261210T100818Z-A
+- title: fix — feedback edit 临时文件生命周期与谎报修复
+- status: active
+### candidate_issues
+1. `C-20261210T100818Z-A`
+- milestone: M-20261210T100818Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T100818Z-A`
+- promoted_issue_path: docs/B2-docs/command/feedback-edit/raw-20261210T100818Z/issues/I-20261210T100818Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T100818Z/candidates.md#C-20261210T100818Z-A
+### committed_issues
+1. `I-20261210T100818Z-A`
+- milestone: M-20261210T100818Z-A
+- phase_state: in_dev
+- issue_path: docs/B2-docs/command/feedback-edit/raw-20261210T100818Z/issues/I-20261210T100818Z-A.md
+
+### completed_issues
