@@ -1,3 +1,15 @@
+## 0. 设计意图审计（先于方案）
+### B0 前置：关键词广搜 + 多文档交叉
+- 关键词族：`PROJECT_ROOT` / `load_config` / `project relocation` / `doctor` → 平台原文 https://github.com/chatterzhao/freely/issues/5318 与 https://gitee.com/zhaoquan/freely/issues/IL1YS8。
+- 三类分层：当前生效实现 = develop HEAD `docs/system/workspace/scripts/runtime/freely:4518-4528` 的存在性校验；历史局部 = raw 原文；权威恢复点 = develop HEAD 源码。
+- 矛盾清单：无——raw 所述硬失败在 develop HEAD 100% 复现（`doctor` / `live-status` 均 exit 1）。
+- 二元决策：**推进完成（absorbed → I-20261210T120211Z-A）**，非 dropped；不修表面症状，修 `load_config` 未利用 `--project` 真源的根因。
+
+### 外部锚点（引用原文）
+- `AGENTS.md`「会话启动检查」：要求 `cd <project-path>` 后以真实项目路径操作；本项目迁移后该契约与 config 绝对路径冲突。
+- `docs/CONSTITUTION.md` §5（执行）：禁止绕过门禁；本修复只经 fix 工位 + guarded merge，未用 --no-verify/--force。
+- 同类实现：`freely_config.py upsert` 是既有 config 写入真源，本修复复用而非新建第二套语义。
+
 # Brainstorms: raw-20261210T120211Z
 
 ## 0. 判定
