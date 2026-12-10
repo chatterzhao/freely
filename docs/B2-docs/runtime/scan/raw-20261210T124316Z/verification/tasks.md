@@ -8,4 +8,4 @@
 - [x] A3 实现：list_all_worktrees 过滤 prunable/目录缺失，find_worktree 复用单一解析
 - [x] A4 GREEN：AT-001/AT-002/AT-003 全绿，记录证据
 - [x] A5 cross-platform gate + Implementation Decision Note
-- [ ] A6 pr-create-guarded / pr-review-guarded / pr-merge-guarded / wt-close（主管收口）
+- [x] A6 pr-create-guarded / pr-review-guarded 完成；pr-merge-guarded / wt-close 由主管收口
