@@ -1,3 +1,20 @@
+## M-20261210T111822Z-A
+- title: fix — task-source-scan 入口复用依赖预检
+- status: active
+### candidate_issues
+1. `C-20261210T111822Z-A`
+- milestone: M-20261210T111822Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T111822Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/python-deps/raw-20261210T111822Z/issues/I-20261210T111822Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T111822Z/candidates.md#C-20261210T111822Z-A
+### committed_issues
+1. `I-20261210T111822Z-A`
+- milestone: M-20261210T111822Z-A
+- status: done_b2_ibm
+- issue_path: docs/B2-docs/runtime/python-deps/raw-20261210T111822Z/issues/I-20261210T111822Z-A.md
+### completed_issues
+
 ## M-20261209T032410Z-A
 - title: fix — 治理文档与能力真源对齐（AGENTS.example / ibm-framework / project-docs）
 - status: active
@@ -5695,6 +5712,23 @@
 
 ### completed_issues
 
+## M-20261210T112350Z-A
+- title: fix — raw-issue-pull 顶层 help 与实现参数集对齐
+- status: active
+### candidate_issues
+1. `C-20261210T112350Z-A`
+- milestone: M-20261210T112350Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T112350Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/cli-help-contract/raw-20261210T112350Z/issues/I-20261210T112350Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T112350Z/candidates.md#C-20261210T112350Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T112350Z-A`
+- milestone: M-20261210T112350Z-A
+- phase_state: completed
+- completed_at: 2026-12-10T11:45:00Z
+- issue_path: docs/B2-docs/command-wrapper/cli-help-contract/raw-20261210T112350Z/issues/I-20261210T112350Z-A.md
 ## M-20261210T105100Z-A
 - title: fix — task-source-scan 去重 platform-open 项并纠正 station 路由
 - status: active
@@ -5732,3 +5766,38 @@
 - milestone: M-20261210T120211Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/config/raw-20261210T120211Z/issues/I-20261210T120211Z-A.md
+## M-20261210T120250Z-A
+- title: fix — harness-status --project 参与 ACP overlay 解析
+- status: active
+### candidate_issues
+1. `C-20261210T120250Z-A`
+- milestone: M-20261210T120250Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T120250Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/harness-project-overlay/raw-20261210T120250Z/issues/I-20261210T120250Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T120250Z/candidates.md#C-20261210T120250Z-A
+### committed_issues
+1. `I-20261210T120250Z-A`
+- milestone: M-20261210T120250Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/harness-project-overlay/raw-20261210T120250Z/issues/I-20261210T120250Z-A.md
+
+### completed_issues
+1. `I-20261210T120250Z-A`
+## M-20261210T112340Z-A
+- title: fix — platform-adapter B0 平台广搜崩溃
+- status: active
+### candidate_issues
+1. `C-20261210T112340Z-A`
+- milestone: M-20261210T112340Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T112340Z-A`
+- promoted_issue_path: docs/B2-docs/platform-sync/b0-broad-search/raw-20261210T112340Z/issues/I-20261210T112340Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T112340Z/candidates.md#C-20261210T112340Z-A
+### committed_issues
+1. `I-20261210T112340Z-A`
+- milestone: M-20261210T112340Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform-sync/b0-broad-search/raw-20261210T112340Z/issues/I-20261210T112340Z-A.md
+
+### completed_issues

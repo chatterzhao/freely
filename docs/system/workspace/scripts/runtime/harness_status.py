@@ -41,18 +41,19 @@ def load_toml(path: Path) -> dict:
         return {}
 
 
-def load_registry() -> dict:
+def load_registry(project: str | None = None) -> dict:
     """Effective registry: the same assembly the runtime uses.
 
     Resolving through tool-registry-query.py keeps validators and runtime from
-    disagreeing about overlay tools. Anything unreadable falls back to the
-    system registry alone, which is what this returned before overlays existed.
+    disagreeing about overlay tools. The explicit ``project`` is forwarded so a
+    project-level overlay applies even when invoked from a foreign cwd.
+    Anything unreadable falls back to the system registry alone.
     """
     try:
         spec = importlib.util.spec_from_file_location("tool_registry_query", _QUERY_PATH)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        return module._resolve_registry(str(REGISTRY_PATH))
+        return module._resolve_registry(str(REGISTRY_PATH), project=project)
     except Exception:
         return load_toml(REGISTRY_PATH)
 
@@ -314,7 +315,7 @@ def main() -> int:
     args = parser.parse_args()
 
     project = Path(args.project or os.getcwd()).resolve()
-    registry = load_registry()
+    registry = load_registry(str(project) if args.project else None)
     if not registry:
         print(f"tool registry missing: {REGISTRY_PATH}", file=sys.stderr)
         return 2

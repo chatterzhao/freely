@@ -1103,7 +1103,7 @@ Usage:
   freely security-review-brief [--project <abs_path>]
   freely task-source-scan [--project <abs_path>] [--json]
   freely task-scan [--project <abs_path>] [--json]
-  freely raw-issue-pull --raw-key <key> [--project <abs_path>] [--target <dir>]
+  freely raw-issue-pull --raw-key <key> [--target <dir>] [--platform <github|gitee>]
   freely feedback --title <text> --body <text> [--severity P0|P1|P2]   (create raw issue on all configured repo platforms)
   freely issue-sync <args>...                   (delegate to bin/issue-sync)
   freely doing-status <raw_key>                (read-only: who holds the doing claim)
@@ -26220,6 +26220,23 @@ cmd_task_source_scan() {
     esac
   done
   project="$(resolve_project_or_fail "$project" 1)"
+  # raw-20261210T111822Z: fail fast on missing Python runtime deps before
+  # launching the scan script, so a clean machine sees an actionable install
+  # hint instead of a raw ModuleNotFoundError traceback. The check reuses the
+  # single source of truth (requirements.txt + check_python_deps.py).
+  local _scan_preflight="$SELF_ROOT/docs/system/workspace/scripts/runtime/task_scan_preflight.py"
+  if [[ -f "$_scan_preflight" ]]; then
+    local _preflight_args=() _preflight_out
+    [[ "$emit_json" == "1" ]] && _preflight_args+=(--json)
+    if ! _preflight_out="$(python3 "$_scan_preflight" "${_preflight_args[@]}" 2>&1)"; then
+      if [[ "$emit_json" == "1" ]]; then
+        printf '%s\n' "$_preflight_out"
+      else
+        printf '%s\n' "$_preflight_out" >&2
+      fi
+      return 2
+    fi
+  fi
   [[ -f "$TASK_SOURCE_SCAN_SCRIPT" ]] || {
     log_error "missing task source scan script: $TASK_SOURCE_SCAN_SCRIPT"
     exit 1
