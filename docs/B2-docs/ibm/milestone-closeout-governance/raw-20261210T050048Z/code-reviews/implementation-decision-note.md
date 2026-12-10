@@ -1,7 +1,7 @@
 ---
 issue_id: I-20261210T050048Z-A
 issue_path: docs/B2-docs/ibm/milestone-closeout-governance/raw-20261210T050048Z/issues/I-20261210T050048Z-A.md
-phase_state: done_b2_ibm
+phase_state: completed
 ---
 
 ## Implementation Decision Note

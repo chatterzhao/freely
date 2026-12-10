@@ -5857,6 +5857,12 @@
 ### committed_issues
 1. `I-20261210T050048Z-A`
 - milestone: M-20261210T050048Z-A
-- status: in_verification
+- status: completed
+- completed_at: '2026-12-10T13:50:00Z'
 - issue_path: docs/B2-docs/ibm/milestone-closeout-governance/raw-20261210T050048Z/issues/I-20261210T050048Z-A.md
 ### completed_issues
+1. `I-20261210T050048Z-A`
+- milestone: M-20261210T050048Z-A
+- status: completed
+- completed_at: '2026-12-10T13:50:00Z'
+- issue_path: docs/B2-docs/ibm/milestone-closeout-governance/raw-20261210T050048Z/issues/I-20261210T050048Z-A.md
