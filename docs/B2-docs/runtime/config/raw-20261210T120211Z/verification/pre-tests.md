@@ -78,8 +78,31 @@
 - blocker: none
 - red_how: fix — 实现前健康配置无 no-op 分支、无候选无失败分支；实现后两分支断言通过
 
-## Unit / Integration / E2E 总览
+## Unit
+- acceptance_target: helper 三分支（noop / repair+audit / no-candidate）
+- testing_layer: unit
+- target_environment: fix-raw-20261210T120211Z-relocation-project-root-selfheal
+- required_evidence: tests/test_project_root_relocation_repair.py 三分支断言通过
+- blocker_taxonomy: execution_pending_or_failed
+1. 运行 `python3 tests/test_project_root_relocation_repair.py`，断言 healthy no-op / repair+audit / no-candidate 三分支全绿（AT-001/AT-003）。
 
-- Unit：AT-001 / AT-003（helper 三分支）
-- E2E：AT-002（真实迁移项目 doctor/live-status）
-- 全部通过后方可进入 dev commit 与 pre-merge 验证。
+## Integration
+- acceptance_target: 修复后重新 source config，下游命令读到修正后的 PROJECT_ROOT
+- testing_layer: integration
+- target_environment: fix-raw-20261210T120211Z-relocation-project-root-selfheal
+- required_evidence: AT-001 单测断言 config 被 upsert 且 shell 侧 reload 生效
+- blocker_taxonomy: execution_pending_or_failed
+1. 在单测 Checkout 修复后的 config.toml 断言 PROJECT_ROOT 已更新，且审计 jsonl 含 from/to/reason/timestamp。
+
+## End-to-End
+- acceptance_target: 迁移项目的 doctor / live-status 可用，不再因 PROJECT_ROOT 硬失败
+- testing_layer: end-to-end
+- target_environment: test-pre-merge-20261210T120211Z-relocation-project-root-selfheal
+- required_evidence: test-freely-relocation-doctor-e2e.sh exit 0
+- blocker_taxonomy: execution_pending_or_failed
+1. 在 test 工位运行 `bash docs/system/workspace/scripts/tests/test-freely-relocation-doctor-e2e.sh`，断言 doctor/live-status 均可用且 config 被修正（AT-002）。
+
+## Real-Environment
+- real_environment_status: pass
+- real_environment_reason: 已在独立「活动扫码签到」dogfood 项目上执行真实目录迁移：doctor 触发 PROJECT_ROOT 自愈，config 更新且审计落盘；该场景与用户迁移/恢复项目同构，无仅测试环境才成立的假设
+1. 合并后 post-merge followthrough 在 develop 上复核迁移项目 doctor 输出。

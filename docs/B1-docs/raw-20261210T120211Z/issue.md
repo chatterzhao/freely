@@ -27,7 +27,7 @@ platform_state: open
 promoted_children:
 - I-20261210T120211Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-10T12:30:00Z'
 closeout_note: ''
 severity: P2
 ---

@@ -5725,6 +5725,10 @@
 ### committed_issues
 1. `I-20261210T120211Z-A`
 - milestone: M-20261210T120211Z-A
-- phase_state: in_dev
+- phase_state: completed
 - issue_path: docs/B2-docs/runtime/config/raw-20261210T120211Z/issues/I-20261210T120211Z-A.md
 ### completed_issues
+1. `I-20261210T120211Z-A`
+- milestone: M-20261210T120211Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/config/raw-20261210T120211Z/issues/I-20261210T120211Z-A.md
