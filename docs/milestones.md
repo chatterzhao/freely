@@ -1,6 +1,6 @@
 ## M-20261210T082759Z-A
 - title: fix — tool-registry-query --base-tool 缺 import Path + 失败归因
-- status: active
+- status: completed
 ### candidate_issues
 1. `C-20261210T082759Z-A`
 - milestone: M-20261210T082759Z-A
@@ -9,11 +9,12 @@
 - promoted_issue_path: docs/B2-docs/config/tool-registry/raw-20261210T082759Z/issues/I-20261210T082759Z-A.md
 - source_candidate: docs/B1-docs/raw-20261210T082759Z/candidates.md#C-20261210T082759Z-A
 ### committed_issues
+### completed_issues
 1. `I-20261210T082759Z-A`
 - milestone: M-20261210T082759Z-A
-- phase_state: in_dev
+- status: completed
+- completed_at: 2026-12-10T14:22:00Z
 - issue_path: docs/B2-docs/config/tool-registry/raw-20261210T082759Z/issues/I-20261210T082759Z-A.md
-### completed_issues
 
 ## M-20261210T083332Z-A
 - title: fix — init 对宿主资产改为保留式写入

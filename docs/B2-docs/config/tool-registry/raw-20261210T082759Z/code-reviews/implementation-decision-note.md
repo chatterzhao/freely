@@ -26,3 +26,7 @@ phase_state: done_b2_ibm
 - AT-002（registry 缺失失败信号）→ T-001
 - AT-003（已注册工具回归）→ T-001
 - AT-004（runtime 拆失败归因）→ T-002
+## Review Verdict
+- reviewer: reviewer_01
+- verdict: pass
+- summary: 独立复核 B1 判定与实现边界；AT-001..AT-004 全部 green，失败归因拆分到位，无 scope creep。
