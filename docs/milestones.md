@@ -5728,3 +5728,21 @@
 - milestone: M-20261210T105100Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/scan/raw-20261210T105100Z/issues/I-20261210T105100Z-A.md
+
+## M-20261210T112340Z-A
+- title: fix — platform-adapter B0 平台广搜崩溃
+- status: active
+### candidate_issues
+1. `C-20261210T112340Z-A`
+- milestone: M-20261210T112340Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T112340Z-A`
+- promoted_issue_path: docs/B2-docs/platform-sync/b0-broad-search/raw-20261210T112340Z/issues/I-20261210T112340Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T112340Z/candidates.md#C-20261210T112340Z-A
+### committed_issues
+1. `I-20261210T112340Z-A`
+- milestone: M-20261210T112340Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform-sync/b0-broad-search/raw-20261210T112340Z/issues/I-20261210T112340Z-A.md
+
+### completed_issues
