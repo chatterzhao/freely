@@ -11,7 +11,7 @@
 ### committed_issues
 1. `I-20261210T083332Z-A`
 - milestone: M-20261210T083332Z-A
-- status: done_b2_ibm
+- status: in_dev
 - issue_path: docs/B2-docs/runtime/selfhost-init/raw-20261210T083332Z/issues/I-20261210T083332Z-A.md
 ### completed_issues
 

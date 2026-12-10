@@ -21,10 +21,10 @@
 - expected_output: OK
 - expected_RED_output: AssertionError: ai-auth dir guard missing
 - actual_RED_output: RED confirmed — verification/test-evidence/at-001.log
-- actual_output: (GREEN 阶段填写)
+- actual_output: GREEN — all 4 unit tests OK; dogfood E2E: ALL HOST ASSETS PRESERVED
 - evidence_file: docs/B2-docs/runtime/selfhost-init/raw-20261210T083332Z/verification/test-evidence/at-001.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""
@@ -49,10 +49,10 @@
 - expected_output: OK
 - expected_RED_output: AssertionError: hooksPath guard missing
 - actual_RED_output: RED confirmed — verification/test-evidence/at-002.log
-- actual_output: (GREEN 阶段填写)
+- actual_output: GREEN — all 4 unit tests OK; dogfood E2E: ALL HOST ASSETS PRESERVED
 - evidence_file: docs/B2-docs/runtime/selfhost-init/raw-20261210T083332Z/verification/test-evidence/at-002.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""
@@ -77,10 +77,10 @@
 - expected_output: OK
 - expected_RED_output: AssertionError: full chmod loop still present
 - actual_RED_output: RED confirmed — verification/test-evidence/at-003.log
-- actual_output: (GREEN 阶段填写)
+- actual_output: GREEN — all 4 unit tests OK; dogfood E2E: ALL HOST ASSETS PRESERVED
 - evidence_file: docs/B2-docs/runtime/selfhost-init/raw-20261210T083332Z/verification/test-evidence/at-003.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""
@@ -105,10 +105,10 @@
 - expected_output: OK
 - expected_RED_output: AssertionError: force overwrite still destructive
 - actual_RED_output: RED confirmed — verification/test-evidence/at-004.log
-- actual_output: (GREEN 阶段填写)
+- actual_output: GREEN — all 4 unit tests OK; dogfood E2E: ALL HOST ASSETS PRESERVED
 - evidence_file: docs/B2-docs/runtime/selfhost-init/raw-20261210T083332Z/verification/test-evidence/at-004.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""
@@ -133,10 +133,10 @@
 - expected_output: ALL HOST ASSETS PRESERVED
 - expected_RED_output: FAIL: host asset lost
 - actual_RED_output: RED confirmed — verification/test-evidence/at-005.log
-- actual_output: (GREEN 阶段填写)
+- actual_output: GREEN — all 4 unit tests OK; dogfood E2E: ALL HOST ASSETS PRESERVED
 - evidence_file: docs/B2-docs/runtime/selfhost-init/raw-20261210T083332Z/verification/test-evidence/at-005.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""

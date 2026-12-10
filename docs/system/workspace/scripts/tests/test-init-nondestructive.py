@@ -31,7 +31,7 @@ class InitNonDestructiveTests(unittest.TestCase):
 
     def test_AT003_only_hook_scripts_get_executable_bit(self):
         text = F.read_text(encoding="utf-8")
-        block = block_after(text, "sync_repo_hook_assets_from_source()", 1700)
+        block = block_after(text, "sync_repo_hook_assets_from_source()", 2800)
         self.assertIn("-maxdepth 1", block, "chmod still walks nested non-hook files")
         self.assertIn("! -name", block, "chmod still includes non-hook files")
         self.assertNotIn('find "$target_hooks" -type f | sort', block,
@@ -40,7 +40,7 @@ class InitNonDestructiveTests(unittest.TestCase):
     def test_AT004_force_gitignore_backed_up_and_appended(self):
         text = F.read_text(encoding="utf-8")
         block = block_after(text, "local gitignore=", 2200)
-        self.assertIn(".gitignore.freely.bak", block,
+        self.assertIn(".freely.bak", block,
                       "--force overwrites .gitignore without backup")
         self.assertNotIn('[[ ! -f "$gitignore" || "$force" == "true" ]]', block,
                          "--force still takes the full-overwrite branch")

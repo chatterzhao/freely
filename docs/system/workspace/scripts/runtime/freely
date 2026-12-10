@@ -1233,16 +1233,26 @@ check_supply_chain_gate_or_fail() {
 
 ensure_repo_hooks_enabled_or_fail() {
   local project="$1"
-  local repo_root
+  local repo_root current_hooks
 
   repo_root="$(git_root_for_path "$project")"
   if [[ -z "$repo_root" ]]; then
-    log_error "cannot enable hooks outside a git repo: $project"
-    exit 1
+    # raw-20261210T083332Z: never kill the whole init with a bare exit.
+    log_warn "not a git repo: $project — run 'git init' in the target project (or pass the correct --project path), then re-run freely init"
+    return 1
+  fi
+
+  current_hooks="$(git -C "$repo_root" config --get core.hooksPath 2>/dev/null | tr -d '\r' || true)"
+  if [[ -n "$current_hooks" && "$current_hooks" != ".githooks" ]]; then
+    # raw-20261210T083332Z: preserve host-owned hook configuration.
+    log_warn "core.hooksPath is already '$current_hooks'; preserved. Set it to .githooks manually if you want Freely hooks to run."
+    return 0
   fi
 
   mkdir -p "$repo_root/.githooks"
-  git -C "$repo_root" config core.hooksPath .githooks
+  if [[ "$current_hooks" != ".githooks" ]]; then
+    git -C "$repo_root" config core.hooksPath .githooks
+  fi
   log_info "enabled git hooks: $repo_root/.githooks"
 }
 
@@ -6223,16 +6233,29 @@ sync_repo_hook_assets_from_source() {
   [[ "$_src_root" == "$_dst_root" ]] && return 0
   _tmp_hooks="${target_hooks}.tmp.$$"
   rm -rf "$_tmp_hooks"
-  if ! cp -R "$source_hooks" "$_tmp_hooks"; then
+  # raw-20261210T083332Z: stage from the EXISTING target so host-owned
+  # non-hook assets (README.md, .gitignore, templates) survive the sync.
+  if [[ -d "$target_hooks" ]]; then
+    if ! cp -R "$target_hooks" "$_tmp_hooks"; then
+      rm -rf "$_tmp_hooks"
+      log_error "hook sync failed: copy $target_hooks -> $_tmp_hooks; existing hooks preserved"
+      return 1
+    fi
+  else
+    mkdir -p "$_tmp_hooks"
+  fi
+  if ! cp -R "$source_hooks/." "$_tmp_hooks/"; then
     rm -rf "$_tmp_hooks"
-    log_error "hook sync failed: copy $source_hooks -> $_tmp_hooks; existing hooks preserved"
+    log_error "hook sync failed: overlay $source_hooks -> $_tmp_hooks; existing hooks preserved"
     return 1
   fi
   rm -rf "$target_hooks"
   mv "$_tmp_hooks" "$target_hooks"
+  # raw-20261210T083332Z: only git hook scripts get the executable bit.
+  # Non-hook assets (README.md, .gitignore, templates) keep host permissions.
   while IFS= read -r hook_file; do
     chmod +x "$hook_file"
-  done < <(find "$target_hooks" -type f | sort)
+  done < <(find "$target_hooks" -maxdepth 1 -type f ! -name '.*' ! -name '*.*' | sort)
 }
 
 sync_project_tooling_from_source() {
@@ -21657,11 +21680,15 @@ SDK_HELP
   local _ai_auth_src="$SELF_ROOT/templates/ai-auth"
   local _ai_auth_dst="$project/.freely/ai-auth"
   if [[ -d "$_ai_auth_src" ]]; then
-    rm -rf "$_ai_auth_dst"
-    cp -r "$_ai_auth_src" "$_ai_auth_dst"
-    log_info "ai-auth slot templates released to .freely/ai-auth/"
-    log_info "→ read .freely/ai-auth/README.md to configure AI CLI slots"
-    log_info "→ then set AGENT_AI_TOOL via agent-table.toml slot configuration"
+    if [[ -d "$_ai_auth_dst" ]]; then
+      # raw-20261210T083332Z: host-owned slot templates/config must survive init.
+      log_info "ai-auth templates already exist, skipping: $_ai_auth_dst"
+    else
+      cp -r "$_ai_auth_src" "$_ai_auth_dst"
+      log_info "ai-auth slot templates released to .freely/ai-auth/"
+      log_info "→ read .freely/ai-auth/README.md to configure AI CLI slots"
+      log_info "→ then set AGENT_AI_TOOL via agent-table.toml slot configuration"
+    fi
   fi
 
   # ── Write project .gitignore with template ignore rule ──
@@ -21673,7 +21700,7 @@ SDK_HELP
       _need_freely_ignore=0
     fi
   fi
-  if [[ ! -f "$gitignore" || "$force" == "true" ]]; then
+  if [[ ! -f "$gitignore" ]]; then
     cat >"$gitignore" <<'EOF'
 # Runtime state (managed by freely, never commit)
 .freely/
@@ -21705,6 +21732,15 @@ target/
 .idea/
 __pycache__/
 EOF
+  elif [[ "$force" == "true" ]]; then
+    # raw-20261210T083332Z: --force must never destroy host ignore rules.
+    local _gitignore_bak="${gitignore}.freely.bak.$(date -u +%Y%m%dT%H%M%SZ | tr -d '\r')"
+    cp "$gitignore" "$_gitignore_bak"
+    log_info ".gitignore: backed up to $_gitignore_bak"
+    if [[ "$_need_freely_ignore" == "1" ]]; then
+      printf '\n# Runtime state (managed by freely, never commit)\n.freely/\n' >>"$gitignore"
+      log_info ".gitignore: .freely/ appended to existing file"
+    fi
   elif [[ "$_need_freely_ignore" == "1" ]]; then
     # Existing .gitignore doesn't have .freely/ — append it
     printf '\n# Runtime state (managed by freely, never commit)\n.freely/\n' >>"$gitignore"

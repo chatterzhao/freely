@@ -45,7 +45,7 @@ grep -q 'KEEP_ME=1' .gitignore || fail "host .gitignore rule lost"
 grep -q 'host-marker' .freely/ai-auth/marker.txt || fail "host ai-auth marker lost"
 [[ "$(git -C "$TMP" config --get core.hooksPath 2>/dev/null | tr -d '\r')" == "custom-hooks" ]] \
   || fail "host core.hooksPath overwritten"
-[[ "$(stat -c %a .githooks/README.md 2>/dev/null | tr -d '\r' || stat -f %Lp .githooks/README.md)" == "644" ]] \
+[[ "$(stat -c %a .githooks/README.md 2>/dev/null | tr -d '\r')" == "644" ]] \
   || fail "non-hook file permission changed"
 [[ -x .githooks/pre-commit ]] || fail "hook script lost executable bit"
 ls .gitignore.freely.bak.* >/dev/null 2>&1 || fail "no .gitignore backup under --force"
