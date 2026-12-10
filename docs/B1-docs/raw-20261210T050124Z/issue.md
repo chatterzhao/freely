@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261210T050124Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261210T050124Z-A
 platform_ids:
   github:
     issue_id: '5250'
@@ -20,9 +20,10 @@ author: platform
 channel: gitee
 session_refs: []
 platform_state: open
-promoted_children: []
+promoted_children:
+- I-20261210T050124Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-10T20:25:00Z'
 closeout_note: ''
 severity: P2
 ---
