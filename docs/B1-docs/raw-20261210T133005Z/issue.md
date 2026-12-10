@@ -23,7 +23,7 @@ intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children: []
 source_candidate: docs/B1-docs/raw-20261210T133005Z/candidates.md#C-20261210T133005Z-A
 completed_at: '2026-12-10T13:40:00Z'
