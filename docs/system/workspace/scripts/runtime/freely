@@ -27253,6 +27253,7 @@ main() {
     task-mode) cmd_task_mode "$@" ;;
     baseline-status) cmd_baseline_status "$@" ;;
     security-review-brief) cmd_security_review_brief "$@" ;;
+    task-scan) cmd_task_source_scan "$@" ;;
     task-source-scan) cmd_task_source_scan "$@" ;;
     issue-sync) cmd_issue_sync "$@" ;;
     doing-status) exec "$SELF_ROOT/bin/freely-doing" status "$@" ;;

@@ -5694,3 +5694,21 @@
 - issue_path: docs/B2-docs/hooks/protected-branch/raw-20261210T080507Z/issues/I-20261210T080507Z-A.md
 
 ### completed_issues
+
+## M-20261210T111642Z-A
+- title: fix — task-scan 命令分派补齐
+- status: active
+### candidate_issues
+1. `C-20261210T111642Z-A`
+- milestone: M-20261210T111642Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T111642Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/command-dispatch/raw-20261210T111642Z/issues/I-20261210T111642Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T111642Z/candidates.md#C-20261210T111642Z-A
+### committed_issues
+1. `I-20261210T111642Z-A`
+- milestone: M-20261210T111642Z-A
+- phase_state: in_verification
+- issue_path: docs/B2-docs/runtime/command-dispatch/raw-20261210T111642Z/issues/I-20261210T111642Z-A.md
+
+### completed_issues
