@@ -25272,6 +25272,7 @@ cmd_feedback() {
   local _subcmd="${1:-create}"
   case "$_subcmd" in
     edit|create) shift ;;
+    relabel) shift; exec python3 "$SELF_ROOT/docs/system/workspace/scripts/sync/relabel_raw.py" "$@" ;;  # thin: logic in scripts/sync (monolith stays flat)
     --help|-h) _subcmd="help"; shift ;;
     --title|--body|--kind|--severity) _subcmd="create" ;;  # legacy: direct args → create
   esac

@@ -1,3 +1,18 @@
+## M-20261210T102705Z-A
+- title: feature — raw issue 创建后支持重分类 severity/kind
+- status: active
+### candidate_issues
+1. `C-20261210T102705Z-A`
+- milestone: M-20261210T102705Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T102705Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/feedback-relabel/raw-20261210T102705Z/issues/I-20261210T102705Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T102705Z/candidates.md#C-20261210T102705Z-A
+### committed_issues
+1. `I-20261210T102705Z-A`
+- milestone: M-20261210T102705Z-A
+- status: in_dev
+- issue_path: docs/B2-docs/command-wrapper/feedback-relabel/raw-20261210T102705Z/issues/I-20261210T102705Z-A.md
 ## M-20261210T111822Z-A
 - title: fix — task-source-scan 入口复用依赖预检
 - status: active
