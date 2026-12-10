@@ -9,12 +9,18 @@ platform_ids:
     issue_id: '5291'
     url: https://github.com/chatterzhao/freely/issues/5291
     synced_at: ''
+  gitee:
+    issue_id: IL1Y1E
+    url: https://gitee.com/zhaoquan/freely/issues/IL1Y1E
+    synced_at: '2026-12-10T11:26:21Z'
 primary_platform: github
 canonical_issue_path: docs/B2-docs/command/feedback-edit/raw-20261210T100818Z/issues/I-20261210T100818Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-10T11:26:21Z'
+  gitee: '2026-12-10T11:26:21Z'
 hash: ''
 created_at: '2026-12-10T10:08:19Z'
-updated_at: '2026-12-10T11:18:33Z'
+updated_at: '2026-12-10T11:26:21Z'
 intake_id: ''
 author: platform
 channel: gitee
@@ -96,3 +102,11 @@ ls /tmp/freely-feedback-edit-issue.*   # 残留
 ```
 
 > **Freely 治理**：这是 raw issue `raw-20261210T100818Z`。实现前请用 `wt-create --raw-key 20261210T100818Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+
+### comment-20261210T112616Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261210T100818Z-A"]
+
+拆解为以下任务:
+1. [I-20261210T100818Z-A](will-be-updated)
