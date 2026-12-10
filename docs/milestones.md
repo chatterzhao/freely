@@ -5694,3 +5694,21 @@
 - issue_path: docs/B2-docs/hooks/protected-branch/raw-20261210T080507Z/issues/I-20261210T080507Z-A.md
 
 ### completed_issues
+
+## M-20261210T112020Z-A
+- title: feat — 注册 hwdevspace ACP adapter
+- status: active
+### candidate_issues
+1. `C-20261210T112020Z-A`
+- milestone: M-20261210T112020Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T112020Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/agent-roles-schema/raw-20261210T112020Z/issues/I-20261210T112020Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T112020Z/candidates.md#C-20261210T112020Z-A
+### committed_issues
+1. `I-20261210T112020Z-A`
+- milestone: M-20261210T112020Z-A
+- phase_state: done_b2_ibm
+- issue_path: docs/B2-docs/runtime/agent-roles-schema/raw-20261210T112020Z/issues/I-20261210T112020Z-A.md
+
+### completed_issues
