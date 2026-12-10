@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261210T102705Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261210T102705Z-A
 platform_ids:
   gitee:
     issue_id: IL1Y77
@@ -25,8 +25,8 @@ channel: gitee
 session_refs: []
 platform_state: open
 promoted_children: []
-source_candidate: ''
-completed_at: ''
+source_candidate: docs/B1-docs/raw-20261210T102705Z/candidates.md#C-20261210T102705Z-A
+completed_at: '2026-12-10T12:58:00Z'
 closeout_note: ''
 severity: P2
 ---
