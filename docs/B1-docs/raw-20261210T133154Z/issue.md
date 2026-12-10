@@ -15,16 +15,19 @@ platform_ids:
     synced_at: ''
 primary_platform: github
 canonical_issue_path: docs/B2-docs/platform/platform-roles-remote-resolution/raw-20261210T133154Z/issues/I-20261210T133154Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-10T13:51:12Z'
+  gitee: '2026-12-10T13:51:12Z'
 hash: ''
 created_at: '2026-12-10T13:31:54Z'
-updated_at: '2026-12-10T14:00:00Z'
+updated_at: '2026-12-10T13:51:12Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
 platform_state: open
-promoted_children: [I-20261210T133154Z-A]
+promoted_children:
+- I-20261210T133154Z-A
 source_candidate: docs/B1-docs/raw-20261210T133154Z/candidates.md#C-20261210T133154Z-A
 completed_at: '2026-12-10T14:00:00Z'
 closeout_note: ''
@@ -57,3 +60,11 @@ severity: P2
 - candidate: `C-20261210T133154Z-A`（见 `docs/B1-docs/raw-20261210T133154Z/candidates.md`）
 - 两缺陷根因见正文；采用 Option B：修根路径 5 级 + 在 `platform-roles.sh` 内集中做「平台名→真实 git remote 名」解析（镜像 `platform-adapter.py:remote_name()`），intake 永不作为 code remote，legacy 语义不变。
 - 下一跳：B2 物化 `I-20261210T133154Z-A`，RED→dev→GREEN。
+
+### comment-20261210T135112Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261210T133154Z-A"]
+
+拆解为以下任务:
+1. [I-20261210T133154Z-A](will-be-updated)
