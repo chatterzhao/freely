@@ -40,15 +40,19 @@ def _merge_registries(system: dict, user: dict) -> dict:
     return merged
 
 
-def _find_project_root(registry_path: str) -> str:
+def _find_project_root(registry_path: str, project: str | None = None) -> str:
     """Project root for locating .freely/acp-tool-config.toml.
 
-    FREELY_PROJECT wins; otherwise the nearest ancestor of cwd holding .freely/;
-    else cwd. (freely runs with cwd at the project root in normal use.)
+    Precedence: FREELY_PROJECT > explicit ``project`` > nearest ancestor of cwd
+    holding .freely/ > cwd. Callers that already know the target project (e.g.
+    harness-status --project) must pass it so validators and runtime resolve
+    the same overlay regardless of the caller's working directory.
     """
     env = os.environ.get("FREELY_PROJECT")
     if env:
         return env
+    if project:
+        return os.path.abspath(project)
     cur = os.getcwd()
     while True:
         if os.path.isdir(os.path.join(cur, ".freely")):
@@ -70,7 +74,7 @@ def _overlay(data: dict, path: str) -> dict:
         return data
 
 
-def _resolve_registry(registry_path: str) -> dict:
+def _resolve_registry(registry_path: str, project: str | None = None) -> dict:
     """Load the effective registry.
 
     Precedence (later layer wins, whole `[tool]` block):
@@ -78,6 +82,9 @@ def _resolve_registry(registry_path: str) -> dict:
         < ~/.freely/tool-registry.toml         (legacy home override, compat)
         < ~/.freely/acp-tool-config.toml       (home user config)
         < <root>/.freely/acp-tool-config.toml  (project user config)
+
+    ``project`` is the explicitly targeted project root; when given, the
+    project overlay is read from it even if the caller's cwd differs.
     """
     data = _load_toml(registry_path)
     if not registry_path.endswith(".toml"):
@@ -86,7 +93,7 @@ def _resolve_registry(registry_path: str) -> dict:
     overlays = [
         os.path.join(home, ".freely", "tool-registry.toml"),
         os.path.join(home, ".freely", "acp-tool-config.toml"),
-        os.path.join(_find_project_root(registry_path), ".freely", "acp-tool-config.toml"),
+        os.path.join(_find_project_root(registry_path, project), ".freely", "acp-tool-config.toml"),
     ]
     for path in overlays:
         data = _overlay(data, path)

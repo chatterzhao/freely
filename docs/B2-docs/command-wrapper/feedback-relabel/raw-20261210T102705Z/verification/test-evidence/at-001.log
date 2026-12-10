@@ -1,0 +1,7 @@
+# at-001 — GREEN (test-pre-merge) 2026-12-10T12:56:30Z
+# cmd: python3 docs/system/workspace/scripts/tests/test-feedback-relabel.py -v
+[ok] static: feedback relabel dispatch + module
+[ok] behavior: severity + kind relabel writes
+[ok] behavior: severity conflict fails closed
+
+OK (3 tests)
