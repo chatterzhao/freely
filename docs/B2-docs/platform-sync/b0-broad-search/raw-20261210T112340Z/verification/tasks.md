@@ -7,5 +7,5 @@
 - [x] T3 RED：三条 AT 执行，确认 AT-001/003 FAIL、AT-002 PASS，写 red.log
 - [x] T4 dev：补 shutil import + found 类型守卫
 - [x] T5 GREEN：三条 AT 全绿，写 green.log
-- [ ] T6 test-pre-merge merge → 全量重跑
-- [ ] T7 门禁 PR 生命周期
+- [x] T6 test-pre-merge merge → 全量重跑
+- [x] T7 门禁 PR 生命周期
