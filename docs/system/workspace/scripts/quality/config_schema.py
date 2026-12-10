@@ -39,6 +39,11 @@ TYPES = {
 
 KEY_LINE = re.compile(r"^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=")
 SECTION_LINE = re.compile(r"^\s*\[([^\]]+)\]\s*$")
+# ACP tool binary paths are cached under a key derived from the tool name at
+# runtime (runtime/freely: FREELY_ACP_$(upper(tool))_BIN). Any tool — including
+# overlay/custom ones — may appear here, so validate by pattern rather than a
+# static allowlist of the four built-ins.
+DYNAMIC_ACP_BIN_KEY = re.compile(r"^FREELY_ACP_[A-Z0-9_]+_BIN$")
 
 
 def locate(config_path: Path) -> tuple[dict[tuple[str, str], int], dict[str, int]]:
@@ -111,6 +116,15 @@ def validate(config_path: Path, schema: dict) -> list[str]:
         if key in keys_spec:
             continue
         if key in known_sections and isinstance(value, dict):
+            continue
+        if DYNAMIC_ACP_BIN_KEY.match(key):
+            # Dynamically derived ACP binary-cache key: legal for any tool,
+            # but still type-checked. Everything else stays fail-closed.
+            if not TYPES["str"](value):
+                line = loc.get(("", key), 1)
+                findings.append(
+                    f"{where}:{line}: key '{key}' expected str, got {type_name(value)}"
+                )
             continue
         line = loc.get(("", key), sec_loc.get(key, 1))
         findings.append(f"{where}:{line}: unknown key '{key}' (no schema entry)")

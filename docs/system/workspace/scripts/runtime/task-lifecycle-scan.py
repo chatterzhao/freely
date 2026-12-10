@@ -407,20 +407,14 @@ def platform_issue_raw_key(title: str) -> str | None:
     return extract_raw_key(text)
 
 def find_worktree(project: Path, raw_key: str) -> Path | None:
-    """Find worktree path whose branch/dir name contains the raw key."""
-    try:
-        result = subprocess.run(
-            ["git", "-C", str(project), "worktree", "list", "--porcelain"],
-            capture_output=True, text=True, timeout=10
-        )
-        for line in result.stdout.split("\n"):
-            if line.startswith("worktree "):
-                wt = Path(line.split(" ", 1)[1].strip())
-                name = wt.name
-                if raw_key in name:
-                    return wt
-    except Exception:
-        pass
+    """Find a healthy worktree whose dir name contains the raw key.
+
+    raw-20261210T124316Z: reuse list_all_worktrees() so a `prunable` registration
+    (directory already gone) is never returned as an executable worktree.
+    """
+    for wt in list_all_worktrees(project):
+        if raw_key in wt["path"].name:
+            return wt["path"]
     # Also check filesystem
     wt_root = project.parent / f"{project.name}-worktrees"
     if wt_root.is_dir():
@@ -430,7 +424,14 @@ def find_worktree(project: Path, raw_key: str) -> Path | None:
     return None
 
 def list_all_worktrees(project: Path) -> list[dict]:
-    """List all worktrees with metadata."""
+    """List healthy worktrees with metadata.
+
+    raw-20261210T124316Z: `git worktree list --porcelain` emits a `prunable`
+    line for registrations whose directory no longer exists (common after a
+    project move). Such entries cannot be worked in and must not become ready
+    scan tasks. Keep this as the single parsing point so find_worktree() and
+    the scan index agree.
+    """
     wts = []
     try:
         result = subprocess.run(
@@ -438,15 +439,24 @@ def list_all_worktrees(project: Path) -> list[dict]:
             capture_output=True, text=True, timeout=10
         )
         current_wt = None
+        prunable = False
+
+        def flush():
+            if current_wt is not None and not prunable and current_wt["path"].is_dir():
+                wts.append(current_wt)
+
         for line in result.stdout.split("\n"):
             if line.startswith("worktree "):
+                flush()
                 current_wt = {"path": Path(line.split(" ", 1)[1].strip())}
+                prunable = False
             elif line.startswith("branch ") and current_wt:
                 current_wt["branch"] = line.split("refs/heads/", 1)[-1].strip()
             elif line.startswith("HEAD ") and current_wt:
                 current_wt["head"] = line.split(" ", 1)[1].strip()
-                wts.append(current_wt)
-                current_wt = None
+            elif line.startswith("prunable "):
+                prunable = True
+        flush()
     except Exception:
         pass
     return wts
