@@ -5746,3 +5746,20 @@
 - issue_path: docs/B2-docs/platform-sync/b0-broad-search/raw-20261210T112340Z/issues/I-20261210T112340Z-A.md
 
 ### completed_issues
+
+## M-20261210T050124Z-A
+- title: fix — I-* 模板验收章节改用 pre_tests_path 真源
+- status: active
+### candidate_issues
+1. `C-20261210T050124Z-A`
+- milestone: M-20261210T050124Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T050124Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/scan/raw-20261210T050124Z/issues/I-20261210T050124Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T050124Z/candidates.md#C-20261210T050124Z-A
+### committed_issues
+1. `I-20261210T050124Z-A`
+- milestone: M-20261210T050124Z-A
+- phase_state: in_b2_ibm
+- issue_path: docs/B2-docs/runtime/scan/raw-20261210T050124Z/issues/I-20261210T050124Z-A.md
+### completed_issues
