@@ -187,7 +187,10 @@ def _detect_station(item: dict, issues_by_raw: dict, wt_by_raw: dict) -> str:
         return "收口"
 
     # ── Category 1: not started ──
-    if subcategory in ("1a_fresh", "1b_reopen"):
+    # 1c_platform_only is the same "platform OPEN, no local docs" scenario as
+    # 1a_fresh (raw-20261210T105100Z): route it to B1_proposed, not the
+    # fallthrough "收口" below.
+    if subcategory in ("1a_fresh", "1b_reopen", "1c_platform_only"):
         return "B1_proposed"
 
     # ── Category 2: document misaligned ──
@@ -1118,7 +1121,11 @@ def scan(project: Path, label: str | None = None) -> dict:
         rk = platform_issue_raw_key(pi.get("title", ""))
         if not rk:
             continue
-        if rk in seen_keys:
+        # raw-20261210T105100Z: the main decision-tree loop above already emits
+        # 1a_fresh for every platform key in `all_keys` (platform ∪ local ∪
+        # worktree). Skip any key already handled there to avoid double-reporting
+        # the same issue as both 1a_fresh (B1_proposed) and 1c_platform_only.
+        if rk in seen_keys or rk in all_keys:
             continue
         seen_keys.add(rk)
         # Build per-platform state view from all_platform_states
