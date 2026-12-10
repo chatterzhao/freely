@@ -1,0 +1,5 @@
+ok   AT-014 platform-roles.sh helper exists
+ok   AT-014 primary resolves to real git remote 'origin'
+ok   AT-014 code remotes == ['origin']
+ok   AT-014 intake github NOT in code remotes
+ok   AT-014 ci empty when unconfigured

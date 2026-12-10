@@ -16,6 +16,25 @@
 - completed_at: 2026-12-10T14:22:00Z
 - issue_path: docs/B2-docs/config/tool-registry/raw-20261210T082759Z/issues/I-20261210T082759Z-A.md
 
+## M-20261210T133154Z-A
+- title: fix — platform-roles.sh 根路径修正 + 平台名→git remote 名解析
+- status: active
+### candidate_issues
+1. `C-20261210T133154Z-A`
+- milestone: M-20261210T133154Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T133154Z-A`
+- promoted_issue_path: docs/B2-docs/platform/platform-roles-remote-resolution/raw-20261210T133154Z/issues/I-20261210T133154Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T133154Z/candidates.md#C-20261210T133154Z-A
+- revisit_trigger: 若统一 remote 命名或新增平台，复用本 candidate 的解析函数，不重定义
+### committed_issues
+
+### completed_issues
+1. `I-20261210T133154Z-A`
+- milestone: M-20261210T133154Z-A
+- status: completed
+- completed_at: 2026-12-10T14:10:00Z
+- issue_path: docs/B2-docs/platform/platform-roles-remote-resolution/raw-20261210T133154Z/issues/I-20261210T133154Z-A.md
 ## M-20261210T083332Z-A
 - title: fix — init 对宿主资产改为保留式写入
 - status: active
@@ -32,7 +51,6 @@
 - status: in_dev
 - issue_path: docs/B2-docs/runtime/selfhost-init/raw-20261210T083332Z/issues/I-20261210T083332Z-A.md
 ### completed_issues
-
 ## M-20261210T102705Z-A
 - title: feature — raw issue 创建后支持重分类 severity/kind
 - status: active
