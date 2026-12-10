@@ -4,6 +4,7 @@ local_id: raw-20261210T122017Z
 kind: raw
 phase_state: absorbed
 absorbed_into: I-20261210T122017Z-A
+completed_at: '2026-12-10T13:30:00Z'
 platform_ids:
   github:
     issue_id: '5324'
