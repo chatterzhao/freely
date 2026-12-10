@@ -1,0 +1,40 @@
+test_01_find_project_root_accepts_explicit_project (__main__.HarnessProjectOverlayTest.test_01_find_project_root_accepts_explicit_project)
+AT-001: _find_project_root resolves explicit project regardless of cwd. ... ERROR
+test_02_resolve_registry_merges_project_overlay (__main__.HarnessProjectOverlayTest.test_02_resolve_registry_merges_project_overlay)
+AT-002: _resolve_registry accepts project and merges its overlay tool. ... ERROR
+test_03_harness_status_cli_outside_project (__main__.HarnessProjectOverlayTest.test_03_harness_status_cli_outside_project)
+AT-003: CLI --project from a foreign cwd reports known/satisfied roles. ... FAIL
+
+======================================================================
+ERROR: test_01_find_project_root_accepts_explicit_project (__main__.HarnessProjectOverlayTest.test_01_find_project_root_accepts_explicit_project)
+AT-001: _find_project_root resolves explicit project regardless of cwd.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/job-envs/sandboxes/jiuwenswarm-1796557746/codespace/freely-worktrees/fix-raw-20261210T120250Z-harness-status-project-overlay/docs/system/workspace/scripts/tests/test-harness-project-overlay.py", line 88, in test_01_find_project_root_accepts_explicit_project
+    root = q._find_project_root(str(REGISTRY_PATH), project=str(self.project))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: _find_project_root() got an unexpected keyword argument 'project'
+
+======================================================================
+ERROR: test_02_resolve_registry_merges_project_overlay (__main__.HarnessProjectOverlayTest.test_02_resolve_registry_merges_project_overlay)
+AT-002: _resolve_registry accepts project and merges its overlay tool.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/job-envs/sandboxes/jiuwenswarm-1796557746/codespace/freely-worktrees/fix-raw-20261210T120250Z-harness-status-project-overlay/docs/system/workspace/scripts/tests/test-harness-project-overlay.py", line 95, in test_02_resolve_registry_merges_project_overlay
+    registry = q._resolve_registry(str(REGISTRY_PATH), project=str(self.project))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: _resolve_registry() got an unexpected keyword argument 'project'
+
+======================================================================
+FAIL: test_03_harness_status_cli_outside_project (__main__.HarnessProjectOverlayTest.test_03_harness_status_cli_outside_project)
+AT-003: CLI --project from a foreign cwd reports known/satisfied roles.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/job-envs/sandboxes/jiuwenswarm-1796557746/codespace/freely-worktrees/fix-raw-20261210T120250Z-harness-status-project-overlay/docs/system/workspace/scripts/tests/test-harness-project-overlay.py", line 118, in test_03_harness_status_cli_outside_project
+    self.assertTrue(roles["manager"]["known"], data)
+AssertionError: False is not true : {'project': '/tmp/tmp5o_zhd_k/project', 'adapter': '', 'roles': [{'role': 'manager', 'id': 'manager_01', 'slot': 'testoverlay-apikey-x', 'tool': 'testoverlay', 'pool': 1, 'known': False, 'capabilities': {}, 'binary': '', 'binary_status': 'not_applicable', 'requirements': ['resume', 'tools', 'skills'], 'satisfied': False, 'degraded': [], 'missing': ['resume', 'tools', 'skills']}], 'cache': {'files': 0, 'lines': 0, 'entries': 0, 'prompt_bytes': 0, 'input': 0, 'hit': 0, 'miss': 0, 'estimated': 0, 'usage_entries': 0, 'estimated_entries': 0, 'by_kind': {}, 'hit_rate': None, 'cache_reported': False, 'input_source': 'none'}, 'required': {'capabilities': [], 'status': 'pass', 'missing': []}, 'warnings': ['config.toml missing or unreadable; using defaults', "unknown adapter 'testoverlay' for manager (manager_01); capabilities unknown"]}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.133s
+
+FAILED (failures=1, errors=2)
