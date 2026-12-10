@@ -31,6 +31,6 @@ milestone: M-20261210T050124Z-A
   - summary: 确认真源唯一（frontmatter pre_tests_path），正文复用不引入双源；历史文档回填单列后续。
   - verdict: pass
 - promoted_issue_id: I-20261210T050124Z-A
-- promoted_issue_path: docs/B2-docs/runtime/scan/raw-20261210T050124Z/issues/I-20261210T050124Z-A.md
+- promoted_issue_path: docs/B2-docs/ibm/b2-governance/raw-20261210T050124Z/issues/I-20261210T050124Z-A.md
 - milestone: M-20261210T050124Z-A
 - session_refs: []

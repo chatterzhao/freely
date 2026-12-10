@@ -5755,11 +5755,11 @@
 - milestone: M-20261210T050124Z-A
 - status: promoted
 - promoted_issue_id: `I-20261210T050124Z-A`
-- promoted_issue_path: docs/B2-docs/runtime/scan/raw-20261210T050124Z/issues/I-20261210T050124Z-A.md
+- promoted_issue_path: docs/B2-docs/ibm/b2-governance/raw-20261210T050124Z/issues/I-20261210T050124Z-A.md
 - source_candidate: docs/B1-docs/raw-20261210T050124Z/candidates.md#C-20261210T050124Z-A
 ### committed_issues
 1. `I-20261210T050124Z-A`
 - milestone: M-20261210T050124Z-A
-- phase_state: in_b2_ibm
-- issue_path: docs/B2-docs/runtime/scan/raw-20261210T050124Z/issues/I-20261210T050124Z-A.md
+- phase_state: done_b2_ibm
+- issue_path: docs/B2-docs/ibm/b2-governance/raw-20261210T050124Z/issues/I-20261210T050124Z-A.md
 ### completed_issues
