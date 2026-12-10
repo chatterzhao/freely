@@ -5706,8 +5706,8 @@
 - promoted_issue_path: docs/B2-docs/runtime/scan/raw-20261210T105100Z/issues/I-20261210T105100Z-A.md
 - source_candidate: docs/B1-docs/raw-20261210T105100Z/candidates.md#C-20261210T105100Z-A
 ### committed_issues
+### completed_issues
 1. `I-20261210T105100Z-A`
 - milestone: M-20261210T105100Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/scan/raw-20261210T105100Z/issues/I-20261210T105100Z-A.md
-### completed_issues
