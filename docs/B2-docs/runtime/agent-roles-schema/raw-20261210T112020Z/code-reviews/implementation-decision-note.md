@@ -26,3 +26,5 @@ registry 是 adapter/tool 的唯一真源；harness 的 `_tool`/`_capabilities`/
 ## residual_risk
 
 - slot `hwdevspace-account-default/settings.json` 当前为 Claude 格式（`permissionMode`），opencode 期望 `permission`。本 issue 只用 harness-status 做能力判定（不启动 ACP 会话），字段差异不影响验收；实际 ACP 会话启动前需用户按 opencode 格式调整 settings.json，已在 B1/B2 文档记录。
+
+- verdict: pass
