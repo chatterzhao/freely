@@ -5708,7 +5708,7 @@
 ### committed_issues
 1. `I-20261210T111642Z-A`
 - milestone: M-20261210T111642Z-A
-- phase_state: in_verification
+- phase_state: completed
 - issue_path: docs/B2-docs/runtime/command-dispatch/raw-20261210T111642Z/issues/I-20261210T111642Z-A.md
 
 ### completed_issues

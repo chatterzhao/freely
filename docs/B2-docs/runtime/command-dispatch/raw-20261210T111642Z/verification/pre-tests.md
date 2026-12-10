@@ -39,7 +39,7 @@
 - case_design: 断言 dispatch 仍注册 task-source-scan 且 cmd_task_source_scan 定义存在
 - target_environment: fix/raw-20261210T111642Z-task-scan-dispatch
 - required_evidence: 测试通过
-- evidence_level: unit
+- evidence_level: integration
 - artifact_ref: docs/B2-docs/runtime/command-dispatch/raw-20261210T111642Z/verification/test-evidence/acceptance-2.log
 - test_command: python3 docs/system/workspace/scripts/tests/test-freely-task-scan-dispatch.py
 - expected_output: `[ok] task-source-scan preserved`，全部用例 PASS
