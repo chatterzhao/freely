@@ -30,6 +30,19 @@
 - issue_path: docs/B2-docs/runtime/python-deps/raw-20261210T111822Z/issues/I-20261210T111822Z-A.md
 ### completed_issues
 
+## M-20261210T124316Z-A
+- title: fix — scan 过滤 prunable 幽灵工位
+- status: active
+### candidate_issues
+1. `C-20261210T124316Z-A`
+- milestone: M-20261210T124316Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T124316Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/scan/raw-20261210T124316Z/issues/I-20261210T124316Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T124316Z/candidates.md#C-20261210T124316Z-A
+### committed_issues
+### completed_issues
+
 ## M-20261209T032410Z-A
 - title: fix — 治理文档与能力真源对齐（AGENTS.example / ibm-framework / project-docs）
 - status: active
