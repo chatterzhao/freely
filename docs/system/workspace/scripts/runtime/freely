@@ -4523,9 +4523,28 @@ load_config() {
     log_error "Current value: PROJECT_ROOT=\"${PROJECT_ROOT}\""
     exit 1
   fi
+  # ── Project relocation self-heal ─────────────────────────────────────────
+  # A moved/copied/restored project keeps the old absolute PROJECT_ROOT in
+  # config.toml. The resolved --project is already a reliable source of truth;
+  # let the helper repair config (via freely_config.py upsert + audit) before
+  # the hard-fail below. Healthy configs are a strict no-op and never written.
+  local _root_repair="${SELF_ROOT}/docs/system/workspace/scripts/runtime/project_root_repair.py"
+  if [[ -n "${PROJECT_ROOT:-}" && ! -d "${PROJECT_ROOT}" && -f "$_root_repair" ]]; then
+    local _repair_result="" _old_root="${PROJECT_ROOT}"
+    _repair_result="$(python3 "$_root_repair" --project "$project" --config "$cfg" 2>/dev/null)" || _repair_result=""
+    case "$_repair_result" in
+      repaired:*)
+        # Reload config so downstream consumers see the corrected root.
+        source_config "$project" || true
+        log_warn "PROJECT_ROOT repaired after relocation: ${_old_root} -> ${PROJECT_ROOT}"
+        ;;
+    esac
+  fi
+
   if [[ ! -d "$PROJECT_ROOT" ]]; then
     log_error "PROJECT_ROOT directory does not exist: ${PROJECT_ROOT}"
-    log_error "Fix PROJECT_ROOT in config to point to the actual project directory"
+    log_error "Fix PROJECT_ROOT in config to point to the actual project directory:"
+    log_error "  PROJECT_ROOT = \"$(cd "$project" && pwd -P)\""
     exit 1
   fi
 
@@ -25253,6 +25272,7 @@ cmd_feedback() {
   local _subcmd="${1:-create}"
   case "$_subcmd" in
     edit|create) shift ;;
+    relabel) shift; exec python3 "$SELF_ROOT/docs/system/workspace/scripts/sync/relabel_raw.py" "$@" ;;  # thin: logic in scripts/sync (monolith stays flat)
     --help|-h) _subcmd="help"; shift ;;
     --title|--body|--kind|--severity) _subcmd="create" ;;  # legacy: direct args → create
   esac

@@ -1,3 +1,18 @@
+## M-20261210T102705Z-A
+- title: feature — raw issue 创建后支持重分类 severity/kind
+- status: active
+### candidate_issues
+1. `C-20261210T102705Z-A`
+- milestone: M-20261210T102705Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T102705Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/feedback-relabel/raw-20261210T102705Z/issues/I-20261210T102705Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T102705Z/candidates.md#C-20261210T102705Z-A
+### committed_issues
+1. `I-20261210T102705Z-A`
+- milestone: M-20261210T102705Z-A
+- status: in_dev
+- issue_path: docs/B2-docs/command-wrapper/feedback-relabel/raw-20261210T102705Z/issues/I-20261210T102705Z-A.md
 ## M-20261210T111822Z-A
 - title: fix — task-source-scan 入口复用依赖预检
 - status: active
@@ -5746,6 +5761,26 @@
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/scan/raw-20261210T105100Z/issues/I-20261210T105100Z-A.md
 
+## M-20261210T120211Z-A
+- title: fix — PROJECT_ROOT 迁移后受控自愈
+- status: active
+### candidate_issues
+1. `C-20261210T120211Z-A`
+- milestone: M-20261210T120211Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T120211Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/config/raw-20261210T120211Z/issues/I-20261210T120211Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T120211Z/candidates.md#C-20261210T120211Z-A
+### committed_issues
+1. `I-20261210T120211Z-A`
+- milestone: M-20261210T120211Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/config/raw-20261210T120211Z/issues/I-20261210T120211Z-A.md
+### completed_issues
+1. `I-20261210T120211Z-A`
+- milestone: M-20261210T120211Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/config/raw-20261210T120211Z/issues/I-20261210T120211Z-A.md
 ## M-20261210T120250Z-A
 - title: fix — harness-status --project 参与 ACP overlay 解析
 - status: active
@@ -5798,3 +5833,21 @@
 - phase_state: in_dev
 - issue_path: docs/B2-docs/command-wrapper/implementation-projection/raw-20261210T122017Z/issues/I-20261210T122017Z-A.md
 ### completed_issues
+
+## M-20261210T050124Z-A
+- title: fix — I-* 模板验收章节改用 pre_tests_path 真源
+- status: active
+### candidate_issues
+1. `C-20261210T050124Z-A`
+- milestone: M-20261210T050124Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T050124Z-A`
+- promoted_issue_path: docs/B2-docs/ibm/b2-governance/raw-20261210T050124Z/issues/I-20261210T050124Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T050124Z/candidates.md#C-20261210T050124Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T050124Z-A`
+- milestone: M-20261210T050124Z-A
+- status: completed
+- completed_at: '2026-12-10T20:30:00Z'
+- issue_path: docs/B2-docs/ibm/b2-governance/raw-20261210T050124Z/issues/I-20261210T050124Z-A.md

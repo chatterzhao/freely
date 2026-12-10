@@ -1,0 +1,8 @@
+## AT-002 RED
+command: ./bin/freely meta scaffold linked ... --pre-tests-path docs/B2-docs/ibm/b2-governance/raw-20261210T999999Z/verification/pre-tests.md
+result: acceptance section still uses bare relative path (grep for full path FAILS, exit 1)
+--- actual 验收 section ---
+38:## 验收
+39-
+40-见 `verification/pre-tests.md`。
+41-

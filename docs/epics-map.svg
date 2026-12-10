@@ -73,6 +73,8 @@
   <text x="65" y="605" fill="#333">feedback-edit-platform-discovery</text>
   <rect id="story-feedback-safe-delete" x="55" y="604" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="617" fill="#333">feedback-safe-delete</text>
+  <rect id="story-feedback-relabel" x="55" y="586" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="599" fill="#333">feedback-relabel</text>
   <rect id="story-project-docs" x="55" y="5038" width="690" height="18" fill="#fff" stroke="#3949ab" stroke-width="1" rx="2"/>
   <rect id="story-governance-alignment" x="55" y="5056" width="690" height="18" fill="#fff" stroke="#3949ab" stroke-width="1" rx="2"/>
   <text x="65" y="5069" fill="#333">governance-alignment</text>
@@ -498,6 +500,8 @@
   <text x="65" y="3728" fill="#333">b0-broad-search</text>
   <text x="65" y="3719" fill="#333">close-merged</text>
   <rect id="epic-runtime" x="35" y="3732" width="730" height="746" fill="#e0f2f1" stroke="#00695c" stroke-width="2" rx="4"/>
+  <rect id="story-config" x="55" y="4460" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4473" fill="#333">config</text>
   <text x="50" y="3748" font-size="14" font-weight="bold" fill="#00695c">runtime</text>
   <rect id="story-acp-session-usage-accounting" x="55" y="4462" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4475" fill="#333">acp-session-usage-accounting</text>
