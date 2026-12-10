@@ -5708,7 +5708,7 @@
 ### committed_issues
 1. `I-20261210T112350Z-A`
 - milestone: M-20261210T112350Z-A
-- phase_state: in_verification
+- phase_state: completed
 - issue_path: docs/B2-docs/command-wrapper/cli-help-contract/raw-20261210T112350Z/issues/I-20261210T112350Z-A.md
 
 ### completed_issues
