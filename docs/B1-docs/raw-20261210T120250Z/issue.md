@@ -9,12 +9,16 @@ platform_ids:
     issue_id: IL1YSA
     url: https://gitee.com/zhaoquan/freely/issues/IL1YSA
     synced_at: ''
+  github:
+    issue_id: '5322'
+    url: https://github.com/chatterzhao/freely/issues/5322
+    synced_at: '2026-12-10T12:18:20Z'
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/runtime/harness-project-overlay/raw-20261210T120250Z/issues/I-20261210T120250Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T12:02:51Z'
-updated_at: '2026-12-10T20:03:37+08:00'
+updated_at: '2026-12-10T12:18:20Z'
 intake_id: ''
 author: platform
 channel: gitee
