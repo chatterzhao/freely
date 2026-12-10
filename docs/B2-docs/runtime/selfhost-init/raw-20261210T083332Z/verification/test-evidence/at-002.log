@@ -1,0 +1,10 @@
+GREEN evidence for AT-002
+test_AT001_ai_auth_existing_dir_preserved (__main__.InitNonDestructiveTests.test_AT001_ai_auth_existing_dir_preserved) ... ok
+test_AT002_hooks_path_preserved_with_guidance (__main__.InitNonDestructiveTests.test_AT002_hooks_path_preserved_with_guidance) ... ok
+test_AT003_only_hook_scripts_get_executable_bit (__main__.InitNonDestructiveTests.test_AT003_only_hook_scripts_get_executable_bit) ... ok
+test_AT004_force_gitignore_backed_up_and_appended (__main__.InitNonDestructiveTests.test_AT004_force_gitignore_backed_up_and_appended) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.023s
+
+OK

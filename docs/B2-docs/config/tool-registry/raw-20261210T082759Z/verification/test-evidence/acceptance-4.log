@@ -1,0 +1,3 @@
+[ok] compliant slot accepted
+[ok] registry failure reported
+[PASS] runtime disambiguates registry failure from naming violation
