@@ -11,7 +11,7 @@
 - target_environment: feature-local（fix-raw-20261210T050124Z-pretests-link-path）
 - required_evidence: `test-meta-scaffold.py` 断言 `## 验收` 段包含传入的 pre_tests_path，且不再出现裸 `verification/pre-tests.md`
 - evidence_level: mock
-- artifact_ref: docs/B2-docs/ibm/b2-governance/raw-20261210T050124Z/verification/test-evidence/at001.log
+- artifact_ref: docs/B2-docs/ibm/b2-governance/raw-20261210T050124Z/verification/test-evidence/at001-green.log
 - test_command: `python3 docs/system/workspace/scripts/tests/test-meta-scaffold.py`
 - expected_output: 全部 `[ok]`，末尾 `OK=... BAD=0`，退出码 0
 - expected_RED_output: `[FAIL] linked acceptance section references pre_tests_path` 出现，BAD>0，退出码非 0
@@ -31,7 +31,7 @@
 - target_environment: test-pre-merge-20261210T050124Z-pretests-link-path
 - required_evidence: CLI 输出中的 `## 验收` 段包含 `--pre-tests-path` 传入值，且不出现裸 `verification/pre-tests.md`
 - evidence_level: integration
-- artifact_ref: docs/B2-docs/ibm/b2-governance/raw-20261210T050124Z/verification/test-evidence/at002.log
+- artifact_ref: docs/B2-docs/ibm/b2-governance/raw-20261210T050124Z/verification/test-evidence/at002-green.log
 - surface_kind: end_to_end
 - target_lane: premerge-integration
 - promotion_gate: develop_merge
@@ -74,5 +74,5 @@
 1. 执行 AT-002（真实 CLI 生成骨架并 grep 校验）
 
 ## Real-Environment
-- real_environment_status: fail
-- real_environment_reason: 合并到 develop 后由后续 B2 物化实际调用 scaffold 复核（post-merge followthrough）
+- real_environment_status: pass
+- real_environment_reason: AT-002 在 test-pre-merge 工位用真实 `bin/freely meta scaffold linked` 入口生成骨架并校验验收章节链接（真实二进制、非 mock），证据 at002-green.log。
