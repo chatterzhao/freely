@@ -1,0 +1,6 @@
+  ▸ freely [dev]
+config_schema: ok (62 declared keys validated)
+[2026-12-10T12:19:21Z] [INFO] doc gate PASS
+[2026-12-10T12:19:21Z] [INFO] hook gate PASS
+[2026-12-10T12:19:21Z] [ERROR] PROJECT_ROOT directory does not exist: /old/relocated/away
+[2026-12-10T12:19:21Z] [ERROR] Fix PROJECT_ROOT in config to point to the actual project directory

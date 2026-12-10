@@ -5746,6 +5746,26 @@
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/scan/raw-20261210T105100Z/issues/I-20261210T105100Z-A.md
 
+## M-20261210T120211Z-A
+- title: fix — PROJECT_ROOT 迁移后受控自愈
+- status: active
+### candidate_issues
+1. `C-20261210T120211Z-A`
+- milestone: M-20261210T120211Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T120211Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/config/raw-20261210T120211Z/issues/I-20261210T120211Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T120211Z/candidates.md#C-20261210T120211Z-A
+### committed_issues
+1. `I-20261210T120211Z-A`
+- milestone: M-20261210T120211Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/config/raw-20261210T120211Z/issues/I-20261210T120211Z-A.md
+### completed_issues
+1. `I-20261210T120211Z-A`
+- milestone: M-20261210T120211Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/config/raw-20261210T120211Z/issues/I-20261210T120211Z-A.md
 ## M-20261210T120250Z-A
 - title: fix — harness-status --project 参与 ACP overlay 解析
 - status: active
