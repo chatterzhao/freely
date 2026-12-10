@@ -1223,7 +1223,19 @@ def main() -> int:
     parser.add_argument("--target-branch", default="develop", help="Target branch for the guarded merge or push.")
     parser.add_argument("--source-branch", default="", help="Source branch for guarded merge verification.")
     parser.add_argument("--skip-ibm-gate", action="store_true", help="Skip IBM governance lifecycle validation. Only check that changed paths are governance-only (no implementation code).")
+    parser.add_argument("--milestone-queue-only", action="store_true", help="Run only the milestone committed/completed queue alignment check (raw-20261210T050048Z).")
+    parser.add_argument("--project", default=ROOT_DIR, help="Project root for --milestone-queue-only.")
     args = parser.parse_args()
+    if args.milestone_queue_only:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from milestone_queue_alignment import check as check_milestone_queue
+        _queue_errors = check_milestone_queue(Path(args.project))
+        if _queue_errors:
+            print("[FAIL] develop merge governance gate blocked: milestone queue drift.")
+            print("\n".join(_queue_errors))
+            return 1
+        print("Develop merge governance gate (milestone queue): passed.")
+        return 0
     if not args.skip_ibm_gate and os.environ.get("FREELY_SKIP_IBM_GATE") == "1":
         args.skip_ibm_gate = True
     USE_STAGED_VIEW = bool(args.staged)
@@ -1326,6 +1338,14 @@ def main() -> int:
 
     errors: List[str] = []
     warnings: List[str] = []
+
+    # raw-20261210T050048Z: milestone queue alignment is a mandatory gate.
+    # Pre-existing drift is whitelisted by the explicit baseline file; new
+    # drift blocks the merge.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from milestone_queue_alignment import check as _check_milestone_queue
+    for _queue_msg in _check_milestone_queue(Path(ROOT_DIR)):
+        errors.append(_queue_msg)
 
     # #4148: a document whose BASELINE copy could not be parsed had no readable
     # lifecycle state, so repairing its structure is not "this issue took part in
