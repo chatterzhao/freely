@@ -1,0 +1,7 @@
+## AT-002 GREEN
+command: ./bin/freely meta scaffold linked ... --pre-tests-path docs/B2-docs/ibm/b2-governance/raw-20261210T999999Z/verification/pre-tests.md
+result: exit 0 (acceptance section contains full pre_tests_path, no bare relative path)
+--- actual 验收 section ---
+38:## 验收
+39-
+40-见 `docs/B2-docs/ibm/b2-governance/raw-20261210T999999Z/verification/pre-tests.md`。

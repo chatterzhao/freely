@@ -15,11 +15,11 @@
 - test_command: `python3 docs/system/workspace/scripts/tests/test-meta-scaffold.py`
 - expected_output: 全部 `[ok]`，末尾 `OK=... BAD=0`，退出码 0
 - expected_RED_output: `[FAIL] linked acceptance section references pre_tests_path` 出现，BAD>0，退出码非 0
-- actual_RED_output: (RED 阶段填写)
-- actual_output: (GREEN 阶段填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
-- status: pending
+- actual_RED_output: SUMMARY: 22 ok, 2 failed；出现 `[FAIL] linked acceptance section references pre_tests_path` 与 `[FAIL] linked acceptance section does not use bare relative pre-tests path`，退出码 1
+- actual_output: SUMMARY: 24 ok, 0 failed，退出码 0
+- evidence_file: docs/B2-docs/ibm/b2-governance/raw-20261210T050124Z/verification/test-evidence/at001-green.log
+- red-green-status: green
+- status: pass
 - blocker: execution_pending_or_failed
 - red_how: fix 复现——先在 test-meta-scaffold.py 增加断言（要求验收章节含 pre_tests_path），未改 scaffold_linked 前运行必 FAIL（当前硬编码相对路径）→ RED；改 scaffold_linked 后 → GREEN
 
@@ -40,11 +40,11 @@
 - test_command: `bash -c './bin/freely meta scaffold linked --key 20261210T999999Z --issue I-20261210T999999Z-A --title t --milestone M-20261210T999999Z-A --pre-tests-path docs/B2-docs/ibm/b2-governance/raw-20261210T999999Z/verification/pre-tests.md --verification-dir docs/B2-docs/ibm/b2-governance/raw-20261210T999999Z/code-reviews > /tmp/at002.out 2>/dev/null; grep -q "见 \`docs/B2-docs/ibm/b2-governance/raw-20261210T999999Z/verification/pre-tests.md\`" /tmp/at002.out && ! grep -q "见 \`verification/pre-tests.md\`" /tmp/at002.out'`
 - expected_output: 命令整体退出码 0（输出含完整 pre_tests_path 且无裸相对路径）
 - expected_RED_output: 输出只含 `见 \`verification/pre-tests.md\``，grep 失败 → 退出码非 0
-- actual_RED_output: (RED 阶段填写)
-- actual_output: (GREEN 阶段填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
-- status: pending
+- actual_RED_output: 验收章节为 `见 \`verification/pre-tests.md\``，grep 完整路径失败，退出码 1
+- actual_output: 验收章节为 `见 \`docs/B2-docs/ibm/b2-governance/raw-20261210T999999Z/verification/pre-tests.md\``，退出码 0
+- evidence_file: docs/B2-docs/ibm/b2-governance/raw-20261210T050124Z/verification/test-evidence/at002-green.log
+- red-green-status: green
+- status: pass
 - blocker: execution_pending_or_failed
 - red_how: 用真实 CLI 生成骨架，改动前输出硬编码相对路径 → RED；改动后输出完整路径 → GREEN
 
