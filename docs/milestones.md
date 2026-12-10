@@ -1,3 +1,16 @@
+## M-20261210T102705Z-A
+- title: feature — raw issue 创建后支持重分类 severity/kind
+- status: active
+### candidate_issues
+1. `C-20261210T102705Z-A`
+- milestone: M-20261210T102705Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T102705Z-A`
+- promoted_issue_path: docs/B2-docs/cli/feedback-relabel/raw-20261210T102705Z/issues/I-20261210T102705Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T102705Z/candidates.md#C-20261210T102705Z-A
+### committed_issues
+### completed_issues
+
 ## M-20261209T032410Z-A
 - title: fix — 治理文档与能力真源对齐（AGENTS.example / ibm-framework / project-docs）
 - status: active
