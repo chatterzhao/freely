@@ -132,6 +132,19 @@ freely_wt_existing_for_branch() {
   '
 }
 
+# Dedicated sibling worktree for a branch, excluding the primary worktree.
+# pre-commit.sh uses this to reject commits in the primary worktree when a
+# dedicated worktree exists; post-checkout.sh uses the same semantics inline.
+freely_wt_existing_dedicated_for_branch() {
+  local branch="$1" existing
+  existing="$(freely_wt_existing_for_branch "$branch")"
+  if [[ -n "$existing" && "$existing" == "$(freely_wt_primary_worktree)" ]]; then
+    return 0
+  fi
+  printf '%s
+' "$existing"
+}
+
 freely_wt_path_in_root() {
   local candidate_path="$1"
   local root

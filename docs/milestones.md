@@ -5676,3 +5676,21 @@
 - issue_path: docs/B2-docs/platform/doing-claim-lifecycle/raw-20261209T060938Z/issues/I-20261209T060938Z-A.md
 
 ### completed_issues
+
+## M-20261210T080507Z-A
+- title: fix — pre-commit dedicated helper 定义补齐
+- status: active
+### candidate_issues
+1. `C-20261210T080507Z-A`
+- milestone: M-20261210T080507Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T080507Z-A`
+- promoted_issue_path: docs/B2-docs/hooks/protected-branch/raw-20261210T080507Z/issues/I-20261210T080507Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T080507Z/candidates.md#C-20261210T080507Z-A
+### committed_issues
+1. `I-20261210T080507Z-A`
+- milestone: M-20261210T080507Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/hooks/protected-branch/raw-20261210T080507Z/issues/I-20261210T080507Z-A.md
+
+### completed_issues
