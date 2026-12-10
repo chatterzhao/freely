@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261210T111822Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261210T111822Z-A
 platform_ids:
   gitee:
     issue_id: IL1YH8
@@ -14,19 +14,22 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/5300
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
-last_synced_comment_at: {}
+canonical_issue_path: docs/B2-docs/runtime/python-deps/raw-20261210T111822Z/issues/I-20261210T111822Z-A.md
+last_synced_comment_at:
+  github: '2026-12-10T11:30:27Z'
+  gitee: '2026-12-10T11:30:27Z'
 hash: ''
 created_at: '2026-12-10T11:18:22Z'
-updated_at: '2026-12-10T19:19:06+08:00'
+updated_at: '2026-12-10T11:30:27Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
 platform_state: open
-promoted_children: []
+promoted_children:
+- I-20261210T111822Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-10T11:30:26Z'
 closeout_note: ''
 severity: P1
 ---
@@ -51,3 +54,11 @@ severity: P1
 3. 观察到原始 Python traceback，而不是可执行安装提示
 
 > **Freely 治理**：这是 raw issue `raw-20261210T111822Z`。实现前请用 `wt-create --raw-key 20261210T111822Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+
+### comment-20261210T113026Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261210T111822Z-A"]
+
+拆解为以下任务:
+1. [I-20261210T111822Z-A](will-be-updated)
