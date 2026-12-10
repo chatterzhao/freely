@@ -1,3 +1,16 @@
+## M-20261210T082759Z-A
+- title: fix — tool-registry-query --base-tool 缺 import Path + 失败归因
+- status: active
+### candidate_issues
+1. `C-20261210T082759Z-A`
+- milestone: M-20261210T082759Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082759Z-A`
+- promoted_issue_path: docs/B2-docs/config/tool-registry/raw-20261210T082759Z/issues/I-20261210T082759Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082759Z/candidates.md#C-20261210T082759Z-A
+### committed_issues
+### completed_issues
+
 ## M-20261209T032410Z-A
 - title: fix — 治理文档与能力真源对齐（AGENTS.example / ibm-framework / project-docs）
 - status: active
