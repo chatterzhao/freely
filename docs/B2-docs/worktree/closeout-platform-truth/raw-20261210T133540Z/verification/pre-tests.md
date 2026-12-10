@@ -49,6 +49,7 @@
 - target_environment: feature-local
 - required_evidence: AT-001 四行 OK_* 全出现
 - blocker_taxonomy: execution_pending_or_failed
+1. AT-001 test_command 直接执行 `wt_close_platform_truth_decision`，断言 OK_OPEN_0/OK_OPEN_3/OK_OPEN_1/OK_CLOSED_3 四行全出现
 
 ## Integration
 - acceptance_target: wt-close 在 platform_state 分支 source 判定函数并按返回值分流
@@ -56,6 +57,7 @@
 - target_environment: premerge-integration
 - required_evidence: dry-run 与真实执行共用同一分支；无新增绕过参数
 - blocker_taxonomy: execution_pending_or_failed
+1. AT-002 test_command grep `wt-close` 断言 WIRED_SOURCE/WIRED_DECISION/WIRED_REPLICAS/WIRED_FAILCLOSED 四行全出现
 
 ## End-to-End
 - acceptance_target: 两个真实 stale 工位（20261209T060938Z / 20261209T080531Z）的收口路径
@@ -63,6 +65,8 @@
 - target_environment: premerge-integration → develop merge chain
 - required_evidence: AT-002 输出平台对账证据且不再出现 WTPLATFORM_MISSING
 - blocker_taxonomy: execution_pending_or_failed
+1. 在 test-pre-merge 工位执行 AT-001+AT-002 组合命令（test-gate run），断言 rc=0 且证据绑定当前 HEAD
+2. 对真实 stale 工位 dry-run `freely wt-close --raw-key <k> --dry-run`，断言平台对账分支被走通（不再 WTPLATFORM_MISSING）
 
 ## Real-Environment
 - real_environment_status: pass
