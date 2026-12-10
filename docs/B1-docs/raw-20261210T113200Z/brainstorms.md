@@ -20,7 +20,7 @@
 - 当前权威约束：CROSS_PLATFORM_CONTRACT 要求不依赖单一平台二进制；
 - 缺陷：无 rg 预检/兜底，16 处 `|| fail` 把工具缺失误判为字段缺失。
 
-矛盾清单：raw 期望「明确错误或 grep 兜底」；现状是 6884 条具体误报（含 `missing promoted_issue_path` 而文件确实有该字段）。平台镜像：GitHub #5307、Gitee IL1YJG 同一 claim，无其它 open issue 覆盖。治理动作：**继续**，修工具缺失处理，不改检查语义。
+矛盾清单：raw 期望「明确错误或 grep 兜底」；现状是 6884 条具体误报（含 `missing promoted_issue_path` 而文件确实有该字段）。平台镜像：GitHub #5307（https://github.com/chatterzhao/freely/issues/5307）、Gitee IL1YJG（https://gitee.com/zhaoquan/freely/issues/IL1YJG）为同一 claim；源码直读+实测**证伪**「字段确实缺失」（文件含 promoted_issue_path:）。无其它 open issue 覆盖。治理动作：**继续**，修工具缺失处理，不改检查语义。
 
 ### 0.1 四行实质结论
 
