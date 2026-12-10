@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/config/tool-registry/raw-20261210T082759Z/iss
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T08:28:00Z'
-updated_at: '2026-12-10T11:09:16Z'
+updated_at: '2026-12-10T14:35:48Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261210T082759Z-A
 source_candidate: ''
