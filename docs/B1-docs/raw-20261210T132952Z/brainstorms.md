@@ -69,3 +69,8 @@ created_at: 2026-12-10
 - candidate_id: C-20261210T132952Z-A
 - status: promoted
 - milestone: M-20261210T132952Z-A
+
+## 终态
+- phase_state: absorbed — 诉求由 I-20261210T132952Z-A 完整承接（入口模式 + bash 分派 + 入口级测试）。
+- absorbed_into: I-20261210T132952Z-A
+- 平台副本在 pr-merge 持久化后由 `freely issue-sync promote-finalize raw-20261210T132952Z` 关闭。
