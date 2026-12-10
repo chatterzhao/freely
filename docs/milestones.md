@@ -1,6 +1,6 @@
 ## M-20261210T082759Z-A
 - title: fix — tool-registry-query --base-tool 缺 import Path + 失败归因
-- status: completed
+- status: active
 ### candidate_issues
 1. `C-20261210T082759Z-A`
 - milestone: M-20261210T082759Z-A
