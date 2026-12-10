@@ -5834,3 +5834,21 @@
 - status: completed
 - completed_at: '2026-12-10T20:30:00Z'
 - issue_path: docs/B2-docs/ibm/b2-governance/raw-20261210T050124Z/issues/I-20261210T050124Z-A.md
+
+## M-20261210T125009Z-A
+- title: fix — 合并门禁 PR 判定支持 gitee primary
+- status: active
+### candidate_issues
+1. `C-20261210T125009Z-A`
+- milestone: M-20261210T125009Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T125009Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/pr-merge-gate/raw-20261210T125009Z/issues/I-20261210T125009Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T125009Z/candidates.md#C-20261210T125009Z-A
+### committed_issues
+1. `I-20261210T125009Z-A`
+- milestone: M-20261210T125009Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/pr-merge-gate/raw-20261210T125009Z/issues/I-20261210T125009Z-A.md
+### completed_issues
+1. `I-20261210T125009Z-A`

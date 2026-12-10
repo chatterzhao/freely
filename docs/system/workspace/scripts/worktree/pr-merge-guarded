@@ -914,8 +914,20 @@ do_initial_merge() {
     echo "[MERGE-GUARD] allowed: $source_branch -> $target"
   fi
   if [[ "$target" == "develop" && "$dry_run" != "1" ]]; then
-    local pr_found=0
-    if command -v gh &>/dev/null; then
+    local pr_found=0 adapter_pr="" adapter_rc=0
+    local adapter_bin="$PROJECT_ROOT/docs/system/workspace/scripts/sync/platform-adapter.py"
+    if [[ -f "$adapter_bin" ]]; then
+      adapter_pr="$(python3 "$adapter_bin" pr-open-check "$source_branch" 2>/dev/null)" && adapter_rc=0 || adapter_rc=$?
+      if [[ "$adapter_rc" == "0" ]]; then
+        local adapter_pr_line
+        adapter_pr_line="$(printf '%s\n' "$adapter_pr" | python3 -c 'import json,sys; d=json.load(sys.stdin); m=(d.get("matches") or [{}])[0]; print(m.get("platform",""), m.get("number",""))' 2>/dev/null || true)"
+        [[ -n "$adapter_pr_line" ]] && echo "[MERGE-GUARD] PR gate: ${adapter_pr_line%% *} PR #${adapter_pr_line##* } exists"
+        pr_found=1
+      fi
+    fi
+    # Legacy fallback: keep GitHub-only projects working when the adapter is
+    # unavailable or cannot find the PR (backward compatibility, never a bypass).
+    if [[ "$pr_found" == "0" ]] && command -v gh &>/dev/null; then
       local gh_pr; gh_pr="$(gh pr list --head "$source_branch" --state OPEN --json number -q '.[0].number' 2>/dev/null || true)"
       [[ -n "$gh_pr" ]] && { echo "[MERGE-GUARD] PR gate: GitHub PR #$gh_pr exists"; pr_found=1; }
     fi
