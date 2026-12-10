@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261210T120211Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261210T120211Z-A
 platform_ids:
   gitee:
     issue_id: IL1YS8
@@ -24,7 +24,8 @@ author: platform
 channel: gitee
 session_refs: []
 platform_state: open
-promoted_children: []
+promoted_children:
+- I-20261210T120211Z-A
 source_candidate: ''
 completed_at: ''
 closeout_note: ''
