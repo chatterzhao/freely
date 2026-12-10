@@ -20,12 +20,12 @@ last_synced_comment_at:
   gitee: '2026-12-10T13:51:12Z'
 hash: ''
 created_at: '2026-12-10T13:31:54Z'
-updated_at: '2026-12-10T13:51:12Z'
+updated_at: '2026-12-10T14:06:21Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261210T133154Z-A
 source_candidate: docs/B1-docs/raw-20261210T133154Z/candidates.md#C-20261210T133154Z-A
