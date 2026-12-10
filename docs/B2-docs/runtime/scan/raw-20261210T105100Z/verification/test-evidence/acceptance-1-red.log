@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/root/job-envs/sandboxes/deepseek-harness-1793704722/codespace/freely-worktrees/fix-raw-20261210T105100Z-scan-platform-dedup/docs/system/workspace/scripts/tests/unit/test-task-lifecycle-scan-station-routing.py", line 43, in <module>
+    test_1c_platform_only_routes_to_b1_proposed()
+  File "/root/job-envs/sandboxes/deepseek-harness-1793704722/codespace/freely-worktrees/fix-raw-20261210T105100Z-scan-platform-dedup/docs/system/workspace/scripts/tests/unit/test-task-lifecycle-scan-station-routing.py", line 29, in test_1c_platform_only_routes_to_b1_proposed
+    assert detect(item, {}, {}) == "B1_proposed", detect(item, {}, {})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 收口
