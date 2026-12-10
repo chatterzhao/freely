@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/runtime/pr-merge-gate/raw-20261210T125009Z/is
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T12:50:09Z'
-updated_at: '2026-12-10T21:53:12+08:00'
+updated_at: '2026-12-10T14:00:35Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261210T125009Z-A
 source_candidate: docs/B1-docs/raw-20261210T125009Z/candidates.md#C-20261210T125009Z-A
