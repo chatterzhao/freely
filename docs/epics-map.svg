@@ -49,6 +49,8 @@
   <text x="50" y="492" font-size="14" font-weight="bold" fill="#455a64">command-wrapper</text>
   <rect id="story-docs-migrate-cli" x="55" y="500" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="513" fill="#333">docs-migrate-cli</text>
+  <rect id="story-commands-entry" x="55" y="518" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="531" fill="#333">commands-entry</text>
   <rect id="story-impl-in-bin-batch2" x="55" y="4776" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="4789" fill="#333">impl-in-bin-batch2</text>
   <rect id="story-command-manifest" x="55" y="4756" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>

@@ -1,3 +1,20 @@
+## M-20261210T132952Z-A
+- title: fix — freely commands 入口可执行性修复
+- status: active
+### candidate_issues
+1. `C-20261210T132952Z-A`
+- milestone: M-20261210T132952Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T132952Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/commands-entry/raw-20261210T132952Z/issues/I-20261210T132952Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T132952Z/candidates.md#C-20261210T132952Z-A
+### committed_issues
+1. `I-20261210T132952Z-A`
+- milestone: M-20261210T132952Z-A
+- status: done_b2_ibm
+- issue_path: docs/B2-docs/command-wrapper/commands-entry/raw-20261210T132952Z/issues/I-20261210T132952Z-A.md
+### completed_issues
+
 ## M-20261210T102705Z-A
 - title: feature — raw issue 创建后支持重分类 severity/kind
 - status: active
