@@ -1,6 +1,32 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# BEGIN rg compat shim
+# Existence checks below use `rg -n [--fixed-strings]`. On hosts without
+# ripgrep every `... || fail` used to report "missing field" for documents
+# that actually contained the field (raw-20261210T113200Z). Fall back to
+# grep for these simple patterns; do nothing when rg is available so the
+# canonical tool keeps its semantics.
+if ! command -v rg >/dev/null 2>&1; then
+  rg() {
+    local -a _opts=()
+    local _matcher=-E
+    while [[ $# -gt 0 ]]; do
+      case "$1" in
+        -n) _opts+=(-n); shift ;;
+        --fixed-strings|-F) _matcher=-F; shift ;;
+        -q|--quiet) _opts+=(-q); shift ;;
+        -i) _opts+=(-i); shift ;;
+        --) shift; break ;;
+        -*) _opts+=("$1"); shift ;;
+        *) break ;;
+      esac
+    done
+    grep "$_matcher" "${_opts[@]}" "$@"
+  }
+fi
+# END rg compat shim
+
 required_files=(
   "docs/PROJECT_INTENT.md"
   "docs/CONSTITUTION.md"

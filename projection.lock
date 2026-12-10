@@ -213,7 +213,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/governance-check",
       "target": "bin/governance-check",
-      "sha256": "bb495abbf54b49299899fa750c72056e8e43d7c31479df28130293e828fb443b",
+      "sha256": "07dd03ca062ae352987b729b82cafa06f9b1867ab02222b7151489f2875193ff",
       "mode": "delegate",
       "note": "exec projection"
     },
