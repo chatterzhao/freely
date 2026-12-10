@@ -20,7 +20,8 @@ author: platform
 channel: gitee
 session_refs: []
 platform_state: open
-promoted_children: []
+promoted_children:
+- I-20261210T100818Z-A
 source_candidate: ''
 completed_at: '2026-12-10T11:24:00Z'
 closeout_note: ''
