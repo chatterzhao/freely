@@ -1,0 +1,4 @@
+[ok] AT001 error-dict platform marked unknown, no crash
+[ok] AT002 normal dict result normalized
+[ok] AT003 platform-adapter has shutil import
+SUMMARY: 3 ok, 0 failed
