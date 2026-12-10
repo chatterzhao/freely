@@ -1,3 +1,20 @@
+## M-20261210T083332Z-A
+- title: fix — init 对宿主资产改为保留式写入
+- status: active
+### candidate_issues
+1. `C-20261210T083332Z-A`
+- milestone: M-20261210T083332Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083332Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/selfhost-init/raw-20261210T083332Z/issues/I-20261210T083332Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083332Z/candidates.md#C-20261210T083332Z-A
+### committed_issues
+1. `I-20261210T083332Z-A`
+- milestone: M-20261210T083332Z-A
+- status: in_dev
+- issue_path: docs/B2-docs/runtime/selfhost-init/raw-20261210T083332Z/issues/I-20261210T083332Z-A.md
+### completed_issues
+
 ## M-20261210T102705Z-A
 - title: feature — raw issue 创建后支持重分类 severity/kind
 - status: active
