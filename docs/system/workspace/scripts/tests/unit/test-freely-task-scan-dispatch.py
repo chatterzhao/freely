@@ -13,7 +13,7 @@ import subprocess
 from pathlib import Path
 import unittest
 
-ROOT = Path(__file__).resolve().parents[5]
+ROOT = Path(__file__).resolve().parents[6]
 assert (ROOT / "AGENTS.md").is_file(), f"unexpected repo root: {ROOT}"
 RUNTIME = ROOT / "docs" / "system" / "workspace" / "scripts" / "runtime" / "freely"
 CLI = ROOT / "bin" / "freely"

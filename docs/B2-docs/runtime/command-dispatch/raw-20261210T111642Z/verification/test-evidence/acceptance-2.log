@@ -3,6 +3,6 @@ test_task_source_scan_preserved (__main__.TaskScanDispatchTest.test_task_source_
 test_usage_and_dispatch_are_consistent (__main__.TaskScanDispatchTest.test_usage_and_dispatch_are_consistent) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 19.140s
+Ran 3 tests in 19.147s
 
 OK

@@ -17,7 +17,7 @@
 - required_evidence: 测试通过
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/runtime/command-dispatch/raw-20261210T111642Z/verification/test-evidence/acceptance-1.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-freely-task-scan-dispatch.py
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-freely-task-scan-dispatch.py
 - expected_output: `[ok] task-scan dispatched`，全部用例 PASS
 - expected_RED_output: `[FAIL] unknown command: task-scan`
 - actual_RED_output: `[FAIL] unknown command: task-scan`（基线 dispatch 未注册）
@@ -41,7 +41,7 @@
 - required_evidence: 测试通过
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/runtime/command-dispatch/raw-20261210T111642Z/verification/test-evidence/acceptance-2.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-freely-task-scan-dispatch.py
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-freely-task-scan-dispatch.py
 - expected_output: `[ok] task-source-scan preserved`，全部用例 PASS
 - expected_RED_output: 基线通过（回归保护）
 - actual_RED_output: 基线通过（回归保护）
@@ -57,7 +57,7 @@
 - target_environment: fix/raw-20261210T111642Z-task-scan-dispatch
 - required_evidence: 测试通过
 - blocker_taxonomy: execution_pending_or_failed
-1. 运行 `python3 docs/system/workspace/scripts/tests/test-freely-task-scan-dispatch.py`。
+1. 运行 `python3 docs/system/workspace/scripts/tests/unit/test-freely-task-scan-dispatch.py`。
 
 ## Integration
 - acceptance_target: CLI 实际执行 task-scan
