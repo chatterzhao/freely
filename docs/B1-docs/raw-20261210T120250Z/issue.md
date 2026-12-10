@@ -2,15 +2,15 @@
 schema_version: '1'
 local_id: raw-20261210T120250Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261210T120250Z-A
 platform_ids:
   gitee:
     issue_id: IL1YSA
     url: https://gitee.com/zhaoquan/freely/issues/IL1YSA
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: ''
+canonical_issue_path: docs/B2-docs/runtime/harness-project-overlay/raw-20261210T120250Z/issues/I-20261210T120250Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T12:02:51Z'
@@ -21,8 +21,8 @@ channel: gitee
 session_refs: []
 platform_state: open
 promoted_children: []
-source_candidate: ''
-completed_at: ''
+source_candidate: docs/B1-docs/raw-20261210T120250Z/candidates.md#C-20261210T120250Z-A
+completed_at: '2026-12-10T12:30:00Z'
 closeout_note: ''
 severity: P2
 ---
