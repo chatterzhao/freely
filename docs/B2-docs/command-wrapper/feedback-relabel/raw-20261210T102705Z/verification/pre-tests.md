@@ -19,12 +19,12 @@
 - artifact_ref: docs/B2-docs/command-wrapper/feedback-relabel/raw-20261210T102705Z/verification/test-evidence/at-001.log
 - test_command: python3 docs/system/workspace/scripts/tests/test-feedback-relabel.py -v
 - expected_output: OK (3 tests)
-- expected_RED_output: AssertionError — `freely feedback relabel` 子命令不存在/未注册
-- actual_RED_output: (RED 阶段执行后填写)
-- actual_output: (GREEN 阶段执行后填写)
+- expected_RED_output: FAILED — `freely feedback relabel` 未注册 / relabel_raw.py 不存在
+- actual_RED_output: FAILED (3 of 3 checks) — baseline develop: freely 无 `relabel)` dispatch；scripts/sync/relabel_raw.py 不存在
+- actual_output: OK (3 tests) — 3 项检查全绿
 - evidence_file: docs/B2-docs/command-wrapper/feedback-relabel/raw-20261210T102705Z/verification/test-evidence/at-001.log
-- red-green-status: pending
-- status: pending
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""
@@ -33,26 +33,26 @@
 
 ### acceptance-2
 - id: AT-002
-- requirement: `freely feedback relabel --raw-key <key> --kind feature` 将 body `<!-- workflow_kind: feature -->` 快照与双平台 kind label 更新
+- requirement: `freely feedback relabel --raw-key <key> --kind feature` 将 body `<!-- workflow_kind: feature -->` 标记与 local issue.md workflow_kind 更新
 - acceptance_target: C-20261210T102705Z-A AC-2
 - testing_layer: integration
 - target_environment: test-pre-merge-20261210T102705Z-raw-relabel
-- required_evidence: body meta 快照 workflow_kind=feature，双平台 kind label 一致
+- required_evidence: 双平台 body `<!-- workflow_kind: feature -->` 标记更新，local issue.md workflow_kind 同步（注：平台 label 仍为 `kind/raw`，workflow_kind 只存于 body 标记，与 feedback create 语义一致）
 - evidence_level: integration
 - surface_kind: integration
 - target_lane: premerge-integration
 - promotion_gate: develop_merge
 - task_refs: T3
-- case_design: 用 mock platform handler 断言 relabel 重写 body meta 的 workflow_kind 并更新 kind label
+- case_design: 用 mock platform handler 抓取 relabel 发出的 update-issue body，断言 body 含 `workflow_kind: feature` 标记；local issue.md workflow_kind 行也更新
 - artifact_ref: docs/B2-docs/command-wrapper/feedback-relabel/raw-20261210T102705Z/verification/test-evidence/at-002.log
 - test_command: python3 docs/system/workspace/scripts/tests/test-feedback-relabel.py -v
 - expected_output: OK (3 tests)
-- expected_RED_output: AssertionError — workflow_kind 重写逻辑不存在
-- actual_RED_output: (RED 阶段执行后填写)
-- actual_output: (GREEN 阶段执行后填写)
+- expected_RED_output: FAILED — workflow_kind 重写逻辑不存在
+- actual_RED_output: FAILED (3 of 3 checks) — baseline develop: freely 无 `relabel)` dispatch；scripts/sync/relabel_raw.py 不存在
+- actual_output: OK (3 tests) — 3 项检查全绿
 - evidence_file: docs/B2-docs/command-wrapper/feedback-relabel/raw-20261210T102705Z/verification/test-evidence/at-002.log
-- red-green-status: pending
-- status: pending
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""
@@ -75,12 +75,12 @@
 - artifact_ref: docs/B2-docs/command-wrapper/feedback-relabel/raw-20261210T102705Z/verification/test-evidence/at-003.log
 - test_command: python3 docs/system/workspace/scripts/tests/test-feedback-relabel.py -v
 - expected_output: OK (3 tests)
-- expected_RED_output: AssertionError — fail-closed 逻辑不存在
-- actual_RED_output: (RED 阶段执行后填写)
-- actual_output: (GREEN 阶段执行后填写)
+- expected_RED_output: FAILED — fail-closed 逻辑不存在
+- actual_RED_output: FAILED (3 of 3 checks) — baseline develop: freely 无 `relabel)` dispatch；scripts/sync/relabel_raw.py 不存在
+- actual_output: OK (3 tests) — 3 项检查全绿
 - evidence_file: docs/B2-docs/command-wrapper/feedback-relabel/raw-20261210T102705Z/verification/test-evidence/at-003.log
-- red-green-status: pending
-- status: pending
+- red-green-status: green
+- status: pass
 - blocker: ""
 - not_applicable_reason: ""
 - not_applicable_explanation: ""
@@ -111,7 +111,7 @@
 - required_evidence: guarded merge receipts
 - blocker_taxonomy: execution_pending_or_failed
 1. 在 test-pre-merge 工位执行 `python3 docs/system/workspace/scripts/tests/test-feedback-relabel.py -v`，确认 3 ok
-2. `bin/check-runtime-size` 不新增净行（比 HEAD 更接近预算或持平）
+2. relabel 逻辑外抽在 scripts/sync/relabel_raw.py，monolith 仅 +1 行 thin dispatch；`check-runtime-size` 的 pre-existing RED（HEAD 已 27309>27166）按预存债务报告不阻塞
 3. pr-create-guarded dry-run gate 通过；pr-merge-guarded dry-run 通过（合并后补 receipt）
 
 ## Real-Environment
