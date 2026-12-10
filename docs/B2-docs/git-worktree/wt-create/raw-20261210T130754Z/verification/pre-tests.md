@@ -88,6 +88,7 @@
 - target_environment: feature worktree
 - required_evidence: AT-001 中两份进程级测试（staged/unstaged、clean）覆盖
 - blocker_taxonomy: execution_pending_or_failed
+1. `python3 docs/system/workspace/scripts/tests/test-wt-create-dirty-precheck.py` — 验证预检块在临时 git 仓库中对 staged+unstaged dirty 与 clean 的判定（AT-001）。
 - not_applicable_reason:
 - not_applicable_explanation:
 - replacement_evidence:
@@ -99,6 +100,8 @@
 - target_environment: test-pre-merge-20261210T130754Z-dirty-before-claim
 - required_evidence: AT-001 + AT-002 证据
 - blocker_taxonomy: execution_pending_or_failed
+1. `./bin/freely test-lane premerge-integration -- python3 docs/system/workspace/scripts/tests/test-wt-create-dirty-precheck.py` — 在 test-pre-merge 工位验证 dirty 时零认领、clean 时放行（AT-001）。
+2. `./bin/freely test-lane premerge-integration -- python3 docs/system/workspace/scripts/tests/test-wt-create-claim-exit.py` — 验证既有认领退出码契约不回归（AT-002）。
 
 ## End-to-End
 
@@ -107,6 +110,8 @@
 - target_environment: test-pre-merge-20261210T130754Z-dirty-before-claim → develop merge chain
 - required_evidence: pr-create-guarded / pr-merge-guarded 门禁回执
 - blocker_taxonomy: execution_pending_or_failed
+1. `./bin/freely check-cross-platform --project <project>` — 跨平台门禁（AT-003）。
+2. `./bin/freely pr-create-guarded ...` → `./bin/freely pr-merge-guarded develop <branch>` — 受控 PR 与合并回执，验证 feature→test-pre-merge→develop 链路。
 
 ## Real-Environment
 

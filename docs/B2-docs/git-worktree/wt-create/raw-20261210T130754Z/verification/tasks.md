@@ -11,4 +11,3 @@
 - [x] A4 运行 GREEN：AT-001/AT-002 全绿，证据落盘。
 - [x] A5 运行 `freely check-cross-platform`，证据落盘（AT-003）。
 - [x] A6 将 pre-tests.md 全部 `red-green-status` 置 green、`status` 置 pass，填写 actual/evidence 字段。
-- [ ] A7 pr-create-guarded → pr-review-guarded → pr-merge-guarded → wt-close。

@@ -5847,6 +5847,11 @@
 ### committed_issues
 1. `I-20261210T130754Z-A`
 - milestone: M-20261210T130754Z-A
-- phase_state: proposed
+- phase_state: completed
+- completed_at: '2026-12-10T13:37:00Z'
 - issue_path: docs/B2-docs/git-worktree/wt-create/raw-20261210T130754Z/issues/I-20261210T130754Z-A.md
 ### completed_issues
+1. `I-20261210T130754Z-A`
+- milestone: M-20261210T130754Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/git-worktree/wt-create/raw-20261210T130754Z/issues/I-20261210T130754Z-A.md
