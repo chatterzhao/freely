@@ -6,9 +6,13 @@
 - milestone: M-20261210T102705Z-A
 - status: promoted
 - promoted_issue_id: `I-20261210T102705Z-A`
-- promoted_issue_path: docs/B2-docs/cli/feedback-relabel/raw-20261210T102705Z/issues/I-20261210T102705Z-A.md
+- promoted_issue_path: docs/B2-docs/command-wrapper/feedback-relabel/raw-20261210T102705Z/issues/I-20261210T102705Z-A.md
 - source_candidate: docs/B1-docs/raw-20261210T102705Z/candidates.md#C-20261210T102705Z-A
 ### committed_issues
+1. `I-20261210T102705Z-A`
+- milestone: M-20261210T102705Z-A
+- status: in_b2_ibm
+- issue_path: docs/B2-docs/command-wrapper/feedback-relabel/raw-20261210T102705Z/issues/I-20261210T102705Z-A.md
 ### completed_issues
 
 ## M-20261209T032410Z-A

@@ -28,6 +28,6 @@ milestone: M-20261210T102705Z-A
 - open_questions: []
 - acceptance_reviews: []
 - promoted_issue_id: I-20261210T102705Z-A
-- promoted_issue_path: docs/B2-docs/cli/feedback-relabel/raw-20261210T102705Z/issues/I-20261210T102705Z-A.md
+- promoted_issue_path: docs/B2-docs/command-wrapper/feedback-relabel/raw-20261210T102705Z/issues/I-20261210T102705Z-A.md
 - milestone: M-20261210T102705Z-A
 - session_refs: []
