@@ -17,7 +17,7 @@
 - task_refs: S1
 - case_design: 断言 init 段在 cp -r 前检查 _ai_auth_dst 已存在则跳过
 - artifact_ref: docs/B2-docs/runtime/selfhost-init/raw-20261210T083332Z/verification/test-evidence/at-001.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-init-nondestructive.py -v
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-init-nondestructive.py -v
 - expected_output: OK
 - expected_RED_output: AssertionError: ai-auth dir guard missing
 - actual_RED_output: RED confirmed — verification/test-evidence/at-001.log
@@ -45,7 +45,7 @@
 - task_refs: S2
 - case_design: 断言 ensure_repo_hooks_enabled_or_fail 读取现有 hooksPath 并对不同值告警保留，非 git 分支不再裸 exit 1
 - artifact_ref: docs/B2-docs/runtime/selfhost-init/raw-20261210T083332Z/verification/test-evidence/at-002.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-init-nondestructive.py -v
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-init-nondestructive.py -v
 - expected_output: OK
 - expected_RED_output: AssertionError: hooksPath guard missing
 - actual_RED_output: RED confirmed — verification/test-evidence/at-002.log
@@ -73,7 +73,7 @@
 - task_refs: S3
 - case_design: 断言 chmod 循环只遍历 hook 脚本而非 find -type f 全量
 - artifact_ref: docs/B2-docs/runtime/selfhost-init/raw-20261210T083332Z/verification/test-evidence/at-003.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-init-nondestructive.py -v
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-init-nondestructive.py -v
 - expected_output: OK
 - expected_RED_output: AssertionError: full chmod loop still present
 - actual_RED_output: RED confirmed — verification/test-evidence/at-003.log
@@ -101,7 +101,7 @@
 - task_refs: S4
 - case_design: 断言 --force 分支不再 cat > 覆盖，且存在 .gitignore.freely.bak 备份与追加逻辑
 - artifact_ref: docs/B2-docs/runtime/selfhost-init/raw-20261210T083332Z/verification/test-evidence/at-004.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-init-nondestructive.py -v
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-init-nondestructive.py -v
 - expected_output: OK
 - expected_RED_output: AssertionError: force overwrite still destructive
 - actual_RED_output: RED confirmed — verification/test-evidence/at-004.log

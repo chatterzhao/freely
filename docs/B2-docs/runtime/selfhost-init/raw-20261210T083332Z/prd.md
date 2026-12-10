@@ -21,6 +21,6 @@
 ## Dev-Loop Handoff
 
 - 按 B2 `verification/pre-tests.md` 逐条执行 RED → 实现 → GREEN。
-- 单元测试：`docs/system/workspace/scripts/tests/test-init-nondestructive.py`。
+- 单元测试：`docs/system/workspace/scripts/tests/unit/test-init-nondestructive.py`。
 - 端到端：在 test-pre-merge 工位对 dogfood-freely 的临时副本运行 init 并断言宿主资产保留。
 - 实现提交信息须带 `raw-20261210T083332Z`。
