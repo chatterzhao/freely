@@ -5866,3 +5866,47 @@
 - status: completed
 - completed_at: '2026-12-10T13:50:00Z'
 - issue_path: docs/B2-docs/ibm/milestone-closeout-governance/raw-20261210T050048Z/issues/I-20261210T050048Z-A.md
+
+## M-20261210T133005Z-A
+- title: fix — config schema 接受动态 FREELY_ACP_<TOOL>_BIN 键
+- status: active
+### candidate_issues
+1. `C-20261210T133005Z-A`
+- milestone: M-20261210T133005Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T133005Z-A`
+- promoted_issue_path: docs/B2-docs/config/schema-dynamic-acp-bin/raw-20261210T133005Z/issues/I-20261210T133005Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T133005Z/candidates.md#C-20261210T133005Z-A
+### committed_issues
+1. `I-20261210T133005Z-A`
+- milestone: M-20261210T133005Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/config/schema-dynamic-acp-bin/raw-20261210T133005Z/issues/I-20261210T133005Z-A.md
+### completed_issues
+1. `I-20261210T133005Z-A`
+- milestone: M-20261210T133005Z-A
+- status: completed
+- completed_at: '2026-12-10T13:40:00Z'
+- issue_path: docs/B2-docs/config/schema-dynamic-acp-bin/raw-20261210T133005Z/issues/I-20261210T133005Z-A.md
+
+## M-20261210T130754Z-A
+- title: fix — wt-create 认领前先校验 develop 干净
+- status: active
+### candidate_issues
+1. `C-20261210T130754Z-A`
+- milestone: M-20261210T130754Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T130754Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/wt-create/raw-20261210T130754Z/issues/I-20261210T130754Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T130754Z/candidates.md#C-20261210T130754Z-A
+### committed_issues
+1. `I-20261210T130754Z-A`
+- milestone: M-20261210T130754Z-A
+- phase_state: completed
+- completed_at: '2026-12-10T13:37:00Z'
+- issue_path: docs/B2-docs/git-worktree/wt-create/raw-20261210T130754Z/issues/I-20261210T130754Z-A.md
+### completed_issues
+1. `I-20261210T130754Z-A`
+- milestone: M-20261210T130754Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/git-worktree/wt-create/raw-20261210T130754Z/issues/I-20261210T130754Z-A.md

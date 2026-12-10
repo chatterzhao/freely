@@ -411,6 +411,18 @@ elif [[ "$using_new" -eq 1 && "$resume_mode" -eq 0 && -n "$source_platform" ]]; 
   echo "wt-create: --source-platform $source_platform 已显式指定；跳过全副本一致性前置校验，物化后由 issue-sync create 补齐缺失副本" >&2
 fi
 
+# ── Pre-check: develop clean before doing claim (raw-20261210T130754Z) ──
+# 认领是写操作；必须在任何可能失败的前置检查之前确认主 develop 工作树干净，
+# 否则失败退出会留下悬挂 doing（平台标签 + 本地归属均未回滚）。
+# 纯只读：不 fetch、不 update-ref、不触碰平台适配器。
+_primary_head="$(git -C "$ROOT_DIR" rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+if [[ "$_primary_head" == "develop" ]]; then
+  if ! git -C "$ROOT_DIR" diff --quiet HEAD -- 2>/dev/null || ! git -C "$ROOT_DIR" diff --cached --quiet 2>/dev/null; then
+    echo "ERROR: primary develop worktree is dirty; refusing to sync develop" >&2
+    exit 1
+  fi
+fi
+
 # ── Doing-label claim (raw-20261205T084654Z) ──────────────
 # 最先的平台动作之一：开工前先只读查 doing，再决定是否写认领。
 #   raw-20261207T103836Z: 检查与写入解耦——“查状态”不得产生占坑副作用。

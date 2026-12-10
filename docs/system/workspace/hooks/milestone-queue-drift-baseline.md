@@ -5,6 +5,10 @@
 - policy: 这些 issue 是**存量**，由下游 issue #5252（全量校准 milestones.md）分批清零；本基线只防止接门禁后全量红，**不豁免新增漂移**。新合并/新收口产生的漂移一律阻断。
 - removal: 每关闭一条存量漂移，从本文件删除对应行；文件清空后删除本文件。
 
+# 并发合并引入的存量漂移（2026-12-10，#5252 修复）
+I-20261210T133005Z-A
+I-20261210T130754Z-A
+
 # 存量失效 issue_path（#5252 修复）
 docs/B2-docs/platform/gitee-search-issue-endpoint/raw-20261208T060346Z/issues/I-20261208T060346Z-A.md
 docs/issues/I-20260720T052921Z-A/issue.md
