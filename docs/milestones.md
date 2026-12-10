@@ -5525,8 +5525,17 @@
 - source_candidate: docs/B1-docs/raw-20261209T080840Z/candidates.md#C-20261209T080840Z-A
 ### committed_issues
 1. `I-20261209T080840Z-A`
+- completed_at: '2026-12-10T13:42:24Z'
+- status: completed
 - milestone: M-20261209T080840Z-A
 - phase_state: completed
+- issue_path: docs/B2-docs/config/acp-tool-config/raw-20261209T080840Z/issues/I-20261209T080840Z-A.md
+
+### completed_issues
+1. `I-20261209T080840Z-A`
+- milestone: M-20261209T080840Z-A
+- status: completed
+- completed_at: '2026-12-10T13:42:24Z'
 - issue_path: docs/B2-docs/config/acp-tool-config/raw-20261209T080840Z/issues/I-20261209T080840Z-A.md
 
 ## M-20261209T104345Z-A
@@ -5851,6 +5860,30 @@
 - status: completed
 - completed_at: '2026-12-10T20:30:00Z'
 - issue_path: docs/B2-docs/ibm/b2-governance/raw-20261210T050124Z/issues/I-20261210T050124Z-A.md
+
+## M-20261210T050048Z-A
+- title: fix — milestone 确定性收口 + detector 模型修复 + 门禁接线
+- status: active
+### candidate_issues
+1. `C-20261210T050048Z-A`
+- milestone: M-20261210T050048Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T050048Z-A`
+- promoted_issue_path: docs/B2-docs/ibm/milestone-closeout-governance/raw-20261210T050048Z/issues/I-20261210T050048Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T050048Z/candidates.md#C-20261210T050048Z-A
+### committed_issues
+1. `I-20261210T050048Z-A`
+- milestone: M-20261210T050048Z-A
+- status: completed
+- completed_at: '2026-12-10T13:50:00Z'
+- issue_path: docs/B2-docs/ibm/milestone-closeout-governance/raw-20261210T050048Z/issues/I-20261210T050048Z-A.md
+### completed_issues
+1. `I-20261210T050048Z-A`
+- milestone: M-20261210T050048Z-A
+- status: completed
+- completed_at: '2026-12-10T13:50:00Z'
+- issue_path: docs/B2-docs/ibm/milestone-closeout-governance/raw-20261210T050048Z/issues/I-20261210T050048Z-A.md
+
 ## M-20261210T133005Z-A
 - title: fix — config schema 接受动态 FREELY_ACP_<TOOL>_BIN 键
 - status: active
