@@ -5723,4 +5723,10 @@
 - promoted_issue_path: docs/B2-docs/runtime/harness-project-overlay/raw-20261210T120250Z/issues/I-20261210T120250Z-A.md
 - source_candidate: docs/B1-docs/raw-20261210T120250Z/candidates.md#C-20261210T120250Z-A
 ### committed_issues
+1. `I-20261210T120250Z-A`
+- milestone: M-20261210T120250Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/harness-project-overlay/raw-20261210T120250Z/issues/I-20261210T120250Z-A.md
+
 ### completed_issues
+1. `I-20261210T120250Z-A`
