@@ -9,19 +9,25 @@ platform_ids:
     issue_id: '5341'
     url: https://github.com/chatterzhao/freely/issues/5341
     synced_at: ''
+  gitee:
+    issue_id: IL1Z8D
+    url: https://gitee.com/zhaoquan/freely/issues/IL1Z8D
+    synced_at: '2026-12-10T13:38:57Z'
 primary_platform: github
 canonical_issue_path: docs/B2-docs/command-wrapper/commands-entry/raw-20261210T132952Z/issues/I-20261210T132952Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-10T13:38:57Z'
+  gitee: '2026-12-10T13:38:57Z'
 hash: ''
 created_at: '2026-12-10T13:29:52Z'
-updated_at: '2026-12-10T13:30:54Z'
+updated_at: '2026-12-10T13:38:57Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
 platform_state: open
 promoted_children:
-  - I-20261210T132952Z-A
+- I-20261210T132952Z-A
 source_candidate: ''
 completed_at: '2026-12-10T13:37:00Z'
 closeout_note: ''
@@ -43,3 +49,11 @@ severity: P2
 修正文件模式为 100755，或让调用方通过 `bash` 显式执行该脚本，使干净 clone 下 `freely commands` 可正常运行。
 
 > **Freely 治理**：这是 raw issue `raw-20261210T132952Z`。实现前请用 `wt-create --raw-key 20261210T132952Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+
+### comment-20261210T133847Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261210T132952Z-A"]
+
+拆解为以下任务:
+1. [I-20261210T132952Z-A](will-be-updated)
