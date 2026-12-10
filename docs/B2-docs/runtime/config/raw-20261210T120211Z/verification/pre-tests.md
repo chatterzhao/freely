@@ -16,8 +16,8 @@
 - target_environment: fix-raw-20261210T120211Z-relocation-project-root-selfheal（feature-local）
 - required_evidence: 三分支断言全部通过，exit 0
 - evidence_level: mock
-- artifact_ref: tests/test_project_root_relocation_repair.py
-- test_command: python3 tests/test_project_root_relocation_repair.py
+- artifact_ref: docs/system/workspace/scripts/tests/unit/test-project-root-repair.py
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-project-root-repair.py
 - expected_output: `all relocation-repair assertions passed`，exit 0
 - expected_RED_output: helper 文件不存在或 config 未被修正 → AssertionError / FileNotFoundError
 - actual_RED_output: helper missing / baseline doctor hard-fail (见 test-evidence/*-red.log)
@@ -66,8 +66,8 @@
 - target_environment: fix-raw-20261210T120211Z-relocation-project-root-selfheal（feature-local）
 - required_evidence: 断言通过，exit 0
 - evidence_level: mock
-- artifact_ref: tests/test_project_root_relocation_repair.py
-- test_command: python3 tests/test_project_root_relocation_repair.py
+- artifact_ref: docs/system/workspace/scripts/tests/unit/test-project-root-repair.py
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-project-root-repair.py
 - expected_output: `all relocation-repair assertions passed`，exit 0
 - expected_RED_output: 健康配置被改写或无候选时也写 config → AssertionError
 - actual_RED_output: helper missing / baseline doctor hard-fail (见 test-evidence/*-red.log)
