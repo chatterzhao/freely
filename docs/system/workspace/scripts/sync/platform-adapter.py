@@ -34,7 +34,7 @@ Usage:
 from __future__ import annotations
 import concurrent.futures
 import importlib.util
-import json, os, random, re, subprocess, sys, time
+import json, os, random, re, shutil, subprocess, sys, time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -2150,11 +2150,17 @@ def search_all_platform_open_issue(keywords, state: str = "open", repo: str = ""
             continue
         query = compile_search_intent(platform, keywords, state=state, repo=repo)
         found = _safe(handler.search_issues, query, state) if hasattr(handler, "search_issues") else None
-        if found is None:
+        # `_safe()` returns an error dict on transport failure. A dict is not an
+        # issue list: iterating it yields string keys, which used to raise
+        # AttributeError and abort the whole broad search. Honour the contract
+        # above — a platform read failure is "unknown", never a crash.
+        if not isinstance(found, list):
             statuses[platform] = "unknown"
             continue
         statuses[platform] = "ok"
         for issue in found:
+            if not isinstance(issue, dict):
+                continue
             issue_id = str(issue.get("number", "") or "")
             if not issue_id:
                 continue

@@ -1,0 +1,4 @@
+[FAIL] AT001 raised AttributeError: 'str' object has no attribute 'get'
+[ok] AT002 normal dict result normalized
+[FAIL] AT003 platform-adapter has shutil import
+SUMMARY: 1 ok, 2 failed

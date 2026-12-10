@@ -1,0 +1,16 @@
+[scan] total=0.060s head_changed=False
+  head_check: 0.021s (total 0.021s)
+  platform_open: 0.000s (total 0.021s)
+  platform_all_states: 0.000s (total 0.022s)
+  file_scan: 0.000s (total 0.022s)
+  worktree_list: 0.037s (total 0.058s)
+  a2a_init: 0.000s (total 0.059s)
+  write_state: 0.001s (total 0.060s)
+Traceback (most recent call last):
+  File "/root/job-envs/sandboxes/deepseek-harness-1793704722/codespace/freely-worktrees/fix-raw-20261210T105100Z-scan-platform-dedup/docs/system/workspace/scripts/tests/test-freely-task-source-scan-dedup.py", line 72, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/root/job-envs/sandboxes/deepseek-harness-1793704722/codespace/freely-worktrees/fix-raw-20261210T105100Z-scan-platform-dedup/docs/system/workspace/scripts/tests/test-freely-task-source-scan-dedup.py", line 52, in main
+    assert len(matches) == 1, (
+           ^^^^^^^^^^^^^^^^^
+AssertionError: expected exactly 1 item for 20261210T990001Z, got 2: [{'category': '1_not_started', 'subcategory': '1a_fresh', 'key': '20261210T990001Z', 'ready': True, 'detail': 'Platform OPEN, no local worktree or raw directory', 'next_action': '[manager] wt-create --raw-key 20261210T990001Z --source platform --kind fix --slug b1\n[worker] cd <wt> && skill:freely-doc-B1_IBM-execution → brainstorms.md → candidates.md', 'station': 'B1_proposed', 'source_family': 'platform_sync', 'stage_action': '创建工位 → B1 预研', 'stage': 'B1_proposed'}, {'category': '1_not_started', 'subcategory': '1c_platform_only', 'key': '20261210T990001Z', 'ready': True, 'platform_states': {}, 'detail': 'Platform issue OPEN but no local docs/B1-docs/raw-20261210T990001Z/', 'next_action': '[manager] wt-create --raw-key 20261210T990001Z --source platform --kind fix --slug b1\n[worker] cd <wt> && skill:freely-doc-B1_IBM-execution → brainstorms.md → candidates.md', 'station': '收口', 'source_family': 'chain_trace', 'stage_action': '检查并完成收口步骤', 'stage': '收口'}]

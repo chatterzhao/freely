@@ -1,0 +1,9 @@
+[scan] total=0.026s head_changed=False
+  head_check: 0.013s (total 0.013s)
+  platform_open: 0.000s (total 0.013s)
+  platform_all_states: 0.000s (total 0.013s)
+  file_scan: 0.000s (total 0.014s)
+  worktree_list: 0.011s (total 0.025s)
+  a2a_init: 0.000s (total 0.025s)
+  write_state: 0.001s (total 0.026s)
+[PASS] AT-002 scan dedup + station routing (total=1, single=20261210T990001Z, station=B1_proposed)

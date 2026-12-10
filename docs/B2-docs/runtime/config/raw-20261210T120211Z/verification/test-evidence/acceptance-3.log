@@ -1,0 +1,4 @@
+[PASS] AT-003a healthy config no-op
+[PASS] AT-001 repair config + audit
+[PASS] AT-003b no-candidate failure
+all relocation-repair assertions passed
