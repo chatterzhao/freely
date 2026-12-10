@@ -1,3 +1,21 @@
+## M-20261210T133154Z-A
+- title: fix — platform-roles.sh 根路径修正 + 平台名→git remote 名解析
+- status: active
+### candidate_issues
+1. `C-20261210T133154Z-A`
+- milestone: M-20261210T133154Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T133154Z-A`
+- promoted_issue_path: docs/B2-docs/platform/platform-roles-remote-resolution/raw-20261210T133154Z/issues/I-20261210T133154Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T133154Z/candidates.md#C-20261210T133154Z-A
+- revisit_trigger: 若统一 remote 命名或新增平台，复用本 candidate 的解析函数，不重定义
+### committed_issues
+1. `I-20261210T133154Z-A`
+- milestone: M-20261210T133154Z-A
+- status: in_dev
+- issue_path: docs/B2-docs/platform/platform-roles-remote-resolution/raw-20261210T133154Z/issues/I-20261210T133154Z-A.md
+- next_action: RED→dev→GREEN 后 pr-create/review/merge（本工位只到本地 commit）
+
 ## M-20261210T102705Z-A
 - title: feature — raw issue 创建后支持重分类 severity/kind
 - status: active
