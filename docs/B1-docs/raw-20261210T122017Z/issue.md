@@ -10,7 +10,7 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/5324
     synced_at: ''
 primary_platform: github
-canonical_issue_path: ''
+canonical_issue_path: docs/B2-docs/command-wrapper/implementation-projection/raw-20261210T122017Z/issues/I-20261210T122017Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T12:20:17Z'
@@ -20,7 +20,8 @@ author: platform
 channel: github
 session_refs: []
 platform_state: open
-promoted_children: []
+promoted_children:
+- I-20261210T122017Z-A
 source_candidate: ''
 completed_at: '2026-12-10T13:30:00Z'
 closeout_note: ''
