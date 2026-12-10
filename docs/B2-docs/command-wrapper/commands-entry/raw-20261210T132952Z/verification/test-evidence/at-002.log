@@ -1,3 +1,6 @@
 RED: git ls-files -s bin/commands
 100644 a7c16d0a9f7adc8df9dd401270cc399982d526b2 0	bin/commands
 expected: mode 100755; actual: 100644
+
+=== GREEN ===
+100755 a7c16d0a9f7adc8df9dd401270cc399982d526b2 0	bin/commands

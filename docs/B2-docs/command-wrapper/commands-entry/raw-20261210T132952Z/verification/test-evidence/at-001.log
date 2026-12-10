@@ -1,2 +1,16 @@
   ▸ freely [dev]
 /root/job-envs/sandboxes/codearts-1793704722/codespace/freely-worktrees/fix-raw-20261210T132952Z-commands-exec-bit/bin/freely: line 86: /root/job-envs/sandboxes/codearts-1793704722/codespace/freely-worktrees/fix-raw-20261210T132952Z-commands-exec-bit/bin/commands: Permission denied
+
+=== GREEN ===
+RC=0
+  ▸ freely [dev]
+{
+  "total": 104,
+  "manifest_count": 103,
+  "manifest_percent": 99.0,
+  "audited_count": 3,
+  "audited_percent": 2.9,
+  "missing": [
+    "docs"
+  ]
+}

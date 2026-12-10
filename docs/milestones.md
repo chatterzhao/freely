@@ -11,7 +11,7 @@
 ### committed_issues
 1. `I-20261210T132952Z-A`
 - milestone: M-20261210T132952Z-A
-- status: done_b2_ibm
+- status: in_dev
 - issue_path: docs/B2-docs/command-wrapper/commands-entry/raw-20261210T132952Z/issues/I-20261210T132952Z-A.md
 ### completed_issues
 
