@@ -2,15 +2,19 @@
 schema_version: '1'
 local_id: raw-20261210T133005Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261210T133005Z-A
 platform_ids:
+  gitee:
+    issue_id: IL1Z8E
+    url: https://gitee.com/zhaoquan/freely/issues/IL1Z8E
+    synced_at: ''
   github:
     issue_id: '5342'
     url: https://github.com/chatterzhao/freely/issues/5342
     synced_at: ''
-primary_platform: github
-canonical_issue_path: ''
+primary_platform: gitee
+canonical_issue_path: docs/B2-docs/config/schema-dynamic-acp-bin/raw-20261210T133005Z/issues/I-20261210T133005Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T13:30:05Z'
