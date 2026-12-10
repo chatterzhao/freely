@@ -42,7 +42,9 @@
 
 ### 0.3 二元决策
 
-**继续**。修法：在 `config_schema.py` 的未知键检查中，对匹配 `^FREELY_ACP_[A-Z0-9_]+_BIN$` 的键按模式接受并做 str 类型校验，其余未知键继续 fail-closed。
+**继续（Decision: proceed）**。修法：在 `config_schema.py` 的未知键检查中，对匹配 `^FREELY_ACP_[A-Z0-9_]+_BIN$` 的键按模式接受并做 str 类型校验，其余未知键继续 fail-closed。
+
+证据：平台镜像 https://github.com/chatterzhao/freely/issues/5342 与 https://gitee.com/zhaoquan/freely/issues/IL1Z8E 原文一致；锚点 `runtime/freely:14755,21514` 动态派生键为可证伪断言——若运行时不按工具名派生，则本 issue 不成立；实测 `freely doctor` 报 `unknown key 'FREELY_ACP_HWCLOUD_BIN'` 证伪了「schema 已覆盖合法键」的假设。后继 URL/原文引用与证伪结论均已固化。
 
 ## 1. 决策（发散 → 收敛）
 
