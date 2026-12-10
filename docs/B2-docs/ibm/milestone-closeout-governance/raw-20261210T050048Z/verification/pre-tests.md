@@ -12,7 +12,7 @@
 - required_evidence: `test-milestone-closeout-governance.py` 的 `test_frontmatter_phase_state` 与 `test_effective_queue_model` 通过
 - evidence_level: mock
 - artifact_ref: docs/B2-docs/ibm/milestone-closeout-governance/raw-20261210T050048Z/verification/test-evidence/at001-green.log
-- test_command: `python3 docs/system/workspace/scripts/tests/test-milestone-closeout-governance.py AT-001`
+- test_command: `python3 docs/system/workspace/scripts/tests/test-milestone-closeout-governance.py AT-001 && python3 docs/system/workspace/scripts/tests/unit/test-milestone-queue-alignment-01.py`
 - expected_output: `[ok] AT-001 ...`，退出码 0
 - expected_RED_output: frontmatter-only I-* 被报 missing phase_state；committed(status: completed)+completed_issues 并存被报队列不一致；退出码非 0
 - actual_RED_output: 三项均 RED——AT-001 detector 模块不存在（rc=2）；AT-002 milestone-close 模块不存在（rc=2）；AT-003 gate 无 --milestone-queue-only（unrecognized arguments）。见 at00*-red.log
