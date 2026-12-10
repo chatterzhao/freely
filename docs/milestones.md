@@ -5694,3 +5694,21 @@
 - issue_path: docs/B2-docs/hooks/protected-branch/raw-20261210T080507Z/issues/I-20261210T080507Z-A.md
 
 ### completed_issues
+
+## M-20261210T112350Z-A
+- title: fix — raw-issue-pull 顶层 help 与实现参数集对齐
+- status: active
+### candidate_issues
+1. `C-20261210T112350Z-A`
+- milestone: M-20261210T112350Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T112350Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/cli-help-contract/raw-20261210T112350Z/issues/I-20261210T112350Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T112350Z/candidates.md#C-20261210T112350Z-A
+### committed_issues
+1. `I-20261210T112350Z-A`
+- milestone: M-20261210T112350Z-A
+- phase_state: in_verification
+- issue_path: docs/B2-docs/command-wrapper/cli-help-contract/raw-20261210T112350Z/issues/I-20261210T112350Z-A.md
+
+### completed_issues

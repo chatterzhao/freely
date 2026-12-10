@@ -61,6 +61,8 @@
   <text x="65" y="533" fill="#333">pr-review-projection</text>
   <rect id="story-guidance-text-single-source" x="55" y="538" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="551" fill="#333">guidance-text-single-source</text>
+  <rect id="story-cli-help-contract" x="55" y="592" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="605" fill="#333">cli-help-contract</text>
   <rect id="story-install-command-parity" x="55" y="556" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
     <text x="65" y="569" fill="#333">install-command-parity</text>
   <rect id="story-implementation-projection" x="55" y="574" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
