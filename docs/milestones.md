@@ -5799,3 +5799,20 @@
 - phase_state: completed
 - completed_at: 2026-12-10T12:30:00Z
 - issue_path: docs/B2-docs/quality/governance-check/raw-20261210T113200Z/issues/I-20261210T113200Z-A.md
+## M-20261210T050124Z-A
+- title: fix — I-* 模板验收章节改用 pre_tests_path 真源
+- status: active
+### candidate_issues
+1. `C-20261210T050124Z-A`
+- milestone: M-20261210T050124Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T050124Z-A`
+- promoted_issue_path: docs/B2-docs/ibm/b2-governance/raw-20261210T050124Z/issues/I-20261210T050124Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T050124Z/candidates.md#C-20261210T050124Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T050124Z-A`
+- milestone: M-20261210T050124Z-A
+- status: completed
+- completed_at: '2026-12-10T20:30:00Z'
+- issue_path: docs/B2-docs/ibm/b2-governance/raw-20261210T050124Z/issues/I-20261210T050124Z-A.md

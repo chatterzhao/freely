@@ -64,6 +64,13 @@ def main() -> int:
            "linked skeleton derives the candidate anchor")
     expect(lfm["tasks_path"] == "docs/B2-docs/example/raw-20270101T000000Z/verification/tasks.md",
            "linked skeleton emits a forward-slash tasks_path")
+    # raw-20261210T050124Z: the acceptance section must link the reachable
+    # pre_tests_path truth source, not a bare relative path that resolves
+    # against the issues/ directory (and therefore 404s).
+    expect("见 `docs/B2-docs/example/raw-20270101T000000Z/verification/pre-tests.md`" in linked,
+           "linked acceptance section references pre_tests_path")
+    expect("见 `verification/pre-tests.md`" not in linked,
+           "linked acceptance section does not use bare relative pre-tests path")
     expect(ms.LEGAL_PHASE["linked"] == rmc.LINKED_PHASES,
            "meta and contract share one linked phase set")
     expect("dropped" in ms.LEGAL_PHASE["linked"], "linked phase set includes dropped")
