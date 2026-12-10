@@ -715,6 +715,8 @@
   <text x="50" y="5156" font-size="14" font-weight="bold" fill="#1565c0">quality</text>
   <rect id="story-doc-schema" x="55" y="5160" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
   <text x="65" y="5173" fill="#333">doc-schema</text>
+  <rect id="story-governance-check" x="55" y="5182" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
+  <text x="65" y="5195" fill="#333">governance-check</text>
 <rect id="epic-hooks" x="35" y="5220" width="730" height="40" fill="#fce4ec" stroke="#ad1457" stroke-width="2" rx="4"/>
   <text x="50" y="5236" font-size="14" font-weight="bold" fill="#ad1457">hooks</text>
   <rect id="story-protected-branch" x="55" y="5240" width="690" height="18" fill="#fff" stroke="#ad1457" stroke-width="1" rx="2"/>
