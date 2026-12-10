@@ -17,11 +17,16 @@
 - expected_output: Ran 2 tests ... OK；包含 test_dirty_develop_exits_before_claim ... ok 与 test_clean_develop_allows_claim ... ok
 - expected_RED_output: AssertionError: dirty pre-check marker not found in wt-create（测试无法提取预检块）
 - actual_RED_output: AssertionError: dirty pre-check marker not found in wt-create；Ran 0 tests ... FAILED (errors=1)，证明当前 wt-create 缺少认领前的 dirty 预检（bug 可复现）
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: Ran 2 tests in 0.384s ... OK；test_clean_develop_allows_claim ok；test_dirty_develop_exits_before_claim ok
 - evidence_file: docs/B2-docs/git-worktree/wt-create/raw-20261210T130754Z/verification/test-evidence/acceptance-1.log
-- red-green-status: red
-- status: pending
-- blocker: (失败时填写)
+- red-green-status: green
+- status: pass
+- surface_kind: end_to_end
+- target_lane: premerge-integration
+- promotion_gate: develop_merge
+- task_refs: A1-A6
+- case_design: 从真实 wt-create 提取预检块，在临时 git 仓库构造 dirty（unstaged+staged）与 clean 两种状态；stub claim 断言 dirty 时零调用、clean 时可达
+- blocker:
 - not_applicable_reason:
 - not_applicable_explanation:
 - replacement_evidence:
@@ -40,14 +45,14 @@
 - expected_output: Ran 3 tests ... OK
 - expected_RED_output: 修复引入预检后若破坏原认领块，则本测试失败
 - actual_RED_output: 既有回归测试，RED 阶段不适用（其断言的认领退出码契约未被本修复改动）
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: Ran 3 tests in 0.212s ... OK；claimed rc3 / degraded rc1 / acquired rc0 三个断言全部通过
 - evidence_file: docs/B2-docs/git-worktree/wt-create/raw-20261210T130754Z/verification/test-evidence/acceptance-2.log
-- red-green-status: not_applicable
-- status: not_applicable
+- red-green-status: green
+- status: pass
 - blocker:
-- not_applicable_reason: covered_by_more_realistic_required_surface
-- not_applicable_explanation: 本 AT 是回归保护而非 bug 复现；其覆盖的认领退出码契约由 AT-001 的进程级测试在真实流程中一并验证
-- replacement_evidence: AT-001 进程级 dirty/clean 双场景测试（acceptance-1.log）
+- not_applicable_reason:
+- not_applicable_explanation:
+- replacement_evidence:
 - not_applicable_reason:
 - not_applicable_explanation:
 - replacement_evidence:
@@ -66,14 +71,14 @@
 - expected_output: 退出码 0，无 CP-001~006 违规
 - expected_RED_output: 若引入 bash 反模式或跨平台不兼容写法则报违规
 - actual_RED_output: 静态门禁，RED 阶段尚无代码变更，不适用
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: [cross-platform-gate] ok: no known cross-platform anti-pattern found（退出码 0）
 - evidence_file: docs/B2-docs/git-worktree/wt-create/raw-20261210T130754Z/verification/test-evidence/acceptance-3.log
-- red-green-status: not_applicable
-- status: not_applicable
+- red-green-status: green
+- status: pass
 - blocker:
-- not_applicable_reason: change_not_touching_this_layer
-- not_applicable_explanation: RED 阶段尚未写入实现代码，跨平台门禁没有可检查的变更；在 dev 实现后 GREEN 阶段执行
-- replacement_evidence: AT-001 使用 bash + git 临时仓库的进程级测试，已覆盖 shell 兼容性相关路径
+- not_applicable_reason:
+- not_applicable_explanation:
+- replacement_evidence:
 - red_how: 静态门禁，修复前因缺少变更而不适用；修复后在 dev/test 工位执行，确认未引入跨平台反模式。
 
 ## Unit

@@ -1,17 +1,7 @@
-setUpClass (__main__.WtCreateDirtyPrecheckTests) ... ERROR
-
-======================================================================
-ERROR: setUpClass (__main__.WtCreateDirtyPrecheckTests)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/root/workspace/codespace/freely-worktrees/fix-raw-20261210T130754Z-dirty-before-claim/docs/system/workspace/scripts/tests/test-wt-create-dirty-precheck.py", line 56, in setUpClass
-    cls.block = extract_precheck_block(WT_CREATE.read_text(encoding="utf-8"))
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/workspace/codespace/freely-worktrees/fix-raw-20261210T130754Z-dirty-before-claim/docs/system/workspace/scripts/tests/test-wt-create-dirty-precheck.py", line 41, in extract_precheck_block
-    raise AssertionError("dirty pre-check marker not found in wt-create")
-AssertionError: dirty pre-check marker not found in wt-create
+test_clean_develop_allows_claim (__main__.WtCreateDirtyPrecheckTests.test_clean_develop_allows_claim) ... ok
+test_dirty_develop_exits_before_claim (__main__.WtCreateDirtyPrecheckTests.test_dirty_develop_exits_before_claim) ... ok
 
 ----------------------------------------------------------------------
-Ran 0 tests in 0.001s
+Ran 2 tests in 0.384s
 
-FAILED (errors=1)
+OK

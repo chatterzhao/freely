@@ -39,14 +39,14 @@ def extract_precheck_block(source: str) -> str:
                   if line.startswith(PRECHECK_HEADER)), None)
     if start is None:
         raise AssertionError("dirty pre-check marker not found in wt-create")
-    for j in range(start, len(lines)):
-        if lines[j].strip() == PRECHECK_GUARD:
-            block = []
-            for line in lines[j:]:
-                block.append(line)
-                if line == "fi":
-                    return "\n".join(block)
-            break
+    block = []
+    guard_seen = False
+    for line in lines[start:]:
+        block.append(line)
+        if line.strip() == PRECHECK_GUARD:
+            guard_seen = True
+        if guard_seen and line == "fi":
+            return "\n".join(block)
     raise AssertionError("dirty pre-check guard/fi not found in wt-create")
 
 
