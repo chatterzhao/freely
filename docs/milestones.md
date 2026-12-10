@@ -5781,3 +5781,20 @@
 - issue_path: docs/B2-docs/platform-sync/b0-broad-search/raw-20261210T112340Z/issues/I-20261210T112340Z-A.md
 
 ### completed_issues
+
+## M-20261210T122017Z-A
+- title: fix — freely issue-index 子命令接线
+- status: active
+### candidate_issues
+1. `C-20261210T122017Z-A`
+- milestone: M-20261210T122017Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T122017Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/implementation-projection/raw-20261210T122017Z/issues/I-20261210T122017Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T122017Z/candidates.md#C-20261210T122017Z-A
+### committed_issues
+1. `I-20261210T122017Z-A`
+- milestone: M-20261210T122017Z-A
+- phase_state: in_dev
+- issue_path: docs/B2-docs/command-wrapper/implementation-projection/raw-20261210T122017Z/issues/I-20261210T122017Z-A.md
+### completed_issues
