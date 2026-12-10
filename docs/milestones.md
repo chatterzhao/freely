@@ -1,3 +1,21 @@
+## M-20261210T082759Z-A
+- title: fix — tool-registry-query --base-tool 缺 import Path + 失败归因
+- status: active
+### candidate_issues
+1. `C-20261210T082759Z-A`
+- milestone: M-20261210T082759Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082759Z-A`
+- promoted_issue_path: docs/B2-docs/config/tool-registry/raw-20261210T082759Z/issues/I-20261210T082759Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082759Z/candidates.md#C-20261210T082759Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T082759Z-A`
+- milestone: M-20261210T082759Z-A
+- status: completed
+- completed_at: 2026-12-10T14:22:00Z
+- issue_path: docs/B2-docs/config/tool-registry/raw-20261210T082759Z/issues/I-20261210T082759Z-A.md
+
 ## M-20261210T133154Z-A
 - title: fix — platform-roles.sh 根路径修正 + 平台名→git remote 名解析
 - status: active

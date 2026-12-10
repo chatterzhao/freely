@@ -124,7 +124,17 @@ _validate_base_tool_from_slot() {
   # raw-20261209T080757Z: base_tool is resolved from registered tools/aliases
   # via longest-prefix match; hyphens/digits/underscores are allowed in the
   # tool name. An unresolvable base still fails below with the supported list.
-  local _v_bt; _v_bt="$(_slot_base_tool "$_v_slot")"
+  # raw-20261210T082759Z: distinguish "registry query failed" (tool error) from
+  # "slot naming violation" (user error) so a NameError / missing registry is
+  # never misreported as a user config mistake.
+  local _v_bt _v_rc=0
+  _v_bt="$(_slot_base_tool "$_v_slot")"; _v_rc=$?
+  if [[ $_v_rc -ne 0 ]]; then
+    log_error "Registry query failed while resolving slot: $_v_slot (caller=$_v_caller)"
+    log_error "This is a tool/config error, not a slot naming error."
+    log_error "Check tool-registry.toml and tool-registry-query.py."
+    exit 1
+  fi
   if [[ -z "$_v_bt" ]]; then
     log_error "Slot naming convention violation: $_v_slot (caller=$_v_caller)"
     log_error "Expected format: {registered_base_tool}-apikey|account-{name}"
@@ -150,6 +160,8 @@ _validate_base_tool_from_slot() {
 
 # raw-20261209T080757Z: resolve slot base_tool against the registered tool
 # names/aliases (longest prefix), not a hardcoded [a-z]+ regex.
+# raw-20261210T082759Z: this propagates the query exit code so callers can tell
+# "registry query failed" (non-zero) apart from "slot non-compliant" (empty).
 _slot_base_tool() {
   python3 "$TOOL_REGISTRY_QUERY" "$TOOL_REGISTRY" --base-tool "$1" 2>/dev/null
 }
