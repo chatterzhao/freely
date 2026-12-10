@@ -10,4 +10,4 @@
 - [x] A5 单元/集成验证：preflight() 两种状态；失败不写 latest.json
 - [x] A6 GREEN：AT-001/AT-002/AT-003 全绿，记录实际输出
 - [x] A7 cross-platform gate + 写入 code-review / Implementation Decision Note
-- [ ] A8 pr-create-guarded → pr-review-guarded → pr-merge-guarded → wt-close
+- [x] A8 pr-create-guarded + pr-review-guarded 完成（Gitee #324 / GitHub #5313，review verdict=pass）；pr-merge-guarded / wt-close 由主管收口
