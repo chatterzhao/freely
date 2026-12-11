@@ -1,5 +1,6 @@
 ## M-20261210T132952Z-A
 - title: fix — bin/commands 执行位
+- title: fix — freely commands 入口可执行性修复
 - status: active
 ### candidate_issues
 1. `C-20261210T132952Z-A`
@@ -7,6 +8,7 @@
 - status: promoted
 - promoted_issue_id: `I-20261210T132952Z-A`
 - promoted_issue_path: docs/B2-docs/command/commands-exec-bit/raw-20261210T132952Z/issues/I-20261210T132952Z-A.md
+- promoted_issue_path: docs/B2-docs/command-wrapper/commands-entry/raw-20261210T132952Z/issues/I-20261210T132952Z-A.md
 - source_candidate: docs/B1-docs/raw-20261210T132952Z/candidates.md#C-20261210T132952Z-A
 ### committed_issues
 ### completed_issues
@@ -339,6 +341,7 @@
 - status: completed
 - completed_at: 2026-12-11T06:50:00Z
 - issue_path: docs/B2-docs/git-worktree/branch-pr/raw-20261210T135849Z/issues/I-20261210T135849Z-A.md
+- issue_path: docs/B2-docs/command-wrapper/commands-entry/raw-20261210T132952Z/issues/I-20261210T132952Z-A.md
 
 ## M-20261210T082759Z-A
 - title: fix — tool-registry-query --base-tool 缺 import Path + 失败归因
