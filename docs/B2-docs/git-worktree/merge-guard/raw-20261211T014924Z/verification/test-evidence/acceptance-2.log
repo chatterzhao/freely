@@ -1,0 +1,6 @@
+# acceptance-2 evidence — guarded push reconciliation
+
+- `reconcile_develop_before_push` fetches `<remote>/develop` before every push.
+- behind is computed via `git rev-list --count HEAD..<remote>/develop`.
+- when behind>0 the remote is merged with `--no-edit` (non-interactive).
+- `bash -n docs/system/workspace/scripts/worktree/pr-merge-guarded`: OK.

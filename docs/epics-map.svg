@@ -174,6 +174,8 @@
   <rect id="story-doctor-source-mode" x="55" y="1238" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1251" fill="#333">doctor-source-mode</text>
   <rect id="epic-git-worktree" x="35" y="1240" width="730" height="170" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" rx="4"/>
+  <rect id="story-merge-guard" x="55" y="1390" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="1403" fill="#333">merge-guard</text>
   <text x="50" y="1256" font-size="14" font-weight="bold" fill="#1565c0">git-worktree</text>
   <rect id="story-branch-pr" x="55" y="1266" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
   <text x="65" y="1279" fill="#333">branch-pr</text>
