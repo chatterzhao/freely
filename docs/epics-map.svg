@@ -735,4 +735,10 @@
   <text x="50" y="5316" font-size="14" font-weight="bold" fill="#1565c0">command</text>
   <rect id="story-feedback-edit" x="55" y="5320" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
   <text x="65" y="5333" fill="#333">feedback-edit</text>
+  <rect id="story-acp-bridge-fallback" x="55" y="4470" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4483" fill="#333">acp-bridge-fallback</text>
+  <rect id="epic-cli" x="35" y="5400" width="730" height="60" fill="#eceff1" stroke="#455a64" stroke-width="2" rx="4"/>
+  <text x="50" y="5416" font-size="14" font-weight="bold" fill="#455a64">cli</text>
+  <rect id="story-harness-status" x="55" y="5420" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="5433" fill="#333">harness-status</text>
 </svg>

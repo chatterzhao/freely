@@ -1,0 +1,4 @@
+[ok] json stdout parses as JSON
+[ok] json mode has no dev banner
+[ok] non-json still prints banner
+SUMMARY: 3 ok, 0 failed
