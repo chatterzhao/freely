@@ -1,3 +1,23 @@
+## M-20261210T082656Z-A
+- title: fix — 远端 master 分支门禁提示修复
+- status: active
+### candidate_issues
+1. `C-20261210T082656Z-A`
+- milestone: M-20261210T082656Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082656Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/branch-gate-remote-master/raw-20261210T082656Z/issues/I-20261210T082656Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082656Z/candidates.md#C-20261210T082656Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T082656Z-A`
+- milestone: M-20261210T082656Z-A
+- status: completed
+- completed_at: '2026-12-11T18:26:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/git-worktree/branch-gate-remote-master/raw-20261210T082656Z/issues/I-20261210T082656Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082656Z/candidates.md#C-20261210T082656Z-A
+
 ## M-20261211T151351Z-A
 - title: fix — pr-review 环境 fail-closed 自检
 - status: active
