@@ -1262,6 +1262,19 @@ class GiteeHandler(PlatformHandler):
             state = ""
         r = self._run("search", "--q", keywords, "--state", state)
         if r.returncode != 0 or not r.stdout.strip():
+            # raw-20261211T141602Z: a repo-scoped Gitee token has no
+            # /search/issues permission (HTTP 403) but list/get/create work.
+            # Fall back to the available paginated `list` read and filter
+            # locally by keywords. This is NOT silent degradation: the
+            # fallback is announced and only triggers on an explicit 403,
+            # never on a generic transport failure (which stays None =
+            # unknown, per raw-20261207T055200Z).
+            out = (r.stdout or "") + (r.stderr or "")
+            if r.returncode != 0 and ("403" in out or "无权" in out or "permission" in out.lower()):
+                print(f"[gitee-search] 403 on /search/issues; falling back to "
+                      f"paginated list for keywords={keywords!r} (raw-20261211T141602Z)",
+                      file=sys.stderr)
+                return self._search_issues_via_list(keywords, state)
             return None
         try:
             payload = json.loads(r.stdout)
@@ -1284,6 +1297,66 @@ class GiteeHandler(PlatformHandler):
                 "state": str(issue.get("state", "") or "").upper(),
                 "repo": str(item_repo),
             })
+        return results
+
+    def _search_issues_via_list(self, keywords, state="open"):
+        """raw-20261211T141602Z: filter the available `list` read locally.
+
+        Used only when /search/issues is denied (403). Keeps the same
+        normalized entry shape as search_issues so callers (search_raw_issue,
+        discover_raw_replicas) are unchanged. Paginates a bounded number of
+        pages; a read failure mid-scan returns None (unknown, never a false
+        "no hit"). Keyword match is case-insensitive over title + body.
+        """
+        repo = self._repo()
+        if not repo:
+            return None
+        needle = str(keywords or "").lower()
+        if not needle:
+            return None
+        states = ["open", "closed"] if state in ("", "all") else [state]
+        results = []
+        seen = set()
+        for st in states:
+            for page in range(1, 21):
+                try:
+                    r = self._run("list", "--state", st, "--per-page", "100",
+                                  "--page", str(page))
+                except Exception:
+                    return None
+                if r.returncode != 0 or not r.stdout.strip():
+                    return None
+                try:
+                    batch = json.loads(r.stdout)
+                except Exception:
+                    return None
+                if not isinstance(batch, list):
+                    return None
+                if not batch:
+                    break
+                for issue in batch:
+                    if not isinstance(issue, dict):
+                        continue
+                    number = str(issue.get("number", issue.get("id", "")) or "")
+                    if not number or number in seen:
+                        continue
+                    title = str(issue.get("title", "") or "")
+                    body = str(issue.get("body", "") or "")
+                    if needle not in title.lower() and needle not in body.lower():
+                        continue
+                    seen.add(number)
+                    item_repo = issue.get("repo") or issue.get("repository") or repo
+                    if isinstance(item_repo, dict):
+                        item_repo = item_repo.get("full_name", "")
+                    results.append({
+                        "number": number,
+                        "title": title,
+                        "url": str(issue.get("html_url", issue.get("url", "")) or ""),
+                        "state": str(issue.get("state", "") or "").upper(),
+                        "repo": str(item_repo),
+                    })
+                if len(batch) < 100:
+                    break
         return results
 
     def search_raw_issue(self, raw_key):
