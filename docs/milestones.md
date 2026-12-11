@@ -1,3 +1,23 @@
+## M-20261211T144856Z-A
+- title: fix — PR plan 尊重 primary/intake 平台角色
+- status: active
+### candidate_issues
+1. `C-20261211T144856Z-A`
+- milestone: M-20261211T144856Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T144856Z-A`
+- promoted_issue_path: docs/B2-docs/platform-sync/pr-plan-intake-role/raw-20261211T144856Z/issues/I-20261211T144856Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T144856Z/candidates.md#C-20261211T144856Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T144856Z-A`
+- milestone: M-20261211T144856Z-A
+- status: completed
+- completed_at: '2026-12-11T14:55:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/platform-sync/pr-plan-intake-role/raw-20261211T144856Z/issues/I-20261211T144856Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T144856Z/candidates.md#C-20261211T144856Z-A
+
 ## M-20261211T142309Z-A
 - title: fix — 合并门禁平台角色中立化
 - status: active
