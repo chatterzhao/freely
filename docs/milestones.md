@@ -7242,6 +7242,31 @@
 - completed_at: '2026-12-11T07:45:00Z'
 - issue_path: docs/B2-docs/agent-orchestration/reviewer-identity/raw-20261211T072539Z/issues/I-20261211T072539Z-A.md
 
+## M-20261210T080526Z-A
+- title: fix — wt-adopt-pr 拆分工具根与项目根并补 E2E 测试
+- status: active
+### candidate_issues
+1. `C-20261210T080526Z-A`
+- milestone: M-20261210T080526Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T080526Z-A`
+- promoted_issue_path: docs/B2-docs/worktree-lifecycle/wt-adopt-pr/raw-20261210T080526Z/issues/I-20261210T080526Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T080526Z/candidates.md#C-20261210T080526Z-A
+### committed_issues
+1. `I-20261210T080526Z-A`
+- milestone: M-20261210T080526Z-A
+- status: completed
+- completed_at: '2026-12-11T14:20:00Z'
+- issue_path: docs/B2-docs/worktree-lifecycle/wt-adopt-pr/raw-20261210T080526Z/issues/I-20261210T080526Z-A.md
+- path: docs/B2-docs/worktree-lifecycle/wt-adopt-pr/raw-20261210T080526Z/issues/I-20261210T080526Z-A.md
+### completed_issues
+1. `I-20261210T080526Z-A`
+- milestone: M-20261210T080526Z-A
+- status: completed
+- phase_state: completed
+- completed_at: '2026-12-11T14:30:00Z'
+- issue_path: docs/B2-docs/worktree-lifecycle/wt-adopt-pr/raw-20261210T080526Z/issues/I-20261210T080526Z-A.md
+
 ## M-20261210T082743Z-A
 - title: fix — 依赖清单纳入打包产物
 - status: active
@@ -7323,6 +7348,24 @@
 - phase_state: completed
 - issue_path: docs/B2-docs/cli/init-db-daemon-gate/raw-20261210T082846Z/issues/I-20261210T082846Z-A.md
 
+## M-20261211T155247Z-A
+- title: fix — Platform sync batch 对齐 3 个 dropped 平台副本
+- status: active
+### candidate_issues
+1. `C-20261211T155247Z-A`
+- milestone: M-20261211T155247Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T155247Z-A`
+- promoted_issue_path: docs/B2-docs/cli/platform-sync-batch/raw-20261211T155247Z/issues/I-20261211T155247Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T155247Z/candidates.md#C-20261211T155247Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T155247Z-A`
+- milestone: M-20261211T155247Z-A
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-11T16:30:00Z'
+- issue_path: docs/B2-docs/cli/platform-sync-batch/raw-20261211T155247Z/issues/I-20261211T155247Z-A.md
 ## M-20261210T082712Z-A
 - title: fix — init 不再传递不存在的 --ai 参数
 - status: active
@@ -7345,6 +7388,8 @@
 - phase_state: completed
 - issue_path: docs/B2-docs/cli/init-ai-param/raw-20261210T082712Z/issues/I-20261210T082712Z-A.md
 
+
+
 ## M-20261211T141602Z-A
 - title: fix — gitee search 403 回退到可用 list 读
 - status: active
@@ -7366,3 +7411,4 @@
 - milestone: M-20261211T141602Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141602Z/issues/I-20261211T141602Z-A.md
+

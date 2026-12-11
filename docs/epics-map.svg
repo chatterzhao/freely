@@ -669,6 +669,8 @@
   <text x="65" y="4649" fill="#333">owner-lane-claim</text>
   <rect id="story-worktree-seed" x="55" y="4654" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
   <text x="65" y="4667" fill="#333">worktree-seed</text>
+  <rect id="story-wt-adopt-pr" x="55" y="4726" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
+  <text x="65" y="4739" fill="#333">wt-adopt-pr</text>
   <rect id="story-wt-create-resume-test-worktree" x="55" y="4672" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
   <text x="65" y="4685" fill="#333">wt-create-resume-test-worktree</text>
   <rect id="story-wt-close" x="55" y="4690" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
@@ -793,4 +795,6 @@
   <text x="65" y="3673" fill="#333">pr-lifecycle-roles</text>
   <rect id="story-gitee-primary-merge-gates" x="55" y="4473" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4486" fill="#333">gitee-primary-merge-gates</text>
+  <rect id="story-platform-sync-batch" x="55" y="5456" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="5469" fill="#333">platform-sync-batch</text>
 </svg>
