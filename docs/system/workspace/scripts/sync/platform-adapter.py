@@ -3023,7 +3023,10 @@ def guarded_pr_update(
             }
 
     plan = plan_platform_updates(
-        configured_platforms=platforms, observations=observations
+        configured_platforms=platforms, observations=observations,
+        # raw-20261211T144856Z: intake platforms (e.g. read-only github) are
+        # observation-only; only the primary code platform may gate or be pushed.
+        primary_platform=roles.primary, intake_platforms=roles.intake,
     )
     if not plan["safe_to_execute"]:
         # Check B (raw-20261209T023737Z): when a same-key foreign PR exists, the
