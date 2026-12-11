@@ -37,13 +37,13 @@
 - target_environment: feature worktree
 - required_evidence: sync-tooling 相关既有测试通过
 - evidence_level: integration
-- artifact_ref: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082550Z/verification/test-evidence/acceptance-2.log
+- artifact_ref: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082550Z/verification/test-evidence/acceptance-1.log
 - test_command: python3 docs/system/workspace/scripts/tests/test-init-tooling-sync.py
 - expected_output: sync 抽取行为断言 OK
 - expected_RED_output: 抽取未发生，行为断言不适用或失败
 - actual_RED_output: AssertionError: sync_project_tooling_from_source must be extracted out of the monolith（函数仍内联）
 - actual_output: Ran 3 tests ... OK — test_sync_extracted_to_lib / test_lib_is_sourced_by_monolith（抽取后行为不变）
-- evidence_file: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082550Z/verification/test-evidence/acceptance-2.log
+- evidence_file: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082550Z/verification/test-evidence/acceptance-1.log
 - red-green-status: green
 - status: pass
 - surface_kind: unit
