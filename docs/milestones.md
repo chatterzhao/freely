@@ -1,3 +1,21 @@
+## M-20261210T050107Z-A
+- title: fix — linked I-* 平台标题统一为 `[I-*]: <纯标题>`
+- status: active
+### candidate_issues
+1. `C-20261210T050107Z-A`
+- milestone: M-20261210T050107Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T050107Z-A`
+- promoted_issue_path: docs/B2-docs/platform/issue-parity/raw-20261210T050107Z/issues/I-20261210T050107Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T050107Z/candidates.md#C-20261210T050107Z-A
+### committed_issues
+1. `I-20261210T050107Z-A`
+- milestone: M-20261210T050107Z-A
+- status: in_dev
+- issue_path: docs/B2-docs/platform/issue-parity/raw-20261210T050107Z/issues/I-20261210T050107Z-A.md
+- pre_tests_path: docs/B2-docs/platform/issue-parity/raw-20261210T050107Z/verification/pre-tests.md
+### completed_issues
+
 ## M-20261210T135849Z-A
 - title: fix — pr-create-guarded 帮助/实现参数接口统一
 - status: active

@@ -120,11 +120,21 @@ def platform_title(local_id: str, kind: str, title: str,
                    max_len: int = MAX_TITLE_LEN) -> str:
     """Contract behind issue-sync's ``_platform_title()``.
 
-    ``raw`` uses the canonical contract; ``linked`` and other kinds keep their
-    historical ``[<local_id>] <title>`` projection unchanged.
+    ``raw`` uses the canonical contract; ``linked`` and other kinds project to
+    ``[<local_id>]: <title>`` (raw-20261210T050107Z). A legacy inner ``{lid}: ``
+    prefix on ``title`` is stripped for idempotence.
     """
     lid = str(local_id or "").strip()
     if kind == "raw":
         key = lid[4:] if lid.startswith("raw-") else lid
         return canonical_raw_title(key, title, max_len)
-    return f"[{lid}] {title}"
+    # raw-20261210T050107Z: linked title is "[{lid}]: <human title>".
+    # Historical linked docs stored H1 "# {lid}: {title}" without an
+    # `issue_title` frontmatter field, so _issue_title() fell back to the H1
+    # and handed us a title carrying the inner ID. Strip that prefix so the
+    # projection is identical for new (issue_title) and legacy (H1) sources.
+    human = str(title or "").strip()
+    inner = f"{lid}: "
+    if human.startswith(inner):
+        human = human[len(inner):].strip()
+    return f"[{lid}]: {human}"
