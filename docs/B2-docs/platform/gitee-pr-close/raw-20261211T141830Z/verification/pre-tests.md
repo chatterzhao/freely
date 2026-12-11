@@ -17,6 +17,7 @@
 - test_command: python3 docs/system/workspace/scripts/tests/test-gitee-pr-merge-close.py
 - expected_output: `OK`
 - actual_output: 4 ok/0 failed
+- actual_RED_output: 修复前 GiteeHandler.merge_pr/close_pr 返回 status=skipped，test-gitee-pr-merge-close.py 的 test_merge_pr_uses_put_pulls_merge_not_skipped 断言 status=merged 失败（FAILED 1/4）
 - evidence_file: docs/B2-docs/platform/gitee-pr-close/raw-20261211T141830Z/verification/test-evidence/at-001.log
 - red-green-status: green
 - status: passed
