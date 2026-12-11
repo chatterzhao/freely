@@ -18,12 +18,12 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-11T14:24:29Z'
-updated_at: '2026-12-11T15:23:17Z'
+updated_at: '2026-12-11T15:30:23Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children: []
 source_candidate: docs/B1-docs/raw-20261211T142429Z/candidates.md#C-20261211T142429Z-A
 completed_at: '2026-12-11T15:30:00Z'
