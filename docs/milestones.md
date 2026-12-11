@@ -6514,3 +6514,20 @@
 - status: completed
 - completed_at: '2026-12-11T07:45:00Z'
 - issue_path: docs/B2-docs/agent-orchestration/reviewer-identity/raw-20261211T072539Z/issues/I-20261211T072539Z-A.md
+
+## M-20261210T082743Z-A
+- title: fix — 依赖清单纳入打包产物
+- status: active
+### candidate_issues
+1. `C-20261210T082743Z-A`
+- milestone: M-20261210T082743Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082743Z-A`
+- promoted_issue_path: docs/B2-docs/worktree/package-allowlist/raw-20261210T082743Z/issues/I-20261210T082743Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082743Z/candidates.md#C-20261210T082743Z-A
+### committed_issues
+1. `I-20261210T082743Z-A`
+- milestone: M-20261210T082743Z-A
+- phase_state: in_dev
+- issue_path: docs/B2-docs/worktree/package-allowlist/raw-20261210T082743Z/issues/I-20261210T082743Z-A.md
+### completed_issues
