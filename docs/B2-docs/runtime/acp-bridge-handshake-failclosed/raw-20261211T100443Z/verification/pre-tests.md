@@ -18,6 +18,7 @@
 - required_evidence: OK_FAST_FAIL / OK_NO_ORPHAN / OK_DIAGNOSTIC / OK_OWNER_LANE_HANDOFF 四行
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/runtime/acp-bridge-handshake-failclosed/raw-20261211T100443Z/verification/test-evidence/acceptance-1.log
+- evidence_file: docs/B2-docs/runtime/acp-bridge-handshake-failclosed/raw-20261211T100443Z/verification/test-evidence/acceptance-1.log
 - test_command: python3 docs/system/workspace/scripts/tests/unit/test-acp-bridge-handshake-failclosed.py
 - expected_output: OK_FAST_FAIL / OK_NO_ORPHAN / OK_DIAGNOSTIC / OK_OWNER_LANE_HANDOFF
 - expected_RED_output: AssertionError: acp-bridge start HUNG >= 12s（基线挂起 + 孤儿进程）
@@ -42,6 +43,7 @@
 - required_evidence: OK_SUPPORTED_SATISFIED / OK_UNSUPPORTED_DEGRADED / OK_REGISTRY_DECLARES
 - evidence_level: mock
 - artifact_ref: docs/B2-docs/runtime/acp-bridge-handshake-failclosed/raw-20261211T100443Z/verification/test-evidence/acceptance-2.log
+- evidence_file: docs/B2-docs/runtime/acp-bridge-handshake-failclosed/raw-20261211T100443Z/verification/test-evidence/acceptance-2.log
 - test_command: python3 docs/system/workspace/scripts/tests/unit/test-harness-acp-handshake-declared.py
 - expected_output: OK_SUPPORTED_SATISFIED / OK_UNSUPPORTED_DEGRADED / OK_REGISTRY_DECLARES
 - expected_RED_output: AssertionError: unsupported tool still satisfied
