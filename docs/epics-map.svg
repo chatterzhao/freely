@@ -509,6 +509,8 @@
   <text x="65" y="3671" fill="#333">platform-roles-remote-resolution</text>
   <rect id="story-platform-roles" x="55" y="3658" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3671" fill="#333">platform-roles</text>
+  <rect id="story-adapter-roles-config-env" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3673" fill="#333">adapter-roles-config-env</text>
   <rect id="story-pr-adoption" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3673" fill="#333">pr-adoption</text>
   <rect id="story-pr-claim-doing" x="55" y="3672" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>

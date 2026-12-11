@@ -1,3 +1,22 @@
+## M-20261211T080723Z-A
+- title: fix — 适配层角色消费点接 config 真源
+- status: active
+### candidate_issues
+1. `C-20261211T080723Z-A`
+- milestone: M-20261211T080723Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T080723Z-A`
+- promoted_issue_path: docs/B2-docs/platform/adapter-roles-config-env/raw-20261211T080723Z/issues/I-20261211T080723Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T080723Z/candidates.md#C-20261211T080723Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T080723Z-A`
+- milestone: M-20261211T080723Z-A
+- status: completed
+- completed_at: '2026-12-11T16:20:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/adapter-roles-config-env/raw-20261211T080723Z/issues/I-20261211T080723Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T080723Z/candidates.md#C-20261211T080723Z-A
 ## M-20261210T132952Z-A
 - title: fix — bin/commands 执行位
 - status: active
