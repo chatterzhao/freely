@@ -11,6 +11,7 @@ milestone: M-20261211T080723Z-A
 - title: 三处 role 消费点 + reconciliation gate 改用 config 基线
 - status: promoted
 - design_verdict: 实现未完成
+- milestone: M-20261211T080723Z-A
 - anchor_refs: platform-adapter.py:1545 role_env_with_config; platform_roles.resolve_roles; raw-20261211T080723Z 实测证据
 - decision_reason: 复用既有 role_env_with_config，最小改动统一判据，不放宽门禁
 - next_action: B2 → RED → DEV → GREEN → PR
