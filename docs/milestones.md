@@ -6171,3 +6171,20 @@
 - status: completed
 - completed_at: '2026-12-11T07:05:00Z'
 - issue_path: docs/B2-docs/platform/pr-adoption/raw-20261211T055438Z/issues/I-20261211T055438Z-A.md
+
+## M-20261211T072052Z-A
+- title: fix — package-runtime-file-parity 忽略整行注释
+- status: active
+### candidate_issues
+1. `C-20261211T072052Z-A`
+- milestone: M-20261211T072052Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T072052Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261211T072052Z/issues/I-20261211T072052Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T072052Z/candidates.md#C-20261211T072052Z-A
+### committed_issues
+1. `I-20261211T072052Z-A`
+- milestone: M-20261211T072052Z-A
+- phase_state: in_dev
+- issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261211T072052Z/issues/I-20261211T072052Z-A.md
+### completed_issues
