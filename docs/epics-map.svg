@@ -797,6 +797,11 @@
   <text x="65" y="3673" fill="#333">pr-lifecycle-roles</text>
   <rect id="story-gitee-primary-merge-gates" x="55" y="4473" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4486" fill="#333">gitee-primary-merge-gates</text>
+<rect id="epic-governance" x="35" y="5500" width="730" height="60" fill="#e8eaf6" stroke="#283593" stroke-width="2" rx="4"/>
+  <text x="50" y="5516" font-size="14" font-weight="bold" fill="#283593">governance</text>
+  <rect id="story-pr-merge-gate" x="55" y="5520" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>
+  <text x="65" y="5533" fill="#333">pr-merge-gate</text>
+
   <rect id="story-platform-sync-batch" x="55" y="5456" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="5469" fill="#333">platform-sync-batch</text>
 </svg>

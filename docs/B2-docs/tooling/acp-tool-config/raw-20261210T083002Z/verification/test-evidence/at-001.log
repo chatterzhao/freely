@@ -1,0 +1,4 @@
+=== AT-001: both models see explicit project overlay ===
+python3 docs/system/workspace/scripts/tests/test-harness-validator-overlay.py
+Ran 3 tests in 0.04s
+OK

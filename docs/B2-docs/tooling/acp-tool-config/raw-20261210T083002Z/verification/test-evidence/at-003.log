@@ -1,0 +1,4 @@
+=== AT-003: handshake false unsupported in both ===
+python3 docs/system/workspace/scripts/tests/test-harness-validator-overlay.py
+Ran 3 tests in 0.04s
+OK
