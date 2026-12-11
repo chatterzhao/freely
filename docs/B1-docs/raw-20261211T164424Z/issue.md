@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/cli/platform-sync-batch/raw-20261211T155247Z/
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-11T16:44:24Z'
-updated_at: '2026-12-11T16:45:25Z'
+updated_at: '2026-12-11T16:57:29Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children: []
 source_candidate: ''
 completed_at: '2026-12-11T16:48:00Z'
