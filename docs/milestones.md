@@ -7268,8 +7268,10 @@
 - promoted_issue_path: docs/B2-docs/cli/platform-sync-batch/raw-20261211T155247Z/issues/I-20261211T155247Z-A.md
 - source_candidate: docs/B1-docs/raw-20261211T155247Z/candidates.md#C-20261211T155247Z-A
 ### committed_issues
+### completed_issues
 1. `I-20261211T155247Z-A`
 - milestone: M-20261211T155247Z-A
-- status: in_b2_ibm
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-11T16:30:00Z'
 - issue_path: docs/B2-docs/cli/platform-sync-batch/raw-20261211T155247Z/issues/I-20261211T155247Z-A.md
-### completed_issues
