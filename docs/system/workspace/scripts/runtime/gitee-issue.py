@@ -21,7 +21,7 @@ from utf8_text_io import configure_stdio, run_text
 
 DEFAULT_API_BASE = "https://gitee.com/api/v5"
 COMMAND_NAMES = {"list", "get", "search", "create", "update", "comment", "close", "reopen",
-                 "delete-comment", "delete-branch", "label"}
+                 "delete-comment", "delete-branch", "label", "pr"}
 DEFAULT_API_TIMEOUT_SECS = 15.0
 DOING_LABEL = "doing"
 
@@ -416,6 +416,32 @@ def cmd_close(args: argparse.Namespace) -> object:
     )
 
 
+def cmd_pr(args: argparse.Namespace) -> object:
+    """raw-20261211T141830Z: merge/close a Gitee pull request via v5 API.
+
+    PR paths differ from issue legacy paths: PRs use
+    /repos/{owner}/{repo}/pulls/{n} (verified read+write with repo-scoped token;
+    a non-existent PR returns 404 "Pull Request not found", not 403).
+    """
+    repo = detect_repo(args.repo)
+    number = str(args.number)
+    if args.action == "merge":
+        return api_request(
+            method="PUT",
+            path=f"/repos/{repo}/pulls/{number}/merge",
+            json_body={"merge_method": args.merge_method or "squash"},
+            auth_required=True,
+        )
+    if args.action == "close":
+        return api_request(
+            method="PATCH",
+            path=f"/repos/{repo}/pulls/{number}",
+            json_body={"state": "closed"},
+            auth_required=True,
+        )
+    raise SystemExit(f"unknown pr action: {args.action}")
+
+
 def reopen_request(repo: str, number: str) -> tuple[str, dict]:
     """Gitee reopen uses the same legacy path/body shape as close.
 
@@ -526,6 +552,13 @@ def build_parser() -> argparse.ArgumentParser:
     label_parser.add_argument("number", type=str)
     label_parser.add_argument("--labels", help="comma-separated label names (add/remove/replace)")
     label_parser.set_defaults(func=cmd_label)
+
+    pr_parser = subparsers.add_parser("pr")
+    pr_parser.add_argument("action", choices=["merge", "close"])
+    pr_parser.add_argument("number", type=str)
+    pr_parser.add_argument("--merge-method", default="squash",
+                           help="merge method for 'pr merge' (default: squash)")
+    pr_parser.set_defaults(func=cmd_pr)
     return parser
 
 

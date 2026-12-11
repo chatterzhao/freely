@@ -1,3 +1,40 @@
+## M-20261211T080723Z-A
+- title: fix — 适配层角色消费点接 config 真源
+- status: active
+### candidate_issues
+1. `C-20261211T080723Z-A`
+- milestone: M-20261211T080723Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T080723Z-A`
+- promoted_issue_path: docs/B2-docs/platform/adapter-roles-config-env/raw-20261211T080723Z/issues/I-20261211T080723Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T080723Z/candidates.md#C-20261211T080723Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T080723Z-A`
+- milestone: M-20261211T080723Z-A
+- status: completed
+- completed_at: '2026-12-11T16:20:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/adapter-roles-config-env/raw-20261211T080723Z/issues/I-20261211T080723Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T080723Z/candidates.md#C-20261211T080723Z-A
+## M-20261210T132952Z-A
+- title: fix — bin/commands 执行位
+- status: active
+### candidate_issues
+1. `C-20261210T132952Z-A`
+- milestone: M-20261210T132952Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T132952Z-A`
+- promoted_issue_path: docs/B2-docs/command/commands-exec-bit/raw-20261210T132952Z/issues/I-20261210T132952Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T132952Z/candidates.md#C-20261210T132952Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T132952Z-A`
+- milestone: M-20261210T132952Z-A
+- status: completed
+- completed_at: '2026-12-11T10:50:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/command/commands-exec-bit/raw-20261210T132952Z/issues/I-20261210T132952Z-A.md
 ## M-20261211T102209Z-A
 - title: fix — DB RPC socket 诊断与可执行指引
 - status: active
@@ -7457,6 +7494,35 @@
 - issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141602Z/issues/I-20261211T141602Z-A.md
 
 
+## M-20261210T082623Z-A
+- title: fix — freely auth Windows 凭据候选分叉
+- status: active
+### candidate_issues
+1. `C-20261210T082623Z-A`
+- milestone: M-20261210T082623Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082623Z-A`
+- promoted_issue_path: docs/B2-docs/platform/credential-candidates/raw-20261210T082623Z/issues/I-20261210T082623Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082623Z/candidates.md#C-20261210T082623Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T082623Z-A`
+- milestone: M-20261210T082623Z-A
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-12T01:15:00Z'
+- issue_path: docs/B2-docs/platform/credential-candidates/raw-20261210T082623Z/issues/I-20261210T082623Z-A.md
+## M-20261210T082432Z-A
+- title: fix — AF_UNIX RPC 无 Windows 回退（复盘后 dropped）
+- status: active
+### candidate_issues
+1. `C-20261210T082432Z-A`
+- milestone: M-20261210T082432Z-A
+- status: dropped
+- source_candidate: docs/B1-docs/raw-20261210T082432Z/candidates.md#C-20261210T082432Z-A
+- dropped_reason: 核心为 #4798 non_goal，init WARN 重复 #5118，契约/门禁 owner 为 #5270；无独立 I-* owner
+### committed_issues
+### completed_issues
 ## M-20261211T141947Z-A
 - title: fix — search 403 回退 state-less 单次读
 - status: active
@@ -7500,3 +7566,42 @@
 - milestone: M-20261211T141535Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/review/nonpass-trace/raw-20261211T141535Z/issues/I-20261211T141535Z-A.md
+## M-20261210T082641Z-A
+- title: fix — init --auto 先 materialize 再校验（greenfield bootstrap）
+- status: active
+### candidate_issues
+1. `C-20261210T082641Z-A`
+- milestone: M-20261210T082641Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082641Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082641Z/issues/I-20261210T082641Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082641Z/candidates.md#C-20261210T082641Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T082641Z-A`
+- milestone: M-20261210T082641Z-A
+- status: completed
+- completed_at: '2026-12-11T17:25:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082641Z/issues/I-20261210T082641Z-A.md
+## M-20261211T141830Z-A
+- title: fix — 主平台 Gitee PR merge/close 能力
+- status: active
+### candidate_issues
+1. `C-20261211T141830Z-A`
+- milestone: M-20261211T141830Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T141830Z-A`
+- promoted_issue_path: docs/B2-docs/platform/gitee-pr-close/raw-20261211T141830Z/issues/I-20261211T141830Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T141830Z/candidates.md#C-20261211T141830Z-A
+### committed_issues
+1. `I-20261211T141830Z-A`
+- milestone: M-20261211T141830Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/gitee-pr-close/raw-20261211T141830Z/issues/I-20261211T141830Z-A.md
+### completed_issues
+1. `I-20261211T141830Z-A`
+- milestone: M-20261211T141830Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/gitee-pr-close/raw-20261211T141830Z/issues/I-20261211T141830Z-A.md

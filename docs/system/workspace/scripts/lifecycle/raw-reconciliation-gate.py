@@ -14,6 +14,8 @@ HERE = Path(__file__).resolve().parent
 SCRIPTS = HERE.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(SCRIPTS / "sync"))
+sys.path.insert(0, str(SCRIPTS / "runtime"))
+from freely_config import read_config
 from issue_create_contract import platform_body
 from platform_roles import resolve_roles
 from raw_metadata_contract import read_issue
@@ -124,7 +126,18 @@ def main() -> int:
     local = _local_record(local_path, args.raw_key) if (check_local and local_path.is_file()) else None
     replicas = adapter.discover_raw_replicas(args.raw_key)
     configured = adapter.configured_platforms()
-    roles = resolve_roles(configured, os.environ)
+    # Role truth: config.toml is the baseline, explicit env wins. Gate
+    # subprocesses launched by wt-create do not inherit the runtime's sourced
+    # config, so reading os.environ alone degrades to legacy all-platform mode
+    # and a missing intake replica wrongly blocks the worktree (raw-...080723Z).
+    role_env = dict(os.environ)
+    for key in ("FREELY_PRIMARY_PLATFORM", "FREELY_INTAKE_PLATFORMS",
+                "FREELY_CI_PLATFORM", "FREELY_CI_REQUIRED"):
+        if not role_env.get(key):
+            value = read_config(str(project)).get(key)
+            if value:
+                role_env[key] = str(value)
+    roles = resolve_roles(configured, role_env)
     receipt = reconcile(
         raw_key=args.raw_key,
         configured_platforms=configured,
