@@ -25,9 +25,42 @@ case "$current_branch" in
     ;;
 esac
 
-title="${1:-}"
-body="${2:-}"
-base="${3:-develop}"
+# raw-20261210T135849Z: unified argument parsing (BEGIN)
+# Public contract (docs/system/workspace/commands.md) declares flags; honour
+# them while keeping the legacy positional interface backward-compatible.
+title=""
+body=""
+base="develop"
+_pos=()
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --title)
+      title="${2:-}"
+      [[ $# -ge 2 ]] && shift 2 || shift
+      ;;
+    --title=*) title="${1#*=}"; shift ;;
+    --body)
+      body="${2:-}"
+      [[ $# -ge 2 ]] && shift 2 || shift
+      ;;
+    --body=*) body="${1#*=}"; shift ;;
+    --base)
+      base="${2:-}"
+      [[ $# -ge 2 ]] && shift 2 || shift
+      ;;
+    --base=*) base="${1#*=}"; shift ;;
+    -h|--help)
+      echo "Usage: freely pr-create-guarded [--title <title>] [--body <body>] [--base <branch>]"
+      exit 0
+      ;;
+    *) _pos+=("$1"); shift ;;
+  esac
+done
+# Flags win; positional args only fill what flags did not set.
+if [[ ${#_pos[@]} -gt 0 && -z "$title" ]]; then title="${_pos[0]}"; fi
+if [[ ${#_pos[@]} -gt 1 && -z "$body" ]]; then body="${_pos[1]}"; fi
+if [[ ${#_pos[@]} -gt 2 ]]; then base="${_pos[2]}"; fi
+# raw-20261210T135849Z: unified argument parsing (END)
 
 echo "=== pr-create-guarded: $current_branch → $base ==="
 echo ""

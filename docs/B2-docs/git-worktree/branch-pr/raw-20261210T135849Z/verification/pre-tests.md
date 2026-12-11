@@ -16,11 +16,11 @@
 - test_command: cd <project> && python3 docs/system/workspace/scripts/tests/test-pr-create-flags.py > docs/B2-docs/git-worktree/branch-pr/raw-20261210T135849Z/verification/test-evidence/acceptance-1.log 2>&1
 - expected_output: Ran N tests ... OK；包含 flag 解析、等号形式、位置回退、默认值全部 ok
 - expected_RED_output: AssertionError: unified argument parsing marker not found in pr-create-guarded
-- actual_RED_output: (RED 阶段执行后填写)
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_RED_output: AssertionError: unified argument parsing marker not found in pr-create-guarded；Ran 0 tests ... FAILED (errors=1)，证明当前实现未解析 flags（bug 可复现）
+- actual_output: Ran 4 tests in 0.085s ... OK；test_flag_call_parses_each_value / test_equals_form / test_positional_fallback_backward_compatible / test_defaults_when_no_args 全部 ok
 - evidence_file: docs/B2-docs/git-worktree/branch-pr/raw-20261210T135849Z/verification/test-evidence/acceptance-1.log
-- red-green-status: pending
-- status: pending
+- red-green-status: green
+- status: pass
 - surface_kind: end_to_end
 - target_lane: premerge-integration
 - promotion_gate: develop_merge
@@ -45,10 +45,10 @@
 - expected_output: 退出码 0，无 CP-001~006 违规
 - expected_RED_output: 若引入 bash 反模式或跨平台不兼容写法则报违规
 - actual_RED_output: 静态门禁，RED 阶段尚无代码变更，不适用
-- actual_output: (GREEN 阶段执行后填写)
+- actual_output: [cross-platform-gate] ok: no known cross-platform anti-pattern found（退出码 0）
 - evidence_file: docs/B2-docs/git-worktree/branch-pr/raw-20261210T135849Z/verification/test-evidence/acceptance-2.log
-- red-green-status: pending
-- status: pending
+- red-green-status: green
+- status: pass
 - blocker:
 - not_applicable_reason:
 - not_applicable_explanation:
@@ -68,10 +68,10 @@
 - expected_output: test_positional_fallback ... ok；test_default_base ... ok
 - expected_RED_output: 修复引入解析后若破坏位置回退或默认值，则本测试失败
 - actual_RED_output: 与 AT-001 同一测试文件；RED 阶段因缺标记整体失败，作为回归保护而非独立 RED 判据
-- actual_output: (GREEN 阶段执行后填写)
+- actual_output: Ran 4 tests ... OK；位置参数回退与默认值断言均通过（AT-003）
 - evidence_file: docs/B2-docs/git-worktree/branch-pr/raw-20261210T135849Z/verification/test-evidence/acceptance-3.log
-- red-green-status: pending
-- status: pending
+- red-green-status: green
+- status: pass
 - blocker:
 - not_applicable_reason:
 - not_applicable_explanation:
