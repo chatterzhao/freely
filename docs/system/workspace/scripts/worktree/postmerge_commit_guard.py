@@ -52,7 +52,27 @@ def classify(root: str, branch: str, target: str) -> dict:
     # used exactly this predicate for a different check.
     merge_count = out(root, "rev-list", target, "--merges",
                       "--grep", f"raw-{raw_key}", "--count") if raw_key else "0"
-    has_merge = merge_count.isdigit() and int(merge_count) > 0
+    raw_merge_found = merge_count.isdigit() and int(merge_count) > 0
+    # raw-20261210T052725Z: a raw-key merge in develop does not prove THIS
+    # branch was merged. A parallel implementation of the same raw can be the
+    # one that landed. Prove ownership: the merge's second parent must be an
+    # ancestor of this branch's tip. Without that, classify as a foreign merge
+    # so wt-close never mislabels a duplicate as "own post-merge additions".
+    own_merge = False
+    if raw_merge_found:
+        for merge_sha in out(root, "rev-list", target, "--merges",
+                             "--grep", f"raw-{raw_key}").splitlines():
+            if not merge_sha:
+                continue
+            parents = out(root, "show", "-s", "--format=%P", merge_sha).split()
+            if len(parents) < 2:
+                continue
+            if git(root, "merge-base", "--is-ancestor", parents[1],
+                   branch).returncode == 0:
+                own_merge = True
+                break
+    has_merge = own_merge
+    foreign_merge = raw_merge_found and not own_merge
 
     ahead = out(root, "rev-list", "--count", f"{target}..{branch}")
     ahead_n = int(ahead) if ahead.isdigit() else 0
@@ -86,7 +106,8 @@ def classify(root: str, branch: str, target: str) -> dict:
         })
 
     all_equivalent = all(c["equivalent_in_develop"] for c in commits) if commits else True
-    scenario = "post_merge_additions" if has_merge else "never_merged"
+    scenario = ("post_merge_additions" if has_merge else
+                "superseded_by_foreign_merge" if foreign_merge else "never_merged")
 
     # Scenario A keeps the original policy (an abandoned plan may be discarded
     # with a reason). Scenario B only allows a zero-loss discard; otherwise the
@@ -99,6 +120,7 @@ def classify(root: str, branch: str, target: str) -> dict:
         "target": target,
         "raw_key": raw_key,
         "has_merge": has_merge,
+        "foreign_merge": foreign_merge,
         "ahead": ahead_n,
         "scenario": scenario,
         "commits": commits,
