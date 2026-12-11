@@ -934,6 +934,36 @@ for c in d['commits']:
 " 2>/dev/null || true
     fi
 
+    if [[ "$_pm_scenario" == "superseded_by_foreign_merge" ]]; then
+      # raw-20261210T052725Z: a DIFFERENT branch of the same raw was merged.
+      # patch-id equivalence can never hold for a parallel implementation, but
+      # the work may still be recoverable. Require an archive ref before the
+      # discard so the discarded tip stays reachable (not a branch, no noise).
+      _archive_ref="refs/archive/raw-$_raw_key/$(date -u +%Y%m%dT%H%M%SZ)"
+      _archive_exists=false
+      if git -C "$PROJECT_ROOT" for-each-ref --format='%(refname)' "refs/archive/raw-$_raw_key/" 2>/dev/null | grep -q .; then
+        _archive_exists=true
+      fi
+      if [[ "$DISCARD_UNMERGED" != true || "$_archive_exists" != true ]]; then
+        cat >&2 <<FOREIGN_BLOCK
+[wt-close] BLOCKED: '$branch' is a parallel implementation of an already-merged raw.
+  A foreign branch of the same raw key carried the merge; this branch's commits
+  cannot be patch-id equivalent, so no zero-loss shortcut applies.
+
+  Recoverable retire path (no new raw, no fake PR):
+    1. Archive the discarded tip (keeps objects reachable, not a branch):
+         git -C "$PROJECT_ROOT" update-ref "$_archive_ref" "$branch"
+    2. Confirm the archive:
+         git -C "$PROJECT_ROOT" for-each-ref "refs/archive/raw-$_raw_key/"
+    3. Re-run with an explicit reason naming the foreign PR/merge and the archive ref:
+         freely wt-close --force --discard-unmerged --reason "违规绕过门禁中，理由充分，是：等价实现已由他人 PR 合入；旧 tip 已存档 $_archive_ref" --raw-key $_raw_key
+FOREIGN_BLOCK
+        exit 1
+      fi
+      _pm_allow=true
+      echo "wt-close: foreign-merge supersession; discarded tip archived under refs/archive/raw-$_raw_key/"
+    fi
+
     if [[ "$_pm_scenario" == "post_merge_additions" ]]; then
       # The raw WAS merged; the commits above are additions made after merge.
       _pm_extracted_ok=false
@@ -1621,7 +1651,16 @@ else
 	      _wt_skill_name="无法从分支名判断"
 	      ;;
 	  esac
-	  if [[ "${_pm_scenario:-never_merged}" == "post_merge_additions" ]]; then
+	  if [[ "${_pm_scenario:-never_merged}" == "superseded_by_foreign_merge" ]]; then
+	    cat >&2 <<FOREIGN_HINT
+╔══════════════════════════════════════════════════════════════╗
+║  ⚠️  同一 raw 的另一分支已被合并；本分支为并行重复实现           ║
+╠══════════════════════════════════════════════════════════════╣
+║  旧 tip 不可丢：先 update-ref refs/archive/raw-<key>/<ts> 存档， ║
+║  再用 --force --discard-unmerged --reason 说明他人 PR/merge。   ║
+╚══════════════════════════════════════════════════════════════╝
+FOREIGN_HINT
+	  elif [[ "${_pm_scenario:-never_merged}" == "post_merge_additions" ]]; then
 	    cat >&2 <<UNMERGED
 
 ╔══════════════════════════════════════════════════════════════╗
