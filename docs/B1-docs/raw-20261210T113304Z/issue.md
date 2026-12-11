@@ -18,16 +18,18 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T11:33:04Z'
-updated_at: '2026-12-11T23:50:36+08:00'
+updated_at: '2026-12-11T15:55:42Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children: []
 source_candidate: ''
 completed_at: '2026-12-11T15:55:00Z'
-closeout_note: 'dropped: 已由 commit 9ac45c00d (raw-20261210T120250Z) 实现项目级 acp-tool-config 覆盖解析；实测 harness-status --project 报 known=true satisfied=true，证据见 brainstorms.md §0。'
+closeout_note: 'dropped: 已由 commit 9ac45c00d (raw-20261210T120250Z) 实现项目级 acp-tool-config
+  覆盖解析；实测 harness-status --project 报 known=true satisfied=true，证据见 brainstorms.md
+  §0。'
 severity: P2
 ---
 
