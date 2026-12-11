@@ -18,17 +18,17 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-11T10:10:23Z'
-updated_at: '2026-12-11T18:41:39Z'
+updated_at: '2026-12-11T18:44:57Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261211T101019Z-A
 source_candidate: docs/B1-docs/raw-20261211T101019Z/candidates.md#C-20261211T101019Z-A
 completed_at: '2026-12-11T18:43:00Z'
-closeout_note: '已物化为 I-20261211T101019Z-A 并完成 gate 基线修复'
+closeout_note: 已物化为 I-20261211T101019Z-A 并完成 gate 基线修复
 severity: P2
 ---
 
