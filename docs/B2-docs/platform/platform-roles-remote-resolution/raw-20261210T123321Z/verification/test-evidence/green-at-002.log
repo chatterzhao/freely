@@ -1,4 +1,10 @@
-AT source-dir: /root/workspace/codespace/freely-worktrees/fix-raw-20261210T123321Z-feedback-platform-roles mode: at-002
+AT source-dir: /root/workspace/codespace/freely-worktrees/fix-raw-20261210T123321Z-feedback-platform-roles mode: all
+=== STATIC: source_config wiring ===
+  [ok] cmd_feedback source_config() appears before platform-adapter call
+  [ok] cmd_feedback references FREELY_PRIMARY_PLATFORM
 === BEHAVIOR: feedback threads capability roles to adapter ===
+  [ok] AT-001 feedback adapter env FREELY_PRIMARY_PLATFORM=gitee
   [ok] AT-002 feedback adapter env FREELY_INTAKE_PLATFORMS=github
-SUMMARY: 1 ok, 0 failed
+  [ok] AT-003 raw metadata primary_platform=gitee (role, not configured-first)
+  [ok] AT-004 legacy: adapter env primary empty when role unconfigured
+SUMMARY: 6 ok, 0 failed

@@ -1,4 +1,10 @@
-AT source-dir: /tmp/freely-123321-baseline mode: at-001
+AT source-dir: /root/workspace/codespace/freely-worktrees/fix-raw-20261210T123321Z-feedback-platform-roles mode: all
+=== STATIC: source_config wiring ===
+  [FAIL] cmd_feedback source_config before adapter: source_at=-1 adapter_at=2652
+  [FAIL] cmd_feedback missing FREELY_PRIMARY_PLATFORM
 === BEHAVIOR: feedback threads capability roles to adapter ===
   [FAIL] AT-001 feedback adapter env primary=''
-SUMMARY: 0 ok, 1 failed
+  [FAIL] AT-002 feedback adapter env intake=''
+  [FAIL] AT-003 primary_platform missing/wrong in body
+  [ok] AT-004 legacy: adapter env primary empty when role unconfigured
+SUMMARY: 1 ok, 5 failed
