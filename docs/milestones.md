@@ -7077,3 +7077,25 @@
 - milestone: M-20261210T082608Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/cli/feedback-platform-config/raw-20261210T082608Z/issues/I-20261210T082608Z-A.md
+
+## M-20261210T082846Z-A
+- title: fix — init DB daemon 失败门禁
+- status: active
+### candidate_issues
+1. `C-20261210T082846Z-A`
+- milestone: M-20261210T082846Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082846Z-A`
+- promoted_issue_path: docs/B2-docs/cli/init-db-daemon-gate/raw-20261210T082846Z/issues/I-20261210T082846Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082846Z/candidates.md#C-20261210T082846Z-A
+### committed_issues
+1. `I-20261210T082846Z-A`
+- milestone: M-20261210T082846Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/cli/init-db-daemon-gate/raw-20261210T082846Z/issues/I-20261210T082846Z-A.md
+### completed_issues
+1. `I-20261210T082846Z-A`
+- milestone: M-20261210T082846Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/cli/init-db-daemon-gate/raw-20261210T082846Z/issues/I-20261210T082846Z-A.md
