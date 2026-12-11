@@ -6,8 +6,13 @@
 - milestone: M-20261210T082550Z-A
 - status: promoted
 - promoted_issue_id: `I-20261210T082550Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082550Z/issues/I-20261210T082550Z-A.md
 - source_candidate: docs/B1-docs/raw-20261210T082550Z/candidates.md#C-20261210T082550Z-A
 ### committed_issues
+1. `I-20261210T082550Z-A`
+- milestone: M-20261210T082550Z-A
+- status: in_dev
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082550Z/issues/I-20261210T082550Z-A.md
 ### completed_issues
 
 ## M-20261211T080613Z-A

@@ -35,6 +35,6 @@ milestone: M-20261210T082550Z-A
   - summary: 对照 freely:6273/21876/21310 与父 I-20261208T160811Z-A PRD，确认「能力已实现、init 未消费」为实现未完成；平台广搜仅 IL1WIT 命中该 claim，无 live 覆盖者
   - verdict: pass
 - promoted_issue_id: I-20261210T082550Z-A
-- promoted_issue_path: docs/B2-docs/runtime/selfhost-init/raw-20261210T082550Z/issues/I-20261210T082550Z-A.md
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082550Z/issues/I-20261210T082550Z-A.md
 - milestone: M-20261210T082550Z-A
 - session_refs: []
