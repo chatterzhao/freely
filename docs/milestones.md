@@ -1,3 +1,23 @@
+## M-20261211T154406Z-A
+- title: fix — 全新项目 init 跳过 raw_key 绑定
+- status: active
+### candidate_issues
+1. `C-20261211T154406Z-A`
+- milestone: M-20261211T154406Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T154406Z-A`
+- promoted_issue_path: docs/B2-docs/cli/init-fresh-project-no-rawkey/raw-20261211T154406Z/issues/I-20261211T154406Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T154406Z/candidates.md#C-20261211T154406Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T154406Z-A`
+- milestone: M-20261211T154406Z-A
+- status: completed
+- completed_at: '2026-12-11T16:10:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/cli/init-fresh-project-no-rawkey/raw-20261211T154406Z/issues/I-20261211T154406Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T154406Z/candidates.md#C-20261211T154406Z-A
+
 ## M-20261210T083002Z-A
 - title: fix — 补 harness validator overlay 回归测试
 - status: active
@@ -7324,3 +7344,25 @@
 - milestone: M-20261210T082712Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/cli/init-ai-param/raw-20261210T082712Z/issues/I-20261210T082712Z-A.md
+
+## M-20261211T141602Z-A
+- title: fix — gitee search 403 回退到可用 list 读
+- status: active
+### candidate_issues
+1. `C-20261211T141602Z-A`
+- milestone: M-20261211T141602Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T141602Z-A`
+- promoted_issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141602Z/issues/I-20261211T141602Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T141602Z/candidates.md#C-20261211T141602Z-A
+### committed_issues
+1. `I-20261211T141602Z-A`
+- milestone: M-20261211T141602Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141602Z/issues/I-20261211T141602Z-A.md
+### completed_issues
+1. `I-20261211T141602Z-A`
+- milestone: M-20261211T141602Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141602Z/issues/I-20261211T141602Z-A.md

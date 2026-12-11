@@ -2,7 +2,7 @@
 # raw-20261210T082550Z: keeps the monolith from growing (bin/check-runtime-size).
 sync_project_tooling_from_source() {
   local source_project="$1" target_project="$2"
-  local source_cfg target_cfg
+  local source_cfg target_cfg _worker_raw_key
   source_cfg="$(config_file "$source_project")"
   target_cfg="$(config_file "$target_project")"
 
@@ -59,17 +59,18 @@ sync_project_tooling_from_source() {
 	  # ── Agent-table: bind via agent_working only (NOT config) ──
 	  # AGENT_AI_TOOL resolved by load_config from agent-table at startup.
 	  # No config writes needed — agent-table IS the single source of truth.
-	  _agent_table="$source_project/.freely/agent-table.toml"
-	  _agent_query="$source_project/bin/agent-table-query"
-	  if [[ -f "$_agent_table" && -x "$_agent_query" ]]; then
-	    # ── Concurrency control: reconcile zombies, count active, pick idle worker ──
-	    local _active_count _max_workers _picked _wt_path _worker_raw_key
-	    _worker_raw_key="$(printf '%s' "$target_project" | grep -oE '[0-9]{8}T[0-9]{6}Z' | head -1 || true)"
-	    if [[ -z "$_worker_raw_key" ]]; then
-	      log_error "agent-table: target worktree has no issue raw_key (fail-closed): $target_project"
-	      return 1
-	    fi
-	    _active_count=$(count_active_running_workers_for_manager_project "$source_project" 2>/dev/null || echo 0)
+  _agent_table="$source_project/.freely/agent-table.toml"
+  _agent_query="$source_project/bin/agent-table-query"
+  _worker_raw_key="$(printf '%s' "$target_project" | grep -oE '[0-9]{8}T[0-9]{6}Z' | head -1 || true)"
+  # raw-20261211T154406Z: agent_working binding is worktree-scoped by raw_key.
+  # A freshly initialised project (or any non-worktree target) has no raw_key in
+  # its path and must NOT fail-close — there is no worktree to bind a worker to.
+  if [[ -z "$_worker_raw_key" ]]; then
+    log_info "agent-table: no issue raw_key in target path (fresh project / non-worktree); skipping worker binding"
+  elif [[ -f "$_agent_table" && -x "$_agent_query" ]]; then
+    # ── Concurrency control: reconcile zombies, count active, pick idle worker ──
+    local _active_count _max_workers _picked _wt_path
+    _active_count=$(count_active_running_workers_for_manager_project "$source_project" 2>/dev/null || echo 0)
 	    _max_workers="$(manager_max_parallel_workers)"
 	    _max_workers="${_max_workers%%:*}"
 	    [[ "$_max_workers" =~ ^[0-9]+$ ]] || _max_workers="10"
