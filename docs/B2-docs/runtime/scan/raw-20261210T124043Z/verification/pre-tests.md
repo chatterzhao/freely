@@ -22,6 +22,7 @@
 - expected_RED_output: ImportError / AttributeError（函数不存在），exit 1
 - actual_RED_output: `AttributeError: module 'tscan_parent_unit' has no attribute 'linked_parent_raw_key'`（见 test-evidence/acceptance-1-red.log）
 - actual_output: `all parent-resolution assertions passed`（见 test-evidence/acceptance-1-green.log）
+- evidence_file: docs/B2-docs/runtime/scan/raw-20261210T124043Z/verification/test-evidence/acceptance-1.log
 - red-green-status: green
 - status: passed
 - blocker: none
@@ -46,6 +47,7 @@
 - expected_RED_output: 父 absorbed 的 I-* 仍出现在 items，AssertionError
 - actual_RED_output: `AssertionError: in-progress I-* with absorbed parent must be skipped`（见 test-evidence/acceptance-2-red.log）
 - actual_output: `all parent-state scan assertions passed`（见 test-evidence/acceptance-2-green.log）
+- evidence_file: docs/B2-docs/runtime/scan/raw-20261210T124043Z/verification/test-evidence/acceptance-2.log
 - red-green-status: green
 - status: passed
 - blocker: none
