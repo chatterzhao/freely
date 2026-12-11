@@ -795,4 +795,6 @@
   <text x="65" y="3673" fill="#333">pr-lifecycle-roles</text>
   <rect id="story-gitee-primary-merge-gates" x="55" y="4473" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4486" fill="#333">gitee-primary-merge-gates</text>
+  <rect id="story-platform-sync-batch" x="55" y="5456" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="5469" fill="#333">platform-sync-batch</text>
 </svg>
