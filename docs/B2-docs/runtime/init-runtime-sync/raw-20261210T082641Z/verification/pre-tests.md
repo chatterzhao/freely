@@ -30,18 +30,21 @@
 - target_environment: fix worktree
 - required_evidence: AT-001 输出
 - blocker_taxonomy: execution_pending_or_failed
+1. `bash docs/system/workspace/scripts/tests/unit/check-init-greenfield-materialize.sh` 断言 OK_MATERIALIZE_BEFORE_VALIDATION 与 OK_TEMPLATES_MATERIALIZED。
 ## Integration
 - acceptance_target: init --auto 端到端
 - testing_layer: integration
 - target_environment: test-pre-merge-20261210T082641Z-init-materialize-before-validate
 - required_evidence: AT-001 重跑
 - blocker_taxonomy: execution_pending_or_failed
+1. 在 test-pre-merge 工位重跑 AT-001，确认 helper 将两份模板落地到新项目 docs/。
 ## End-to-End
 - acceptance_target: 修复沿 fix -> develop 晋级
 - testing_layer: end-to-end
 - target_environment: develop
 - required_evidence: pr-merge-guarded 成功 + test-gate 证据
 - blocker_taxonomy: execution_pending_or_failed
+1. pr-create → pr-review → pr-merge 后确认 develop 中 cmd_init 的 --auto 调用早于校验且 bin/init-materialize-templates 已合并。
 ## Real-Environment
 - real_environment_status: pass
 - real_environment_reason: 本地临时目录可验证，无外部依赖
