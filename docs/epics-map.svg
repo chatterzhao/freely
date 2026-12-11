@@ -267,6 +267,8 @@
   <text x="65" y="1797" fill="#333">auth-switch-real-environment-and-e2e-adequacy-governance</text>
   <rect id="story-b2-governance" x="55" y="1802" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>
   <text x="65" y="1815" fill="#333">b2-governance</text>
+  <rect id="story-milestone-closeout-governance" x="55" y="1812" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>
+  <text x="65" y="1825" fill="#333">milestone-closeout-governance</text>
   <rect id="story-baseline-status-command-and-status-family-governance" x="55" y="1820" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>
   <text x="65" y="1833" fill="#333">baseline-status-command-and-status-family-governance</text>
   <rect id="story-bootstrap-routing-foundation-artifacts" x="55" y="1838" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>

@@ -1,0 +1,13 @@
+[FAIL] AT-001: AT-001 AAA: rc=2 expected=0
+/usr/local/bin/python3: can't open file '/root/job-envs/sandboxes/deepseek-harness-1793704722/codespace/freely-worktrees/fix-raw-20261210T050048Z-b1/docs/system/workspace/scripts/quality/milestone_queue_alignment.py': [Errno 2] No such file or directory
+
+[FAIL] AT-002: AT-002 good close rc=2
+/usr/local/bin/python3: can't open file '/root/job-envs/sandboxes/deepseek-harness-1793704722/codespace/freely-worktrees/fix-raw-20261210T050048Z-b1/docs/system/workspace/scripts/lifecycle/milestone_close.py': [Errno 2] No such file or directory
+
+[FAIL] AT-003: AT-003 gate should pass clean fixture, rc=2
+usage: governance-merge-gate [-h] [--staged] [--range RANGE]
+                             [--target-branch TARGET_BRANCH]
+                             [--source-branch SOURCE_BRANCH] [--skip-ibm-gate]
+governance-merge-gate: error: unrecognized arguments: --milestone-queue-only --project /tmp/freely-mc-at003-n4lxvvsk/AAA
+
+SUMMARY: 0 ok, 3 failed

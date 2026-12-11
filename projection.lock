@@ -213,7 +213,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/governance-check",
       "target": "bin/governance-check",
-      "sha256": "07dd03ca062ae352987b729b82cafa06f9b1867ab02222b7151489f2875193ff",
+      "sha256": "5e09fdfbd762ef0cdaab8f87755c1e6ac93455ec65064a9d9808d59d570e7888",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -229,7 +229,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/governance-merge-gate",
       "target": "bin/governance-merge-gate",
-      "sha256": "ce19256fb9ebdd19f6ee7914589430b37233434e8d877b9b4fba8fe65c1e9dd6",
+      "sha256": "c65b938de222bd4a2a91d36931d22b875ae9cfc3f9f3230ced45895fe65d31f9",
       "mode": "delegate",
       "note": "exec projection"
     },
