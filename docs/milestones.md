@@ -6526,8 +6526,10 @@
 - promoted_issue_path: docs/B2-docs/worktree/package-allowlist/raw-20261210T082743Z/issues/I-20261210T082743Z-A.md
 - source_candidate: docs/B1-docs/raw-20261210T082743Z/candidates.md#C-20261210T082743Z-A
 ### committed_issues
+### completed_issues
 1. `I-20261210T082743Z-A`
 - milestone: M-20261210T082743Z-A
-- phase_state: in_dev
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-11T18:15:00Z'
 - issue_path: docs/B2-docs/worktree/package-allowlist/raw-20261210T082743Z/issues/I-20261210T082743Z-A.md
-### completed_issues
