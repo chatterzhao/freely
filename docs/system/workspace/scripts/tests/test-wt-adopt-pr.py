@@ -33,10 +33,15 @@ def _git(*args, cwd):
 class AdoptFixture:
     """A tiny repo + fake adapter that drives the real wt-adopt-pr script."""
 
-    def __init__(self, tmp, *, fork=False, claim_blocked=False, duplicate=False):
+    def __init__(self, tmp, *, fork=False, claim_blocked=False, duplicate=False,
+                 separate_roots=False):
         self.tmp = Path(tmp)
-        self.project = self.tmp / "project"
+        self.project = self.tmp / ("user_project" if separate_roots else "project")
         self.project.mkdir()
+        # In the user-project scenario Freely's install root differs from the
+        # git project under development. The tool scaffolding lives in the
+        # install root; only git state lives in the project root.
+        self.install_root = self.tmp / "install_root" if separate_roots else self.project
         self.remote = self.tmp / "remote.git"
         subprocess.run(["git", "init", "--bare", str(self.remote)], check=True, capture_output=True)
         subprocess.run(["git", "init", "-b", "develop", str(self.project)], check=True, capture_output=True)
@@ -55,18 +60,20 @@ class AdoptFixture:
         _git("push", "-u", "github", HEAD_REF, cwd=self.project)
         _git("checkout", "develop", cwd=self.project)
 
-        # Minimal scaffolding the script consults.
-        (self.project / "bin").mkdir()
-        scripts = self.project / "docs/system/workspace/scripts/worktree"
-        scripts.mkdir(parents=True)
+        # Minimal tool scaffolding the script consults. It lives in the Freely
+        # install root, not necessarily in the git project root.
+        tool = self.install_root
+        (tool / "bin").mkdir(parents=True, exist_ok=True)
+        scripts = tool / "docs/system/workspace/scripts/worktree"
+        scripts.mkdir(parents=True, exist_ok=True)
         shutil.copy(COMMON, scripts / "worktree-common.sh")
         (scripts / "worktree-common.sh").chmod(0o644)
         (scripts / "worktree_seed.py").write_text("# no-op seed for contract test\n")
-        (self.project / "bin/worktree-common.sh").write_text(
+        (tool / "bin/worktree-common.sh").write_text(
             '#!/usr/bin/env bash\nsource "$(dirname "${BASH_SOURCE[0]}")/../docs/system/workspace/scripts/worktree/worktree-common.sh" "$@"\n'
         )
-        (self.project / "bin/freely").write_text('#!/usr/bin/env bash\nexit 0\n')
-        for p in (self.project / "bin/worktree-common.sh", self.project / "bin/freely"):
+        (tool / "bin/freely").write_text('#!/usr/bin/env bash\nexit 0\n')
+        for p in (tool / "bin/worktree-common.sh", tool / "bin/freely"):
             p.chmod(0o755)
         (self.project / ".freely/run").mkdir(parents=True)
 
@@ -101,7 +108,7 @@ class AdoptFixture:
 
     def run(self, *extra):
         env = dict(os.environ,
-                   FREELY_ROOT=str(self.project),
+                   FREELY_ROOT=str(self.install_root),
                    FREELY_PLATFORM_ADAPTER=str(self.adapter))
         return subprocess.run(
             ["bash", str(SCRIPT), f"github:{PR_NUMBER}", *extra],
@@ -200,6 +207,22 @@ class WtAdoptPrTests(unittest.TestCase):
         out = f.run()
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertIn(HEAD_REF, f.branches())
+
+    def test_worktree_lands_in_user_project(self):
+        # raw-20261210T080526Z: with install root != project root, worktrees
+        # must be created beside the user project, never inside the install
+        # root. Before the fix ROOT_DIR pointed at the install root for git
+        # operations, so this failed with "cannot fetch ...".
+        f = AdoptFixture(self.tmp.name, separate_roots=True)
+        out = f.run()
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn(HEAD_REF, f.branches())
+        dev = f.worktree_for_branch(HEAD_REF)
+        self.assertTrue(
+            str(dev).startswith(str(f.project)),
+            f"worktree {dev} must live under user project {f.project}",
+        )
+        self.assertNotIn(str(f.install_root), dev)
 
 
 if __name__ == "__main__":
