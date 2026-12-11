@@ -1546,36 +1546,30 @@ class GiteeHandler(PlatformHandler):
 
     def merge_pr(self, pr_number):
         # raw-20261211T141830Z: gitee PR merge via v5 API (was silent skipped).
-        # Gitee v5 PUT /repos/{owner}/{repo}/pulls/{n}/merge; repo-scoped token
-        # verified to have write access (404 on unknown PR, not 403).
-        repo = self._repo()
-        if not repo:
-            return {"status": "error", "error": "gitee repo unresolved"}
-        out = self._write(
-            ["pr", "merge", str(pr_number), "--repo", repo],
-            "PUT", f"repos/{repo}/pulls/{pr_number}/merge",
-            {"merge_method": "squash"},
-        )
-        if not out.ok:
-            return {"status": "error", "error": str(out.result)[:300], **out.receipt}
-        return {"status": "merged", "platform": self.name,
-                "number": str(pr_number), **out.receipt}
+        # GiteeHandler has NO _write (that's GitHubHandler) — use _api, the
+        # unified PR-only transport (token in Bearer header, not URL).
+        # REALLY verified: PUT /repos/{o}/{r}/pulls/{n}/merge with repo-scoped
+        # token returns 404 "Pull Request not found" on an unknown PR, not 403.
+        try:
+            status, result = self._api(
+                "PUT", f"/pulls/{pr_number}/merge", {"merge_method": "squash"})
+            return {"status": "merged", "platform": self.name,
+                    "number": str(pr_number), "http_status": status,
+                    "result": result}
+        except Exception as exc:
+            return {"status": "error", "error": str(exc)[:300]}
 
     def close_pr(self, pr_number):
         # raw-20261211T141830Z: gitee PR close via v5 API (was silent skipped).
-        # Gitee v5 PATCH /repos/{owner}/{repo}/pulls/{n} {"state":"closed"}.
-        repo = self._repo()
-        if not repo:
-            return {"status": "error", "error": "gitee repo unresolved"}
-        out = self._write(
-            ["pr", "close", str(pr_number), "--repo", repo],
-            "PATCH", f"repos/{repo}/pulls/{pr_number}",
-            {"state": "closed"},
-        )
-        if not out.ok:
-            return {"status": "error", "error": str(out.result)[:300], **out.receipt}
-        return {"status": "closed", "platform": self.name,
-                "number": str(pr_number), **out.receipt}
+        # Gitee v5 PATCH /repos/{o}/{r}/pulls/{n} {"state":"closed"} via _api.
+        try:
+            status, result = self._api(
+                "PATCH", f"/pulls/{pr_number}", {"state": "closed"})
+            return {"status": "closed", "platform": self.name,
+                    "number": str(pr_number), "http_status": status,
+                    "result": result}
+        except Exception as exc:
+            return {"status": "error", "error": str(exc)[:300]}
 
     def get_assignees(self, issue_number):
         try:
