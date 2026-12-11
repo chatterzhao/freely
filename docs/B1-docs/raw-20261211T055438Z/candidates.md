@@ -18,5 +18,6 @@
 - promotion_gate: 行为测试 RED→GREEN 通过且契约 audited
 - open_questions: []
 - promoted_issue_id: I-20261211T055438Z-A
+- promoted_issue_path: docs/B2-docs/platform/pr-adoption/raw-20261211T055438Z/issues/I-20261211T055438Z-A.md
 - milestone: M-20261211T055438Z-A
 - session_refs: []
