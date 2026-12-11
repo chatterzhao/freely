@@ -7,14 +7,21 @@
 # create a second `*-adopt` branch / second PR, and does NOT ask the caller to
 # re-run pr-create (whose evidence cannot be reproduced on a new device).
 set -euo pipefail
-
-ROOT_DIR="${FREELY_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd -P)}"
-# shellcheck source=bin/worktree-common.sh
-source "$ROOT_DIR/bin/worktree-common.sh" >/dev/null 2>&1 || true
-
-ADAPTER="${FREELY_PLATFORM_ADAPTER:-$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py}"
-_adapter() { FREELY_PROJECT_ROOT="$ROOT_DIR" python3 "$ADAPTER" "$@"; }
 fail() { echo "[wt-adopt-pr] $*" >&2; exit 1; }
+
+# raw-20261210T080526Z: the Freely install/source root and the project under
+# development are two different roots. SELF_ROOT resolves tool files;
+# DEV_PROJECT_ROOT resolves git state. In dogfood they happen to be equal,
+# which used to hide this bug.
+SELF_ROOT="${FREELY_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../../.." && pwd -P)}"
+DEV_PROJECT_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+[[ -n "$DEV_PROJECT_ROOT" ]] || fail "wt-adopt-pr must run inside a git project (cannot resolve project root)"
+
+# shellcheck source=bin/worktree-common.sh
+source "$SELF_ROOT/bin/worktree-common.sh" >/dev/null 2>&1 || true
+
+ADAPTER="${FREELY_PLATFORM_ADAPTER:-$SELF_ROOT/docs/system/workspace/scripts/sync/platform-adapter.py}"
+_adapter() { FREELY_PROJECT_ROOT="$DEV_PROJECT_ROOT" python3 "$ADAPTER" "$@"; }
 
 usage() {
   cat <<USAGE
@@ -132,7 +139,7 @@ if [[ "$TAKE_OVER" -eq 1 ]]; then
   _adapter doing-abandon "$RAW_KEY" >/dev/null 2>&1 || true
   _adapter release-doing "$RAW_KEY" --human-authorized --reason "$REASON" >/dev/null 2>&1 \
     || fail "could not release the doing claim for raw-${RAW_KEY}"
-  AUDIT_DIR="$ROOT_DIR/.freely/doing-claims"
+  AUDIT_DIR="$DEV_PROJECT_ROOT/.freely/doing-claims"
   mkdir -p "$AUDIT_DIR"
   printf '{"raw_key":"%s","action":"take_over","at":"%s","session":"%s","agent":"wt-adopt-pr","reason":%s,"pr":"%s#%s"}\n' \
     "$RAW_KEY" "$(python3 -c 'import datetime;print(datetime.datetime.now(datetime.timezone.utc).isoformat())')" \
@@ -157,15 +164,15 @@ DEV_WT="$(freely_wt_existing_for_branch "$HEAD_REF")"
 if [[ -n "$DEV_WT" ]]; then
   echo "[wt-adopt-pr] resuming existing dev worktree: ${DEV_WT}" >&2
 else
-  if git -C "$ROOT_DIR" show-ref --verify --quiet "refs/heads/$HEAD_REF"; then
+  if git -C "$DEV_PROJECT_ROOT" show-ref --verify --quiet "refs/heads/$HEAD_REF"; then
     echo "[wt-adopt-pr] resuming existing local branch: ${HEAD_REF}" >&2
   else
-    git -C "$ROOT_DIR" fetch "$FETCH_SOURCE" \
+    git -C "$DEV_PROJECT_ROOT" fetch "$FETCH_SOURCE" \
       "+${HEAD_REF}:refs/heads/${HEAD_REF}" >/dev/null 2>&1 \
       || fail "cannot fetch ${FETCH_SOURCE}/${HEAD_REF}"
   fi
   mkdir -p "$(freely_wt_root_dir)"
-  FREELY_WT_CREATE=1 git -C "$ROOT_DIR" worktree add "$DEV_TARGET" "$HEAD_REF" >/dev/null 2>&1 \
+  FREELY_WT_CREATE=1 git -C "$DEV_PROJECT_ROOT" worktree add "$DEV_TARGET" "$HEAD_REF" >/dev/null 2>&1 \
     || fail "cannot create dev worktree for ${HEAD_REF}"
   DEV_WT="$DEV_TARGET"
 fi
@@ -182,12 +189,12 @@ git -C "$DEV_WT" reset --hard "$HEAD_SHA" >/dev/null 2>&1 \
   || fail "cannot align dev worktree with PR head ${HEAD_SHA:0:12}"
 
 # ── 8. Seed dev worktree + materialize raw issue doc ──────────────────────
-SEEDER="$ROOT_DIR/docs/system/workspace/scripts/worktree/worktree_seed.py"
+SEEDER="$SELF_ROOT/docs/system/workspace/scripts/worktree/worktree_seed.py"
 if [[ -f "$SEEDER" ]]; then
-  python3 "$SEEDER" apply --project "$ROOT_DIR" --target "$DEV_WT" >/dev/null 2>&1 || true
+  python3 "$SEEDER" apply --project "$DEV_PROJECT_ROOT" --target "$DEV_WT" >/dev/null 2>&1 || true
 fi
 if [[ ! -f "$DEV_WT/docs/B1-docs/raw-${RAW_KEY}/issue.md" ]]; then
-  ( cd "$DEV_WT" && "$ROOT_DIR/bin/freely" raw-issue-pull --raw-key "$RAW_KEY" --platform "$PLATFORM" >/dev/null 2>&1 ) \
+  ( cd "$DEV_WT" && "$SELF_ROOT/bin/freely" raw-issue-pull --raw-key "$RAW_KEY" --platform "$PLATFORM" >/dev/null 2>&1 ) \
     || echo "[wt-adopt-pr] warning: raw issue doc not materialized (sync debt)" >&2
 fi
 
@@ -198,21 +205,21 @@ TP_BRANCH="test-pre-merge-${RAW_KEY}-${SLUG}"
 TP_TARGET="$(freely_wt_target_path_for_branch "$TP_BRANCH")"
 TP_WT="$(freely_wt_existing_for_branch "$TP_BRANCH")"
 if [[ -z "$TP_WT" ]]; then
-  if git -C "$ROOT_DIR" show-ref --verify --quiet "refs/heads/$TP_BRANCH"; then
-    FREELY_WT_CREATE=1 git -C "$ROOT_DIR" worktree add "$TP_TARGET" "$TP_BRANCH" >/dev/null 2>&1 || true
+  if git -C "$DEV_PROJECT_ROOT" show-ref --verify --quiet "refs/heads/$TP_BRANCH"; then
+    FREELY_WT_CREATE=1 git -C "$DEV_PROJECT_ROOT" worktree add "$TP_TARGET" "$TP_BRANCH" >/dev/null 2>&1 || true
   else
-    FREELY_WT_CREATE=1 git -C "$ROOT_DIR" worktree add -b "$TP_BRANCH" "$TP_TARGET" "$HEAD_REF" >/dev/null 2>&1 \
+    FREELY_WT_CREATE=1 git -C "$DEV_PROJECT_ROOT" worktree add -b "$TP_BRANCH" "$TP_TARGET" "$HEAD_REF" >/dev/null 2>&1 \
       || fail "cannot create companion test worktree"
   fi
   TP_WT="$TP_TARGET"
 fi
 if [[ -f "$SEEDER" ]]; then
-  python3 "$SEEDER" apply --project "$ROOT_DIR" --target "$TP_WT" >/dev/null 2>&1 || true
+  python3 "$SEEDER" apply --project "$DEV_PROJECT_ROOT" --target "$TP_WT" >/dev/null 2>&1 || true
 fi
-if [[ -d "$ROOT_DIR/.freely" && -d "$TP_WT" ]]; then
+if [[ -d "$DEV_PROJECT_ROOT/.freely" && -d "$TP_WT" ]]; then
   mkdir -p "$TP_WT/.freely"
-  [[ -f "$ROOT_DIR/.freely/freely.db" ]] && cp "$ROOT_DIR/.freely/freely.db" "$TP_WT/.freely/freely.db" 2>/dev/null || true
-  [[ -f "$ROOT_DIR/.freely/a2a_task.db" ]] && cp "$ROOT_DIR/.freely/a2a_task.db" "$TP_WT/.freely/a2a_task.db" 2>/dev/null || true
+  [[ -f "$DEV_PROJECT_ROOT/.freely/freely.db" ]] && cp "$DEV_PROJECT_ROOT/.freely/freely.db" "$TP_WT/.freely/freely.db" 2>/dev/null || true
+  [[ -f "$DEV_PROJECT_ROOT/.freely/a2a_task.db" ]] && cp "$DEV_PROJECT_ROOT/.freely/a2a_task.db" "$TP_WT/.freely/a2a_task.db" 2>/dev/null || true
 fi
 mkdir -p "$TP_WT/.freely/run"
 cat > "$TP_WT/.freely/run/test-gate.env" <<'TEST_INIT'
@@ -220,9 +227,9 @@ TEST_STATUS="not_tested"
 LAST_TESTED_AT="1970-01-01T00:00:00Z"
 LAST_TESTED_COMMIT=""
 TEST_INIT
-if [[ -x "$ROOT_DIR/bin/freely" ]]; then
-  FREELY_WT_AUTOCREATE_INTERNAL=1 bash "$ROOT_DIR/bin/freely" sync-tooling \
-    --source-project "$ROOT_DIR" --project "$DEV_WT" >/dev/null 2>&1 || true
+if [[ -x "$SELF_ROOT/bin/freely" ]]; then
+  FREELY_WT_AUTOCREATE_INTERNAL=1 bash "$SELF_ROOT/bin/freely" sync-tooling \
+    --source-project "$DEV_PROJECT_ROOT" --project "$DEV_WT" >/dev/null 2>&1 || true
 fi
 
 cat <<NEXT

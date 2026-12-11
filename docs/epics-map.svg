@@ -657,6 +657,8 @@
   <text x="65" y="4649" fill="#333">owner-lane-claim</text>
   <rect id="story-worktree-seed" x="55" y="4654" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
   <text x="65" y="4667" fill="#333">worktree-seed</text>
+  <rect id="story-wt-adopt-pr" x="55" y="4726" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
+  <text x="65" y="4739" fill="#333">wt-adopt-pr</text>
   <rect id="story-wt-create-resume-test-worktree" x="55" y="4672" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
   <text x="65" y="4685" fill="#333">wt-create-resume-test-worktree</text>
   <rect id="story-wt-close" x="55" y="4690" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>

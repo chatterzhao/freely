@@ -6461,3 +6461,21 @@
 - status: completed
 - completed_at: '2026-12-11T07:45:00Z'
 - issue_path: docs/B2-docs/agent-orchestration/reviewer-identity/raw-20261211T072539Z/issues/I-20261211T072539Z-A.md
+
+## M-20261210T080526Z-A
+- title: fix — wt-adopt-pr 拆分工具根与项目根并补 E2E 测试
+- status: active
+### candidate_issues
+1. `C-20261210T080526Z-A`
+- milestone: M-20261210T080526Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T080526Z-A`
+- promoted_issue_path: docs/B2-docs/worktree-lifecycle/wt-adopt-pr/raw-20261210T080526Z/issues/I-20261210T080526Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T080526Z/candidates.md#C-20261210T080526Z-A
+### committed_issues
+1. `I-20261210T080526Z-A`
+- milestone: M-20261210T080526Z-A
+- status: completed
+- completed_at: '2026-12-11T14:20:00Z'
+- issue_path: docs/B2-docs/worktree-lifecycle/wt-adopt-pr/raw-20261210T080526Z/issues/I-20261210T080526Z-A.md
+- path: docs/B2-docs/worktree-lifecycle/wt-adopt-pr/raw-20261210T080526Z/issues/I-20261210T080526Z-A.md
