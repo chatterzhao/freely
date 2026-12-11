@@ -1,0 +1,14 @@
+# Test evidence: I-20261210T082608Z-A
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-feedback-project-root-01.py
+
+## RED (baseline HEAD)
+[FAIL] AT-001-source-config-project-root: source_config still uses SELF_ROOT
+[FAIL] AT-001-no-selfroot-config: config lookup still uses SELF_ROOT
+[FAIL] AT-002-project-root-lookup: project-root lookup missing
+SUMMARY: 0 ok, 3 failed
+
+## GREEN (after fix)
+[ok] AT-001-source-config-project-root: source_config uses project root
+[ok] AT-001-no-selfroot-config: config lookup does not use SELF_ROOT
+[ok] AT-002-project-root-lookup: config lookup uses project root
+SUMMARY: 3 ok, 0 failed
