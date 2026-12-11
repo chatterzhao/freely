@@ -2,15 +2,15 @@
 schema_version: '1'
 local_id: raw-20261211T073212Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261211T073212Z-A
 platform_ids:
   github:
     issue_id: '5392'
     url: https://github.com/chatterzhao/freely/issues/5392
     synced_at: ''
 primary_platform: github
-canonical_issue_path: ''
+canonical_issue_path: docs/B2-docs/runtime/scan/raw-20261211T073212Z/issues/I-20261211T073212Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-11T07:32:12Z'
@@ -20,9 +20,10 @@ author: platform
 channel: gitee
 session_refs: []
 platform_state: open
-promoted_children: []
+promoted_children:
+  - I-20261211T073212Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-11T07:39:00Z'
 closeout_note: ''
 severity: P2
 ---
