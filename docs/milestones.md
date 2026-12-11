@@ -7474,6 +7474,25 @@
 - phase_state: completed
 - issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141602Z/issues/I-20261211T141602Z-A.md
 
+
+## M-20261210T082623Z-A
+- title: fix — freely auth Windows 凭据候选分叉
+- status: active
+### candidate_issues
+1. `C-20261210T082623Z-A`
+- milestone: M-20261210T082623Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082623Z-A`
+- promoted_issue_path: docs/B2-docs/platform/credential-candidates/raw-20261210T082623Z/issues/I-20261210T082623Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082623Z/candidates.md#C-20261210T082623Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T082623Z-A`
+- milestone: M-20261210T082623Z-A
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-12T01:15:00Z'
+- issue_path: docs/B2-docs/platform/credential-candidates/raw-20261210T082623Z/issues/I-20261210T082623Z-A.md
 ## M-20261210T082432Z-A
 - title: fix — AF_UNIX RPC 无 Windows 回退（复盘后 dropped）
 - status: active
@@ -7525,3 +7544,24 @@
 - completed_at: '2026-12-11T17:25:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082641Z/issues/I-20261210T082641Z-A.md
+## M-20261211T141830Z-A
+- title: fix — 主平台 Gitee PR merge/close 能力
+- status: active
+### candidate_issues
+1. `C-20261211T141830Z-A`
+- milestone: M-20261211T141830Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T141830Z-A`
+- promoted_issue_path: docs/B2-docs/platform/gitee-pr-close/raw-20261211T141830Z/issues/I-20261211T141830Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T141830Z/candidates.md#C-20261211T141830Z-A
+### committed_issues
+1. `I-20261211T141830Z-A`
+- milestone: M-20261211T141830Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/gitee-pr-close/raw-20261211T141830Z/issues/I-20261211T141830Z-A.md
+### completed_issues
+1. `I-20261211T141830Z-A`
+- milestone: M-20261211T141830Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/gitee-pr-close/raw-20261211T141830Z/issues/I-20261211T141830Z-A.md
