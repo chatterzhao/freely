@@ -28,8 +28,10 @@ if not _use_legacy:
         if os.path.exists(_v2):
             _record_acp_impl("sdk", "sdk_available")
             os.execv(sys.executable, [sys.executable, _v2] + sys.argv[1:])
-        _record_acp_impl("sdk", "sdk_v2_entry_missing", call_failure=True, error_code="ACP_SDK_V2_MISSING")
-        raise SystemExit("ACP_SDK_V2_MISSING")
+        # v2 entry removed (3a3eca930): fall through to in-file legacy with a
+        # diagnostic instead of a silent SystemExit swallowed upstream.
+        _record_acp_impl("legacy", "sdk_v2_entry_missing", fallback_to="legacy", unavailable=True, error_code="ACP_SDK_V2_MISSING")
+        print("[acp-bridge] SDK available but v2 entry missing; using legacy bridge. Set FREELY_ACP_LEGACY_FALLBACK=1 to silence.", file=sys.stderr)
     except ImportError as exc:
         _record_acp_impl("legacy", f"sdk_import_error: {exc}", fallback_to="legacy", unavailable=True)
         print("[acp-bridge] acp_fallback metric: +1 (sdk_unavailable)", file=sys.stderr)

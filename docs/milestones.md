@@ -1,3 +1,60 @@
+## M-20261211T075636Z-A
+- title: fix — clean 态收敛双平台 develop
+- status: active
+### candidate_issues
+1. `C-20261211T075636Z-A`
+- milestone: M-20261211T075636Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T075636Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/develop-push-platform-sync/raw-20261211T075636Z/issues/I-20261211T075636Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T075636Z/candidates.md#C-20261211T075636Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T075636Z-A`
+- milestone: M-20261211T075636Z-A
+- status: completed
+- completed_at: '2026-12-11T08:00:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/develop-push-platform-sync/raw-20261211T075636Z/issues/I-20261211T075636Z-A.md
+
+## M-20261211T071250Z-A
+- title: fix — 登记 commands.md 到打包清单
+- status: active
+### candidate_issues
+1. `C-20261211T071250Z-A`
+- milestone: M-20261211T071250Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T071250Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/package-allowlist-commands/raw-20261211T071250Z/issues/I-20261211T071250Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T071250Z/candidates.md#C-20261211T071250Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T071250Z-A`
+- milestone: M-20261211T071250Z-A
+- status: completed
+- completed_at: '2026-12-11T07:45:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/package-allowlist-commands/raw-20261211T071250Z/issues/I-20261211T071250Z-A.md
+
+## M-20261210T140952Z-A
+- title: fix — acp-bridge v2 入口缺失时显式回退 legacy
+- status: active
+### candidate_issues
+1. `C-20261210T140952Z-A`
+- milestone: M-20261210T140952Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T140952Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/acp-bridge-fallback/raw-20261210T140952Z/issues/I-20261210T140952Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T140952Z/candidates.md#C-20261210T140952Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T140952Z-A`
+- milestone: M-20261210T140952Z-A
+- status: completed
+- completed_at: '2026-12-11T07:30:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/acp-bridge-fallback/raw-20261210T140952Z/issues/I-20261210T140952Z-A.md
+
 ## M-20261210T135849Z-A
 - title: fix — pr-create-guarded 帮助/实现参数接口统一
 - status: active
@@ -5980,6 +6037,25 @@
 
 ### completed_issues
 
+## M-20261210T122017Z-A
+- title: fix — freely issue-index 子命令接线
+- status: active
+### candidate_issues
+1. `C-20261210T122017Z-A`
+- milestone: M-20261210T122017Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T122017Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/implementation-projection/raw-20261210T122017Z/issues/I-20261210T122017Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T122017Z/candidates.md#C-20261210T122017Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T122017Z-A`
+- milestone: M-20261210T122017Z-A
+- phase_state: completed
+- status: completed
+- completed_at: 2026-12-11T07:45:00Z
+- issue_path: docs/B2-docs/command-wrapper/implementation-projection/raw-20261210T122017Z/issues/I-20261210T122017Z-A.md
+
 ## M-20261210T113200Z-A
 - title: fix — governance-check 无 rg 时误报字段缺失
 - status: active
@@ -6171,7 +6247,6 @@
 - status: completed
 - completed_at: '2026-12-11T07:05:00Z'
 - issue_path: docs/B2-docs/platform/pr-adoption/raw-20261211T055438Z/issues/I-20261211T055438Z-A.md
-
 ## M-20261211T072539Z-A
 - title: fix — 迁移后 pr-review 身份解析 fallback 到项目根
 - status: active
@@ -6184,3 +6259,21 @@
 - source_candidate: docs/B1-docs/raw-20261211T072539Z/candidates.md#C-20261211T072539Z-A
 ### committed_issues
 ### completed_issues
+
+## M-20261210T123321Z-A
+- title: fix — feedback 出站写遵循平台能力角色
+- status: active
+### candidate_issues
+1. `C-20261210T123321Z-A`
+- milestone: M-20261210T123321Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T123321Z-A`
+- promoted_issue_path: docs/B2-docs/platform/platform-roles-remote-resolution/raw-20261210T123321Z/issues/I-20261210T123321Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T123321Z/candidates.md#C-20261210T123321Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T123321Z-A`
+- milestone: M-20261210T123321Z-A
+- status: completed
+- completed_at: '2026-12-11T07:30:00Z'
+- issue_path: docs/B2-docs/platform/platform-roles-remote-resolution/raw-20261210T123321Z/issues/I-20261210T123321Z-A.md
