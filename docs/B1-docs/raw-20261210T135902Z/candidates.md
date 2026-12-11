@@ -1,0 +1,21 @@
+# Candidates
+## C-20261210T135902Z-A: meta scaffold --output 直写
+- candidate_format_version: v2
+- title: scaffold 增加 --output 避免重定向污染
+- status: promoted
+- design_verdict: bug（产物路径脆弱）
+- anchor_refs:
+  - docs/system/workspace/scripts/lifecycle/meta_scaffold.py
+  - B2 skill 重定向命令
+- decision_reason: 直写文件可彻底避免任何 stdout 噪声进入 frontmatter
+- next_action: B2 + RED/GREEN
+- revisit_trigger: N/A
+- acceptance_criteria:
+  - scaffold linked --output <path> 生成文件首行为 ---
+  - 不传 --output 时 stdout 行为不变
+- promotion_gate: B1 判定继续
+- open_questions: []
+- promoted_issue_id: I-20261210T135902Z-A
+- promoted_issue_path: docs/B2-docs/command/meta-scaffold/raw-20261210T135902Z/issues/I-20261210T135902Z-A.md
+- milestone: M-20261210T135902Z-A
+- session_refs: []
