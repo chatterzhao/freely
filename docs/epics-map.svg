@@ -745,6 +745,8 @@
   <text x="50" y="5416" font-size="14" font-weight="bold" fill="#455a64">cli</text>
   <rect id="story-harness-status" x="55" y="5420" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="5433" fill="#333">harness-status</text>
+  <rect id="story-test-gate" x="55" y="5438" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="5451" fill="#333">test-gate</text>
   <rect id="story-package-allowlist-commands" x="55" y="4472" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4485" fill="#333">package-allowlist-commands</text>
   <rect id="story-develop-push-platform-sync" x="55" y="4474" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
