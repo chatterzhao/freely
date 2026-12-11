@@ -14,6 +14,8 @@ canonical_issue_path: docs/B2-docs/cli/test-gate/raw-20261211T014636Z/issues/I-2
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-11T01:46:36Z'
+completed_at: '2026-12-11T09:05:00Z'
+closeout_note: absorbed into I-20261211T014636Z-A after B1 audit
 updated_at: '2026-12-11T07:10:33Z'
 intake_id: ''
 author: platform
