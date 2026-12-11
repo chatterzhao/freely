@@ -18,16 +18,18 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T08:05:46Z'
-updated_at: '2026-12-11T14:18:28Z'
+updated_at: '2026-12-11T16:23:18Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children: []
 source_candidate: ''
 completed_at: '2026-12-11T14:25:00Z'
-closeout_note: 'dropped: 研究结论已完整落 brainstorms.md；目录/根路径决策 owner 为 raw-20261210T102417Z (GH #5292, OPEN, 无 I-* owner)。本 raw 明确不实现，诉求已被覆盖者承接，无平行 I-* owner。证据见 brainstorms.md §0 与双平台 comment。'
+closeout_note: 'dropped: 研究结论已完整落 brainstorms.md；目录/根路径决策 owner 为 raw-20261210T102417Z
+  (GH #5292, OPEN, 无 I-* owner)。本 raw 明确不实现，诉求已被覆盖者承接，无平行 I-* owner。证据见 brainstorms.md
+  §0 与双平台 comment。'
 severity: P1
 ---
 
