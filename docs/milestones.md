@@ -7256,3 +7256,20 @@
 - milestone: M-20261210T082846Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/cli/init-db-daemon-gate/raw-20261210T082846Z/issues/I-20261210T082846Z-A.md
+
+## M-20261211T155247Z-A
+- title: fix — Platform sync batch 对齐 3 个 dropped 平台副本
+- status: active
+### candidate_issues
+1. `C-20261211T155247Z-A`
+- milestone: M-20261211T155247Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T155247Z-A`
+- promoted_issue_path: docs/B2-docs/cli/platform-sync-batch/raw-20261211T155247Z/issues/I-20261211T155247Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T155247Z/candidates.md#C-20261211T155247Z-A
+### committed_issues
+1. `I-20261211T155247Z-A`
+- milestone: M-20261211T155247Z-A
+- status: in_b2_ibm
+- issue_path: docs/B2-docs/cli/platform-sync-batch/raw-20261211T155247Z/issues/I-20261211T155247Z-A.md
+### completed_issues
