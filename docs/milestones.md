@@ -1,3 +1,23 @@
+## M-20261211T151351Z-A
+- title: fix — pr-review 环境 fail-closed 自检
+- status: active
+### candidate_issues
+1. `C-20261211T151351Z-A`
+- milestone: M-20261211T151351Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T151351Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/pr-review-env-selfcheck/raw-20261211T151351Z/issues/I-20261211T151351Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T151351Z/candidates.md#C-20261211T151351Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T151351Z-A`
+- milestone: M-20261211T151351Z-A
+- status: completed
+- completed_at: '2026-12-11T18:10:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/git-worktree/pr-review-env-selfcheck/raw-20261211T151351Z/issues/I-20261211T151351Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T151351Z/candidates.md#C-20261211T151351Z-A
+
 ## M-20261210T083034Z-A
 - title: fix — init 下一步提示按实际结果生成
 - status: active
