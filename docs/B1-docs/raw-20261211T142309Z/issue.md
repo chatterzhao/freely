@@ -3,7 +3,7 @@
 schema_version: '1'
 local_id: raw-20261211T142309Z
 kind: raw
-title: [RAW-20261211T142309Z] fix: gitee-primary 配置下 pr-merge-guarded 多处硬编码 github 致受控合并被阻断
+title: "[RAW-20261211T142309Z] fix: gitee-primary 配置下 pr-merge-guarded 多处硬编码 github 致受控合并被阻断"
 phase_state: absorbed
 platform_state: open
 labels:
