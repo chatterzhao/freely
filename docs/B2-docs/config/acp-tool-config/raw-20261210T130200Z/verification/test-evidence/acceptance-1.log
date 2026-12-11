@@ -1,0 +1,9 @@
+test_configured_dir_is_used_and_home_expanded (__main__.DeploySkillsAcpDirTests.test_configured_dir_is_used_and_home_expanded) ... ok
+test_hardcoded_fallback_preserved (__main__.DeploySkillsAcpDirTests.test_hardcoded_fallback_preserved) ... ok
+test_other_configured_tool_without_variable (__main__.DeploySkillsAcpDirTests.test_other_configured_tool_without_variable) ... ok
+test_unknown_tool_still_unsupported (__main__.DeploySkillsAcpDirTests.test_unknown_tool_still_unsupported) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.366s
+
+OK

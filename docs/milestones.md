@@ -1,3 +1,21 @@
+## M-20261210T130200Z-A
+- title: fix — deploy-skills 读取 ACP overlay skill dir
+- status: active
+### candidate_issues
+1. `C-20261210T130200Z-A`
+- milestone: M-20261210T130200Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T130200Z-A`
+- promoted_issue_path: docs/B2-docs/config/acp-tool-config/raw-20261210T130200Z/issues/I-20261210T130200Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T130200Z/candidates.md#C-20261210T130200Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T130200Z-A`
+- milestone: M-20261210T130200Z-A
+- status: completed
+- completed_at: 2026-12-11T07:25:00Z
+- issue_path: docs/B2-docs/config/acp-tool-config/raw-20261210T130200Z/issues/I-20261210T130200Z-A.md
+
 ## M-20261211T075636Z-A
 - title: fix — clean 态收敛双平台 develop
 - status: active
