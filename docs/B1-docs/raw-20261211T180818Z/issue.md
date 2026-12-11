@@ -18,16 +18,16 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-11T18:08:18Z'
-updated_at: '2026-12-11T18:17:41Z'
+updated_at: '2026-12-11T18:21:21Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children: []
 source_candidate: ''
 completed_at: '2026-12-11T18:19:00Z'
-closeout_note: '前提被推翻：并发完成竞态，非 scan 缺陷；见 brainstorms.md'
+closeout_note: 前提被推翻：并发完成竞态，非 scan 缺陷；见 brainstorms.md
 severity: P2
 ---
 
