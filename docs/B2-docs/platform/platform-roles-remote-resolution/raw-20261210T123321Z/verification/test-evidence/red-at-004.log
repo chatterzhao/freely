@@ -1,0 +1,4 @@
+AT source-dir: /tmp/freely-123321-baseline mode: at-004
+=== BEHAVIOR: feedback threads capability roles to adapter ===
+  [ok] AT-004 legacy: adapter env primary empty when role unconfigured
+SUMMARY: 1 ok, 0 failed

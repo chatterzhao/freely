@@ -149,7 +149,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/skills/deploy-skills",
       "target": "bin/deploy-skills",
-      "sha256": "9a4c3a35e41f5bd99a3affaf6fe88998ad54b241d3ef5d504e43a833999db505",
+      "sha256": "e7051d1242edd383a22212e485dc9d57e69a4776e0fe0b27b0e7ff90d84af656",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -317,7 +317,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-review-guarded",
       "target": "bin/pr-review-guarded",
-      "sha256": "c33bf661cc864f521c84a5b22547fac72d87f713035c3f616c73b0ee2566530c",
+      "sha256": "a2dddcf45cdf9f0e3b4e219ad87e1fc6db297c54cfc7da7a2ba43118b6fe5f6f",
       "mode": "delegate",
       "note": "exec projection"
     },
