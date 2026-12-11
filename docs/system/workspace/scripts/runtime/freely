@@ -25708,6 +25708,11 @@ for name in sorted(obj or {}):
     if [[ "$_st" == "created" ]]; then
       _ok_count=$((_ok_count + 1))
       echo "[feedback] $_pf: created #$_id"
+    elif [[ "$_st" == "skipped" ]]; then
+      # raw-20261211T080419Z: capability roles make intake issue-entry-only;
+      # `skipped` is the adapter's explicit success contract (LAWS 4f), not a
+      # failure. Counting it as an error made every feedback return rc=3.
+      echo "[feedback] $_pf: skipped ($_id) — capability role"
     else
       _err_count=$((_err_count + 1))
       echo "[feedback] ERROR: $_pf platform creation failed: $_id" >&2
@@ -27129,6 +27134,40 @@ cmd_develop_push() {
         exit 1
       fi
       if [[ "$state" == "clean" || "$state" == "not_applicable" ]]; then
+        # raw-20261211T075636Z: a clean followthrough state can still leave
+        # platform remotes out of sync (pr-merge pushed only to origin). Repair
+        # pure-fast-forward drift here so wt-create does not deadlock on
+        # "Platform divergence detected". A real (non-ancestor) divergence is
+        # left untouched for the operator to resolve explicitly.
+        local _dp_remote _dp_sha _dp_winner="" _dp_drift=0 _dp_ff=1 _dp_local
+        for _dp_remote in $(git -C "$project" remote 2>/dev/null | grep -v '^all$'); do
+          git -C "$project" fetch "$_dp_remote" develop 2>/dev/null || true
+          _dp_sha="$(git -C "$project" rev-parse "refs/remotes/$_dp_remote/develop" 2>/dev/null | tr -d '\r\n' || true)"
+          [[ -z "$_dp_sha" ]] && continue
+          if [[ -z "$_dp_winner" ]]; then
+            _dp_winner="$_dp_sha"
+          elif [[ "$_dp_sha" != "$_dp_winner" ]]; then
+            _dp_drift=1
+            if git -C "$project" merge-base --is-ancestor "$_dp_winner" "$_dp_sha" 2>/dev/null; then
+              _dp_winner="$_dp_sha"
+            elif ! git -C "$project" merge-base --is-ancestor "$_dp_sha" "$_dp_winner" 2>/dev/null; then
+              _dp_ff=0
+            fi
+          fi
+        done
+        if [[ "$_dp_drift" == "1" && "$_dp_ff" == "1" && -n "$_dp_winner" ]]; then
+          _dp_local="$(git -C "$project" rev-parse HEAD 2>/dev/null | tr -d '\r\n' || true)"
+          if [[ -n "$_dp_local" ]] && git -C "$project" merge-base --is-ancestor "$_dp_local" "$_dp_winner" 2>/dev/null; then
+            git -C "$project" merge --ff-only "$_dp_winner" >/dev/null 2>&1 || true
+          fi
+          for _dp_remote in $(git -C "$project" remote 2>/dev/null | grep -v '^all$'); do
+            _dp_sha="$(git -C "$project" rev-parse "refs/remotes/$_dp_remote/develop" 2>/dev/null | tr -d '\r\n' || true)"
+            [[ -z "$_dp_sha" || "$_dp_sha" == "$_dp_winner" ]] && continue
+            if git -C "$project" push "$_dp_remote" "$_dp_winner:refs/heads/develop" >/dev/null 2>&1; then
+              echo "develop_push_followthrough_platform_sync: $_dp_winner -> $_dp_remote/develop"
+            fi
+          done
+        fi
         echo "project: $project"
         echo "develop_push_followthrough_state: $state"
         echo "develop_push_followthrough_summary: $summary"

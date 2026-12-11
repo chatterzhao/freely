@@ -1,3 +1,59 @@
+## M-20261211T080613Z-A
+- title: fix — rev-parse 结果去 CR
+- status: active
+### candidate_issues
+1. `C-20261211T080613Z-A`
+- milestone: M-20261211T080613Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T080613Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/develop-push-rev-parse-cr/raw-20261211T080613Z/issues/I-20261211T080613Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T080613Z/candidates.md#C-20261211T080613Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T080613Z-A`
+- milestone: M-20261211T080613Z-A
+- status: completed
+- completed_at: '2026-12-11T08:15:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/develop-push-rev-parse-cr/raw-20261211T080613Z/issues/I-20261211T080613Z-A.md
+
+## M-20261210T130200Z-A
+- title: fix — deploy-skills 读取 ACP overlay skill dir
+- status: active
+### candidate_issues
+1. `C-20261210T130200Z-A`
+- milestone: M-20261210T130200Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T130200Z-A`
+- promoted_issue_path: docs/B2-docs/config/acp-tool-config/raw-20261210T130200Z/issues/I-20261210T130200Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T130200Z/candidates.md#C-20261210T130200Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T130200Z-A`
+- milestone: M-20261210T130200Z-A
+- status: completed
+- completed_at: 2026-12-11T07:25:00Z
+- issue_path: docs/B2-docs/config/acp-tool-config/raw-20261210T130200Z/issues/I-20261210T130200Z-A.md
+
+## M-20261211T075636Z-A
+- title: fix — clean 态收敛双平台 develop
+- status: active
+### candidate_issues
+1. `C-20261211T075636Z-A`
+- milestone: M-20261211T075636Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T075636Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/develop-push-platform-sync/raw-20261211T075636Z/issues/I-20261211T075636Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T075636Z/candidates.md#C-20261211T075636Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T075636Z-A`
+- milestone: M-20261211T075636Z-A
+- status: completed
+- completed_at: '2026-12-11T08:00:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/develop-push-platform-sync/raw-20261211T075636Z/issues/I-20261211T075636Z-A.md
+
 ## M-20261211T071250Z-A
 - title: fix — 登记 commands.md 到打包清单
 - status: active
@@ -5962,6 +6018,25 @@
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/scan/raw-20261210T105100Z/issues/I-20261210T105100Z-A.md
 
+## M-20261210T124043Z-A
+- title: fix — scan 按父 RAW 状态过滤在研 I-* 假任务
+- status: active
+### candidate_issues
+1. `C-20261210T124043Z-A`
+- milestone: M-20261210T124043Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T124043Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/scan/raw-20261210T124043Z/issues/I-20261210T124043Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T124043Z/candidates.md#C-20261210T124043Z-A
+### committed_issues
+1. `I-20261210T124043Z-A`
+- milestone: M-20261210T124043Z-A
+- status: completed
+- issue_path: docs/B2-docs/runtime/scan/raw-20261210T124043Z/issues/I-20261210T124043Z-A.md
+- promoted_issue_id: `I-20261210T124043Z-A`
+- source_candidate: docs/B1-docs/raw-20261210T124043Z/candidates.md#C-20261210T124043Z-A
+### completed_issues
+
 ## M-20261210T120211Z-A
 - title: fix — PROJECT_ROOT 迁移后受控自愈
 - status: active
@@ -6228,23 +6303,49 @@
 - status: completed
 - completed_at: '2026-12-11T07:05:00Z'
 - issue_path: docs/B2-docs/platform/pr-adoption/raw-20261211T055438Z/issues/I-20261211T055438Z-A.md
-## M-20261210T123321Z-A
-- title: fix — feedback 出站写遵循平台能力角色
+
+## M-20261211T073212Z-A
+- title: fix — scan 识别远端 fix/feature 分支认领并标 doing
 - status: active
 ### candidate_issues
-1. `C-20261210T123321Z-A`
-- milestone: M-20261210T123321Z-A
+1. `C-20261211T073212Z-A`
+- milestone: M-20261211T073212Z-A
 - status: promoted
-- promoted_issue_id: `I-20261210T123321Z-A`
-- promoted_issue_path: docs/B2-docs/platform/platform-roles-remote-resolution/raw-20261210T123321Z/issues/I-20261210T123321Z-A.md
-- source_candidate: docs/B1-docs/raw-20261210T123321Z/candidates.md#C-20261210T123321Z-A
+- promoted_issue_id: `I-20261211T073212Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/scan/raw-20261211T073212Z/issues/I-20261211T073212Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T073212Z/candidates.md#C-20261211T073212Z-A
 ### committed_issues
+1. `I-20261211T073212Z-A`
+- milestone: M-20261211T073212Z-A
+- status: completed
+- status: completed
+- phase_state: completed
+- completed_at: '2026-12-11T07:40:00Z'
+- issue_path: docs/B2-docs/runtime/scan/raw-20261211T073212Z/issues/I-20261211T073212Z-A.md
 ### completed_issues
-1. `I-20261210T123321Z-A`
-- milestone: M-20261210T123321Z-A
+1. `I-20261211T073212Z-A`
+- milestone: M-20261211T073212Z-A
 - status: completed
 - completed_at: '2026-12-11T07:30:00Z'
 - issue_path: docs/B2-docs/platform/platform-roles-remote-resolution/raw-20261210T123321Z/issues/I-20261210T123321Z-A.md
+
+## M-20261211T080419Z-A
+- title: fix — feedback skipped 状态语义
+- status: active
+### candidate_issues
+1. `C-20261211T080419Z-A`
+- milestone: M-20261211T080419Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T080419Z-A`
+- promoted_issue_path: docs/B2-docs/platform/platform-roles/raw-20261211T080419Z/issues/I-20261211T080419Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T080419Z/candidates.md#C-20261211T080419Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T080419Z-A`
+- milestone: M-20261211T080419Z-A
+- status: completed
+- completed_at: '2026-12-11T08:12:00Z'
+- issue_path: docs/B2-docs/platform/platform-roles/raw-20261211T080419Z/issues/I-20261211T080419Z-A.md
 
 ## M-20261211T072052Z-A
 - title: fix — package-runtime-file-parity 忽略整行注释
