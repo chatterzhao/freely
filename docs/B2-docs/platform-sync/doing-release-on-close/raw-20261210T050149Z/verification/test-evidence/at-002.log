@@ -1,0 +1,5 @@
+RED:
+[FAIL] AT002 gitee 404 normalized -> {'status': 'error', 'error': 'HTTP 404: {"message":"Labels not found"}'}
+GREEN:
+[ok] AT002 gitee 404 normalized -> {'status': 'unlabelled', 'already_absent': True}
+SUMMARY: 1 ok, 0 failed
