@@ -1,0 +1,14 @@
+# Test evidence: I-20261210T083230Z-A
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-init-help-flags-01.py
+
+## RED (baseline HEAD, genuine run)
+[FAIL] AT-001-help-flags: missing flags: ['--tool-adapter-policy', '--reasoning-effort', '--reset', '--accept-default-autonomy']
+[FAIL] AT-002-no-global-usage-on-missing-arg: missing-arg still calls global usage
+[FAIL] AT-002-targeted-error: targeted error missing
+SUMMARY: 0 ok, 3 failed
+
+## GREEN (after fix)
+[ok] AT-001-help-flags: init help lists all flags
+[ok] AT-002-no-global-usage-on-missing-arg: missing-arg path does not call global usage
+[ok] AT-002-targeted-error: targeted missing-arg error present
+SUMMARY: 3 ok, 0 failed
