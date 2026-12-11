@@ -1,0 +1,4 @@
+[ok] issue write targets = primary only
+[ok] doing claim set = primary only
+[ok] PR open check probes primary first
+SUMMARY: 3 ok, 0 failed

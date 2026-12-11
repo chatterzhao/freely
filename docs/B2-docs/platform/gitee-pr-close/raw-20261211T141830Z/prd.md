@@ -11,3 +11,5 @@
 - 改动：gitee-issue.py / platform-adapter.py / pr-merge-guarded / 新测试
 - RED→GREEN：test-gitee-pr-merge-close.py 4 ok；test-gitee-primary-merge-gates.py 3 ok
 - 实测：pr 子命令路径 404(非403)证明权限；find-prs-by-raw ok
+
+<!-- 增量修复：GiteeHandler 无 _write，PR merge/close 必须用 _api；已实测 close-pr 398 返回 200 closed。 -->
