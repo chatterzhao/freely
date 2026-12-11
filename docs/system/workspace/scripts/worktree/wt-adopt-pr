@@ -1,53 +1,44 @@
 #!/usr/bin/env bash
-# wt-adopt-pr — adopt an existing (foreign) platform PR into a compliant local
-# worktree, then let the standard pr-create → pr-merge → wt-close flow finish.
+# wt-adopt-pr — adopt an existing platform PR into a compliant local worktree.
 #
-# raw-20261208T124327Z: Freely's lifecycle used to be one-way (raw open →
-# wt-create → ... → PR merged). A PR opened by someone else — an abandoned
-# lane, or an external contributor on an OSS repo — had no legal entry point:
-# its branch lives only on the platform, its raw is usually CLOSED, and a bare
-# worktree is rejected by pr-merge (branch whitelist) and pr-create (needs a
-# wt-created worktree + companion test-pre-merge + evidence).
-#
-# This command wraps the adoption path WITHOUT loosening any gate:
-#   1. resolve PR (head branch / sha / base / associated raw-key)
-#   2. reject duplicate PRs (same raw-key already merged → close instead)
-#   3. honour doing claims (foreign holder blocks unless --take-over --reason)
-#   4. create a normal worktree via wt-create (incl. companion test worktree)
-#   5. fill the local branch from the PLATFORM PR branch (not a fresh branch)
-#   6. sync the companion test worktree to the same commit
-#   7. print the remaining standard steps (pr-create → merge → wt-close)
-#
-# Usage:
-#   freely wt-adopt-pr <pr-ref> [--platform github|gitee]
-#                       [--take-over --reason "<why>"]
-#   pr-ref: gitee:236 | github:5038 | full URL | bare number (needs --platform)
-
+# raw-20261211T055438Z: "adopt" means reproduce the PR head branch with its
+# ORIGINAL name as a dev worktree (local branch name == PR head ref), then
+# resume the guarded flow from pr-review onward. It deliberately does NOT
+# create a second `*-adopt` branch / second PR, and does NOT ask the caller to
+# re-run pr-create (whose evidence cannot be reproduced on a new device).
 set -euo pipefail
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd -P)"
+ROOT_DIR="${FREELY_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd -P)}"
+# shellcheck source=bin/worktree-common.sh
+source "$ROOT_DIR/bin/worktree-common.sh" >/dev/null 2>&1 || true
+
+ADAPTER="${FREELY_PLATFORM_ADAPTER:-$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py}"
+_adapter() { FREELY_PROJECT_ROOT="$ROOT_DIR" python3 "$ADAPTER" "$@"; }
+fail() { echo "[wt-adopt-pr] $*" >&2; exit 1; }
 
 usage() {
-  cat <<'USAGE'
-Usage: freely wt-adopt-pr <pr-ref> [--platform github|gitee]
-                           [--take-over --reason "<why>"]
+  cat <<USAGE
+Usage:
+  freely wt-adopt-pr <pr-ref> [--platform github|gitee]
+                     [--take-over --reason <text>]
 
-Adopt an existing platform PR into a compliant local worktree:
-  - creates a normal worktree via wt-create (with companion test worktree)
-  - fills the local branch from the platform PR branch
-  - syncs the companion test worktree
-  - then you continue: pr-create-guarded → pr-review → pr-merge → wt-close
+Adopt an existing platform PR into a compliant local worktree. The PR head
+branch is pulled with its ORIGINAL name, so every later push / ensure_pr /
+pr-merge hits the SAME PR (no second PR is ever created).
 
-<pr-ref> forms:
-  gitee:236 | github:5038 | https://gitee.com/.../pulls/236 | 236
+  - platform reads and writes go only through platform-adapter
+  - fork PRs are fetched from the head repository
+  - a local branch with unpushed commits is fail-closed (never reset away)
+  - the companion test-pre-merge worktree is seeded like wt-create does
+  - resume continues at pr-review-guarded -> pr-merge-guarded -> wt-close
+
+<pr-ref> forms: gitee:236 | github:5038 | full URL | bare number (needs --platform)
 USAGE
 }
 
-fail() { echo "[wt-adopt-pr] $*" >&2; exit 1; }
-
+[[ "${1:-}" == "--help" || "${1:-}" == "-h" ]] && { usage; exit 0; }
 PR_REF="${1:-}"
 [[ -n "$PR_REF" ]] || { usage; exit 1; }
-[[ "$PR_REF" == "-h" || "$PR_REF" == "--help" ]] && { usage; exit 0; }
 shift
 
 PLATFORM=""
@@ -78,75 +69,59 @@ fi
 [[ -n "$PLATFORM" ]] || fail "--platform github|gitee is required for a bare PR number"
 [[ "$PLATFORM" == "github" || "$PLATFORM" == "gitee" ]] || fail "invalid platform: $PLATFORM"
 
-# ── 2. Resolve PR via the platform API (read-only) ────────────────────────
-if [[ "$PLATFORM" == "github" ]]; then
-  GITHUB_REPO="${GH_REPO:-chatterzhao/freely}"
-  PR_JSON="$(gh api "repos/${GITHUB_REPO}/pulls/${PR_NUMBER}" 2>/dev/null)" \
-    || fail "cannot read GitHub PR #${PR_NUMBER}"
-  PR_INFO="$(printf '%s' "$PR_JSON" | python3 -c '
-import json,sys
-d=json.load(sys.stdin)
-h=d.get("head") or {}; b=d.get("base") or {}
-print("\t".join([str(d.get("state","")), str(h.get("ref","") or d.get("head_ref","")),
-                 str(h.get("sha","") or d.get("head_sha","")), str(b.get("ref","") or d.get("base_ref","")),
-                 str(d.get("title",""))]))
-')"
-else
-  PR_JSON="$(curl -fsS "https://gitee.com/api/v5/repos/zhaoquan/freely/pulls/${PR_NUMBER}" 2>/dev/null)" \
-    || fail "cannot read Gitee PR #${PR_NUMBER}"
-  PR_INFO="$(printf '%s' "$PR_JSON" | python3 -c '
-import json,sys
-d=json.load(sys.stdin)
-h=d.get("head") or {}; b=d.get("base") or {}
-print("\t".join([str(d.get("state","")), str(h.get("ref","") or ""),
-                 str(h.get("sha","") or ""), str(b.get("ref","") or ""),
-                 str(d.get("title",""))]))
-')"
-fi
+# ── 2. Resolve PR through the platform adapter (no direct gh/curl) ────────
+PR_JSON="$(_adapter fetch-pr "$PLATFORM" "$PR_NUMBER")" || fail "platform-adapter fetch-pr failed"
+PR_STATUS="$(printf '%s' "$PR_JSON" | python3 -c 'import json,sys;print(json.load(sys.stdin).get("status",""))' 2>/dev/null || true)"
+[[ "$PR_STATUS" == "ok" ]] || fail "cannot read ${PLATFORM} PR #${PR_NUMBER}: $(printf '%s' "$PR_JSON" | python3 -c 'import json,sys;print(json.load(sys.stdin).get("error","unknown"))' 2>/dev/null)"
 
-IFS=$'\t' read -r PR_STATE HEAD_REF HEAD_SHA BASE_REF PR_TITLE <<<"$PR_INFO"
+IFS=$'\t' read -r PR_STATE HEAD_REF HEAD_SHA HEAD_REPO HEAD_CLONE HEAD_FORK BASE_REF BASE_REPO PR_TITLE <<<"$(printf '%s' "$PR_JSON" | python3 -c '
+import json,sys
+d=json.load(sys.stdin)
+def val(k):
+    x = d.get(k, "")
+    if isinstance(x, bool): return "true" if x else "false"
+    return str(x or "")
+print("\t".join(val(k) for k in (
+ "state","head_ref","head_sha","head_repo","head_clone_url","head_fork",
+ "base_ref","base_repo","title")))
+')"
 [[ "$PR_STATE" == "open" ]] || fail "PR #${PR_NUMBER} is ${PR_STATE}, not open"
+[[ -n "$HEAD_REF" && -n "$HEAD_SHA" ]] || fail "PR #${PR_NUMBER} has no head ref/sha"
+git check-ref-format --branch "$HEAD_REF" >/dev/null 2>&1 || fail "PR head ref is not a valid branch name: $HEAD_REF"
+case "$BASE_REF" in
+  develop|main) ;;
+  *) fail "PR base '$BASE_REF' is not an integration lane (develop/main); refusing to adopt" ;;
+esac
 
-# ── 3. Extract raw-key from head branch (GATE 1: branch key ↔ candidate key) ─
+# ── 3. raw key from head ref (GATE 1), fallback to PR body ────────────────
 RAW_KEY="$(printf '%s' "$HEAD_REF" | grep -oE 'raw-[0-9]{8}[-T][0-9]{4,6}Z' | head -1 | sed 's/^raw-//' || true)"
-[[ -n "$RAW_KEY" ]] || fail "PR head branch '$HEAD_REF' has no raw-key; GATE 1 requires one"
-echo "[wt-adopt-pr] PR #${PR_NUMBER} → raw-${RAW_KEY} (${PLATFORM}), head=${HEAD_REF:0:10}"
-
-# ── 4. Duplicate PR check: a merged PR for the same raw means close, not adopt ─
-if [[ "$PLATFORM" == "github" ]]; then
-  DUP_JSON="$(gh api "repos/${GH_REPO:-chatterzhao/freely}/pulls?state=all&per_page=100" 2>/dev/null || echo '[]')"
-  DUP_LINE="$(printf '%s' "$DUP_JSON" | python3 -c '
-import json,sys
-key=sys.argv[1]; mine=int(sys.argv[2]); d=json.load(sys.stdin)
-for p in d:
-    if p.get("number")==mine: continue
-    h=(p.get("head") or {}).get("ref","") or ""
-    if key in h and p.get("merged_at"):
-        print(f"{p[chr(110)+chr(117)+chr(109)+chr(98)+chr(101)+chr(114)]}\t{p.get(chr(116)+chr(105)+chr(116)+chr(108)+chr(101),chr(39)+chr(39))}")
-        break
-' "$RAW_KEY" "$PR_NUMBER")"
-else
-  DUP_JSON="$(curl -fsS "https://gitee.com/api/v5/repos/zhaoquan/freely/pulls?state=all&per_page=100" 2>/dev/null || echo '[]')"
-  DUP_LINE="$(printf '%s' "$DUP_JSON" | python3 -c '
-import json,sys
-key=sys.argv[1]; mine=int(sys.argv[2]); d=json.load(sys.stdin)
-for p in d:
-    if p.get("number")==mine: continue
-    h=(p.get("head") or {}).get("ref","") or ""
-    if key in h and p.get("state")=="merged":
-        print(f"{p.get(chr(110)+chr(117)+chr(109)+chr(98)+chr(101)+chr(114))}\t{p.get(chr(116)+chr(105)+chr(116)+chr(108)+chr(101),chr(39)+chr(39))}")
-        break
-' "$RAW_KEY" "$PR_NUMBER")"
+if [[ -z "$RAW_KEY" ]]; then
+  RAW_KEY="$(printf '%s' "$PR_JSON" | python3 -c '
+import json,sys,re
+d=json.load(sys.stdin)
+m=re.search(r"raw-([0-9]{8}[-T][0-9]{4,6}Z)", d.get("body") or "")
+print(m.group(1) if m else "")' 2>/dev/null || true)"
 fi
-if [[ -n "$DUP_LINE" ]]; then
-  fail "duplicate: raw-${RAW_KEY} already has a merged PR (${DUP_LINE%%$'\t'*}). Close this PR instead of adopting it."
-fi
+[[ -n "$RAW_KEY" ]] || fail "cannot derive raw key from PR head '$HEAD_REF'; GATE 1 requires one"
+echo "[wt-adopt-pr] PR #${PR_NUMBER} -> raw-${RAW_KEY} (${PLATFORM}), head=${HEAD_REF}"
 
-# ── 5. Honour doing claims (no silent steal) ───────────────────────────────
+# ── 4. Duplicate PR check through adapter (all platforms, all states) ─────
+DUP_JSON="$(_adapter find-prs-by-raw "$RAW_KEY")" || fail "duplicate PR check failed"
+DUP_LINE="$(printf '%s' "$DUP_JSON" | python3 -c '
+import json,sys
+d=json.load(sys.stdin)
+mine=str(sys.argv[1])
+for p in d.get("matches",[]):
+    if str(p.get("number",""))==mine: continue
+    if p.get("state") in ("open","merged") or p.get("merged_at"):
+        print("%s\t%s" % (p.get("number",""), p.get("title","")))
+        break
+' "$PR_NUMBER" 2>/dev/null || true)"
+[[ -z "$DUP_LINE" ]] || fail "duplicate: raw-${RAW_KEY} already has PR #${DUP_LINE%%$'\t'*}. Close this PR instead of adopting it."
+
+# ── 5. Doing claim: real transfer + audit (the old no-op release is gone) ──
 CLAIM_RC=0
-CLAIM_OUT="$(FREELY_PROJECT_ROOT="$ROOT_DIR" python3 \
-  "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" \
-  wt-claim-decision "$RAW_KEY" 2>&1)" || CLAIM_RC=$?
+CLAIM_OUT="$(_adapter wt-claim-decision "$RAW_KEY" 2>&1)" || CLAIM_RC=$?
 if [[ "$CLAIM_RC" -eq 3 && "$TAKE_OVER" -ne 1 ]]; then
   echo "[wt-adopt-pr] claim blocked for raw-${RAW_KEY}:" >&2
   echo "$CLAIM_OUT" >&2
@@ -154,57 +129,114 @@ if [[ "$CLAIM_RC" -eq 3 && "$TAKE_OVER" -ne 1 ]]; then
 fi
 if [[ "$TAKE_OVER" -eq 1 ]]; then
   [[ -n "$REASON" ]] || fail "--take-over requires --reason"
-  FREELY_PROJECT_ROOT="$ROOT_DIR" python3 \
-    "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py" \
-    release-doing "$RAW_KEY" >/dev/null 2>&1 || true
-  echo "[wt-adopt-pr] take-over recorded: ${REASON}" >&2
+  _adapter doing-abandon "$RAW_KEY" >/dev/null 2>&1 || true
+  _adapter release-doing "$RAW_KEY" --human-authorized --reason "$REASON" >/dev/null 2>&1 \
+    || fail "could not release the doing claim for raw-${RAW_KEY}"
+  AUDIT_DIR="$ROOT_DIR/.freely/doing-claims"
+  mkdir -p "$AUDIT_DIR"
+  printf '{"raw_key":"%s","action":"take_over","at":"%s","session":"%s","agent":"wt-adopt-pr","reason":%s,"pr":"%s#%s"}\n' \
+    "$RAW_KEY" "$(python3 -c 'import datetime;print(datetime.datetime.now(datetime.timezone.utc).isoformat())')" \
+    "${FREELY_SESSION_ID:-adopt-pr}" "$(python3 -c 'import json,sys;print(json.dumps(sys.argv[1]))' "$REASON")" \
+    "$PLATFORM" "$PR_NUMBER" >> "$AUDIT_DIR/audit.jsonl"
+  echo "[wt-adopt-pr] take-over audited: ${REASON}" >&2
 fi
 
-# ── 6. Normal wt-create first (creates dev + companion test worktree) ──────
-case "$HEAD_REF" in
-  */fix/*|fix/*) KIND="fix" ;;
-  */feature/*|feature/*) KIND="feature" ;;
-  *) KIND="fix" ;;
-esac
+# ── 6. Fetch source: configured remote for own PR, head repo for fork ─────
+if [[ "$HEAD_FORK" == "True" || "$HEAD_FORK" == "true" || "$HEAD_FORK" == "1" ]]; then
+  [[ -n "$HEAD_CLONE" ]] || fail "fork PR has no head clone_url; cannot fetch head branch"
+  FETCH_SOURCE="$HEAD_CLONE"
+else
+  FETCH_SOURCE="$(_adapter remote-name "$PLATFORM")"
+  [[ -n "$FETCH_SOURCE" ]] || fail "no ${PLATFORM} git remote configured; refusing to guess one"
+fi
+echo "[wt-adopt-pr] fetch source: ${FETCH_SOURCE}" >&2
+
+# ── 7. Local branch == PR head ref; detect unpushed divergence ────────────
+DEV_TARGET="$(freely_wt_target_path_for_branch "$HEAD_REF")"
+DEV_WT="$(freely_wt_existing_for_branch "$HEAD_REF")"
+if [[ -n "$DEV_WT" ]]; then
+  echo "[wt-adopt-pr] resuming existing dev worktree: ${DEV_WT}" >&2
+else
+  if git -C "$ROOT_DIR" show-ref --verify --quiet "refs/heads/$HEAD_REF"; then
+    echo "[wt-adopt-pr] resuming existing local branch: ${HEAD_REF}" >&2
+  else
+    git -C "$ROOT_DIR" fetch "$FETCH_SOURCE" \
+      "+${HEAD_REF}:refs/heads/${HEAD_REF}" >/dev/null 2>&1 \
+      || fail "cannot fetch ${FETCH_SOURCE}/${HEAD_REF}"
+  fi
+  mkdir -p "$(freely_wt_root_dir)"
+  FREELY_WT_CREATE=1 git -C "$ROOT_DIR" worktree add "$DEV_TARGET" "$HEAD_REF" >/dev/null 2>&1 \
+    || fail "cannot create dev worktree for ${HEAD_REF}"
+  DEV_WT="$DEV_TARGET"
+fi
+
+git -C "$DEV_WT" fetch "$FETCH_SOURCE" "$HEAD_REF" >/dev/null 2>&1 \
+  || fail "cannot refresh ${FETCH_SOURCE}/${HEAD_REF}"
+LOCAL_SHA="$(git -C "$DEV_WT" rev-parse HEAD 2>/dev/null || true)"
+if [[ -n "$LOCAL_SHA" && "$LOCAL_SHA" != "$HEAD_SHA" ]]; then
+  if git -C "$DEV_WT" merge-base --is-ancestor "$HEAD_SHA" "$LOCAL_SHA" 2>/dev/null; then
+    fail "local branch has commits not pushed to the PR (${LOCAL_SHA:0:12} ahead of ${HEAD_SHA:0:12}); fail-closed: preserve them or push first, then re-adopt"
+  fi
+fi
+git -C "$DEV_WT" reset --hard "$HEAD_SHA" >/dev/null 2>&1 \
+  || fail "cannot align dev worktree with PR head ${HEAD_SHA:0:12}"
+
+# ── 8. Seed dev worktree + materialize raw issue doc ──────────────────────
+SEEDER="$ROOT_DIR/docs/system/workspace/scripts/worktree/worktree_seed.py"
+if [[ -f "$SEEDER" ]]; then
+  python3 "$SEEDER" apply --project "$ROOT_DIR" --target "$DEV_WT" >/dev/null 2>&1 || true
+fi
+if [[ ! -f "$DEV_WT/docs/B1-docs/raw-${RAW_KEY}/issue.md" ]]; then
+  ( cd "$DEV_WT" && "$ROOT_DIR/bin/freely" raw-issue-pull --raw-key "$RAW_KEY" --platform "$PLATFORM" >/dev/null 2>&1 ) \
+    || echo "[wt-adopt-pr] warning: raw issue doc not materialized (sync debt)" >&2
+fi
+
+# ── 9. Companion test-pre-merge worktree, seeded like wt-create ───────────
 SLUG="$(printf '%s' "$HEAD_REF" | sed -E 's#.*(fix|feature)/raw-[0-9]{8}[-T][0-9]{4,6}Z-?##' | tr -c 'A-Za-z0-9-' '-' | sed 's/-$//')"
 [[ -n "$SLUG" ]] || SLUG="adopt-pr"
-
-echo "[wt-adopt-pr] creating compliant worktree via wt-create ..." >&2
-"$ROOT_DIR/bin/freely" wt-create --raw-key "$RAW_KEY" --source platform \
-  --kind "$KIND" --slug "${SLUG}-adopt" >&2
-
-DEV_BRANCH="$(git -C "$ROOT_DIR" rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
-DEV_WT="$(git -C "$ROOT_DIR" worktree list --porcelain 2>/dev/null | awk -v k="raw-${RAW_KEY}" '
-  $1=="worktree" { wt=$2 } $1=="branch" && $0 ~ k { print wt; exit }')"
-[[ -n "$DEV_WT" ]] || fail "wt-create did not produce a worktree for raw-${RAW_KEY}"
-
-# ── 7. Fill local branch from the PLATFORM PR branch (not a fresh branch) ──
-REMOTE="$PLATFORM"
-git -C "$DEV_WT" fetch "$REMOTE" "$HEAD_REF" >/dev/null 2>&1 \
-  || fail "cannot fetch ${REMOTE}/${HEAD_REF}"
-git -C "$DEV_WT" reset --hard FETCH_HEAD >/dev/null 2>&1 \
-  || fail "cannot reset dev worktree to PR head"
-
-TEST_WT="$(git -C "$ROOT_DIR" worktree list --porcelain 2>/dev/null | awk -v k="test-pre-merge-${RAW_KEY}" '
-  $1=="worktree" { wt=$2 } $1=="branch" && $0 ~ k { print wt; exit }')"
-if [[ -n "$TEST_WT" ]]; then
-  git -C "$TEST_WT" fetch "$REMOTE" "$HEAD_REF" >/dev/null 2>&1 || true
-  git -C "$TEST_WT" reset --hard "$HEAD_SHA" >/dev/null 2>&1 \
-    || fail "cannot sync companion test worktree"
+TP_BRANCH="test-pre-merge-${RAW_KEY}-${SLUG}"
+TP_TARGET="$(freely_wt_target_path_for_branch "$TP_BRANCH")"
+TP_WT="$(freely_wt_existing_for_branch "$TP_BRANCH")"
+if [[ -z "$TP_WT" ]]; then
+  if git -C "$ROOT_DIR" show-ref --verify --quiet "refs/heads/$TP_BRANCH"; then
+    FREELY_WT_CREATE=1 git -C "$ROOT_DIR" worktree add "$TP_TARGET" "$TP_BRANCH" >/dev/null 2>&1 || true
+  else
+    FREELY_WT_CREATE=1 git -C "$ROOT_DIR" worktree add -b "$TP_BRANCH" "$TP_TARGET" "$HEAD_REF" >/dev/null 2>&1 \
+      || fail "cannot create companion test worktree"
+  fi
+  TP_WT="$TP_TARGET"
+fi
+if [[ -f "$SEEDER" ]]; then
+  python3 "$SEEDER" apply --project "$ROOT_DIR" --target "$TP_WT" >/dev/null 2>&1 || true
+fi
+if [[ -d "$ROOT_DIR/.freely" && -d "$TP_WT" ]]; then
+  mkdir -p "$TP_WT/.freely"
+  [[ -f "$ROOT_DIR/.freely/freely.db" ]] && cp "$ROOT_DIR/.freely/freely.db" "$TP_WT/.freely/freely.db" 2>/dev/null || true
+  [[ -f "$ROOT_DIR/.freely/a2a_task.db" ]] && cp "$ROOT_DIR/.freely/a2a_task.db" "$TP_WT/.freely/a2a_task.db" 2>/dev/null || true
+fi
+mkdir -p "$TP_WT/.freely/run"
+cat > "$TP_WT/.freely/run/test-gate.env" <<'TEST_INIT'
+TEST_STATUS="not_tested"
+LAST_TESTED_AT="1970-01-01T00:00:00Z"
+LAST_TESTED_COMMIT=""
+TEST_INIT
+if [[ -x "$ROOT_DIR/bin/freely" ]]; then
+  FREELY_WT_AUTOCREATE_INTERNAL=1 bash "$ROOT_DIR/bin/freely" sync-tooling \
+    --source-project "$ROOT_DIR" --project "$DEV_WT" >/dev/null 2>&1 || true
 fi
 
 cat <<NEXT
 
-[wt-adopt-pr] adopted PR #${PR_NUMBER} (${PLATFORM}) into raw-${RAW_KEY}
-  dev worktree : ${DEV_WT}
-  test worktree: ${TEST_WT:-<none>}
+[wt-adopt-pr] adopted ${PLATFORM} PR #${PR_NUMBER} into raw-${RAW_KEY}
+  dev worktree : ${DEV_WT}   (branch: ${HEAD_REF}, == PR head)
+  test worktree: ${TP_WT}
   PR head      : ${HEAD_SHA:0:12}
+  base         : ${BASE_REF}
 
-Next (standard flow, no bypass):
+Resume the guarded flow (do NOT re-run pr-create-guarded):
   cd ${DEV_WT}
-  freely test-gate run --worktree <test wt> --command '<pre-tests command>'
-  freely pr-create-guarded     # pushes back to the ORIGINAL PR branch
-  freely pr-review-guarded <branch>
-  freely pr-merge-guarded develop <branch>
-  freely wt-close --raw-key ${RAW_KEY}
+  freely test-gate run --worktree ${TP_WT} --command '<pre-tests command>'
+  freely pr-review-guarded ${HEAD_REF}
+  freely pr-merge-guarded ${BASE_REF} ${HEAD_REF}
+  freely wt-close ${HEAD_REF}
 NEXT

@@ -261,6 +261,14 @@ class PlatformHandler(ABC):
     def get_issue_state(self, issue_number: str) -> Optional[str]: return None
     def search_raw_issue(self, raw_key: str) -> Optional[dict]: return None
     def fetch_issue(self, issue_number: str) -> dict: return {}
+    def fetch_pr(self, pr_number: str) -> dict:
+        """Resolve one PR into a normalized dict (raw-20261211T055438Z).
+
+        Returns at least: status, number, state, head_ref, head_sha,
+        head_repo, head_clone_url, base_ref, base_repo, title, labels, body.
+        The single platform API owner: callers must not shell out to gh/curl.
+        """
+        return {"status": "error", "error": "not implemented"}
     def create_pr(self, branch: str, base: str, title: str, body: str) -> dict:
         return {"status": "error", "error": "not implemented"}
     def ensure_pr(self, branch: str, base: str, title: str, body: str) -> dict:
@@ -859,6 +867,37 @@ class GitHubHandler(PlatformHandler):
         return {"url": url, "number": url.split("/")[-1] if url else "",
                 "status": "created", **out.receipt}
 
+    def fetch_pr(self, pr_number):
+        """Resolve one GitHub PR without bypassing this adapter (raw-20261211T055438Z)."""
+        out = run_text(
+            ["gh", "api", f"repos/{self._repo()}/pulls/{pr_number}"],
+            capture_output=True, text=True, env=_plain_cli_env())
+        if out.returncode != 0:
+            return {"status": "error", "error": (out.stderr or "").strip()[:200]}
+        try:
+            d = json.loads(out.stdout or "{}")
+        except json.JSONDecodeError as exc:
+            return {"status": "error", "error": f"invalid GitHub PR response: {exc}"}
+        head = d.get("head") or {}
+        base = d.get("base") or {}
+        hrepo = head.get("repo") or {}
+        brepo = base.get("repo") or {}
+        return {
+            "status": "ok", "number": str(d.get("number", pr_number)),
+            "state": d.get("state", "") or "",
+            "head_ref": head.get("ref", "") or "",
+            "head_sha": head.get("sha", "") or "",
+            "head_repo": hrepo.get("full_name", "") or "",
+            "head_clone_url": hrepo.get("clone_url", "") or "",
+            "head_fork": bool(hrepo.get("fork", False)),
+            "base_ref": base.get("ref", "") or "",
+            "base_repo": brepo.get("full_name", "") or "",
+            "title": d.get("title", "") or "",
+            "labels": [str(x.get("name", "")) for x in (d.get("labels") or [])
+                       if x.get("name")],
+            "body": d.get("body", "") or "",
+        }
+
     def pr_labels(self, pr_number):
         """Labels on an existing PR, or None when unreadable (debt, not fact)."""
         try:
@@ -1305,6 +1344,41 @@ class GiteeHandler(PlatformHandler):
             }
         except Exception as exc:
             return {"status": "error", "error": str(exc)[:300]}
+
+    def fetch_pr(self, pr_number):
+        """Resolve one Gitee PR without bypassing this adapter (raw-20261211T055438Z)."""
+        try:
+            _, d = self._api("GET", f"/pulls/{pr_number}")
+        except Exception as exc:
+            return {"status": "error", "error": str(exc)[:300]}
+        head = d.get("head") or {}
+        base = d.get("base") or {}
+        hrepo = head.get("repo") or {}
+        if isinstance(hrepo, str):
+            hrepo = {"full_name": hrepo}
+        brepo = base.get("repo") or {}
+        if isinstance(brepo, str):
+            brepo = {"full_name": brepo}
+        huser = head.get("user") or {}
+        base_owner = self._repo().split("/", 1)[0]
+        head_owner = huser.get("login", "") or hrepo.get("owner", "") or ""
+        head_full = hrepo.get("full_name", "") or head_owner
+        labels = d.get("labels") or []
+        return {
+            "status": "ok", "number": str(d.get("number", pr_number)),
+            "state": d.get("state", "") or "",
+            "head_ref": head.get("ref", "") or "",
+            "head_sha": head.get("sha", "") or "",
+            "head_repo": head_full,
+            "head_clone_url": hrepo.get("clone_url", "") or "",
+            "head_fork": bool(head_full and base_owner and head_full.split("/", 1)[0] != base_owner),
+            "base_ref": base.get("ref", "") or "",
+            "base_repo": brepo.get("full_name", "") or "",
+            "title": d.get("title", "") or "",
+            "labels": [str(x.get("name", "")) for x in labels
+                       if isinstance(x, dict) and x.get("name")],
+            "body": d.get("body", "") or "",
+        }
 
     def pr_labels(self, pr_number):
         """Labels on an existing PR, or None when unreadable (debt, not fact)."""
@@ -2579,6 +2653,14 @@ def check_and_claim_assignee(platform: str, issue_number: str, my_login: str) ->
 
 # ── PR ──
 
+def fetch_pr(platform: str, pr_number: str) -> dict:
+    """Read one PR through the configured platform handler (raw-20261211T055438Z)."""
+    h = _handler_for(platform)
+    if h is None:
+        return {"status": "error", "error": f"Unknown/unavailable platform: {platform}"}
+    return h.fetch_pr(str(pr_number))
+
+
 def create_pr(branch: str, base: str = "develop", title: str = "", body: str = "") -> dict:
     return {h.name: _safe(h.create_pr, branch, base, title, body) for h in _handlers()}
 
@@ -3405,6 +3487,13 @@ if __name__ == "__main__":
         print(json.dumps(discover_raw_replicas(a[2]) if len(a) > 2 else {}, indent=2))
     elif len(a) > 1 and a[1] == "fetch":
         print(json.dumps(fetch_issue(a[2], a[3]), indent=2))
+    elif len(a) > 1 and a[1] == "fetch-pr":
+        print(json.dumps(fetch_pr(a[2], a[3]), indent=2, ensure_ascii=False))
+    elif len(a) > 1 and a[1] == "find-prs-by-raw":
+        print(json.dumps(find_prs_by_raw_key(a[2]), indent=2, ensure_ascii=False))
+    elif len(a) > 1 and a[1] == "remote-name":
+        h = _handler_for(a[2]) if len(a) > 2 else None
+        print(h.remote_name() if h else "")
     elif len(a) > 1 and a[1] == "close-multi":
         platform_ids = json.loads(a[2]) if len(a) > 2 else {}
         result = close_issue("", platform_ids)
