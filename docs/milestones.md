@@ -798,7 +798,7 @@
 ### committed_issues
 1. `I-20261130T100418Z-A`
 - milestone: M-20261130T100418Z-A
-- phase_state: in_dev
+- phase_state: completed
 - issue_path: docs/B2-docs/command-wrapper/guidance-text-single-source/raw-20261130T100418Z/issues/I-20261130T100418Z-A.md
 
 ## M-20261130T073134Z-A
