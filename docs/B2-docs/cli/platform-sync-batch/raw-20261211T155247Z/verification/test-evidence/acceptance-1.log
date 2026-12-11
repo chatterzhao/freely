@@ -1,0 +1,13 @@
+[RED] python3 docs/system/workspace/scripts/tests/unit/test-platform-sync-closeout-evidence.py --root /tmp/freely-red-baseline
+FAIL 20260725T072209Z: decision=True evidence=False
+FAIL 20260807T120649Z: decision=True evidence=False
+FAIL 20261103T063348Z: decision=True evidence=False
+SUMMARY: 0 ok, 3 failed
+rc=1
+
+[GREEN] python3 docs/system/workspace/scripts/tests/unit/test-platform-sync-closeout-evidence.py --root .
+ok   20260725T072209Z: decision + evidence token present
+ok   20260807T120649Z: decision + evidence token present
+ok   20261103T063348Z: decision + evidence token present
+SUMMARY: 3 ok, 0 failed
+rc=0
