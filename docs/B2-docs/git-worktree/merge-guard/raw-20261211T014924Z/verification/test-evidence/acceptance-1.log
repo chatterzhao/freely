@@ -1,15 +1,15 @@
-# acceptance-1 evidence — test-pr-merge-push-race-double-dash.py
+# acceptance-1 evidence — test-pr-merge-push-race.py
 
-## RED (baseline: /codespace/freely develop)
+## RED (baseline develop, unmodified)
 $ python3 <test> --project /codespace/freely
-[FAIL] S1 -- branch rebuilds command with printf %q
-[FAIL] S2 no $* argv flattening in cmd_run
-[PASS] S3 --command still takes precedence
-SUMMARY: 1 ok, 2 failed
+[FAIL] S1 reconcile helper exists
+[FAIL] S2 behind is checked against remote
+[FAIL] S3 non-interactive merge before push
+SUMMARY: 0 ok, 3 failed
 
 ## GREEN (fixed worktree)
 $ python3 <test> --project <fix-wt>
-[PASS] S1 -- branch rebuilds command with printf %q
-[PASS] S2 no $* argv flattening in cmd_run
-[PASS] S3 --command still takes precedence
+[PASS] S1 reconcile helper exists
+[PASS] S2 behind is checked against remote
+[PASS] S3 non-interactive merge before push
 SUMMARY: 3 ok, 0 failed

@@ -7067,8 +7067,10 @@
 - promoted_issue_path: docs/B2-docs/git-worktree/merge-guard/raw-20261211T014924Z/issues/I-20261211T014924Z-A.md
 - source_candidate: docs/B1-docs/raw-20261211T014924Z/candidates.md#C-20261211T014924Z-A
 ### committed_issues
+### completed_issues
 1. `I-20261211T014924Z-A`
 - milestone: M-20261211T014924Z-A
-- phase_state: in_dev
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-11T10:45:00Z'
 - issue_path: docs/B2-docs/git-worktree/merge-guard/raw-20261211T014924Z/issues/I-20261211T014924Z-A.md
-### completed_issues

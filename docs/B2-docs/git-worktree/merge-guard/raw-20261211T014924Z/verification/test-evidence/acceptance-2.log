@@ -1,5 +1,6 @@
-# acceptance-2 evidence — argv fidelity / --command precedence
+# acceptance-2 evidence — guarded push reconciliation
 
-- `--command` remains the first branch in cmd_run (S3 PASS in both RED and GREEN).
-- `--` branch now rebuilds with printf '%q ' per argument; no `command="$*"` remains.
-- `bash -n bin/pr-merge-push-race`: OK.
+- `reconcile_develop_before_push` fetches `<remote>/develop` before every push.
+- behind is computed via `git rev-list --count HEAD..<remote>/develop`.
+- when behind>0 the remote is merged with `--no-edit` (non-interactive).
+- `bash -n docs/system/workspace/scripts/worktree/pr-merge-guarded`: OK.
