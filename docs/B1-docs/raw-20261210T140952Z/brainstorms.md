@@ -11,6 +11,7 @@
 - 历史提交 `3a3eca930 refactor: Phase 1 final — SDK as hard requirement, no config fallback` 删除了 `acp_bridge_v2.py`，但入口点未同步更新。
 - 分层表：当前生效 `acp-bridge.py`（bug 所在）；历史局部 `0b85a99a2`（v2 引入）；权威恢复点 `acp-bridge.py` 内嵌 legacy 实现（同文件下半部）。
 - 矛盾：代码意图（SDK 硬要求）与仓库现状（v2 文件不存在）冲突；最终语义应为「SDK 可用但 v2 入口缺席 → 显式回退 legacy + 可操作诊断」，而非静默 SystemExit。
+- 二元决策: **继续（修 bug）**。证据（原文引用 + 实测证伪）：`acp-bridge.py:31-32` 原文「raise SystemExit("ACP_SDK_V2_MISSING")」；commit `3a3eca930`「SDK as hard requirement, no config fallback」删除 v2 入口；实测 `python3 docs/system/workspace/scripts/tests/unit/test-acp-bridge-v2-missing-fallback.py` 在基线触发 `AssertionError: hard-failed on missing v2 entry (bare SystemExit)`，修复后输出 OK_NO_SYSTEMEXIT/OK_LEGACY_PATH/OK_DIAGNOSTIC。证伪结论：若 SDK 不可导入则走既有 ImportError→legacy 分支，本修复不改变该路径，故不存在"修复引入回归"的替代解释。后继：`freely wt-create --raw-key 20261210T140952Z` → B2 物化 I-20261210T140952Z-A → RED/GREEN → PR 合并 develop。
 
 ### 外部锚点（引用原文，≥2）
 - `acp-bridge.py:4-5`「Set FREELY_ACP_LEGACY_FALLBACK=1 to force legacy mode」。
