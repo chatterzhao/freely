@@ -6066,5 +6066,12 @@
 ### committed_issues
 1. `I-20261210T135832Z-A`
 - milestone: M-20261210T135832Z-A
-- phase_state: in_b2_ibm
+- phase_state: completed
+- issue_path: docs/B2-docs/cli/harness-status/raw-20261210T135832Z/issues/I-20261210T135832Z-A.md
+### completed_issues
+1. `I-20261210T135832Z-A`
+- milestone: M-20261210T135832Z-A
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-11T07:00:00Z'
 - issue_path: docs/B2-docs/cli/harness-status/raw-20261210T135832Z/issues/I-20261210T135832Z-A.md
