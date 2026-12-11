@@ -15,7 +15,7 @@ created_at: 2026-12-11
 - 三类分层: 当前实现 `bin/freely` 直接 exec；声明 `AGENTS.md:16` 把 milestone-close 列为命令；真源 git index mode。
 - 矛盾清单: AGENTS 声明命令可用，但新 checkout 中 exec 失败。
 - 平台广搜: github #5367（本 raw，OPEN）；gitee 副本（读取 degraded 记 debt）。
-- 二元决策: **继续**（修复索引执行位，并让 bin/freely 用 bash 调用避免依赖模式位）。
+- 二元决策: **继续（附方向）**。证据：GitHub https://github.com/chatterzhao/freely/issues/5367 原文「`bin/milestone-close` 在 git 索引中的模式是 `100644`（非可执行）」；本地可证伪断言「git ls-files -s bin/milestone-close 为 100644」验证结果=支持（实测 `100644 d9ce19b...`）；方向=改索引模式为 100755 + bin/freely 用 exec bash 调用。
 
 ### 外部锚点
 - `git ls-files -s bin/milestone-close` → `100644`。
