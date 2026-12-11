@@ -1,3 +1,22 @@
+## M-20261210T052725Z-A
+- title: fix — wt-close foreign merge 归因
+- status: active
+### candidate_issues
+1. `C-20261210T052725Z-A`
+- milestone: M-20261210T052725Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T052725Z-A`
+- promoted_issue_path: docs/B2-docs/worktree/foreign-merge-attribution/raw-20261210T052725Z/issues/I-20261210T052725Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T052725Z/candidates.md#C-20261210T052725Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T052725Z-A`
+- milestone: M-20261210T052725Z-A
+- status: completed
+- completed_at: '2026-12-11T10:20:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/worktree/foreign-merge-attribution/raw-20261210T052725Z/issues/I-20261210T052725Z-A.md
+
 ## M-20261210T051834Z-A
 - title: fix — 存量 milestone 队列校准
 - status: active
