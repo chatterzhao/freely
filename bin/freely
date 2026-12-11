@@ -102,7 +102,9 @@ if [[ "${1:-}" == "issue-adopt" ]]; then
 fi
 if [[ "${1:-}" == "milestone-close" ]]; then
   shift
-  exec "$ROOT_DIR/bin/milestone-close" "$@"
+  # raw-20261210T142020Z: do not depend on the executable bit (core.fileMode
+  # can be false in fresh checkouts); invoke through bash as a safety net.
+  exec bash "$ROOT_DIR/bin/milestone-close" "$@"
 fi
 
 # thin command: guided platform access-token setup (gitee issue IL0H31)

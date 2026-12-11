@@ -6018,25 +6018,6 @@
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/scan/raw-20261210T105100Z/issues/I-20261210T105100Z-A.md
 
-## M-20261210T124043Z-A
-- title: fix — scan 按父 RAW 状态过滤在研 I-* 假任务
-- status: active
-### candidate_issues
-1. `C-20261210T124043Z-A`
-- milestone: M-20261210T124043Z-A
-- status: promoted
-- promoted_issue_id: `I-20261210T124043Z-A`
-- promoted_issue_path: docs/B2-docs/runtime/scan/raw-20261210T124043Z/issues/I-20261210T124043Z-A.md
-- source_candidate: docs/B1-docs/raw-20261210T124043Z/candidates.md#C-20261210T124043Z-A
-### committed_issues
-1. `I-20261210T124043Z-A`
-- milestone: M-20261210T124043Z-A
-- status: completed
-- issue_path: docs/B2-docs/runtime/scan/raw-20261210T124043Z/issues/I-20261210T124043Z-A.md
-- promoted_issue_id: `I-20261210T124043Z-A`
-- source_candidate: docs/B1-docs/raw-20261210T124043Z/candidates.md#C-20261210T124043Z-A
-### completed_issues
-
 ## M-20261210T120211Z-A
 - title: fix — PROJECT_ROOT 迁移后受控自愈
 - status: active
@@ -6364,11 +6345,59 @@
 1. `I-20261211T073212Z-A`
 - milestone: M-20261211T073212Z-A
 - status: completed
-- completed_at: '2026-12-11T07:30:00Z'
-- issue_path: docs/B2-docs/platform/platform-roles-remote-resolution/raw-20261210T123321Z/issues/I-20261210T123321Z-A.md
+- completed_at: '2026-12-11T07:40:00Z'
+- issue_path: docs/B2-docs/runtime/scan/raw-20261211T073212Z/issues/I-20261211T073212Z-A.md
+
+## M-20261210T142020Z-A
+- title: fix — bin/milestone-close 索引执行位
+- status: active
+### candidate_issues
+1. `C-20261210T142020Z-A`
+- milestone: M-20261210T142020Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T142020Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/command-dispatch/raw-20261210T142020Z/issues/I-20261210T142020Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T142020Z/candidates.md#C-20261210T142020Z-A
+### committed_issues
+1. `I-20261210T142020Z-A`
+- milestone: M-20261210T142020Z-A
+- status: completed
+- phase_state: completed
+- completed_at: '2026-12-11T08:45:00Z'
+- issue_path: docs/B2-docs/runtime/command-dispatch/raw-20261210T142020Z/issues/I-20261210T142020Z-A.md
+### completed_issues
+1. `I-20261210T142020Z-A`
+- milestone: M-20261210T142020Z-A
+- status: completed
+- completed_at: '2026-12-11T08:45:00Z'
+- issue_path: docs/B2-docs/runtime/command-dispatch/raw-20261210T142020Z/issues/I-20261210T142020Z-A.md
+
+## M-20261210T124043Z-A
+- title: fix — scan in-progress I-* 忽略父 RAW 状态
+- status: active
+### candidate_issues
+1. `C-20261210T124043Z-A`
+- milestone: M-20261210T124043Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T124043Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/scan/raw-20261210T124043Z/issues/I-20261210T124043Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T124043Z/candidates.md#C-20261210T124043Z-A
+### committed_issues
+1. `I-20261210T124043Z-A`
+- milestone: M-20261210T124043Z-A
+- status: completed
+- phase_state: completed
+- completed_at: '2026-12-11T08:50:00Z'
+- issue_path: docs/B2-docs/runtime/scan/raw-20261210T124043Z/issues/I-20261210T124043Z-A.md
+### completed_issues
+1. `I-20261210T124043Z-A`
+- milestone: M-20261210T124043Z-A
+- status: completed
+- completed_at: '2026-12-11T08:50:00Z'
+- issue_path: docs/B2-docs/runtime/scan/raw-20261210T124043Z/issues/I-20261210T124043Z-A.md
 
 ## M-20261211T080419Z-A
-- title: fix — feedback skipped 状态语义
+- title: fix — platform roles 权威
 - status: active
 ### candidate_issues
 1. `C-20261211T080419Z-A`
@@ -6378,11 +6407,17 @@
 - promoted_issue_path: docs/B2-docs/platform/platform-roles/raw-20261211T080419Z/issues/I-20261211T080419Z-A.md
 - source_candidate: docs/B1-docs/raw-20261211T080419Z/candidates.md#C-20261211T080419Z-A
 ### committed_issues
+1. `I-20261211T080419Z-A`
+- milestone: M-20261211T080419Z-A
+- status: completed
+- phase_state: completed
+- completed_at: '2026-12-11T08:50:00Z'
+- issue_path: docs/B2-docs/platform/platform-roles/raw-20261211T080419Z/issues/I-20261211T080419Z-A.md
 ### completed_issues
 1. `I-20261211T080419Z-A`
 - milestone: M-20261211T080419Z-A
 - status: completed
-- completed_at: '2026-12-11T08:12:00Z'
+- completed_at: '2026-12-11T08:50:00Z'
 - issue_path: docs/B2-docs/platform/platform-roles/raw-20261211T080419Z/issues/I-20261211T080419Z-A.md
 
 ## M-20261211T080409Z-A
