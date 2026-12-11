@@ -25628,18 +25628,8 @@ HELP
   _platforms="$("$SELF_ROOT/docs/system/workspace/scripts/runtime/freely_config.py" print --project "$SELF_ROOT" 2>/dev/null | grep '^FREELY_REPO_PLATFORMS' | sed 's/^FREELY_REPO_PLATFORMS *= *//; s/"//g' || true)"
   [[ -n "$_platforms" ]] || { log_error "no platforms configured. Run 'freely start' to auto-detect from git remotes."; return 1; }
 
-  # raw-20261210T123321Z: capability roles (primary/intake) are configured in
-  # config.toml and consumed by platform-adapter via env. Export them before
-  # the adapter subprocess is spawned; otherwise resolve_roles() sees no
-  # primary and falls back to legacy (create on every configured platform).
-  source_config "$SELF_ROOT" || true
-
   local _primary_platform _raw_schema _created_at
-  if [[ -n "${FREELY_PRIMARY_PLATFORM:-}" ]]; then
-    _primary_platform="$FREELY_PRIMARY_PLATFORM"
-  else
-    _primary_platform="${FREELY_PRIMARY_PLATFORM:-${_platforms%%,*}}"
-  fi
+  _primary_platform="${FREELY_PRIMARY_PLATFORM:-${_platforms%%,*}}"
   _created_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   _raw_schema=$(PYTHONPATH="$SELF_ROOT/docs/system/workspace/scripts/lifecycle" python3 - \
     "$local_id" "$_primary_platform" "$_created_at" "$severity" <<'PYEOF'
