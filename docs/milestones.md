@@ -1,3 +1,23 @@
+## M-20261210T083121Z-A
+- title: fix — 占位直接写入产物
+- status: active
+### candidate_issues
+1. `C-20261210T083121Z-A`
+- milestone: M-20261210T083121Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083121Z-A`
+- promoted_issue_path: docs/B2-docs/packaging/package-output-only/raw-20261210T083121Z/issues/I-20261210T083121Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083121Z/candidates.md#C-20261210T083121Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T083121Z-A`
+- milestone: M-20261210T083121Z-A
+- status: completed
+- completed_at: '2026-12-11T19:07:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/packaging/package-output-only/raw-20261210T083121Z/issues/I-20261210T083121Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083121Z/candidates.md#C-20261210T083121Z-A
+
 ## M-20261210T082916Z-A
 - title: fix — config upsert 保留注释
 - status: active

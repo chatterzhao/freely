@@ -753,6 +753,8 @@
   <text x="50" y="5086" font-size="14" font-weight="bold" fill="#1565c0">worktree</text>
   <rect id="story-package-allowlist" x="55" y="5110" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="5123" fill="#333">package-allowlist</text>
+  <rect id="story-package-output-only" x="55" y="5126" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="5139" fill="#333">package-output-only</text>
   <rect id="story-develop-ref-sync" x="55" y="5090" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
   <text x="65" y="5103" fill="#333">develop-ref-sync</text>
   <rect id="story-closeout-platform-truth" x="55" y="5108" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
