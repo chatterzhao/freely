@@ -18,6 +18,26 @@
 - completed_at: '2026-12-11T10:50:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/command/commands-exec-bit/raw-20261210T132952Z/issues/I-20261210T132952Z-A.md
+## M-20261211T154406Z-A
+- title: fix — 全新项目 init 跳过 raw_key 绑定
+- status: active
+### candidate_issues
+1. `C-20261211T154406Z-A`
+- milestone: M-20261211T154406Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T154406Z-A`
+- promoted_issue_path: docs/B2-docs/cli/init-fresh-project-no-rawkey/raw-20261211T154406Z/issues/I-20261211T154406Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T154406Z/candidates.md#C-20261211T154406Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T154406Z-A`
+- milestone: M-20261211T154406Z-A
+- status: completed
+- completed_at: '2026-12-11T16:10:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/cli/init-fresh-project-no-rawkey/raw-20261211T154406Z/issues/I-20261211T154406Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T154406Z/candidates.md#C-20261211T154406Z-A
+
 ## M-20261210T082831Z-A
 - title: fix — init 默认路径探测 ACP binary
 - status: active
@@ -7165,6 +7185,17 @@
 - completed_at: '2026-12-11T08:40:00Z'
 - issue_path: docs/B2-docs/platform/github-adapter/raw-20261211T080409Z/issues/I-20261211T080409Z-A.md
 
+## M-20261210T080546Z-A
+- title: docs — 研究 docs/system/workspace 源码布局成因与迁出可行性
+- status: active
+### candidate_issues
+1. `C-20261210T080546Z-A`
+- milestone: M-20261210T080546Z-A
+- status: dropped
+- source_candidate: docs/B1-docs/raw-20261210T080546Z/candidates.md#C-20261210T080546Z-A
+- dropped_reason: 研究结论已落 brainstorms.md，目录/根路径决策 owner 为 raw-20261210T102417Z (GH #5292)；本 raw 不实现、无 I-* owner
+### committed_issues
+### completed_issues
 ## M-20261210T083230Z-A
 - title: fix — init --help 与缺参定向报错
 - status: active
@@ -7214,6 +7245,31 @@
 - status: completed
 - completed_at: '2026-12-11T07:45:00Z'
 - issue_path: docs/B2-docs/agent-orchestration/reviewer-identity/raw-20261211T072539Z/issues/I-20261211T072539Z-A.md
+
+## M-20261210T080526Z-A
+- title: fix — wt-adopt-pr 拆分工具根与项目根并补 E2E 测试
+- status: active
+### candidate_issues
+1. `C-20261210T080526Z-A`
+- milestone: M-20261210T080526Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T080526Z-A`
+- promoted_issue_path: docs/B2-docs/worktree-lifecycle/wt-adopt-pr/raw-20261210T080526Z/issues/I-20261210T080526Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T080526Z/candidates.md#C-20261210T080526Z-A
+### committed_issues
+1. `I-20261210T080526Z-A`
+- milestone: M-20261210T080526Z-A
+- status: completed
+- completed_at: '2026-12-11T14:20:00Z'
+- issue_path: docs/B2-docs/worktree-lifecycle/wt-adopt-pr/raw-20261210T080526Z/issues/I-20261210T080526Z-A.md
+- path: docs/B2-docs/worktree-lifecycle/wt-adopt-pr/raw-20261210T080526Z/issues/I-20261210T080526Z-A.md
+### completed_issues
+1. `I-20261210T080526Z-A`
+- milestone: M-20261210T080526Z-A
+- status: completed
+- phase_state: completed
+- completed_at: '2026-12-11T14:30:00Z'
+- issue_path: docs/B2-docs/worktree-lifecycle/wt-adopt-pr/raw-20261210T080526Z/issues/I-20261210T080526Z-A.md
 
 ## M-20261210T082743Z-A
 - title: fix — 依赖清单纳入打包产物
@@ -7296,6 +7352,24 @@
 - phase_state: completed
 - issue_path: docs/B2-docs/cli/init-db-daemon-gate/raw-20261210T082846Z/issues/I-20261210T082846Z-A.md
 
+## M-20261211T155247Z-A
+- title: fix — Platform sync batch 对齐 3 个 dropped 平台副本
+- status: active
+### candidate_issues
+1. `C-20261211T155247Z-A`
+- milestone: M-20261211T155247Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T155247Z-A`
+- promoted_issue_path: docs/B2-docs/cli/platform-sync-batch/raw-20261211T155247Z/issues/I-20261211T155247Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T155247Z/candidates.md#C-20261211T155247Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T155247Z-A`
+- milestone: M-20261211T155247Z-A
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-11T16:30:00Z'
+- issue_path: docs/B2-docs/cli/platform-sync-batch/raw-20261211T155247Z/issues/I-20261211T155247Z-A.md
 ## M-20261210T082712Z-A
 - title: fix — init 不再传递不存在的 --ai 参数
 - status: active
@@ -7317,3 +7391,28 @@
 - milestone: M-20261210T082712Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/cli/init-ai-param/raw-20261210T082712Z/issues/I-20261210T082712Z-A.md
+
+
+
+## M-20261211T141602Z-A
+- title: fix — gitee search 403 回退到可用 list 读
+- status: active
+### candidate_issues
+1. `C-20261211T141602Z-A`
+- milestone: M-20261211T141602Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T141602Z-A`
+- promoted_issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141602Z/issues/I-20261211T141602Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T141602Z/candidates.md#C-20261211T141602Z-A
+### committed_issues
+1. `I-20261211T141602Z-A`
+- milestone: M-20261211T141602Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141602Z/issues/I-20261211T141602Z-A.md
+### completed_issues
+1. `I-20261211T141602Z-A`
+- milestone: M-20261211T141602Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141602Z/issues/I-20261211T141602Z-A.md
+

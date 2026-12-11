@@ -14,6 +14,8 @@ created_at: 2026-11-26
 - 三类分层：当前生效实现 = 既有 merge 后的代码；历史局部 = 本 raw 原文；权威恢复点 = develop HEAD 源码与 git log。
 - 矛盾清单：raw 原文描述的缺陷在当前源码中已不存在；goal 历史「→覆盖者」标注部分不准，以源码为准。
 - 二元决策：**dropped**（附覆盖者证据）。
+- 外部锚点 URL：https://gitee.com/zhaoquan/freely/issues/IKSKUZ https://github.com/chatterzhao/freely/issues/4135
+- 证伪结论：若覆盖者提交被 revert 且缺陷在原测试下重新 RED，则本 dropped 判定被推翻；当前覆盖者提交仍在 develop，判定成立。
 
 ### 外部锚点（引用原文）
 - 既有验收测试 / 门禁源码 / 同类实现：见「覆盖证据」表。
