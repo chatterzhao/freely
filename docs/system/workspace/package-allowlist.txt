@@ -18,6 +18,11 @@ docs/system/workspace/hooks/
 # Owner: runtime-maintainer — 运行时脚本
 docs/system/workspace/scripts/
 
+# Owner: tooling-maintainer — 工具注册表与用户自助接入模板
+# runtime/paths.sh 以字面路径引用 tool-registry.toml；安装态缺失会让
+# freely harness-status 直接报 tool registry missing（raw-20261210T081913Z）。
+docs/system/workspace/tools/
+
 # Owner: workspace-governance — 框架和能力文档
 docs/system/workspace/ibm-framework.md
 docs/system/workspace/three-loop-capability-lifecycle.md
@@ -58,3 +63,6 @@ docs/system/workspace/release-build-allowlist.txt
 
 # Owner: runtime-maintainer — 工具边界引导
 .freely/tool-boundary-bootstrap.md
+
+# Owner: tooling-maintainer — Python 依赖清单（安装态 check-python-deps 真源）
+requirements.txt
