@@ -5708,10 +5708,16 @@
 ### committed_issues
 1. `I-20261210T100818Z-A`
 - milestone: M-20261210T100818Z-A
-- phase_state: in_dev
+- status: completed
+- completed_at: '2026-12-10T11:35:00Z'
 - issue_path: docs/B2-docs/command/feedback-edit/raw-20261210T100818Z/issues/I-20261210T100818Z-A.md
 
 ### completed_issues
+1. `I-20261210T100818Z-A`
+- milestone: M-20261210T100818Z-A
+- status: completed
+- completed_at: '2026-12-10T11:35:00Z'
+- issue_path: docs/B2-docs/command/feedback-edit/raw-20261210T100818Z/issues/I-20261210T100818Z-A.md
 
 ## M-20261210T105100Z-A
 - title: fix — task-source-scan 去重 platform-open 项并纠正 station 路由

@@ -15,7 +15,7 @@
 - case_design: 从真实 runtime/freely 源码提取 edit 分支，断言 stub 提示存在且本地写回受 _tmp_issue 门控
 - target_environment: fix/raw-20261210T100818Z-feedback-edit-temp-leak
 - required_evidence: 测试通过
-- evidence_level: unit
+- evidence_level: integration
 - artifact_ref: docs/B2-docs/command/feedback-edit/raw-20261210T100818Z/verification/test-evidence/acceptance-1.log
 - test_command: python3 docs/system/workspace/scripts/tests/test-feedback-edit-temp-lifecycle.py
 - expected_output: `SUMMARY: 8 ok, 0 failed`
