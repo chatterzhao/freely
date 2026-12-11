@@ -2,7 +2,7 @@
 
 ## 问题
 
-`freely test-gate run -- <cmd...>` 的 argv 被 `$*` 扁平化，复合命令挂起，machine evidence 不更新。
+并发合并时远端 develop 在 issue-sync + gate 期间被推进，`git push develop` 变成非快进，被 pre-push hook 误判为 force push，留下本地悬空 merge commit。
 
 ## 验收
 
