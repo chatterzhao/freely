@@ -25615,6 +25615,13 @@ HELP
   raw_key="$stamp"
   local_id="raw-${raw_key}"
 
+  # Raw-20261210T123321Z: capability roles (FREELY_PRIMARY_PLATFORM /
+  # FREELY_INTAKE_PLATFORMS) live in config.toml and only reach the
+  # platform-adapter subprocess when sourced into this environment. Without
+  # this, resolve_roles() falls back to legacy and creates the issue on every
+  # configured platform instead of the primary only.
+  source_config "$SELF_ROOT" || true
+
   # Platforms are auto-detected by freely start / daemon start and written to config.toml.
   # Read directly from config.toml via freely_config.py, not from env (config.env is long deprecated).
   local _platforms
@@ -25622,7 +25629,7 @@ HELP
   [[ -n "$_platforms" ]] || { log_error "no platforms configured. Run 'freely start' to auto-detect from git remotes."; return 1; }
 
   local _primary_platform _raw_schema _created_at
-  _primary_platform="${_platforms%%,*}"
+  _primary_platform="${FREELY_PRIMARY_PLATFORM:-${_platforms%%,*}}"
   _created_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   _raw_schema=$(PYTHONPATH="$SELF_ROOT/docs/system/workspace/scripts/lifecycle" python3 - \
     "$local_id" "$_primary_platform" "$_created_at" "$severity" <<'PYEOF'
