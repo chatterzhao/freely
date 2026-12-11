@@ -30,10 +30,12 @@ class GiteePRWriteTests(unittest.TestCase):
         self.calls = []
 
     def _stub(self, ok=True):
-        def fake(args, method, endpoint, payload=None, before_rest=None):
-            self.calls.append((method, endpoint, payload))
-            return FakeWrite(ok=ok)
-        self.handler._write = fake
+        def fake(method, path, payload=None, timeout=None):
+            self.calls.append((method, path, payload))
+            if not ok:
+                raise RuntimeError("Gitee API 404: not found")
+            return (200, {"state": "closed"})
+        self.handler._api = fake
 
     def test_merge_pr_uses_put_pulls_merge_not_skipped(self):
         self._stub()
@@ -42,7 +44,7 @@ class GiteePRWriteTests(unittest.TestCase):
         self.assertNotEqual(result.get("error"), "gitee PR merge via API not yet implemented")
         method, endpoint, payload = self.calls[0]
         self.assertEqual(method, "PUT")
-        self.assertEqual(endpoint, "repos/zhaoquan/freely/pulls/123/merge")
+        self.assertEqual(endpoint, "/pulls/123/merge")
         self.assertEqual(payload, {"merge_method": "squash"})
 
     def test_close_pr_uses_patch_pulls_not_skipped(self):
@@ -51,7 +53,7 @@ class GiteePRWriteTests(unittest.TestCase):
         self.assertEqual(result["status"], "closed")
         method, endpoint, payload = self.calls[0]
         self.assertEqual(method, "PATCH")
-        self.assertEqual(endpoint, "repos/zhaoquan/freely/pulls/123")
+        self.assertEqual(endpoint, "/pulls/123")
         self.assertEqual(payload, {"state": "closed"})
 
     def test_write_failure_is_error_not_silent_success(self):

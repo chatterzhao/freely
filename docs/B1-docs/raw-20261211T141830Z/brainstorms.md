@@ -33,3 +33,5 @@ created_at: 2026-12-11
 
 ### 治理动作
 - **继续**：C-20261211T141830Z-A → B2 → 测试 → 提交 → pr-create。
+
+<!-- 增量修复：GiteeHandler 无 _write，PR merge/close 必须用 _api；已实测 close-pr 398 返回 200 closed。 -->
