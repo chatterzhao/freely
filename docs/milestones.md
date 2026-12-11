@@ -1,3 +1,22 @@
+## M-20261210T135902Z-A
+- title: fix — meta scaffold --output 直写
+- status: active
+### candidate_issues
+1. `C-20261210T135902Z-A`
+- milestone: M-20261210T135902Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T135902Z-A`
+- promoted_issue_path: docs/B2-docs/command/meta-scaffold/raw-20261210T135902Z/issues/I-20261210T135902Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T135902Z/candidates.md#C-20261210T135902Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T135902Z-A`
+- milestone: M-20261210T135902Z-A
+- status: completed
+- completed_at: '2026-12-11T10:30:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/command/meta-scaffold/raw-20261210T135902Z/issues/I-20261210T135902Z-A.md
+
 ## M-20261210T052725Z-A
 - title: fix — wt-close foreign merge 归因
 - status: active
