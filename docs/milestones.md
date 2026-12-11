@@ -1,3 +1,23 @@
+## M-20261210T082831Z-A
+- title: fix — init 默认路径探测 ACP binary
+- status: active
+### candidate_issues
+1. `C-20261210T082831Z-A`
+- milestone: M-20261210T082831Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082831Z-A`
+- promoted_issue_path: docs/B2-docs/cli/init-acp-binary-detect/raw-20261210T082831Z/issues/I-20261210T082831Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082831Z/candidates.md#C-20261210T082831Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T082831Z-A`
+- milestone: M-20261210T082831Z-A
+- status: completed
+- completed_at: '2026-12-11T15:45:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/cli/init-acp-binary-detect/raw-20261210T082831Z/issues/I-20261210T082831Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082831Z/candidates.md#C-20261210T082831Z-A
+
 ## M-20261211T142429Z-A
 - title: fix — harness_config 能力判据与 harness_status 对齐
 - status: active

@@ -21516,10 +21516,15 @@ sys.exit(1)
 SDK_HELP
       exit 1
     fi
-
-    # Run ACP tool setup (discover/download all registered tools)
-    _init_acp_tool_setup "$auto_mode" "$reset_mode"
   fi
+
+  # raw-20261210T082831Z: ACP binary discovery/download must NOT depend on the
+  # final adapter decision. Default init resolves tool_adapter=direct (because
+  # AGENT_AI_TOOL_ADAPTER is empty and policy falls back), so a setup call inside
+  # the adapter==acp guard never ran and FREELY_ACP_*_BIN stayed empty. Keep the
+  # SDK preflight ACP-only, but always make the binaries available for a later
+  # switch to ACP (and for agent-table roles that use ACP regardless of adapter).
+  _init_acp_tool_setup "$auto_mode" "$reset_mode"
 
   require_default_autonomy_activation_consent "$project" "$accept_default_autonomy"
 
