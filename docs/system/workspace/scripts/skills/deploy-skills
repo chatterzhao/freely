@@ -105,8 +105,38 @@ if [[ -z "$tools" ]]; then
 fi
 
 # Map tool name to skill directory
-tool_dir() {
+# raw-20261210T130200Z: ACP skill-dir resolver (BEGIN)
+# The project-level ACP overlay is the authority for tool skill directories.
+# Honour [<tool>.skill].dir before falling back to the legacy hardcoded map.
+_acp_skill_dir() {
   local tool="$1"
+  local root="${2:-$ROOT_DIR}"
+  local cfg="$root/.freely/acp-tool-config.toml"
+  [[ -f "$cfg" ]] || return 1
+  python3 - "$cfg" "$tool" <<'PY'
+import sys
+import tomllib
+
+cfg_path, tool = sys.argv[1], sys.argv[2]
+try:
+    with open(cfg_path, "rb") as fh:
+        data = tomllib.load(fh)
+except Exception:
+    raise SystemExit(1)
+value = (data.get(tool) or {}).get("skill", {}).get("dir", "")
+if not value:
+    raise SystemExit(1)
+print(value)
+PY
+}
+
+tool_dir() {
+  local tool="$1" configured=""
+  if configured="$(_acp_skill_dir "$tool" 2>/dev/null)" && [[ -n "$configured" ]]; then
+    configured="${configured//\$\{HOME\}/$HOME}"
+    echo "$configured"
+    return 0
+  fi
   case "$tool" in
     claude*) echo "${HOME}/.claude/skills" ;;
     codex*)  echo "${HOME}/.codex/skills" ;;
@@ -124,6 +154,7 @@ tool_dir() {
     *)       echo "" ;;
   esac
 }
+# raw-20261210T130200Z: ACP skill-dir resolver (END)
 
 deploy_to() {
   local tool_name="$1" dst="$2"
