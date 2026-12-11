@@ -1,5 +1,8 @@
 # Implementation Decision Note — I-20261211T141602Z-A
 
+- issue_id: I-20261211T141602Z-A
+- issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141602Z/issues/I-20261211T141602Z-A.md
+
 ## 决策
 
 只在 `GiteeHandler.search_issues` 检测到**显式权限错误**（403/无权/permission）时回退到分页 list 本地过滤；健康 search 与非权限 transport 失败路径完全不变。
