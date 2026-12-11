@@ -1,3 +1,22 @@
+## M-20261211T082756Z-A
+- title: fix — wt-create 分叉门禁按平台角色
+- status: active
+### candidate_issues
+1. `C-20261211T082756Z-A`
+- milestone: M-20261211T082756Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T082756Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/wt-create-platform-roles/raw-20261211T082756Z/issues/I-20261211T082756Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T082756Z/candidates.md#C-20261211T082756Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T082756Z-A`
+- milestone: M-20261211T082756Z-A
+- status: completed
+- completed_at: '2026-12-11T08:35:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/wt-create-platform-roles/raw-20261211T082756Z/issues/I-20261211T082756Z-A.md
+
 ## M-20261211T080613Z-A
 - title: fix — rev-parse 结果去 CR
 - status: active
