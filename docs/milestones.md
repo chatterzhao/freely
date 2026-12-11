@@ -5830,6 +5830,24 @@
 
 ### completed_issues
 
+## M-20261210T111642Z-A
+- title: fix — task-scan 命令分派补齐
+- status: active
+### candidate_issues
+1. `C-20261210T111642Z-A`
+- milestone: M-20261210T111642Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T111642Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/command-dispatch/raw-20261210T111642Z/issues/I-20261210T111642Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T111642Z/candidates.md#C-20261210T111642Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T111642Z-A`
+- milestone: M-20261210T111642Z-A
+- status: completed
+- completed_at: '2026-12-10T19:30:00Z'
+- issue_path: docs/B2-docs/runtime/command-dispatch/raw-20261210T111642Z/issues/I-20261210T111642Z-A.md
+
 ## M-20261210T112350Z-A
 - title: fix — raw-issue-pull 顶层 help 与实现参数集对齐
 - status: active
