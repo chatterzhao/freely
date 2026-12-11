@@ -1,0 +1,4 @@
+AT source-dir: /tmp/freely-123321-baseline mode: at-003
+=== BEHAVIOR: feedback threads capability roles to adapter ===
+  [FAIL] AT-003 primary_platform missing/wrong in body: '<!-- freely-raw-meta: {"schema_version": "1", "local_id": "raw-20261211T072900Z", "kind": "raw", "phase_state": "proposed", "absorbed_into": "", "platform_ids": {}, "primary_platform": "github", "canonical_issue_path": "", "last_synced_comment_at": {}, "hash":'
+SUMMARY: 0 ok, 1 failed
