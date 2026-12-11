@@ -6402,3 +6402,25 @@
 - status: completed
 - completed_at: '2026-12-11T08:40:00Z'
 - issue_path: docs/B2-docs/platform/github-adapter/raw-20261211T080409Z/issues/I-20261211T080409Z-A.md
+
+## M-20261210T083230Z-A
+- title: fix — init --help 与缺参定向报错
+- status: active
+### candidate_issues
+1. `C-20261210T083230Z-A`
+- milestone: M-20261210T083230Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083230Z-A`
+- promoted_issue_path: docs/B2-docs/cli/init-help-flags/raw-20261210T083230Z/issues/I-20261210T083230Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083230Z/candidates.md#C-20261210T083230Z-A
+### committed_issues
+1. `I-20261210T083230Z-A`
+- milestone: M-20261210T083230Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/cli/init-help-flags/raw-20261210T083230Z/issues/I-20261210T083230Z-A.md
+### completed_issues
+1. `I-20261210T083230Z-A`
+- milestone: M-20261210T083230Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/cli/init-help-flags/raw-20261210T083230Z/issues/I-20261210T083230Z-A.md
