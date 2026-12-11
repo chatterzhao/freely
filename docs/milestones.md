@@ -7096,3 +7096,19 @@
 - milestone: M-20261210T082608Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/cli/feedback-platform-config/raw-20261210T082608Z/issues/I-20261210T082608Z-A.md
+## M-20261211T014924Z-A
+- title: fix — pr-merge-guarded push 前远端对齐
+- status: active
+### candidate_issues
+1. `C-20261211T014924Z-A`
+- milestone: M-20261211T014924Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T014924Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/merge-guard/raw-20261211T014924Z/issues/I-20261211T014924Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T014924Z/candidates.md#C-20261211T014924Z-A
+### committed_issues
+1. `I-20261211T014924Z-A`
+- milestone: M-20261211T014924Z-A
+- phase_state: in_dev
+- issue_path: docs/B2-docs/git-worktree/merge-guard/raw-20261211T014924Z/issues/I-20261211T014924Z-A.md
+### completed_issues

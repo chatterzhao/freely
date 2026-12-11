@@ -508,6 +508,28 @@ cleanup_guarded_state() {
   state_file="$(guarded_state_path)"
   rm -f "$state_file"
 }
+# raw-20261211T014924Z: another agent may have advanced the remote develop
+# while issue-sync + gates ran. A plain `git push` then becomes non-fast-forward
+# and the pre-push hook mislabels it as a force push, leaving a dangling local
+# merge commit. Re-fetch and reconcile before pushing.
+reconcile_develop_before_push() {
+  local remote="$1"
+  if ! git fetch "$remote" develop >/dev/null 2>&1; then
+    echo "[MERGE-GUARD] warning: cannot fetch $remote/develop before push" >&2
+    return 1
+  fi
+  local behind
+  behind="$(git rev-list --count "HEAD..$remote/develop" 2>/dev/null || echo 0)"
+  if (( behind > 0 )); then
+    echo "[MERGE-GUARD] develop behind $remote/develop by $behind; merging remote before push"
+    if ! git merge --no-edit "$remote/develop" >/dev/null 2>&1; then
+      echo "[MERGE-GUARD] $remote/develop merge failed; resolve conflicts before retrying" >&2
+      return 1
+    fi
+  fi
+  return 0
+}
+
 attempt_develop_push_followthrough_if_needed() {
   local target="$1"
   [[ "$target" == "develop" ]] || return 0
@@ -519,6 +541,7 @@ attempt_develop_push_followthrough_if_needed() {
 
   local failed_remotes=""
   for remote in $remotes; do
+    reconcile_develop_before_push "$remote" || { failed_remotes="$failed_remotes $remote"; continue; }
     [[ "$remote" == "all" ]] && continue
     echo "[MERGE-GUARD] pushing develop to $remote..."
     if git push "$remote" develop 2>&1; then
