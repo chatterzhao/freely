@@ -6284,6 +6284,32 @@
 - status: completed
 - completed_at: '2026-12-11T07:05:00Z'
 - issue_path: docs/B2-docs/platform/pr-adoption/raw-20261211T055438Z/issues/I-20261211T055438Z-A.md
+
+## M-20261211T073212Z-A
+- title: fix — scan 识别远端 fix/feature 分支认领并标 doing
+- status: active
+### candidate_issues
+1. `C-20261211T073212Z-A`
+- milestone: M-20261211T073212Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T073212Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/scan/raw-20261211T073212Z/issues/I-20261211T073212Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T073212Z/candidates.md#C-20261211T073212Z-A
+### committed_issues
+1. `I-20261211T073212Z-A`
+- milestone: M-20261211T073212Z-A
+- status: completed
+- status: completed
+- phase_state: completed
+- completed_at: '2026-12-11T07:40:00Z'
+- issue_path: docs/B2-docs/runtime/scan/raw-20261211T073212Z/issues/I-20261211T073212Z-A.md
+### completed_issues
+1. `I-20261211T073212Z-A`
+- milestone: M-20261211T073212Z-A
+- status: completed
+- completed_at: '2026-12-11T07:40:00Z'
+- issue_path: docs/B2-docs/runtime/scan/raw-20261211T073212Z/issues/I-20261211T073212Z-A.md
+
 ## M-20261211T072539Z-A
 - title: fix — 迁移后 pr-review 身份解析 fallback 到项目根
 - status: active
@@ -6307,21 +6333,3 @@
 - status: completed
 - completed_at: '2026-12-11T07:45:00Z'
 - issue_path: docs/B2-docs/agent-orchestration/reviewer-identity/raw-20261211T072539Z/issues/I-20261211T072539Z-A.md
-
-## M-20261210T123321Z-A
-- title: fix — feedback 出站写遵循平台能力角色
-- status: active
-### candidate_issues
-1. `C-20261210T123321Z-A`
-- milestone: M-20261210T123321Z-A
-- status: promoted
-- promoted_issue_id: `I-20261210T123321Z-A`
-- promoted_issue_path: docs/B2-docs/platform/platform-roles-remote-resolution/raw-20261210T123321Z/issues/I-20261210T123321Z-A.md
-- source_candidate: docs/B1-docs/raw-20261210T123321Z/candidates.md#C-20261210T123321Z-A
-### committed_issues
-### completed_issues
-1. `I-20261210T123321Z-A`
-- milestone: M-20261210T123321Z-A
-- status: completed
-- completed_at: '2026-12-11T07:30:00Z'
-- issue_path: docs/B2-docs/platform/platform-roles-remote-resolution/raw-20261210T123321Z/issues/I-20261210T123321Z-A.md

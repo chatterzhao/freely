@@ -1,0 +1,7 @@
+GREEN evidence — 2026-12-11T07:38Z — fix/raw-20261211T073212Z-doing-remote-pr-guard
+Command: python3 docs/system/workspace/scripts/tests/test-scan-remote-claim-guard.py
+T1 PASS: remote branch → raw key mapping correct
+T2 PASS: doing branch present
+T3 PASS: --include-claimed registered
+3/3 passed — GREEN
+RED baseline: 0/3 passed (function missing / no doing branch / no flag)
