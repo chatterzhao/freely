@@ -1,0 +1,22 @@
+# Test evidence: I-20261210T082727Z-A
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-ensure-acp-binary-registry-01.py
+
+## RED (baseline fc971ca89, genuine run on extracted baseline sources)
+[FAIL] AT-001-no-hardcoded-registry: hardcoded $SCRIPT_DIR/tool-registry.toml still present
+[FAIL] AT-001-registry-accessor: missing freely_tool_registry_path
+[FAIL] AT-001-query-accessor: missing freely_tool_registry_query_path
+[FAIL] AT-002-stderr-not-swallowed: caller still uses 2>/dev/null for ensure_script
+[FAIL] AT-002-mingw-triplet: no MINGW/windows-gnu triplet branch
+[ok] sanity-accessor-and-registry: accessor source and registry exist
+[FAIL] AT-001-dry-run-end-to-end: dry-run failed: rc=2 (baseline source unusable with bash -c)
+SUMMARY: 1 ok, 6 failed
+
+## GREEN (after fix, on dev worktree)
+[ok] AT-001-no-hardcoded-registry: no hardcoded SCRIPT_DIR registry
+[ok] AT-001-registry-accessor: uses freely_tool_registry_path
+[ok] AT-001-query-accessor: uses freely_tool_registry_query_path
+[ok] AT-002-stderr-not-swallowed: caller does not swallow stderr
+[ok] AT-002-mingw-triplet: MINGW triplet present
+[ok] sanity-accessor-and-registry: accessor source and registry exist
+[ok] AT-001-dry-run-end-to-end: dry-run prints binary (rc=0, err=[dry-run] would run: npm install -g @anthropic-ai/claude-agent-acp)
+SUMMARY: 7 ok, 0 failed
