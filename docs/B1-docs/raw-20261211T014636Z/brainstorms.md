@@ -30,6 +30,10 @@ created_at: 2026-12-11
 - 门禁源码：`test-evidence.py` 绑定 `TEST_COMMAND / TEST_EXIT_CODE / EVIDENCE_SHA256 / EVIDENCE_HEAD`，任何绕过都不可信。
 - raw issue：#5371「`--` 后命令应保留 argv 边界，或至少 fail-fast 提示改用 --command」。
 
+### 二元决策
+
+**二元决策：继续**（单一 candidate C-20261211T014636Z-A）。证据：https://github.com/chatterzhao/freely/issues/5371 原文「`--` 后的命令应保留 argv 边界，或至少 fail-fast 提示改用 --command」；可证伪断言「`cmd_run` 用 `$*` 扁平化 argv」经 `bin/test-gate:77` 逐行比对成立（证伪结论：断言为真）。
+
 ### 判定
 
 **bug**：帮助声明的 `-- <cmd...>` 形式在 `cmd_run` 用 `command="$*"` 拼接，丢失引用边界，导致 `bash -c 'cmd1 && cmd2'` 变成 `bash -c cmd1 && cmd2`，`python3` 读 stdin 挂起。设计正确，实现偏差。
