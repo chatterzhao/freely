@@ -10,12 +10,6 @@
 - source_candidate: docs/B1-docs/raw-20261211T102209Z/candidates.md#C-20261211T102209Z-A
 ### committed_issues
 ### completed_issues
-1. `I-20261210T082623Z-A`
-- milestone: M-20261210T082623Z-A
-- phase_state: completed
-- status: completed
-- completed_at: '2026-12-12T01:15:00Z'
-- issue_path: docs/B2-docs/platform/credential-candidates/raw-20261210T082623Z/issues/I-20261210T082623Z-A.md
 1. `I-20261211T102209Z-A`
 - milestone: M-20261211T102209Z-A
 - status: completed
@@ -7475,3 +7469,9 @@
 - source_candidate: docs/B1-docs/raw-20261210T082623Z/candidates.md#C-20261210T082623Z-A
 ### committed_issues
 ### completed_issues
+1. `I-20261210T082623Z-A`
+- milestone: M-20261210T082623Z-A
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-12T01:15:00Z'
+- issue_path: docs/B2-docs/platform/credential-candidates/raw-20261210T082623Z/issues/I-20261210T082623Z-A.md
