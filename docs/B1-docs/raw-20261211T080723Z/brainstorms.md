@@ -40,3 +40,7 @@
 ## decision
 
 判定 **实现未完成**，design_verdict=实现未完成。修法：把三处 `os.environ` 改为 `role_env_with_config()`；`raw-reconciliation-gate.py` 以 config 为基线合并 env（env 显式覆盖），primary 不可用仍 fail-closed。anchor_refs: `platform_roles.py`, `platform-adapter.py:1545/2973`, `raw-20261207T072749Z`。
+
+证伪结论（可复现证据）：本会话实测 role env-only 导致 legacy 回退，覆盖者 owner 见 https://github.com/chatterzhao/freely/issues/5460 与 https://gitee.com/zhaoquan/freely/issues/IL26E1；修复后 RED→GREEN 单测与 gate role-based receipt 均可复现，断言「角色模式整体退化」被推翻。
+
+Decision: 继续实现（已物化 I-20261211T080723Z-A 并完成），平台副本在 PR 合并后关闭。
