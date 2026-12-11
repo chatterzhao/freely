@@ -7245,6 +7245,24 @@
 - milestone: M-20261210T082608Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/cli/feedback-platform-config/raw-20261210T082608Z/issues/I-20261210T082608Z-A.md
+## M-20261211T014924Z-A
+- title: fix — pr-merge-guarded push 前远端对齐
+- status: active
+### candidate_issues
+1. `C-20261211T014924Z-A`
+- milestone: M-20261211T014924Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T014924Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/merge-guard/raw-20261211T014924Z/issues/I-20261211T014924Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T014924Z/candidates.md#C-20261211T014924Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T014924Z-A`
+- milestone: M-20261211T014924Z-A
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-11T10:45:00Z'
+- issue_path: docs/B2-docs/git-worktree/merge-guard/raw-20261211T014924Z/issues/I-20261211T014924Z-A.md
 
 ## M-20261210T082846Z-A
 - title: fix — init DB daemon 失败门禁
@@ -7267,3 +7285,25 @@
 - milestone: M-20261210T082846Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/cli/init-db-daemon-gate/raw-20261210T082846Z/issues/I-20261210T082846Z-A.md
+
+## M-20261210T082712Z-A
+- title: fix — init 不再传递不存在的 --ai 参数
+- status: active
+### candidate_issues
+1. `C-20261210T082712Z-A`
+- milestone: M-20261210T082712Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082712Z-A`
+- promoted_issue_path: docs/B2-docs/cli/init-ai-param/raw-20261210T082712Z/issues/I-20261210T082712Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082712Z/candidates.md#C-20261210T082712Z-A
+### committed_issues
+1. `I-20261210T082712Z-A`
+- milestone: M-20261210T082712Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/cli/init-ai-param/raw-20261210T082712Z/issues/I-20261210T082712Z-A.md
+### completed_issues
+1. `I-20261210T082712Z-A`
+- milestone: M-20261210T082712Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/cli/init-ai-param/raw-20261210T082712Z/issues/I-20261210T082712Z-A.md
