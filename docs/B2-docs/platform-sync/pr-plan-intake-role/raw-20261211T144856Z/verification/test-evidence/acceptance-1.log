@@ -1,0 +1,5 @@
+RED: TypeError unexpected keyword primary_platform
+GREEN:
+OK_LEGACY_UNCHANGED
+OK_INTAKE_NOT_BLOCKING
+OK_PRIMARY_STILL_GATES

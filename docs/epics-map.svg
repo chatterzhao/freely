@@ -508,6 +508,8 @@
   <rect id="story-credential-readiness" x="55" y="3650" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3663" fill="#333">credential-readiness</text>
   <rect id="epic-platform-sync" x="35" y="3680" width="730" height="44" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2" rx="4"/>
+  <rect id="story-pr-plan-intake-role" x="55" y="3718" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="3731" fill="#333">pr-plan-intake-role</text>
   <text x="50" y="3696" font-size="14" font-weight="bold" fill="#7b1fa2">platform-sync</text>
   <rect id="story-doing-release-on-close" x="55" y="3699" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
   <text x="65" y="3712" fill="#333">doing-release-on-close</text>
@@ -777,4 +779,6 @@
   <text x="65" y="5335" fill="#333">meta-scaffold</text>
   <rect id="story-pr-lifecycle-roles" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#ad1457" stroke-width="1" rx="2"/>
   <text x="65" y="3673" fill="#333">pr-lifecycle-roles</text>
+  <rect id="story-gitee-primary-merge-gates" x="55" y="4473" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4486" fill="#333">gitee-primary-merge-gates</text>
 </svg>
