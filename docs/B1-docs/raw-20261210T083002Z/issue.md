@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/tooling/acp-tool-config/raw-20261210T083002Z/
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T08:30:03Z'
-updated_at: '2026-12-11T16:30:00Z'
+updated_at: '2026-12-11T16:48:27Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261210T083002Z-A
 source_candidate: ''
