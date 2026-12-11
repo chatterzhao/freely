@@ -181,6 +181,8 @@
   <text x="65" y="1279" fill="#333">branch-pr</text>
   <rect id="story-pr-review-env-selfcheck" x="55" y="1275" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
   <text x="65" y="1288" fill="#333">pr-review-env-selfcheck</text>
+  <rect id="story-branch-gate-remote-master" x="55" y="1269" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
+  <text x="65" y="1282" fill="#333">branch-gate-remote-master</text>
   <rect id="story-closeout" x="55" y="1284" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
   <text x="65" y="1297" fill="#333">closeout</text>
   <rect id="story-worktree-exclusive-ownership-and-promotion-lease-governance" x="55" y="1302" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
