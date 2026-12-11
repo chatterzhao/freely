@@ -6309,3 +6309,27 @@
 - status: completed
 - completed_at: '2026-12-11T07:40:00Z'
 - issue_path: docs/B2-docs/runtime/scan/raw-20261211T073212Z/issues/I-20261211T073212Z-A.md
+
+## M-20261210T142020Z-A
+- title: fix — bin/milestone-close 索引执行位
+- status: active
+### candidate_issues
+1. `C-20261210T142020Z-A`
+- milestone: M-20261210T142020Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T142020Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/command-dispatch/raw-20261210T142020Z/issues/I-20261210T142020Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T142020Z/candidates.md#C-20261210T142020Z-A
+### committed_issues
+1. `I-20261210T142020Z-A`
+- milestone: M-20261210T142020Z-A
+- status: completed
+- phase_state: completed
+- completed_at: '2026-12-11T08:45:00Z'
+- issue_path: docs/B2-docs/runtime/command-dispatch/raw-20261210T142020Z/issues/I-20261210T142020Z-A.md
+### completed_issues
+1. `I-20261210T142020Z-A`
+- milestone: M-20261210T142020Z-A
+- status: completed
+- completed_at: '2026-12-11T08:45:00Z'
+- issue_path: docs/B2-docs/runtime/command-dispatch/raw-20261210T142020Z/issues/I-20261210T142020Z-A.md
