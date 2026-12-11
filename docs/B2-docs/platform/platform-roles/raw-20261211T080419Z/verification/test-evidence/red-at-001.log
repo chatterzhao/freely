@@ -1,0 +1,12 @@
+source-dir: /tmp/freely-080419-baseline mode: at-001
+  [FAIL] AT-001 feedback rc=3 (expected 0): [feedback] raw issue created: raw-20261211T081135Z
+[feedback] adapter output:
+{"gitee": {"status": "created", "issue_id": "GG1"}, "github": {"status": "skipped", "reason": "intake issue entry only"}}
+[feedback] gitee: created #GG1
+raw-20261211T081135Z
+
+[feedback] ERROR: github platform creation failed: 
+[feedback] PARTIAL: 1 platform(s) created, 1 failed.
+[feedback] Fix the failing platform, then run: freely issue-sync create raw-20261211T081135Z
+
+SUMMARY: 0 ok, 1 failed
