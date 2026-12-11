@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/platform/github-adapter/raw-20261211T080409Z/
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-11T08:04:09Z'
-updated_at: '2026-12-11T08:38:24Z'
+updated_at: '2026-12-11T08:52:01Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261211T080409Z-A
 source_candidate: docs/B1-docs/raw-20261211T080409Z/candidates.md#C-20261211T080409Z-A
