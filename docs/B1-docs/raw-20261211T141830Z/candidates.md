@@ -22,3 +22,5 @@
 - promoted_issue_path: docs/B2-docs/platform/gitee-pr-close/raw-20261211T141830Z/issues/I-20261211T141830Z-A.md
 - milestone: M-20261211T141830Z-A
 - session_refs: []
+
+<!-- 增量修复：GiteeHandler 无 _write，PR merge/close 必须用 _api；已实测 close-pr 398 返回 200 closed。 -->
