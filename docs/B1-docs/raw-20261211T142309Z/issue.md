@@ -3,6 +3,10 @@ schema_version: '1'
 local_id: raw-20261211T142309Z
 kind: raw
 phase_state: absorbed
+platform_state: open
+labels:
+  - kind/raw
+  - severity/p1
 absorbed_into: I-20261211T142309Z-A
 platform_ids:
   github:
