@@ -771,4 +771,6 @@
   <text x="65" y="5139" fill="#333">foreign-merge-attribution</text>
   <rect id="story-meta-scaffold" x="55" y="5322" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
   <text x="65" y="5335" fill="#333">meta-scaffold</text>
+  <rect id="story-pr-lifecycle-roles" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#ad1457" stroke-width="1" rx="2"/>
+  <text x="65" y="3673" fill="#333">pr-lifecycle-roles</text>
 </svg>
