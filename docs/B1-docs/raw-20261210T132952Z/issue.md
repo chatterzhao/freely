@@ -14,7 +14,7 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/5341
     synced_at: ''
 primary_platform: gitee
-canonical_issue_path: docs/B2-docs/command-wrapper/commands-entry/raw-20261210T132952Z/issues/I-20261210T132952Z-A.md
+canonical_issue_path: docs/B2-docs/command/commands-exec-bit/raw-20261210T132952Z/issues/I-20261210T132952Z-A.md
 last_synced_comment_at:
   github: '2026-12-10T13:38:57Z'
   gitee: '2026-12-10T13:38:57Z'
