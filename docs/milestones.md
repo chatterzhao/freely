@@ -7526,6 +7526,24 @@
 - phase_state: completed
 - issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141947Z/issues/I-20261211T141947Z-A.md
 
+## M-20261210T082641Z-A
+- title: fix — init --auto 先 materialize 再校验（greenfield bootstrap）
+- status: active
+### candidate_issues
+1. `C-20261210T082641Z-A`
+- milestone: M-20261210T082641Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082641Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082641Z/issues/I-20261210T082641Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082641Z/candidates.md#C-20261210T082641Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T082641Z-A`
+- milestone: M-20261210T082641Z-A
+- status: completed
+- completed_at: '2026-12-11T17:25:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082641Z/issues/I-20261210T082641Z-A.md
 ## M-20261211T141830Z-A
 - title: fix — 主平台 Gitee PR merge/close 能力
 - status: active
