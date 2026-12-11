@@ -808,4 +808,6 @@
 
   <rect id="story-platform-sync-batch" x="55" y="5456" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="5469" fill="#333">platform-sync-batch</text>
+  <rect id="story-credential-candidates" x="55" y="3665" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="3678" fill="#333">credential-candidates</text>
 </svg>
