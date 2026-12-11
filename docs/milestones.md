@@ -1,3 +1,41 @@
+## M-20261210T132952Z-A
+- title: fix — bin/commands 执行位
+- status: active
+### candidate_issues
+1. `C-20261210T132952Z-A`
+- milestone: M-20261210T132952Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T132952Z-A`
+- promoted_issue_path: docs/B2-docs/command/commands-exec-bit/raw-20261210T132952Z/issues/I-20261210T132952Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T132952Z/candidates.md#C-20261210T132952Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T132952Z-A`
+- milestone: M-20261210T132952Z-A
+- status: completed
+- completed_at: '2026-12-11T10:50:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/command/commands-exec-bit/raw-20261210T132952Z/issues/I-20261210T132952Z-A.md
+## M-20261211T102209Z-A
+- title: fix — DB RPC socket 诊断与可执行指引
+- status: active
+### candidate_issues
+1. `C-20261211T102209Z-A`
+- milestone: M-20261211T102209Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T102209Z-A`
+- promoted_issue_path: docs/B2-docs/cli/doctor-db-rpc-diagnosis/raw-20261211T102209Z/issues/I-20261211T102209Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T102209Z/candidates.md#C-20261211T102209Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T102209Z-A`
+- milestone: M-20261211T102209Z-A
+- status: completed
+- completed_at: '2026-12-11T16:45:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/cli/doctor-db-rpc-diagnosis/raw-20261211T102209Z/issues/I-20261211T102209Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T102209Z/candidates.md#C-20261211T102209Z-A
+
 ## M-20261211T154406Z-A
 - title: fix — 全新项目 init 跳过 raw_key 绑定
 - status: active
@@ -7447,4 +7485,24 @@
 - dropped_reason: 核心为 #4798 non_goal，init WARN 重复 #5118，契约/门禁 owner 为 #5270；无独立 I-* owner
 ### committed_issues
 ### completed_issues
-
+## M-20261211T141947Z-A
+- title: fix — search 403 回退 state-less 单次读
+- status: active
+### candidate_issues
+1. `C-20261211T141947Z-A`
+- milestone: M-20261211T141947Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T141947Z-A`
+- promoted_issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141947Z/issues/I-20261211T141947Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T141947Z/candidates.md#C-20261211T141947Z-A
+### committed_issues
+1. `I-20261211T141947Z-A`
+- milestone: M-20261211T141947Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141947Z/issues/I-20261211T141947Z-A.md
+### completed_issues
+1. `I-20261211T141947Z-A`
+- milestone: M-20261211T141947Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141947Z/issues/I-20261211T141947Z-A.md

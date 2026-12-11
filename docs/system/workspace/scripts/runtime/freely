@@ -379,6 +379,19 @@ for t in json.load(sys.stdin).get('tools', []):
     # Queries agent_working table for agent-worktree binding.
 # Format: worktree_path=role=agent_id (one per line)
 
+# raw-20261211T102209Z: single source of truth for the DB RPC daemon socket
+# path, shared by doctor and fail-closed diagnostics. agent_working reads bind
+# rows over this socket — without the daemon there is no ACP delegation.
+_db_rpc_socket_for_project() {
+  local project="$1"
+  python3 -c "
+import sys
+sys.path.insert(0, '$SELF_ROOT/docs/system/workspace/scripts/runtime')
+from agent_working import _socket_path
+print(_socket_path('$project'))
+" 2>/dev/null
+}
+
 _agent_working_read_all() {
   local project="$1"
   local _aw_py="${project}/docs/system/workspace/scripts/runtime/agent_working.py"
@@ -4590,7 +4603,15 @@ load_config() {
     _my_id="$(_resolve_current_agent_id "$PROJECT_ROOT" || true)"
     if [[ -z "$_my_id" && "${FREELY_READONLY_VIEW:-0}" != "1" ]]; then
       log_error "agent-table: unable to resolve agent identity (agent_working empty) — fail-closed"
-      log_error "下一步：在 $PROJECT_ROOT/.freely/agent-table.toml 配置 manager/worker/reviewer 的 AI slot，并在 ~/.ai-auth/<slot> 放置凭据；然后运行 'freely doctor --project $PROJECT_ROOT' 复查。"
+      # raw-20261211T102209Z: the real root cause is often a missing DB RPC
+      # daemon (agent_working is read over its socket), not a missing slot.
+      local _db_sock; _db_sock="$(_db_rpc_socket_for_project "$PROJECT_ROOT")"
+      if [[ -n "$_db_sock" && ! -S "$_db_sock" ]]; then
+        log_error "根因：DB RPC daemon 未运行（socket 缺失: $_db_sock），agent_working 无法读取身份绑定，ACP 委派因此不可用。"
+        log_error "修复：先运行 'freely daemon start --project $PROJECT_ROOT'，再运行 'freely doctor --project $PROJECT_ROOT' 复查。"
+      else
+        log_error "下一步：在 $PROJECT_ROOT/.freely/agent-table.toml 配置 manager/worker/reviewer 的 AI slot，并在 ~/.ai-auth/<slot> 放置凭据；然后运行 'freely doctor --project $PROJECT_ROOT' 复查。"
+      fi
       return 1
     fi
 
@@ -24834,6 +24855,17 @@ DOCTOR_HELP
   done
   project="$(resolve_project_or_fail "$project" 1)"
   check_python_yaml_or_warn
+
+  # ── DB RPC / daemon diagnosis (raw-20261211T102209Z) ───────────────────
+  # agent_working identity and ACP delegation are read over this socket.
+  # harness-status can be all green while delegation is impossible because
+  # the daemon is down — make that distinction explicit and actionable.
+  local _doctor_db_sock; _doctor_db_sock="$(_db_rpc_socket_for_project "$project")"
+  if [[ -n "$_doctor_db_sock" && -S "$_doctor_db_sock" ]]; then
+    echo "db_rpc_socket: ready ($_doctor_db_sock)"
+  else
+    echo "db_rpc_socket: MISSING ($_doctor_db_sock) — ACP delegation unavailable; run 'freely daemon start --project $project'"
+  fi
 
   # ── Config schema diagnosis (raw-20261104T075810Z / #4159) ─────────────
   # Diagnostic-only: doctor is a report command, so a broken config is

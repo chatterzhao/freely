@@ -4,11 +4,11 @@
 Gitee v5 GET /search/issues rejects state=all with HTTP 400, which made
 GiteeHandler.search_raw_issue return {} and blocked wt-create --source platform.
 
-Desired contract:
-  * two server-side reads: state=open and state=closed (never all);
-  * results merged and filtered by canonical identity title;
+Desired contract (raw-20261211T141947Z):
+  * ONE state-less server-side read (state=''), never state=all;
+  * results filtered by canonical identity title;
   * any read failure -> None (unknown), never a fabricated absence;
-  * two confirmed empty reads -> {"matches": []}.
+  * a confirmed empty read -> {"matches": []}.
 """
 import importlib.util
 import json
@@ -54,39 +54,36 @@ class GiteeSearchStateTests(unittest.TestCase):
                 "html_url": f"https://gitee.com/zhaoquan/freely/issues/{number}",
                 "state": state}
 
-    def test_AT001_uses_open_and_closed_not_all(self):
-        """AT-001: exactly two reads, state in {open, closed}, never all."""
-        self._queue(FakeResult([self._issue("IL1", IDENTITY_TITLE)]),
-                    FakeResult([]))
+    def test_AT001_uses_state_less_not_all(self):
+        """AT-001: exactly ONE state-less read (state=''), never all."""
+        self._queue(FakeResult([self._issue("IL1", IDENTITY_TITLE)]))
         self.handler.search_raw_issue(RAW_KEY)
         states = [c[c.index("--state") + 1] for c in self.calls]
-        self.assertEqual(len(self.calls), 2, f"expected 2 reads, got {self.calls}")
-        self.assertEqual(states, ["open", "closed"], states)
+        self.assertEqual(len(self.calls), 1, f"expected 1 read, got {self.calls}")
+        self.assertEqual(states, [""], states)
         self.assertNotIn("all", states)
 
     def test_AT002_read_failure_is_unknown_not_absence(self):
         """AT-002: a failed read must yield None, never {'matches': []}."""
-        self._queue(FakeResult([]), FakeResult(returncode=1, stdout=""))
+        self._queue(FakeResult(returncode=1, stdout=""))
         result = self.handler.search_raw_issue(RAW_KEY)
         self.assertIsNone(result, "read failure must stay unknown (None)")
 
     def test_AT003_closed_identity_issue_is_merged(self):
-        """AT-003: identity-title issue from closed search is merged."""
-        self._queue(FakeResult([]),
-                    FakeResult([self._issue("IL2", IDENTITY_TITLE, state="closed")]))
+        """AT-003: identity-title issue from one state-less read is matched."""
+        self._queue(FakeResult([self._issue("IL2", IDENTITY_TITLE, state="closed")]))
         found = self.handler.search_raw_issue(RAW_KEY)
         matches = (found or {}).get("matches") or []
         self.assertEqual([m["issue_number"] for m in matches], ["IL2"])
-        self.assertEqual(len(self.calls), 2)
+        self.assertEqual(len(self.calls), 1)
 
     def test_AT003_confirmed_empty_is_empty_matches(self):
-        self._queue(FakeResult([]), FakeResult([]))
+        self._queue(FakeResult([]))
         self.assertEqual(self.handler.search_raw_issue(RAW_KEY), {"matches": []})
 
     def test_AT003_body_reference_not_identity(self):
         self._queue(
             FakeResult([self._issue("IL3", f"mentions raw-{RAW_KEY} in body")]),
-            FakeResult([]),
         )
         found = self.handler.search_raw_issue(RAW_KEY)
         self.assertEqual((found or {}).get("matches"), [])
