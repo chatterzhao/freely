@@ -26,7 +26,7 @@ session_refs: []
 platform_state: open
 promoted_children: []
 source_candidate: docs/B1-docs/raw-20261211T100443Z/candidates.md#C-20261211T100443Z-A
-completed_at: ''
+completed_at: '2026-12-11T14:31:00Z'
 closeout_note: ''
 severity: P1
 ---

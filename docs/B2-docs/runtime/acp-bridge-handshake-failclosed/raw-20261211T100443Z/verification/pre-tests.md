@@ -12,6 +12,7 @@
 - target_lane: feature-local
 - promotion_gate: develop_merge
 - task_refs: T-001
+- blocker: none
 - case_design: 临时目录放一个只读 stdin 永不回应的假 ACP 二进制；FREELY_ACP_HANDSHAKE_TIMEOUT=2 运行 acp-bridge.py start --foreground；断言 12s 内退出、rc!=0、诊断码、无残留、handoff 记录 to=owner_lane
 - target_environment: fix/raw-20261211T100443Z-acp-bridge-hang
 - required_evidence: OK_FAST_FAIL / OK_NO_ORPHAN / OK_DIAGNOSTIC / OK_OWNER_LANE_HANDOFF 四行
@@ -35,10 +36,11 @@
 - target_lane: feature-local
 - promotion_gate: develop_merge
 - task_refs: T-002
+- blocker: none
 - case_design: 直接 import harness_status.capabilities_for/role_requirements，对 supported=true 与 false 两种声明断言；读取真实 tool-registry.toml 断言 opencode/hwdevspace 声明 false
 - target_environment: fix/raw-20261211T100443Z-acp-bridge-hang
 - required_evidence: OK_SUPPORTED_SATISFIED / OK_UNSUPPORTED_DEGRADED / OK_REGISTRY_DECLARES
-- evidence_level: unit
+- evidence_level: mock
 - artifact_ref: docs/B2-docs/runtime/acp-bridge-handshake-failclosed/raw-20261211T100443Z/verification/test-evidence/acceptance-2.log
 - test_command: python3 docs/system/workspace/scripts/tests/unit/test-harness-acp-handshake-declared.py
 - expected_output: OK_SUPPORTED_SATISFIED / OK_UNSUPPORTED_DEGRADED / OK_REGISTRY_DECLARES

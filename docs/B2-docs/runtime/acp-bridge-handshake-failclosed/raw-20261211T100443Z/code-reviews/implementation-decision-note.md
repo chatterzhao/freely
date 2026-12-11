@@ -1,7 +1,22 @@
 # Implementation Decision Note: I-20261211T100443Z-A
 
+## issue_id
+- issue_id: I-20261211T100443Z-A
+
 ## Decision
-采纳 B1 Option B：运行时 fail-closed + 声明层诚实化 + 交接可观测；不适配 opencode/hwcloud 真实协议。
+- decision: 采纳 B1 Option B：运行时 fail-closed + 声明层诚实化 + 交接可观测；不适配 opencode/hwcloud 真实协议。
+
+## why_this
+- why_this: dogfood 实测握手挂起导致 agent 无法自主委派，必须在握手不可达时快速失败且诚实降级能力声明。
+
+## alternatives_considered
+- alternatives_considered: 适配 opencode/hwcloud 真实 ACP 协议（协议漂移风险高 + token 约束，否决）；硬超时 fail-closed + 声明降级（采纳）。
+
+## boundary_non_goals
+- boundary_non_goals: 不实现真实 ACP 协议适配；不改 claude/codex 握手路径；不改 pr-review-guarded 的 manual_required 行为。
+
+## residual_risk
+- residual_risk: harness_config 第二套能力模型未对齐（已提 raw-20261211T142429Z 跟踪）；opencode/hwcloud 未来若支持握手需把 handshake_supported 升 true。
 
 ## Changes
 1. `acp-bridge.py` + `acp_failclosed.py`（新模块）

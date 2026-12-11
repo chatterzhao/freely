@@ -5,4 +5,4 @@
 3. [x] RED：复现握手无响应挂起 + harness-status 假 satisfied（测试失败）
 4. [x] DEV：握手硬超时 fail-closed + 清场 + 交接记录 + 能力声明降级
 5. [x] GREEN：回归测试通过 + test-gate 证据绑定
-6. [ ] PR 生命周期：pr-create → pr-review → pr-merge → wt-close
+6. [x] PR 生命周期：pr-create → pr-review → pr-merge → wt-close
