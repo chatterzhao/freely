@@ -1,0 +1,1 @@
+PASS AT-003: no direct gh api / curl calls; platform-adapter compiles
