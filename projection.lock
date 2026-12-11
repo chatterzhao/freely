@@ -309,7 +309,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-merge-guarded",
       "target": "bin/pr-merge-guarded",
-      "sha256": "659f3340267e458374d9e861ef387bb98c1db20044d7aadf3961a288ee598ea5",
+      "sha256": "014ef236c324863c60ac07c16d7b4a2214062c65d90b236c7dd091738326a10c",
       "mode": "delegate",
       "note": "exec projection"
     },
