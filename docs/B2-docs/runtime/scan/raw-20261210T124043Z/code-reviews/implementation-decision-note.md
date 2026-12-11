@@ -1,7 +1,7 @@
 ---
 issue_id: I-20261210T124043Z-A
 issue_path: docs/B2-docs/runtime/scan/raw-20261210T124043Z/issues/I-20261210T124043Z-A.md
-phase_state: in_dev
+phase_state: completed
 ---
 
 - issue_id: I-20261210T124043Z-A
