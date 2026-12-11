@@ -1,0 +1,22 @@
+# Candidates
+## C-20261211T082251Z-A: pr-merge PR 生命周期按角色
+- candidate_format_version: v2
+- title: verdict/PR号/close-pr 改用 primary 平台
+- status: promoted
+- design_verdict: bug（角色硬编码）
+- anchor_refs:
+  - docs/system/workspace/scripts/worktree/pr-merge-guarded
+  - .freely/config.toml
+- decision_reason: 入口仓不参与 PR 生命周期，硬编码会假阻塞/假放行且漏关主仓 PR
+- next_action: B2 + RED/GREEN
+- revisit_trigger: N/A
+- acceptance_criteria:
+  - primary=gitee 时 verdict 从 origin(primary remote) 读
+  - close-pr 使用 gitee 平台名
+  - github-only gh 兜底仅在 primary=github 时生效
+- promotion_gate: B1 判定继续
+- open_questions: []
+- promoted_issue_id: I-20261211T082251Z-A
+- promoted_issue_path: docs/B2-docs/platform/pr-lifecycle-roles/raw-20261211T082251Z/issues/I-20261211T082251Z-A.md
+- milestone: M-20261211T082251Z-A
+- session_refs: []

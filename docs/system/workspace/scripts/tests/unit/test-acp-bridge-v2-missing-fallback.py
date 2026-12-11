@@ -19,7 +19,7 @@ def _run(acp_bridge_source: Path) -> tuple[int, str]:
     try:
         shutil.copy2(acp_bridge_source, tmp / "acp-bridge.py")
         runtime = ROOT / "docs/system/workspace/scripts/runtime"
-        for name in ("acp_usage.py", "acp_permission.py"):
+        for name in ("acp_usage.py", "acp_permission.py", "acp_failclosed.py"):
             src = runtime / name
             if src.exists():
                 shutil.copy2(src, tmp / name)

@@ -20,6 +20,8 @@
   <rect id="story-task-role-required" x="55" y="202" width="690" height="18" fill="#fff" stroke="#2e7d32" stroke-width="1" rx="2"/>
   <text x="65" y="215" fill="#333">task-role-required</text>
   <rect id="epic-acp" x="35" y="228" width="730" height="152" fill="#fce4ec" stroke="#c62828" stroke-width="2" rx="4"/>
+  <rect id="story-harness-capability-model-alignment" x="55" y="366" width="690" height="18" fill="#fff" stroke="#c62828" stroke-width="1" rx="2"/>
+  <text x="65" y="379" fill="#333">harness-capability-model-alignment</text>
   <text x="50" y="244" font-size="14" font-weight="bold" fill="#c62828">acp</text>
   <rect id="story-acp-bridge-crash-resilience" x="55" y="254" width="690" height="18" fill="#fff" stroke="#c62828" stroke-width="1" rx="2"/>
   <text x="65" y="267" fill="#333">acp-bridge-crash-resilience</text>
@@ -172,6 +174,8 @@
   <rect id="story-doctor-source-mode" x="55" y="1238" width="690" height="18" fill="#fff" stroke="#e65100" stroke-width="1" rx="2"/>
   <text x="65" y="1251" fill="#333">doctor-source-mode</text>
   <rect id="epic-git-worktree" x="35" y="1240" width="730" height="170" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" rx="4"/>
+  <rect id="story-merge-guard" x="55" y="1390" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="1403" fill="#333">merge-guard</text>
   <text x="50" y="1256" font-size="14" font-weight="bold" fill="#1565c0">git-worktree</text>
   <rect id="story-branch-pr" x="55" y="1266" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
   <text x="65" y="1279" fill="#333">branch-pr</text>
@@ -508,12 +512,18 @@
   <rect id="story-credential-readiness" x="55" y="3650" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3663" fill="#333">credential-readiness</text>
   <rect id="epic-platform-sync" x="35" y="3680" width="730" height="44" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2" rx="4"/>
+  <rect id="story-pr-plan-intake-role" x="55" y="3718" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="3731" fill="#333">pr-plan-intake-role</text>
   <text x="50" y="3696" font-size="14" font-weight="bold" fill="#7b1fa2">platform-sync</text>
+  <rect id="story-doing-release-on-close" x="55" y="3699" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
+  <text x="65" y="3712" fill="#333">doing-release-on-close</text>
   <rect id="story-close-merged" x="55" y="3706" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
   <rect id="story-b0-broad-search" x="55" y="3715" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
   <text x="65" y="3728" fill="#333">b0-broad-search</text>
   <text x="65" y="3719" fill="#333">close-merged</text>
   <rect id="epic-runtime" x="35" y="3732" width="730" height="746" fill="#e0f2f1" stroke="#00695c" stroke-width="2" rx="4"/>
+  <rect id="story-acp-bridge-handshake-failclosed" x="55" y="4474" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4487" fill="#333">acp-bridge-handshake-failclosed</text>
   <rect id="story-config" x="55" y="4460" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4473" fill="#333">config</text>
   <text x="50" y="3748" font-size="14" font-weight="bold" fill="#00695c">runtime</text>
@@ -725,6 +735,8 @@
   <text x="65" y="5033" fill="#333">entry-doc</text>
   <rect id="epic-worktree" x="35" y="5070" width="730" height="60" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" rx="4"/>
   <text x="50" y="5086" font-size="14" font-weight="bold" fill="#1565c0">worktree</text>
+  <rect id="story-package-allowlist" x="55" y="5110" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="5123" fill="#333">package-allowlist</text>
   <rect id="story-develop-ref-sync" x="55" y="5090" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
   <text x="65" y="5103" fill="#333">develop-ref-sync</text>
   <rect id="story-closeout-platform-truth" x="55" y="5108" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
@@ -746,13 +758,37 @@
   <rect id="story-acp-bridge-fallback" x="55" y="4470" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4483" fill="#333">acp-bridge-fallback</text>
   <rect id="epic-cli" x="35" y="5400" width="730" height="60" fill="#eceff1" stroke="#455a64" stroke-width="2" rx="4"/>
+  <rect id="story-init-acp-binary-detect" x="55" y="5452" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>
+  <text x="65" y="5465" fill="#333">init-acp-binary-detect</text>
   <text x="50" y="5416" font-size="14" font-weight="bold" fill="#455a64">cli</text>
   <rect id="story-harness-status" x="55" y="5420" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="5433" fill="#333">harness-status</text>
+  <rect id="story-init-help-flags" x="55" y="5440" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="5453" fill="#333">init-help-flags</text>
+  <rect id="story-feedback-platform-config" x="55" y="5444" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="5457" fill="#333">feedback-platform-config</text>
+  <rect id="story-init-db-daemon-gate" x="55" y="5448" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="5461" fill="#333">init-db-daemon-gate</text>
+  <rect id="story-init-ai-param" x="55" y="5450" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="5463" fill="#333">init-ai-param</text>
+  <rect id="story-test-gate" x="55" y="5438" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="5451" fill="#333">test-gate</text>
   <rect id="story-package-allowlist-commands" x="55" y="4472" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4485" fill="#333">package-allowlist-commands</text>
   <rect id="story-develop-push-platform-sync" x="55" y="4474" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4487" fill="#333">develop-push-platform-sync</text>
   <rect id="story-develop-push-rev-parse-cr" x="55" y="4476" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4489" fill="#333">develop-push-rev-parse-cr</text>
+  <rect id="story-wt-create-platform-roles" x="55" y="4477" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4490" fill="#333">wt-create-platform-roles</text>
+  <rect id="story-milestone-calibration" x="55" y="4475" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4488" fill="#333">milestone-calibration</text>
+  <rect id="story-foreign-merge-attribution" x="55" y="5126" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="5139" fill="#333">foreign-merge-attribution</text>
+  <rect id="story-meta-scaffold" x="55" y="5322" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
+  <text x="65" y="5335" fill="#333">meta-scaffold</text>
+  <rect id="story-pr-lifecycle-roles" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#ad1457" stroke-width="1" rx="2"/>
+  <text x="65" y="3673" fill="#333">pr-lifecycle-roles</text>
+  <rect id="story-gitee-primary-merge-gates" x="55" y="4473" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4486" fill="#333">gitee-primary-merge-gates</text>
 </svg>

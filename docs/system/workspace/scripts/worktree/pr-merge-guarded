@@ -17,6 +17,16 @@ cd "$PROJECT_ROOT" || { echo "ERROR: cannot cd to PROJECT_ROOT=$PROJECT_ROOT" >&
 # Platform roles (raw-20261207T072749Z); fallback = today's all-remotes.
 _roles_helper="$PROJECT_ROOT/docs/system/workspace/scripts/runtime/platform-roles.sh"
 if [[ -f "$_roles_helper" ]]; then source "$_roles_helper"; else freely_platform_code_remotes() { git -C "$PROJECT_ROOT" remote 2>/dev/null || true; }; freely_ci_branch_push_best_effort() { :; }; fi
+# raw-20261211T082251Z: PR lifecycle facts (verdict, PR number, close) live on
+# the authoritative/primary platform, never on the intake platform. Derive both
+# names from platform roles so a gitee-primary / github-intake project does not
+# read verdicts or close PRs on the wrong platform.
+# freely_platform_primary() resolves to the git remote name; the adapter's
+# close-pr needs the *platform* name, read from the canonical config key.
+_PM_PRIMARY_PLATFORM="$(grep -E '^\s*FREELY_PRIMARY_PLATFORM\s*=' "$PROJECT_ROOT/.freely/config.toml" 2>/dev/null | sed 's/^[^=]*=\s*"\?//;s/"\s*$//' | head -1 || true)"
+_PM_PRIMARY_REMOTE="$(freely_platform_primary "$PROJECT_ROOT" 2>/dev/null || true)"
+[[ -n "$_PM_PRIMARY_REMOTE" ]] || _PM_PRIMARY_REMOTE="$(freely_platform_code_remotes "$PROJECT_ROOT" 2>/dev/null | head -1 || true)"
+[[ -n "$_PM_PRIMARY_REMOTE" ]] || _PM_PRIMARY_REMOTE="github"
 # ── Verdict contract (#4150) ─────────────────────────────────────────────
 # The merge gate must READ the review verdict, not treat "file exists" as
 # "review passed". The parser + decision live in exactly one helper, loaded
@@ -498,6 +508,28 @@ cleanup_guarded_state() {
   state_file="$(guarded_state_path)"
   rm -f "$state_file"
 }
+# raw-20261211T014924Z: another agent may have advanced the remote develop
+# while issue-sync + gates ran. A plain `git push` then becomes non-fast-forward
+# and the pre-push hook mislabels it as a force push, leaving a dangling local
+# merge commit. Re-fetch and reconcile before pushing.
+reconcile_develop_before_push() {
+  local remote="$1"
+  if ! git fetch "$remote" develop >/dev/null 2>&1; then
+    echo "[MERGE-GUARD] warning: cannot fetch $remote/develop before push" >&2
+    return 1
+  fi
+  local behind
+  behind="$(git rev-list --count "HEAD..$remote/develop" 2>/dev/null || echo 0)"
+  if (( behind > 0 )); then
+    echo "[MERGE-GUARD] develop behind $remote/develop by $behind; merging remote before push"
+    if ! git merge --no-edit "$remote/develop" >/dev/null 2>&1; then
+      echo "[MERGE-GUARD] $remote/develop merge failed; resolve conflicts before retrying" >&2
+      return 1
+    fi
+  fi
+  return 0
+}
+
 attempt_develop_push_followthrough_if_needed() {
   local target="$1"
   [[ "$target" == "develop" ]] || return 0
@@ -509,6 +541,7 @@ attempt_develop_push_followthrough_if_needed() {
 
   local failed_remotes=""
   for remote in $remotes; do
+    reconcile_develop_before_push "$remote" || { failed_remotes="$failed_remotes $remote"; continue; }
     [[ "$remote" == "all" ]] && continue
     echo "[MERGE-GUARD] pushing develop to $remote..."
     if git push "$remote" develop 2>&1; then
@@ -927,7 +960,10 @@ do_initial_merge() {
     fi
     # Legacy fallback: keep GitHub-only projects working when the adapter is
     # unavailable or cannot find the PR (backward compatibility, never a bypass).
-    if [[ "$pr_found" == "0" ]] && command -v gh &>/dev/null; then
+    # GitHub-only CLI fallback is lawful only when GitHub is the primary
+    # platform; on a gitee-primary project it would consult the intake platform
+    # for a PR that does not exist there (raw-20261211T082251Z).
+    if [[ "$pr_found" == "0" && ( -z "$_PM_PRIMARY_PLATFORM" || "$_PM_PRIMARY_PLATFORM" == "github" ) ]] && command -v gh &>/dev/null; then
       local gh_pr; gh_pr="$(gh pr list --head "$source_branch" --state OPEN --json number -q '.[0].number' 2>/dev/null || true)"
       [[ -n "$gh_pr" ]] && { echo "[MERGE-GUARD] PR gate: GitHub PR #$gh_pr exists"; pr_found=1; }
     fi
@@ -942,11 +978,12 @@ do_initial_merge() {
         _review_text="$(cat "$_review_file")"
       fi
       if [[ -z "$_review_text" ]]; then
-        git fetch github "$source_branch" 2>/dev/null || true
-        _remote_review="$(git ls-tree -r --name-only "refs/remotes/github/$source_branch" 2>/dev/null | grep "pr-review-raw-${_raw_key}.md" | head -1 || true)"
+        # Authoritative verdict lives on the primary code remote (raw-20261211T082251Z).
+        git fetch "$_PM_PRIMARY_REMOTE" "$source_branch" 2>/dev/null || true
+        _remote_review="$(git ls-tree -r --name-only "refs/remotes/$_PM_PRIMARY_REMOTE/$source_branch" 2>/dev/null | grep "pr-review-raw-${_raw_key}.md" | head -1 || true)"
         if [[ -n "$_remote_review" ]]; then
           _review_file="$_remote_review"
-          _review_text="$(git show "refs/remotes/github/$source_branch:$_remote_review" 2>/dev/null || true)"
+          _review_text="$(git show "refs/remotes/$_PM_PRIMARY_REMOTE/$source_branch:$_remote_review" 2>/dev/null || true)"
         fi
       fi
       [[ -z "$_review_text" ]] && { echo "[MERGE-GUARD] PR review missing. Run pr-review-guarded first." >&2; exit 1; }
@@ -969,30 +1006,33 @@ do_initial_merge() {
   fi
   # ── Local↔Remote sync check: local branch must match what's in the PR ──
   # Catches the case where local commits (review, fixes) weren't pushed to the PR.
-  git fetch github "$source_branch" 2>/dev/null || true
-  if git rev-parse --verify "refs/remotes/github/$source_branch" >/dev/null 2>&1; then
+  # raw-20261211T142309Z: the authoritative code remote is the platform-roles
+  # primary (e.g. origin=gitee), never the intake platform (github). Compare
+  # against the primary tracking ref so a branch pushed only to gitee is not
+  # mistaken for unpushed code because the github replica is stale.
+  git fetch "$_PM_PRIMARY_REMOTE" "$source_branch" 2>/dev/null || true
+  if git rev-parse --verify "refs/remotes/$_PM_PRIMARY_REMOTE/$source_branch" >/dev/null 2>&1; then
     local _local_head _remote_head
     _local_head=$(git rev-parse "$source_branch" 2>/dev/null || true)
-    _remote_head=$(git rev-parse "refs/remotes/github/$source_branch" 2>/dev/null || true)
+    _remote_head=$(git rev-parse "refs/remotes/$_PM_PRIMARY_REMOTE/$source_branch" 2>/dev/null || true)
     if [[ -n "$_local_head" && -n "$_remote_head" && "$_local_head" != "$_remote_head" ]]; then
       cat >&2 <<LOCAL_REMOTE_SYNC
 ╔══════════════════════════════════════════════════════════════╗
 ║  ⚠️  PR 分支与本地不一致 — 本地有未推送的提交                ║
 ╠══════════════════════════════════════════════════════════════╣
 ║  本地 $source_branch: $_local_head
-║  PR 远程: $_remote_head
+║  PR 远程 ($_PM_PRIMARY_REMOTE): $_remote_head
 ║                                                              ║
 ║  PR 中的代码 ≠ 你要合并的代码。以下提交未在 PR 中:             ║
 ║  \$(git log --oneline $_remote_head..$_local_head 2>/dev/null)
 ║                                                              ║
-║  请推送到 PR 分支后再合并:                                     ║
-║    git push github $source_branch                            ║
-║    git push origin $source_branch                            ║
+║  请推送到权威代码远端后再合并:                                ║
+║    git push $_PM_PRIMARY_REMOTE $source_branch               ║
 ╚══════════════════════════════════════════════════════════════╝
 LOCAL_REMOTE_SYNC
       exit 1
     fi
-    echo "[MERGE-GUARD] local↔remote sync: ✓ ($_local_head)"
+    echo "[MERGE-GUARD] local↔remote sync: ✓ ($_local_head via $_PM_PRIMARY_REMOTE)"
   fi
   # ── Dev↔Test consistency check ──
   # Source worktree-common.sh from the source branch's WORKTREE (not develop).
@@ -1029,7 +1069,7 @@ LOCAL_REMOTE_SYNC
   local merge_message; merge_message="$(render_merge_message "pr-merge-guarded" "$source_branch")"
   # ── Save PR number before merge so we can close it after success ──
   local _pr_number=""
-  if command -v gh &>/dev/null; then
+  if command -v gh &>/dev/null && [[ -z "$_PM_PRIMARY_PLATFORM" || "$_PM_PRIMARY_PLATFORM" == "github" ]]; then
     _pr_number="$(gh pr list --head "$source_branch" --state OPEN --json number -q '.[0].number' 2>/dev/null || true)"
   fi
   git fetch github "$target" 2>/dev/null || true; git fetch origin "$target" 2>/dev/null || true
@@ -1126,7 +1166,9 @@ MERGE_DIRTY
     if [[ -n "$_raw_key" && "$target" == "develop" ]]; then
       echo "[MERGE-GUARD] develop pushed; closing PR #$_pr_number via platform-adapter..."
       _adapter="${PROJECT_ROOT:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}/docs/system/workspace/scripts/sync/platform-adapter.py"
-      python3 "$_adapter" close-pr github "$_pr_number" 2>/dev/null || true
+      # Close the PR on the authoritative platform only; the intake platform
+      # carries issues, not PRs (raw-20261211T082251Z).
+      python3 "$_adapter" close-pr "${_PM_PRIMARY_PLATFORM:-github}" "$_pr_number" 2>/dev/null || true
     fi
     [[ "$continue_rc" -ne 0 ]] && echo "[MERGE-GUARD] warning: merge continue returned $continue_rc" >&2
     return 0

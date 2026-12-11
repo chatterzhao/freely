@@ -59,6 +59,8 @@ test_command = "claude -p 'say hi' --output-format text --dangerously-skip-permi
 
 [claude.acp]
 binary = "claude-agent-acp"
+# raw-20261211T100443Z: this binary completes the bridge initialize handshake.
+handshake_supported = true
 args = []
 install_method = "npm"
 download_url = "npm:@anthropic-ai/claude-agent-acp"
@@ -165,6 +167,8 @@ test_command = "codex exec 'say hi' --max-tokens 50"
 
 [codex.acp]
 binary = "codex-acp"
+# raw-20261211T100443Z: codex-acp speaks the bridge initialize handshake.
+handshake_supported = true
 args = []
 install_method = "github_release"
 download_url = "https://github.com/zed-industries/codex-acp/releases/download/v{version}/codex-acp-{version}-{triplet}.tar.gz"
@@ -270,6 +274,10 @@ test_command = "opencode run 'say hi' --pure"
 
 [opencode.acp]
 binary = "opencode"
+# raw-20261211T100443Z: `opencode acp` does not answer the bridge's initialize
+# handshake (dogfood hung >3min). Declared unsupported until protocol support
+# is implemented and validated; harness-status must not report satisfied=true.
+handshake_supported = false
 args = ["acp"]
 install_method = "npm"
 download_url = "npm:@anthropic-ai/opencode"
@@ -481,6 +489,8 @@ test_command = "opencode run 'say hi' --pure"
 
 [hwdevspace.acp]
 binary = "opencode"
+# raw-20261211T100443Z: inherits opencode's ACP binary; handshake unsupported.
+handshake_supported = false
 args = ["acp"]
 install_method = "npm"
 download_url = "npm:opencode-ai"

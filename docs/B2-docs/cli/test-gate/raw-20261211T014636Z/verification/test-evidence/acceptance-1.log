@@ -1,0 +1,15 @@
+# acceptance-1 evidence — test-test-gate-double-dash.py
+
+## RED (baseline: /codespace/freely develop)
+$ python3 <test> --project /codespace/freely
+[FAIL] S1 -- branch rebuilds command with printf %q
+[FAIL] S2 no $* argv flattening in cmd_run
+[PASS] S3 --command still takes precedence
+SUMMARY: 1 ok, 2 failed
+
+## GREEN (fixed worktree)
+$ python3 <test> --project <fix-wt>
+[PASS] S1 -- branch rebuilds command with printf %q
+[PASS] S2 no $* argv flattening in cmd_run
+[PASS] S3 --command still takes precedence
+SUMMARY: 3 ok, 0 failed
