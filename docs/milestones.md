@@ -1,3 +1,22 @@
+## M-20261210T132952Z-A
+- title: fix — bin/commands 执行位
+- status: active
+### candidate_issues
+1. `C-20261210T132952Z-A`
+- milestone: M-20261210T132952Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T132952Z-A`
+- promoted_issue_path: docs/B2-docs/command/commands-exec-bit/raw-20261210T132952Z/issues/I-20261210T132952Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T132952Z/candidates.md#C-20261210T132952Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T132952Z-A`
+- milestone: M-20261210T132952Z-A
+- status: completed
+- completed_at: '2026-12-11T10:50:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/command/commands-exec-bit/raw-20261210T132952Z/issues/I-20261210T132952Z-A.md
+
 ## M-20261211T082251Z-A
 - title: fix — pr-merge PR 生命周期按平台角色
 - status: active
