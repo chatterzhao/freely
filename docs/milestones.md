@@ -18,6 +18,23 @@
 - issue_path: docs/B2-docs/cli/init-fresh-project-no-rawkey/raw-20261211T154406Z/issues/I-20261211T154406Z-A.md
 - source_candidate: docs/B1-docs/raw-20261211T154406Z/candidates.md#C-20261211T154406Z-A
 
+## M-20261210T083002Z-A
+- title: fix — 补 harness validator overlay 回归测试
+- status: active
+### candidate_issues
+1. `C-20261210T083002Z-A`
+- milestone: M-20261210T083002Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083002Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/acp-tool-config/raw-20261210T083002Z/issues/I-20261210T083002Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083002Z/candidates.md#C-20261210T083002Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T083002Z-A`
+- milestone: M-20261210T083002Z-A
+- status: completed
+- issue_path: docs/B2-docs/tooling/acp-tool-config/raw-20261210T083002Z/issues/I-20261210T083002Z-A.md
+
 ## M-20261210T082831Z-A
 - title: fix — init 默认路径探测 ACP binary
 - status: active
