@@ -6448,11 +6448,13 @@
 - promoted_issue_path: docs/B2-docs/cli/test-gate/raw-20261211T014636Z/issues/I-20261211T014636Z-A.md
 - source_candidate: docs/B1-docs/raw-20261211T014636Z/candidates.md#C-20261211T014636Z-A
 ### committed_issues
+### completed_issues
 1. `I-20261211T014636Z-A`
 - milestone: M-20261211T014636Z-A
-- phase_state: in_dev
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-11T09:40:00Z'
 - issue_path: docs/B2-docs/cli/test-gate/raw-20261211T014636Z/issues/I-20261211T014636Z-A.md
-### completed_issues
 ## M-20261211T080409Z-A
 - title: fix — github 评论 id 形状对齐
 - status: active

@@ -50,3 +50,31 @@
 - red-green-status: green
 - status: passed
 - red_how: fix — 未修基线 argv 被拆分导致含空格参数失败
+
+## Unit
+- blocker_taxonomy: execution_pending_or_failed
+- acceptance_target: bin/test-gate cmd_run argv 重建逻辑
+- testing_layer: unit
+- target_environment: fix/raw-20261211T014636Z-test-gate-double-dash-argv
+- required_evidence: S1/S2/S3 静态断言 PASS
+1. `python3 docs/system/workspace/scripts/tests/test-test-gate-double-dash.py --project .`
+
+## Integration
+- blocker_taxonomy: execution_pending_or_failed
+- acceptance_target: 测试工位上复合命令与含空格参数经 `--` 传入后真实执行
+- testing_layer: integration
+- target_environment: test-pre-merge-20261211T014636Z-test-gate-double-dash-argv
+- required_evidence: rc=0、evidence 写入、SUMMARY 3 ok/0 failed
+1. `test-gate run --worktree <wt> -- bash -c 'python3 -c "print(1)" && python3 -c "print(2)"'`
+
+## End-to-End
+- blocker_taxonomy: execution_pending_or_failed
+- acceptance_target: fix → test-pre-merge → develop 晋级后 CLI 行为生效
+- testing_layer: end-to-end
+- target_environment: test-pre-merge → develop merge chain
+- required_evidence: guarded PR/merge 收据 + develop 上 `--` 执行不挂起
+1. pr-create/pr-review/pr-merge 全绿收据
+
+## Real-Environment
+- real_environment_status: pass
+- real_environment_reason: 真实 CLI `-- bash -c 'python3 -c ... && python3 -c ...'` 实跑 rc=0 且 evidence 写入，非模拟
