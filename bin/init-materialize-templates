@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Materialize templates/*.md.template into a project's docs/ (and, in --auto
+# mode, into explicit --intent/--constitution paths). Extracted from cmd_init
+# (raw-20261210T082641Z) so greenfield init can materialize before validating.
+set -uo pipefail
+self_root="${1:?self_root}" project="${2:?project}" intent="${3:-}" constitution="${4:-}"
+force="${5:-false}" auto_mode="${6:-false}"
+
+template_dir="$self_root/templates"
+[[ -d "$template_dir" ]] || exit 0
+mkdir -p "$project/docs"
+
+# pair format: template<TAB>destination
+pairs=""
+for tmpl in "$template_dir"/*.md.template; do
+  [[ -f "$tmpl" ]] || continue
+  base="${tmpl##*/}"
+  name="${base%.template}"
+  pairs+="$tmpl	$project/docs/$name\n"
+done
+# In --auto mode, also materialize the exact files the caller asked for when
+# they point outside docs/ and do not exist yet.
+if [[ "$auto_mode" == "true" ]]; then
+  for pair in "$intent	PROJECT_INTENT.md.template" "$constitution	CONSTITUTION.md.template"; do
+    dest="${pair%%	*}" tname="${pair#*	}"
+    [[ -n "$dest" ]] || continue
+    case "$dest" in "$project/docs/"*) continue ;; esac
+    src="$template_dir/$tname"
+    [[ -f "$src" ]] && pairs+="$src	$dest\n"
+  done
+fi
+
+printf '%b' "$pairs" | while IFS=$'\t' read -r src dest; do
+  [[ -n "${src:-}" && -n "${dest:-}" ]] || continue
+  if [[ -f "$dest" && "$force" != "true" ]]; then
+    printf '[INFO] skip: %s already exists (use --force to overwrite)\n' "$dest" >&2
+    continue
+  fi
+  mkdir -p "$(dirname "$dest")"
+  cp "$src" "$dest"
+  sed -i.bak "s/\$(project_name)/$(basename "$project")/g" "$dest"
+  rm -f "$dest.bak"
+  printf '[INFO] created: %s from template\n' "$dest" >&2
+done
+exit 0
