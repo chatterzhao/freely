@@ -1,3 +1,22 @@
+## M-20261211T071250Z-A
+- title: fix — 登记 commands.md 到打包清单
+- status: active
+### candidate_issues
+1. `C-20261211T071250Z-A`
+- milestone: M-20261211T071250Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T071250Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/package-allowlist-commands/raw-20261211T071250Z/issues/I-20261211T071250Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T071250Z/candidates.md#C-20261211T071250Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T071250Z-A`
+- milestone: M-20261211T071250Z-A
+- status: completed
+- completed_at: '2026-12-11T07:45:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/package-allowlist-commands/raw-20261211T071250Z/issues/I-20261211T071250Z-A.md
+
 ## M-20261210T140952Z-A
 - title: fix — acp-bridge v2 入口缺失时显式回退 legacy
 - status: active
@@ -6017,6 +6036,25 @@
 - issue_path: docs/B2-docs/platform-sync/b0-broad-search/raw-20261210T112340Z/issues/I-20261210T112340Z-A.md
 
 ### completed_issues
+
+## M-20261210T122017Z-A
+- title: fix — freely issue-index 子命令接线
+- status: active
+### candidate_issues
+1. `C-20261210T122017Z-A`
+- milestone: M-20261210T122017Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T122017Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/implementation-projection/raw-20261210T122017Z/issues/I-20261210T122017Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T122017Z/candidates.md#C-20261210T122017Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T122017Z-A`
+- milestone: M-20261210T122017Z-A
+- phase_state: completed
+- status: completed
+- completed_at: 2026-12-11T07:45:00Z
+- issue_path: docs/B2-docs/command-wrapper/implementation-projection/raw-20261210T122017Z/issues/I-20261210T122017Z-A.md
 
 ## M-20261210T113200Z-A
 - title: fix — governance-check 无 rg 时误报字段缺失

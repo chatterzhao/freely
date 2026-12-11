@@ -28,6 +28,7 @@ docs/system/workspace/session-lifecycle-protocol.md
 docs/system/workspace/project-agents-contract.md
 docs/system/workspace/README.md
 docs/system/workspace/scan-lifecycle-design.md
+docs/system/workspace/commands.md
 
 # Owner: tooling-maintainer — 入口脚本
 bin/
