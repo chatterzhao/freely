@@ -55,20 +55,30 @@ class HwdevspaceAcpAdapterTest(unittest.TestCase):
         self.assertEqual(tool, "hwdevspace", "slot prefix must resolve to hwdevspace tool")
         caps = self.harness._capabilities(tool, self.registry)
         self.assertTrue(caps, "hwdevspace must have capabilities in registry")
-        for cap in ("session_new", "resume", "tools", "skills"):
+        # raw-20261211T142429Z: handshake_supported=false -> ACP session caps
+        # are unsupported in BOTH capability models (no second semantics).
+        for cap in ("session_new", "resume", "fork"):
+            self.assertEqual(caps.get(cap), "unsupported",
+                             f"hwdevspace {cap} must be unsupported: {caps}")
+        self.assertIs(caps.get("acp_handshake"), False)
+        for cap in ("tools", "skills"):
             self.assertTrue(caps.get(cap) in (True, "native"),
                             f"hwdevspace missing capability {cap}: {caps}")
         health = self.harness._health(REPO_ROOT, tool, self.registry)
         self.assertTrue(health.get("ok"), f"hwdevspace ACP binary must be available: {health}")
 
     def test_03_role_requirements_satisfied(self) -> None:
-        """AT-003: all three agent roles' required capabilities are satisfied for hwdevspace."""
+        """AT-003: hwdevspace ACP session capabilities are honestly unsupported.
+
+        raw-20261211T142429Z: `opencode acp` does not complete the bridge
+        handshake, so ACP session caps must be unsupported in both models —
+        a false satisfied would let harness_select validate mis-delegate.
+        """
         tool = self.harness._tool("hwdevspace-account-default", self.registry)
         caps = self.harness._capabilities(tool, self.registry)
-        for role, required in self.harness.REQUIREMENTS.items():
-            for cap in required:
-                self.assertTrue(caps.get(cap) in (True, "native", "degraded"),
-                                f"role {role} cannot be satisfied: missing {cap} ({caps})")
+        for cap in ("session_new", "resume"):
+            self.assertEqual(caps.get(cap), "unsupported",
+                             f"role requirement {cap} not honestly unsupported: {caps}")
 
 
 if __name__ == "__main__":

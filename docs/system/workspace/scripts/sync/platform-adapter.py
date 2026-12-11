@@ -1220,10 +1220,18 @@ class GiteeHandler(PlatformHandler):
         return {"status": "labelled"}
 
     def remove_label(self, issue_number, label):
-        """Atomic DELETE /issues/{n}/labels/{name} (raw-20261208T061941Z)."""
+        """Atomic DELETE /issues/{n}/labels/{name} (raw-20261208T061941Z).
+
+        raw-20261210T050149Z: Gitee returns 404 `Labels not found` when the
+        label is already absent. That means "already released", not failure.
+        """
         r = self._run("label", "remove", str(issue_number), "--labels", label)
         if r.returncode != 0:
-            return {"status": "error", "error": r.stderr.strip()[:200]}
+            err = r.stderr.strip()[:200]
+            low = err.lower()
+            if "404" in err or "labels not found" in low:
+                return {"status": "unlabelled", "already_absent": True}
+            return {"status": "error", "error": err}
         return {"status": "unlabelled"}
 
     def get_issue_state(self, issue_number):
@@ -1532,6 +1540,29 @@ def configured_platforms() -> list[str]:
             project = resolved.stdout.strip() if resolved.returncode == 0 else os.getcwd()
         configured = str(read_config(project).get("FREELY_REPO_PLATFORMS", "")).strip()
     return list(dict.fromkeys(p.strip() for p in configured.split(",") if p.strip()))
+
+
+def role_env_with_config() -> dict:
+    """raw-20261211T144856Z: env wins, otherwise read roles from config.toml.
+
+    The shell wrappers export roles via platform-roles.sh, but Python callers
+    (e.g. guarded_pr_update) were invoked without those exports and silently
+    fell back to legacy all-platform behaviour — blocking a gitee-primary /
+    github-intake repository. Config is the same truth configured_platforms()
+    already uses for FREELY_REPO_PLATFORMS.
+    """
+    env = dict(os.environ)
+    project = env.get("FREELY_PROJECT_ROOT", "").strip()
+    if not project:
+        resolved = run_text(["git", "rev-parse", "--show-toplevel"],
+                            capture_output=True, text=True)
+        project = resolved.stdout.strip() if resolved.returncode == 0 else os.getcwd()
+    config = read_config(project)
+    for key in ("FREELY_PRIMARY_PLATFORM", "FREELY_INTAKE_PLATFORMS",
+                "FREELY_CI_PLATFORM", "FREELY_CI_REQUIRED"):
+        if not env.get(key) and config.get(key):
+            env[key] = str(config[key])
+    return env
 
 
 def detected_git_remote_platforms() -> list[str]:
@@ -1912,20 +1943,29 @@ def wt_claim_decision(raw_key: str) -> tuple[dict, int]:
             "message": "claim incomplete (degraded); proceeding with sync-debt"}, 1
 
 
-def release_doing(raw_key: str, *, human_authorized: bool = False, reason: str = "") -> dict:
+def release_doing(raw_key: str, *, human_authorized: bool = False, reason: str = "",
+                  for_close: bool = False) -> dict:
     """Remove the `doing` label from the authoritative claim set (wt-close / dropped).
 
     Mirrors ``claim_doing``: with roles configured, only the primary ever
-    carries the label, so release must only touch the primary. Ownership is
-    checked first (raw-20261209T104357Z): a claim that is not demonstrably
+    carries the label, so release normally touches only the primary. Ownership
+    is checked first (raw-20261209T104357Z): a claim that is not demonstrably
     ours may only be released with explicit human authorization.
+
+    raw-20261210T050149Z: on a successful CLOSE the close action itself is
+    authorization, so ``for_close=True`` treats a missing local claim as self
+    and sweeps every configured platform (to clear historical residue on
+    intake mirrors). An explicit ``other_session`` claim still needs human
+    authorization.
     """
     is_self, ownership_reason = claim_ownership_decision(raw_key)
+    if for_close and ownership_reason == "no_local_claim":
+        is_self, ownership_reason = True, "close_action_self"
     if not is_self and not human_authorized:
         return {"released": [], "blocked": True, "ownership": ownership_reason,
                 "reason": "not_owner; pass --human-authorized --reason '<original words>' to override",
                 "failures": {"ownership": "unauthorized_release"}}
-    platforms = _claim_platforms()
+    platforms = configured_platforms() if for_close else _claim_platforms()
     released: list[str] = []
     degraded: list[str] = []
     failures: dict[str, object] = {}
@@ -1966,6 +2006,13 @@ def close_issue(local_id: str, platform_ids: dict = None, close_reason: str = ""
             continue
         result = _safe(h.close_issue, issue_id, close_reason, comment_body)
         results[platform] = {**result, "best_effort": True} if best_effort else result
+    # raw-20261210T050149Z: closing authorizes doing release. Keep it inside
+    # the successful close path so every entry point (including lifecycle
+    # close-platforms / close-linked / close-multi) frees the label.
+    try:
+        release_doing(local_id, for_close=True, reason=close_reason or "closed")
+    except Exception as exc:  # noqa: BLE001 - release is best-effort after close
+        pass
     return results
 
 
@@ -2923,7 +2970,7 @@ def guarded_pr_update(
                               plan_platform_updates, recovery_for_plan)
 
     all_configured = configured_platforms()
-    roles = resolve_roles(all_configured, os.environ)
+    roles = resolve_roles(all_configured, role_env_with_config())
     platforms = [roles.primary] if roles.primary else all_configured
     detected = detected_git_remote_platforms()
     # A known intake/CI platform may exist as a git remote without receiving
@@ -2999,7 +3046,10 @@ def guarded_pr_update(
             }
 
     plan = plan_platform_updates(
-        configured_platforms=platforms, observations=observations
+        configured_platforms=platforms, observations=observations,
+        # raw-20261211T144856Z: intake platforms (e.g. read-only github) are
+        # observation-only; only the primary code platform may gate or be pushed.
+        primary_platform=roles.primary, intake_platforms=roles.intake,
     )
     if not plan["safe_to_execute"]:
         # Check B (raw-20261209T023737Z): when a same-key foreign PR exists, the
