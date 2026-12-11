@@ -18,16 +18,18 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T08:24:33Z'
-updated_at: '2026-12-11T16:36:14Z'
+updated_at: '2026-12-11T17:06:44Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children: []
 source_candidate: ''
 completed_at: '2026-12-11T16:40:00Z'
-closeout_note: 'dropped: 核心 AF_UNIX 是 raw-20261201T084708Z 的 known-and-deferred non_goal；init WARN 重复 raw-20261208T152209Z；契约/门禁缺口 owner 为 raw-20261210T082815Z (GH #5270)。三部分均有覆盖者，无独立 I-* owner。证据见 brainstorms.md 与双平台 comment。'
+closeout_note: 'dropped: 核心 AF_UNIX 是 raw-20261201T084708Z 的 known-and-deferred non_goal；init
+  WARN 重复 raw-20261208T152209Z；契约/门禁缺口 owner 为 raw-20261210T082815Z (GH #5270)。三部分均有覆盖者，无独立
+  I-* owner。证据见 brainstorms.md 与双平台 comment。'
 severity: P0
 ---
 
