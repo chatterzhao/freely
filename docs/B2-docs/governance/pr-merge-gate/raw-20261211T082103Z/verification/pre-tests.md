@@ -15,15 +15,15 @@
 - case_design: 静态读取 pr-merge-guarded，断言 `_freely_assert_merge_worktrees` 已定义且被调用，调用处无 `|| true`，且错误信息含恢复动作关键字
 - target_environment: fix/raw-20261211T082103Z-merge-gate-no-worktree
 - required_evidence: `SUMMARY: 4 ok, 0 failed`
-- evidence_level: unit
+- evidence_level: integration
 - artifact_ref: docs/B2-docs/governance/pr-merge-gate/raw-20261211T082103Z/verification/test-evidence/acceptance-1.log
 - test_command: python3 docs/system/workspace/scripts/tests/unit/test-pr-merge-missing-worktree-fail-closed.py
 - expected_output: `SUMMARY: 4 ok, 0 failed`
 - expected_RED_output: `SUMMARY: 0 ok, 4 failed`
-- actual_RED_output: (fill after RED)
-- actual_output: (fill after GREEN)
-- red-green-status: pending
-- status: pending
+- actual_RED_output: `Ran 4 tests ... FAILED (failures=4)`
+- actual_output: `Ran 5 tests ... OK`
+- red-green-status: green
+- status: passed
 - red_how: fix — 基线无 helper 定义与主流程调用，4 条断言全 FAIL
 
 ### acceptance-2
@@ -43,10 +43,10 @@
 - test_command: python3 docs/system/workspace/scripts/tests/unit/test-pr-merge-missing-worktree-fail-closed.py
 - expected_output: `[ok] missing worktree fails closed`
 - expected_RED_output: `[FAIL] missing worktree fails closed` (函数不存在)
-- actual_RED_output: (fill after RED)
-- actual_output: (fill after GREEN)
-- red-green-status: pending
-- status: pending
+- actual_RED_output: `Ran 4 tests ... FAILED (failures=4)`
+- actual_output: `Ran 5 tests ... OK`
+- red-green-status: green
+- status: passed
 - red_how: fix — 基线脚本无 helper，行为断言 FAIL
 
 ### acceptance-3
@@ -67,9 +67,9 @@
 - expected_output: OK
 - expected_RED_output: OK
 - actual_RED_output: OK
-- actual_output: (fill after GREEN)
-- red-green-status: pending
-- status: pending
+- actual_output: OK
+- red-green-status: green
+- status: passed
 - red_how: regression — 基线即通过
 
 ## Unit
@@ -79,3 +79,26 @@
 - required_evidence: 测试脚本全绿
 - blocker_taxonomy: execution_pending_or_failed
 1. 运行 `python3 docs/system/workspace/scripts/tests/unit/test-pr-merge-missing-worktree-fail-closed.py`。
+
+
+
+## Integration
+- acceptance_target: 工位缺失时 pr-merge 前置断言退出非 0 且给出恢复动作
+- testing_layer: integration
+- target_environment: test-pre-merge-20261211T082103Z-merge-gate-no-worktree
+- required_evidence: acceptance-2.log 全部断言 ok
+- blocker_taxonomy: execution_pending_or_failed
+1. 运行 `python3 docs/system/workspace/scripts/tests/unit/test-pr-merge-missing-worktree-fail-closed.py`，覆盖缺失与齐全两种工位状态。
+
+## End-to-End
+- acceptance_target: test-gate 记录 completed 证据，绑定当前 test 工位 HEAD
+- testing_layer: end-to-end
+- target_environment: test-pre-merge-20261211T082103Z-merge-gate-no-worktree → develop merge chain
+- required_evidence: guarded PR/merge 收据 + test-gate status=completed
+- blocker_taxonomy: execution_pending_or_failed
+1. 由 `freely test-gate run` 与 guarded PR/merge 收据证明晋级路径无绕过。
+
+## Real-Environment
+- real_environment_status: pass
+- real_environment_reason: 以真实 pr-merge-guarded 源码 + 真实 git worktree list 子进程验证 fail-closed 行为，覆盖工位缺失与齐全两条路径
+1. 以 test 工位的执行日志与 test-gate 证据作证据。

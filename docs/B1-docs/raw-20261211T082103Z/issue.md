@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261211T082103Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261211T082103Z-A
 platform_ids:
   gitee:
     issue_id: IL2606
@@ -14,19 +14,20 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/5425
     synced_at: ''
 primary_platform: github
-canonical_issue_path: ''
+canonical_issue_path: docs/B2-docs/governance/pr-merge-gate/raw-20261211T082103Z/issues/I-20261211T082103Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-11T08:21:18Z'
-updated_at: '2026-12-11T14:15:12Z'
+updated_at: '2026-12-11T16:25:00Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
 platform_state: open
-promoted_children: []
+promoted_children:
+- I-20261211T082103Z-A
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-11T16:25:00Z'
 closeout_note: ''
 severity: P1
 ---
