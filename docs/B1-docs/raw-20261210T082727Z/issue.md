@@ -14,12 +14,12 @@ canonical_issue_path: docs/B2-docs/config/acp-binary-registry/raw-20261210T08272
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T08:27:28Z'
-updated_at: '2026-12-11T07:18:39Z'
+updated_at: '2026-12-11T07:41:31Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261210T082727Z-A
 source_candidate: ''
