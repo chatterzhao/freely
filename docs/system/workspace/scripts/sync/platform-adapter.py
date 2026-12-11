@@ -1070,13 +1070,33 @@ class GitHubHandler(PlatformHandler):
             return None
 
     def list_issue_comments(self, issue_number: str) -> list[dict]:
-        data = self._gh_json(["issue", "view", str(issue_number), "--json", "comments"])
-        out = []
-        for c in (data or {}).get("comments", []) or []:
-            out.append({"id": c.get("id"), "author": c.get("author") or {},
-                        "association": c.get("authorAssociation", ""),
-                        "body": c.get("body", ""), "created_at": c.get("createdAt", "")})
-        return out
+        # raw-20261211T080409Z: gh `issue view --json comments` returns GraphQL
+        # node IDs (IC_kw...), but `delete_comment` (REST issues/comments/{id})
+        # and the module-level comment-delete contract require a NUMERIC id.
+        # Read via the REST list endpoint so the id we hand to the caller is
+        # directly usable by comment-delete; no implicit id translation later.
+        repo = self._repo()
+        if not repo:
+            return []
+        try:
+            r = run_text(
+                ["gh", "api", f"repos/{repo}/issues/{issue_number}/comments", "--paginate"],
+                capture_output=True, text=True, timeout=30,
+            )
+        except Exception:
+            return []
+        if r.returncode != 0 or not r.stdout.strip():
+            return []
+        try:
+            rows = json.loads(r.stdout)
+        except Exception:
+            return []
+        return [
+            {"id": str(c.get("id", "")), "author": c.get("user") or {},
+             "association": c.get("author_association", ""),
+             "body": c.get("body", ""), "created_at": c.get("created_at", "")}
+            for c in (rows or []) if str(c.get("id", "")).isdigit()
+        ]
 
     def list_pr_reviews(self, pr_number: str) -> list[dict]:
         data = self._gh_json(["pr", "view", str(pr_number), "--json", "reviews"])

@@ -6346,3 +6346,21 @@
 - status: completed
 - completed_at: '2026-12-11T08:12:00Z'
 - issue_path: docs/B2-docs/platform/platform-roles/raw-20261211T080419Z/issues/I-20261211T080419Z-A.md
+
+## M-20261211T080409Z-A
+- title: fix — github 评论 id 形状对齐
+- status: active
+### candidate_issues
+1. `C-20261211T080409Z-A`
+- milestone: M-20261211T080409Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T080409Z-A`
+- promoted_issue_path: docs/B2-docs/platform/github-adapter/raw-20261211T080409Z/issues/I-20261211T080409Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T080409Z/candidates.md#C-20261211T080409Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T080409Z-A`
+- milestone: M-20261211T080409Z-A
+- status: completed
+- completed_at: '2026-12-11T08:40:00Z'
+- issue_path: docs/B2-docs/platform/github-adapter/raw-20261211T080409Z/issues/I-20261211T080409Z-A.md
