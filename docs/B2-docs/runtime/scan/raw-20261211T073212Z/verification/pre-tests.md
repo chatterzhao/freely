@@ -21,10 +21,10 @@
 - expected_output: 3/3 passed
 - expected_RED_output: T1 FAIL — 函数不存在
 - actual_RED_output: T1 FAIL list_remote_claimed_keys missing；T2 FAIL 无 doing 分支；T3 FAIL 无 --include-claimed；0/3 passed
-- actual_output: (GREEN 阶段填写)
+- actual_output: T1 PASS 远端分支映射正确；T2 PASS doing 分支存在；T3 PASS --include-claimed 注册；3/3 passed
 - evidence_file: docs/B2-docs/runtime/scan/raw-20261211T073212Z/verification/test-evidence/acceptance-1.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker: none
 - red_how: fix — 基线无 list_remote_claimed_keys，import 失败即 FAIL
 
@@ -46,10 +46,10 @@
 - expected_output: T2/T3 PASS
 - expected_RED_output: T2/T3 FAIL — 基线无 doing 标记
 - actual_RED_output: T1 FAIL list_remote_claimed_keys missing；T2 FAIL 无 doing 分支；T3 FAIL 无 --include-claimed；0/3 passed
-- actual_output: (GREEN 阶段填写)
+- actual_output: T1 PASS 远端分支映射正确；T2 PASS doing 分支存在；T3 PASS --include-claimed 注册；3/3 passed
 - evidence_file: docs/B2-docs/runtime/scan/raw-20261211T073212Z/verification/test-evidence/acceptance-2.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker: none
 - red_how: fix — 基线 fresh 分支无条件 ready=true，断言 doing 失败
 
