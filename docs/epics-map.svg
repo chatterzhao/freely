@@ -768,6 +768,8 @@
   <text x="65" y="5461" fill="#333">doctor-db-rpc-diagnosis</text>
   <rect id="story-init-fresh-project-no-rawkey" x="55" y="5450" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>
   <text x="65" y="5463" fill="#333">init-fresh-project-no-rawkey</text>
+  <rect id="story-init-next-steps" x="55" y="5452" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>
+  <text x="65" y="5465" fill="#333">init-next-steps</text>
   <rect id="story-init-acp-binary-detect" x="55" y="5452" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>
   <text x="65" y="5465" fill="#333">init-acp-binary-detect</text>
   <text x="50" y="5416" font-size="14" font-weight="bold" fill="#455a64">cli</text>
