@@ -30,7 +30,7 @@ author: platform
 channel: gitee
 session_refs: []
 ---
-
+# [RAW-20261211T142309Z] fix: gitee-primary 配置下 pr-merge-guarded 多处硬编码 github 致受控合并被阻断
 <!-- freely-raw-meta: {"schema_version": "1", "local_id": "raw-20261211T142309Z", "kind": "raw", "phase_state": "proposed", "absorbed_into": "", "platform_ids": {}, "primary_platform": "gitee", "canonical_issue_path": "", "last_synced_comment_at": {}, "hash": "", "created_at": "2026-12-11T14:23:09Z", "updated_at": "2026-12-11T14:23:09Z", "intake_id": "", "author": "platform", "channel": "gitee", "session_refs": [], "platform_state": "open", "promoted_children": [], "source_candidate": "", "completed_at": "", "closeout_note": "", "severity": "P1"} -->
 <!-- workflow_kind: fix -->
 
