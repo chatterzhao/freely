@@ -462,6 +462,45 @@ def list_all_worktrees(project: Path) -> list[dict]:
     return wts
 
 
+def list_remote_claimed_keys(project: Path) -> dict[str, list[str]]:
+    """Map raw keys to remote fix/feature branches that already claim them.
+
+    raw-20261211T073212Z: a platform `doing` label is not the only claim
+    signal. Another session/device can push a `fix/raw-<key>-*` or
+    `feature/raw-<key>-*` branch and open a PR without ever adding the label
+    (or after the label was removed on completion). Treating such a key as
+    "1a_fresh" makes two agents build the same raw issue and produce a git
+    fork. Scan therefore marks these keys as remote-claimed (doing) and keeps
+    them out of the ready pool.
+
+    Read-only and fail-open: a remote read failure yields no claims so the
+    scan still works offline; the failure is surfaced via scan metadata.
+    """
+    claimed: dict[str, list[str]] = {}
+    pattern = re.compile(r"(?:fix|feature)/raw-(\d{8}T\d{4,6}Z)(?:-|$)")
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(project), "ls-remote", "--heads"],
+            capture_output=True, text=True, timeout=15,
+        )
+    except Exception:
+        return claimed
+    if result.returncode != 0:
+        return claimed
+    for line in result.stdout.splitlines():
+        parts = line.split("\t", 1)
+        if len(parts) != 2:
+            continue
+        ref = parts[1].strip()
+        if not ref.startswith("refs/heads/"):
+            continue
+        branch = ref[len("refs/heads/"):]
+        m = pattern.search(branch)
+        if m:
+            claimed.setdefault(m.group(1), []).append(branch)
+    return claimed
+
+
 # ── Platform access (via platform-adapter, no hardcoding) ───────────
 # The module file is named platform-adapter.py — the hyphen is a deliberate
 # convention (avoids clashing with an installed `platform_adapter` package),
@@ -781,7 +820,7 @@ def read_issues_dir(project: Path) -> list[dict]:
 
 # ── Main scan logic ──────────────────────────────────────────────────
 
-def scan(project: Path, label: str | None = None) -> dict:
+def scan(project: Path, label: str | None = None, include_claimed: bool = False) -> dict:
     """Run the full scan and return structured result."""
     timer = Timer()
     items: list[dict] = []
@@ -834,6 +873,11 @@ def scan(project: Path, label: str | None = None) -> dict:
     worktrees = list_all_worktrees(project)
     timer.mark("worktree_list")
 
+    # raw-20261211T073212Z: remote branches are a second claim signal beside
+    # the platform `doing` label. Keys already claimed by another session's
+    # pushed fix/feature branch are reported as doing (not ready) so managers
+    # do not start a duplicate worktree and fork the branch.
+    remote_claims = {} if include_claimed else list_remote_claimed_keys(project)
 
     a2a = A2AChecker(project)
     timer.mark("a2a_init")
@@ -1052,16 +1096,37 @@ def scan(project: Path, label: str | None = None) -> dict:
 
         # ── Category 1: not started ────────────────────────────────
         if platform_open:
-            # Check if it's a reopen (raw on develop exists from previous round)
-            # Already checked above — if raw_on_develop is True, we'd be in Cat 2
-            items.append({
-                "category": "1_not_started",
-                "subcategory": "1a_fresh",
-                "key": raw_key,
-                "ready": True,
-                "detail": "Platform OPEN, no local worktree or raw directory",
-                "next_action": f"[manager] wt-create --raw-key {raw_key} --source platform --kind fix",
-            })
+            # raw-20261211T073212Z: a pushed remote fix/feature branch is a
+            # claim even without a platform `doing` label. Exclude it from the
+            # ready pool so no duplicate worktree/PR is created.
+            remote_branches = remote_claims.get(raw_key, [])
+            if remote_branches:
+                items.append({
+                    "category": "1_not_started",
+                    "subcategory": "1c_remote_claimed",
+                    "key": raw_key,
+                    "ready": False,
+                    "doing": True,
+                    "claimed_by": "remote_branch",
+                    "remote_branches": remote_branches,
+                    "detail": "Remote fix/feature branch already claims this raw key",
+                    "next_action": (
+                        "[manager] skip — claimed by remote branch(es): "
+                        + ", ".join(remote_branches)
+                        + "; use doing handoff/abandon or wait for its PR to merge"
+                    ),
+                })
+            else:
+                # Check if it's a reopen (raw on develop exists from previous round)
+                # Already checked above — if raw_on_develop is True, we'd be in Cat 2
+                items.append({
+                    "category": "1_not_started",
+                    "subcategory": "1a_fresh",
+                    "key": raw_key,
+                    "ready": True,
+                    "detail": "Platform OPEN, no local worktree or raw directory",
+                    "next_action": f"[manager] wt-create --raw-key {raw_key} --source platform --kind fix",
+                })
         # ── Reopen case (1b): platform OPEN + raw on develop with terminal phase ──
         # This is handled above: if raw_on_develop and phase is terminal,
         # we check platform alignment. If actual state is OPEN, it's in 2a_state_mismatch.
@@ -1263,9 +1328,11 @@ if __name__ == "__main__":
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--label", default=None,
                     help="Filter scan candidates by label; default excludes doing-labeled issues")
+    ap.add_argument("--include-claimed", action="store_true",
+                    help="Include keys claimed by remote fix/feature branches (default excludes them)")
     args = ap.parse_args()
     project = Path(args.project)
-    result = scan(project, args.label)
+    result = scan(project, args.label, include_claimed=args.include_claimed)
 
     output_flags = ["--json"] if args.json else []
     if "--json" in output_flags or "-j" in output_flags:
