@@ -57,3 +57,8 @@ severity: P2
 拆解为以下任务:
 1. [I-20261210T132952Z-A](will-be-updated)
 
+
+#### resolution-20261211T105000Z
+- status: adopted
+- reason: 该评论为自动拆解为 I-20261210T132952Z-A 的镜像记录，已采纳并按 B1/B2→dev→test 流程实现 git 模式修正。
+- resolved_by: worker_01
