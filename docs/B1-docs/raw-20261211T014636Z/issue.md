@@ -9,12 +9,18 @@ platform_ids:
     issue_id: '5371'
     url: https://github.com/chatterzhao/freely/issues/5371
     synced_at: ''
+  gitee:
+    issue_id: IL20P5
+    url: https://gitee.com/zhaoquan/freely/issues/IL20P5
+    synced_at: '2026-12-11T08:50:56Z'
 primary_platform: github
 canonical_issue_path: docs/B2-docs/cli/test-gate/raw-20261211T014636Z/issues/I-20261211T014636Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-11T08:50:56Z'
+  gitee: '2026-12-11T08:50:56Z'
 hash: ''
 created_at: '2026-12-11T01:46:36Z'
-updated_at: '2026-12-11T09:10:00Z'
+updated_at: '2026-12-11T08:50:56Z'
 intake_id: ''
 author: platform
 channel: github
@@ -47,3 +53,11 @@ bin/test-gate 的 cmd_run 在 `--` 分支用 `command="\"` 把剩余位置参数
 仅修参数拼接，不改 machine-evidence 签名契约。
 
 > **Freely 治理**：这是 raw issue `raw-20261211T014636Z`。实现前请用 `wt-create --raw-key 20261211T014636Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+
+### comment-20261211T085051Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261211T014636Z-A"]
+
+拆解为以下任务:
+1. [I-20261211T014636Z-A](will-be-updated)
