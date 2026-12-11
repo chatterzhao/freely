@@ -773,10 +773,29 @@ def read_issues_dir(project: Path) -> list[dict]:
                 "platform_ids": extract_platform_ids(text),
                 "source_raw": fm.get("source_raw", ""),
                 "source_candidate": fm.get("source_candidate", ""),
+                "promoted_from": fm.get("promoted_from", ""),
                 "frontmatter": fm,
                 "metadata_validation_error": validation_error,
             })
     return issues
+
+
+def linked_parent_raw_key(i_iss: dict) -> str:
+    """Resolve the parent RAW key of a linked I-* issue.
+
+    B1 semantics (freely-doc-B1_IBM-execution:54): ``absorbed`` means the
+    claim was handed over to an I-*, NOT that the work finished. Read the
+    parent link from ``promoted_from`` (current I-* schema), then
+    ``source_raw`` (legacy), then the ``I-{raw_key}-{suffix}`` name.
+    """
+    for field in ("promoted_from", "source_raw"):
+        value = str(i_iss.get(field, "") or "").strip()
+        match = re.search(r"raw-(\d{8}T\d{4,6}Z)", value)
+        if match:
+            return match.group(1)
+    match = re.match(r"^I-(\d{8}T\d{4,6}Z)-[A-Z]$",
+                     str(i_iss.get("name", "") or ""))
+    return match.group(1) if match else ""
 
 
 # ── Main scan logic ──────────────────────────────────────────────────
@@ -1091,8 +1110,27 @@ def scan(project: Path, label: str | None = None) -> dict:
     # ── Also check I-* issues for non-terminal state ────────────────
     for i_iss in i_issues:
         phase = i_iss["phase_state"]
-        if phase not in LINKED_TERMINAL_PHASES:
-            items.append({
+        if phase in LINKED_TERMINAL_PHASES:
+            continue
+        # raw-20261210T124043Z: a non-terminal I-* is normally the legitimate
+        # in-progress state after the parent RAW was absorbed into it. Only
+        # report a mismatch when the parent RAW is *truly* finished (terminal
+        # and not absorbed, no active worktree) yet this child is still open.
+        parent_key = linked_parent_raw_key(i_iss)
+        parent = issues_by_raw.get(parent_key) if parent_key else None
+        if parent:
+            parent_phase = parent.get("phase_state", "")
+            if parent_phase == "absorbed":
+                # absorbed == handed off to I-*: work is expected to continue.
+                continue
+            if parent_phase not in RAW_TERMINAL_PHASES:
+                continue
+            if wt_by_raw.get(parent_key):
+                continue
+        else:
+            # No verifiable parent link -> cannot assert the parent is done.
+            continue
+        items.append({
                 "category": "2_document_misaligned",
                 "subcategory": "2a_non_terminal",
                 "key": i_iss["name"],

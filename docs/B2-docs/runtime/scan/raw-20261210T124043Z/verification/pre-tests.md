@@ -1,0 +1,52 @@
+# Pre-Tests: scan 按父 RAW 状态过滤在研 I-* 假任务
+- issue_id: I-20261210T124043Z-A
+
+## Acceptance Items
+
+### acceptance-1
+- id: AT-001
+- requirement: `linked_parent_raw_key` 从 promoted_from / source_raw / I-* 名称解析父 raw key
+- acceptance_target: raw 验收「先由 I-{raw_key}-A 或 source_raw 推导父 raw_key」
+- testing_layer: unit
+- surface_kind: unit
+- target_lane: feature-local
+- promotion_gate: develop_merge
+- task_refs: A1,A2
+- case_design: 构造三个 linked dict（promoted_from / source_raw / 仅 name=I-20261211T010203Z-A），断言分别返回 raw-...；无关系者返回空串
+- target_environment: fix-raw-20261210T124043Z-scan-i-parent-state（feature-local）
+- required_evidence: 全部断言 exit 0
+- evidence_level: mock
+- artifact_ref: docs/system/workspace/scripts/tests/unit/test-task-lifecycle-scan-parent-state.py
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-task-lifecycle-scan-parent-state.py
+- expected_output: `all parent-resolution assertions passed`，exit 0
+- expected_RED_output: ImportError / AttributeError（函数不存在），exit 1
+- actual_RED_output: `AttributeError: module 'tscan_parent_unit' has no attribute 'linked_parent_raw_key'`（见 test-evidence/acceptance-1-red.log）
+- actual_output: `all parent-resolution assertions passed`（见 test-evidence/acceptance-1-green.log）
+- red-green-status: green
+- status: passed
+- blocker: none
+- red_how: 在修复前运行，新函数尚未存在，导入失败
+
+### acceptance-2
+- id: AT-002
+- requirement: I-* 在父 RAW absorbed / 非终态 / 有 worktree / 关系未知时跳过，父 dropped 且无在研子项时仍上报
+- acceptance_target: raw 验收「假任务消除且真错位不漏」
+- testing_layer: integration
+- surface_kind: end_to_end
+- target_lane: premerge-integration
+- promotion_gate: develop_merge
+- task_refs: A3,A4
+- case_design: 以受控 fixture 调 scan()，断言父 absorbed 的 in_dev I-* 不在 items；父 dropped 且无 worktree 的非终态 I-* 仍在 items 且 subcategory=2a_non_terminal
+- target_environment: test-pre-merge-20261210T124043Z-scan-i-parent-state（premerge-integration）
+- required_evidence: 扫描断言全部 exit 0
+- evidence_level: integration
+- artifact_ref: docs/system/workspace/scripts/tests/test-freely-task-source-scan-parent-state.py
+- test_command: python3 docs/system/workspace/scripts/tests/test-freely-task-source-scan-parent-state.py
+- expected_output: `all parent-state scan assertions passed`，exit 0
+- expected_RED_output: 父 absorbed 的 I-* 仍出现在 items，AssertionError
+- actual_RED_output: `AssertionError: in-progress I-* with absorbed parent must be skipped`（见 test-evidence/acceptance-2-red.log）
+- actual_output: `all parent-state scan assertions passed`（见 test-evidence/acceptance-2-green.log）
+- red-green-status: green
+- status: passed
+- blocker: none
+- red_how: 修复前运行，原循环不查父状态，假任务仍在
