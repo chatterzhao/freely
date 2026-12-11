@@ -1,9 +1,10 @@
 test_defaults_when_no_args (__main__.PrCreateFlagTests.test_defaults_when_no_args) ... ok
 test_equals_form (__main__.PrCreateFlagTests.test_equals_form) ... ok
 test_flag_call_parses_each_value (__main__.PrCreateFlagTests.test_flag_call_parses_each_value) ... ok
+test_flags_win_over_positional (__main__.PrCreateFlagTests.test_flags_win_over_positional) ... ok
 test_positional_fallback_backward_compatible (__main__.PrCreateFlagTests.test_positional_fallback_backward_compatible) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.085s
+Ran 5 tests in 0.123s
 
 OK

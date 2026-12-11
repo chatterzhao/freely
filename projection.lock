@@ -301,7 +301,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-create-guarded",
       "target": "bin/pr-create-guarded",
-      "sha256": "0d5156fdab5e8dbed9b71c41e052a72a6af158f0092b0f5ee4094028e242a43b",
+      "sha256": "7251d6bbfdbe9000acc8b6adc37ca9f724fc85c628e7273097af59ed80cc9c53",
       "mode": "delegate",
       "note": "exec projection"
     },

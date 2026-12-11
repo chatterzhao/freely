@@ -30,7 +30,7 @@ esac
 # them while keeping the legacy positional interface backward-compatible.
 title=""
 body=""
-base="develop"
+base="__UNSET__"
 _pos=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -59,7 +59,8 @@ done
 # Flags win; positional args only fill what flags did not set.
 if [[ ${#_pos[@]} -gt 0 && -z "$title" ]]; then title="${_pos[0]}"; fi
 if [[ ${#_pos[@]} -gt 1 && -z "$body" ]]; then body="${_pos[1]}"; fi
-if [[ ${#_pos[@]} -gt 2 ]]; then base="${_pos[2]}"; fi
+if [[ ${#_pos[@]} -gt 2 && "$base" == "__UNSET__" ]]; then base="${_pos[2]}"; fi
+if [[ "$base" == "__UNSET__" ]]; then base="develop"; fi
 # raw-20261210T135849Z: unified argument parsing (END)
 
 echo "=== pr-create-guarded: $current_branch → $base ==="

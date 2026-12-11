@@ -96,6 +96,12 @@ class PrCreateFlagTests(unittest.TestCase):
         self.assertEqual(rc, 0, out)
         self.assertEqual((p.get("title"), p.get("body"), p.get("base")), ("", "", "develop"), out)
 
+    def test_flags_win_over_positional(self):
+        # ACP review found a third positional could override --base; flags must win.
+        rc, out, p = self._run("--base", "X", "T", "B", "Y")
+        self.assertEqual(rc, 0, out)
+        self.assertEqual((p.get("title"), p.get("body"), p.get("base")), ("T", "B", "X"), out)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

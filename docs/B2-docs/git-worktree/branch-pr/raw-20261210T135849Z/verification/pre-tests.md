@@ -17,7 +17,7 @@
 - expected_output: Ran N tests ... OK；包含 flag 解析、等号形式、位置回退、默认值全部 ok
 - expected_RED_output: AssertionError: unified argument parsing marker not found in pr-create-guarded
 - actual_RED_output: AssertionError: unified argument parsing marker not found in pr-create-guarded；Ran 0 tests ... FAILED (errors=1)，证明当前实现未解析 flags（bug 可复现）
-- actual_output: Ran 4 tests in 0.085s ... OK；test_flag_call_parses_each_value / test_equals_form / test_positional_fallback_backward_compatible / test_defaults_when_no_args 全部 ok
+- actual_output: Ran 5 tests ... OK；test_flag_call_parses_each_value / test_equals_form / test_positional_fallback_backward_compatible / test_defaults_when_no_args / test_flags_win_over_positional 全部 ok
 - evidence_file: docs/B2-docs/git-worktree/branch-pr/raw-20261210T135849Z/verification/test-evidence/acceptance-1.log
 - red-green-status: green
 - status: pass
