@@ -43,6 +43,9 @@ created_at: 2026-12-11
 - Q3 结构性冲突: 无。回退是同一 handler 内的能力补齐，不要求新工位或新流程。
 - Q4 门禁失配: 无。只补"有等效可读路径"的回退；真正不可读（list 也失败）仍返回 None → unknown → fail-closed。
 
+### 二元决策
+**二元决策：继续**（单一 candidate C-20261211T141602Z-A）。证据：https://gitee.com/zhaoquan/freely/issues/IL28KK 原文「仓库级私人令牌无权执行此操作」；证伪断言「仓库级 token 无 search 权限但 list 可用」经实测 `gitee-issue.py search` HTTP 403 / `list` 正常返回验证成立（证伪结论：断言为真）。
+
 ### 治理动作
 
 - **继续**：单一 candidate `C-20261211T141602Z-A` → B2 物化 I-* → RED（403 回退测试）→ GREEN → pr-create。
