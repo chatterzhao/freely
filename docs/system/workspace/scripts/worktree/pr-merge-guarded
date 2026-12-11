@@ -684,6 +684,42 @@ _attest_test_evidence_equivalent() {
   if [[ $rc -eq 0 ]]; then echo "[MERGE-GUARD] evidence carried forward: $result"; return 0; fi
   echo "[MERGE-GUARD] evidence stale; run: freely test-gate run --worktree $wt --command 'bin/test-all --ci'" >&2; printf '%s\n' "$result" >&2; return "$rc"
 }
+# raw-20261211T082103Z: a missing local dev/test worktree must never silently
+# skip the dev↔test, raw-reconciliation and test-evidence gates. Fail closed
+# with an actionable recovery path instead of relying on "worktree happens to
+# be absent". Non-raw branches have no worktree contract and are left alone.
+_freely_assert_merge_worktrees() {
+  local branch="$1" raw_key wt_list dev_wt test_wt
+  raw_key="$(printf '%s\n' "$branch" | grep -oE '[0-9]{8}T[0-9]{6}Z' | head -1 || true)"
+  [[ -n "$raw_key" ]] || return 0
+  wt_list="$(git worktree list --porcelain 2>/dev/null || true)"
+  dev_wt="$(printf '%s\n' "$wt_list" | awk -v br="refs/heads/$branch" '
+    $1=="worktree" { wt=$2 }
+    $1=="branch" && $2==br { print wt; exit }
+  ')"
+  test_wt="$(printf '%s\n' "$wt_list" | awk -v k="test-pre-merge-$raw_key" '
+    $1=="worktree" { wt=$2 }
+    $1=="branch" && $2 ~ k { print wt; exit }
+  ')"
+  if [[ -z "$dev_wt" || ! -d "$dev_wt" ]]; then
+    cat >&2 <<MISSING_DEV_WT
+[MERGE-GUARD] fail-closed: dev worktree for '$branch' (raw $raw_key) is missing.
+[MERGE-GUARD] no-local-worktree merges cannot bypass dev↔test consistency, raw reconciliation or test evidence.
+[MERGE-GUARD] recovery: recreate the dev worktree with 'freely wt-create --raw-key $raw_key--source platform --kind fix --slug <slug>', then rerun test evidence with 'freely test-gate run --worktree <test-wt>'.
+MISSING_DEV_WT
+    return 1
+  fi
+  if [[ -z "$test_wt" || ! -d "$test_wt" ]]; then
+    cat >&2 <<MISSING_TEST_WT
+[MERGE-GUARD] fail-closed: test-pre-merge worktree for raw $raw_key is missing.
+[MERGE-GUARD] no-local-worktree merges cannot bypass test evidence attestation.
+[MERGE-GUARD] recovery: recreate the test worktree with 'freely wt-create --raw-key $raw-key', then rerun 'freely test-gate run --worktree $test_wt --command bin/test-all --ci'.
+MISSING_TEST_WT
+    return 1
+  fi
+  echo "[MERGE-GUARD] local worktrees present: dev=$dev_wt test=$test_wt"
+  return 0
+}
 # _sync_issues_changed_in_merge: BEFORE merge, update issue phase_state
 # in the fix|feature worktree, then commit + push so the worktree stays clean.
 # Mirrors pr-review-guarded: review → commit → push → merge.
@@ -1034,6 +1070,11 @@ LOCAL_REMOTE_SYNC
     fi
     echo "[MERGE-GUARD] local↔remote sync: ✓ ($_local_head via $_PM_PRIMARY_REMOTE)"
   fi
+  # ── Local worktree presence gate (raw-20261211T082103Z) ──
+  # Fail closed before any merge when the dev/test worktrees are absent;
+  # otherwise the consistency, raw-reconciliation and evidence gates below
+  # are silently skipped and develop advances unverified.
+  _freely_assert_merge_worktrees "$source_branch" || exit 1
   # ── Dev↔Test consistency check ──
   # Source worktree-common.sh from the source branch's WORKTREE (not develop).
   # This avoids the chicken-egg problem: the worktree has the latest scripts.

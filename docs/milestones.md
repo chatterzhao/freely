@@ -18,6 +18,23 @@
 - issue_path: docs/B2-docs/cli/init-fresh-project-no-rawkey/raw-20261211T154406Z/issues/I-20261211T154406Z-A.md
 - source_candidate: docs/B1-docs/raw-20261211T154406Z/candidates.md#C-20261211T154406Z-A
 
+## M-20261210T083002Z-A
+- title: fix — 补 harness validator overlay 回归测试
+- status: active
+### candidate_issues
+1. `C-20261210T083002Z-A`
+- milestone: M-20261210T083002Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083002Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/acp-tool-config/raw-20261210T083002Z/issues/I-20261210T083002Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083002Z/candidates.md#C-20261210T083002Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T083002Z-A`
+- milestone: M-20261210T083002Z-A
+- status: completed
+- issue_path: docs/B2-docs/tooling/acp-tool-config/raw-20261210T083002Z/issues/I-20261210T083002Z-A.md
+
 ## M-20261210T082831Z-A
 - title: fix — init 默认路径探测 ACP binary
 - status: active
@@ -7331,6 +7348,24 @@
 - phase_state: completed
 - issue_path: docs/B2-docs/cli/init-db-daemon-gate/raw-20261210T082846Z/issues/I-20261210T082846Z-A.md
 
+## M-20261211T155247Z-A
+- title: fix — Platform sync batch 对齐 3 个 dropped 平台副本
+- status: active
+### candidate_issues
+1. `C-20261211T155247Z-A`
+- milestone: M-20261211T155247Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T155247Z-A`
+- promoted_issue_path: docs/B2-docs/cli/platform-sync-batch/raw-20261211T155247Z/issues/I-20261211T155247Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T155247Z/candidates.md#C-20261211T155247Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T155247Z-A`
+- milestone: M-20261211T155247Z-A
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-11T16:30:00Z'
+- issue_path: docs/B2-docs/cli/platform-sync-batch/raw-20261211T155247Z/issues/I-20261211T155247Z-A.md
 ## M-20261210T082712Z-A
 - title: fix — init 不再传递不存在的 --ai 参数
 - status: active
@@ -7352,6 +7387,30 @@
 - milestone: M-20261210T082712Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/cli/init-ai-param/raw-20261210T082712Z/issues/I-20261210T082712Z-A.md
+
+## M-20261211T082103Z-A
+- title: fix — pr-merge 无本地工位时 fail-closed
+- status: active
+### candidate_issues
+1. `C-20261211T082103Z-A`
+- milestone: M-20261211T082103Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T082103Z-A`
+- promoted_issue_path: docs/B2-docs/governance/pr-merge-gate/raw-20261211T082103Z/issues/I-20261211T082103Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T082103Z/candidates.md#C-20261211T082103Z-A
+### committed_issues
+1. `I-20261211T082103Z-A`
+- milestone: M-20261211T082103Z-A
+- phase_state: completed
+- status: completed
+- issue_path: docs/B2-docs/governance/pr-merge-gate/raw-20261211T082103Z/issues/I-20261211T082103Z-A.md
+### completed_issues
+1. `I-20261211T082103Z-A`
+- milestone: M-20261211T082103Z-A
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-11T16:25:00Z'
+- issue_path: docs/B2-docs/governance/pr-merge-gate/raw-20261211T082103Z/issues/I-20261211T082103Z-A.md
 
 
 
