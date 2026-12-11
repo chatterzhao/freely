@@ -1,3 +1,23 @@
+## M-20261210T082916Z-A
+- title: fix — config upsert 保留注释
+- status: active
+### candidate_issues
+1. `C-20261210T082916Z-A`
+- milestone: M-20261210T082916Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082916Z-A`
+- promoted_issue_path: docs/B2-docs/config/config-upsert-preserve/raw-20261210T082916Z/issues/I-20261210T082916Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082916Z/candidates.md#C-20261210T082916Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T082916Z-A`
+- milestone: M-20261210T082916Z-A
+- status: completed
+- completed_at: '2026-12-11T18:52:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/config/config-upsert-preserve/raw-20261210T082916Z/issues/I-20261210T082916Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082916Z/candidates.md#C-20261210T082916Z-A
+
 ## M-20261211T101019Z-A
 - title: fix — pr-create gate 基线切 origin ref
 - status: active

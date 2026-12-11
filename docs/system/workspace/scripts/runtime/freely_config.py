@@ -94,7 +94,10 @@ def _toml_quote(value: Any) -> str:
     if isinstance(value, (list, tuple)):
         return "[" + ", ".join(_toml_quote(item) for item in value) + "]"
     s = str(value)
-    s = s.replace("\\", "\\\\").replace('"', '\\"')
+    # raw-20261210T082916Z: escape control characters too, otherwise a value
+    # containing a newline produces invalid TOML that tomllib rejects.
+    s = (s.replace("\\", "\\\\").replace('"', '\\"')
+           .replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t"))
     return f'"{s}"'
 
 
@@ -131,7 +134,9 @@ def dict_to_toml(data: dict[str, Any], comments: dict[str, str] | None = None) -
 def write_config_toml(project: str, data: dict[str, Any]) -> None:
     path = config_toml_path(project)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(dict_to_toml(data), encoding="utf-8")
+    # raw-20261210T082916Z: the old unconditional write above made every
+    # upsert wipe the annotated template before the branch below could seed
+    # it. Write once, only in the branch that needs it.
     if not data:
         # raw-20261209T065642Z: a bare init-toml must not drop the annotated
         # example (platform/role documentation); seed from the template.
@@ -145,13 +150,27 @@ def write_config_toml(project: str, data: dict[str, Any]) -> None:
 
 
 def upsert_config_toml(project: str, key: str, value: str) -> None:
+    """Set one key without rewriting the file (preserves template comments).
+
+    raw-20261210T082916Z: init upserts six keys into the annotated template;
+    a full dict_to_toml rewrite dropped all 211 comment lines and any values
+    the operator had edited. Edit the single line in place instead.
+    """
     path = config_toml_path(project)
-    data: dict[str, Any] = {}
-    if path.is_file():
-        with path.open("rb") as f:
-            data = tomllib.load(f)
-    data[key] = value
-    write_config_toml(project, data)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rendered = f"{key} = {_toml_quote(value)}"
+    if not path.is_file():
+        path.write_text(rendered + "\n", encoding="utf-8")
+        return
+    lines = path.read_text(encoding="utf-8").splitlines()
+    for idx, line in enumerate(lines):
+        stripped = line.lstrip()
+        if stripped.startswith(key + "=") or stripped.startswith(key + " "):
+            lines[idx] = rendered
+            break
+    else:
+        lines.append(rendered)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 # ── CLI ────────────────────────────────────────────────────────────
