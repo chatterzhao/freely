@@ -7475,3 +7475,24 @@
 - status: completed
 - completed_at: '2026-12-12T01:15:00Z'
 - issue_path: docs/B2-docs/platform/credential-candidates/raw-20261210T082623Z/issues/I-20261210T082623Z-A.md
+## M-20261211T141947Z-A
+- title: fix — search 403 回退 state-less 单次读
+- status: active
+### candidate_issues
+1. `C-20261211T141947Z-A`
+- milestone: M-20261211T141947Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T141947Z-A`
+- promoted_issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141947Z/issues/I-20261211T141947Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T141947Z/candidates.md#C-20261211T141947Z-A
+### committed_issues
+1. `I-20261211T141947Z-A`
+- milestone: M-20261211T141947Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141947Z/issues/I-20261211T141947Z-A.md
+### completed_issues
+1. `I-20261211T141947Z-A`
+- milestone: M-20261211T141947Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141947Z/issues/I-20261211T141947Z-A.md
