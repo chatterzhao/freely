@@ -6102,6 +6102,13 @@
 ### committed_issues
 1. `I-20261211T055438Z-A`
 - milestone: M-20261211T055438Z-A
-- phase_state: in_dev
+- status: completed
+- completed_at: '2026-12-11T07:05:00Z'
 - issue_path: docs/B2-docs/platform/pr-adoption/raw-20261211T055438Z/issues/I-20261211T055438Z-A.md
 ### completed_issues
+1. `I-20261211T055438Z-A`
+- milestone: M-20261211T055438Z-A
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-11T07:05:00Z'
+- issue_path: docs/B2-docs/platform/pr-adoption/raw-20261211T055438Z/issues/I-20261211T055438Z-A.md
