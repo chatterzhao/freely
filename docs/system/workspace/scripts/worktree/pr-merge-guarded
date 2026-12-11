@@ -628,14 +628,32 @@ _sync_prs_across_platforms() {
   [[ -f "$_adapter" ]] || { echo "[MERGE-GUARD] WARNING: adapter missing: $_adapter" >&2; return 1; }
   platforms_json="$(python3 "$_adapter" configured-platforms)" || { echo "[MERGE-GUARD] WARNING: cannot read configured platforms; retry: python3 \"$_adapter\" configured-platforms" >&2; return 1; }
   platforms="$(python3 -c 'import json,sys; print(" ".join(json.load(sys.stdin)))' <<<"$platforms_json")" || { echo "[MERGE-GUARD] WARNING: invalid configured-platforms payload: $platforms_json" >&2; return 1; }
+  # raw-20261211T141830Z: close-pr expects a PR NUMBER, not a branch name.
+  # Resolve raw key from the source branch, then find the actual PR on each
+  # primary platform via find-prs-by-raw (role-aware; intake platforms skipped).
+  local _raw_key
+  _raw_key="$(printf '%s' "$source_branch" | grep -oE '[0-9]{8}T[0-9]{6}Z' | head -1 || true)"
   for platform in $platforms; do
     [[ "$platform" == "github" ]] && continue
-    echo "[MERGE-GUARD] closing PR on platform=$platform branch=$source_branch"
-    result="$(python3 "$_adapter" close-pr "$platform" "$source_branch" 2>&1)"
+    local _pr_number=""
+    if [[ -n "$_raw_key" ]]; then
+      _pr_number="$(python3 "$_adapter" find-prs-by-raw "$_raw_key" 2>/dev/null \
+        | python3 -c 'import json,sys
+d=json.load(sys.stdin)
+for m in d.get("matches",[]):
+    if m.get("platform")=="'"$platform"'":
+        print(str(m.get("number",""))); break' 2>/dev/null)"
+    fi
+    if [[ -z "$_pr_number" ]]; then
+      echo "[MERGE-GUARD] WARNING: no PR number resolved for platform=$platform raw=$_raw_key (PR stays open; close manually)" >&2
+      continue
+    fi
+    echo "[MERGE-GUARD] closing PR on platform=$platform number=$_pr_number"
+    result="$(python3 "$_adapter" close-pr "$platform" "$_pr_number" 2>&1)"
     status="$(printf '%s' "$result" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("status",""))' 2>/dev/null)"
     case "$status" in
-      closed|skipped) echo "[MERGE-GUARD] $platform: $status" ;;
-      *) echo "[MERGE-GUARD] WARNING: close-pr $platform failed: $result; retry: python3 \"$_adapter\" close-pr \"$platform\" \"$source_branch\"" >&2 ;;
+      closed) echo "[MERGE-GUARD] $platform: closed PR #$_pr_number" ;;
+      *) echo "[MERGE-GUARD] WARNING: close-pr $platform #$_pr_number failed: $result; retry: python3 \"$_adapter\" close-pr \"$platform\" \"$_pr_number\"" >&2 ;;
     esac
   done
 }
