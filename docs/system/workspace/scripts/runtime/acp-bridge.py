@@ -8,18 +8,12 @@ Set FREELY_ACP_LEGACY_FALLBACK=1 to force legacy mode (same as USE_SDK=0).
 
 import os, sys
 import json as _json
+# raw-20261211T100443Z: handshake fail-closed + handoff helpers live in a
+# sibling module so this runtime entry stays under its 1000-line budget.
+from acp_failclosed import (record_acp_impl as _record_acp_impl,
+                            kill_descendants as _kill_descendants,
+                            fail_closed)
 
-# acp_impl observability (raw-20261104T080145Z): unavailable -> fallback;
-# call_failure -> surface error_code, never silent fallback.
-_META = os.environ.get("FREELY_ACP_IMPL_METADATA", os.path.join(os.path.dirname(__file__), "..", "..", ".freely", "run", "acp-impl-meta.jsonl"))
-
-def _record_acp_impl(impl, reason="", fallback_to="", unavailable=False, call_failure=False, error_code=""):
-    rec = {"acp_impl": impl, "reason": reason, "fallback_to": fallback_to, "unavailable": unavailable, "call_failure": call_failure, "error_code": error_code}
-    try:
-        os.makedirs(os.path.dirname(_META), exist_ok=True)
-        with open(_META, "a", encoding="utf-8") as fh: fh.write(_json.dumps(rec, ensure_ascii=False) + "\n")
-    except OSError: pass
-    print("[acp-bridge] " + _json.dumps({"event": "acp_impl", **rec}), file=sys.stderr)
 _use_legacy = os.environ.get("FREELY_ACP_LEGACY_FALLBACK", "0") == "1" or os.environ.get("FREELY_ACP_USE_SDK", "1") == "0"
 if not _use_legacy:
     try:
@@ -51,6 +45,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling acp_us
 from acp_usage import normalize_usage  # noqa: E402
 from acp_permission import should_set_mode  # noqa: E402
 BRIDGE_TIMEOUT = int(os.environ.get("ACP_BRIDGE_SESSION_TIMEOUT", "1800"))
+# raw-20261211T100443Z: the initialize handshake must fail closed with a
+# bounded, configurable hard timeout. The old fixed 30s wait with no cleanup
+# let opencode/hwcloud ACP binaries hang for minutes and leave orphans.
+ACP_HANDSHAKE_TIMEOUT_SECS = float(os.environ.get("FREELY_ACP_HANDSHAKE_TIMEOUT", "15") or 15)
 ACP_IDLE_TIMEOUT = int(os.environ.get("ACP_BRIDGE_IDLE_TIMEOUT", "180"))
 ACP_IDLE_SHUTDOWN_GRACE = int(os.environ.get("ACP_BRIDGE_IDLE_SHUTDOWN_GRACE", "30"))
 # Permission mode is authoritative when explicitly configured via
@@ -109,32 +107,6 @@ def _truncate_log(log_file):
     try:
         with open(log_file, "w") as f:
             pass
-    except OSError:
-        pass
-
-
-def _kill_descendants(parent_pid):
-    """Kill a process and all its descendants to prevent orphan process leaks."""
-    import signal as _signal
-    try:
-        parent = subprocess.run(
-            ["pgrep", "-P", str(parent_pid)],
-            capture_output=True, text=True, timeout=5,
-        )
-        for child_pid in parent.stdout.strip().split():
-            if child_pid:
-                _kill_descendants(int(child_pid))
-    except Exception:
-        pass
-    try:
-        os.kill(parent_pid, _signal.SIGTERM)
-    except OSError:
-        pass
-    # Wait briefly for graceful exit, then force kill
-    try:
-        os.waitpid(parent_pid, os.WNOHANG)
-        time.sleep(0.5)
-        os.kill(parent_pid, _signal.SIGKILL)
     except OSError:
         pass
 
@@ -248,11 +220,13 @@ class AcpBridge:
                 "protocolVersion": 1,
                 "clientInfo": {"name": "freely-bridge", "title": "Freely ACP Bridge", "version": "0.2"},
                 "clientCapabilities": {"loadSession": True, "resumeSession": True},
-            }, timeout=30)
+            }, timeout=ACP_HANDSHAKE_TIMEOUT_SECS)
             self.server_ready.set()
             self.log(f"initialize OK: {json.dumps(result)[:200]}")
         except Exception as e:
-            self.log(f"initialize failed: {e}")
+            reason = "initialize_timeout" if isinstance(e, TimeoutError) else "initialize_error"
+            self.log(f"initialize failed ({reason}): {e}")
+            fail_closed(self, reason, e)
             raise
 
     def _ensure_server_alive(self):
@@ -905,6 +879,10 @@ def cmd_start(args):
     try:
         bridge.start_server()
     except Exception as e:
+        # Fail closed even when the failure happened before the handshake
+        # (e.g. Popen error): no orphan child, no stale pid/socket, observable
+        # owner-lane handoff. fail_closed is idempotent.
+        fail_closed(bridge, "start_error", e)
         print(f"[ERROR] failed to start ACP server: {e}", file=sys.stderr)
         return 1
     signal.signal(signal.SIGTERM, lambda *_: bridge.stop_server() or sys.exit(0))

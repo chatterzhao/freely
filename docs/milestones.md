@@ -1,3 +1,16 @@
+## M-20261211T100443Z-A
+- title: fix — acp-bridge 握手 fail-closed 与能力声明诚实化
+- status: active
+### candidate_issues
+1. `C-20261211T100443Z-A`
+- milestone: M-20261211T100443Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T100443Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/acp-bridge-handshake-failclosed/raw-20261211T100443Z/issues/I-20261211T100443Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T100443Z/candidates.md#C-20261211T100443Z-A
+### committed_issues
+### completed_issues
+
 ## M-20261211T080613Z-A
 - title: fix — rev-parse 结果去 CR
 - status: active
