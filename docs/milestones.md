@@ -6204,6 +6204,13 @@
 ### committed_issues
 1. `I-20261211T072052Z-A`
 - milestone: M-20261211T072052Z-A
-- phase_state: in_dev
+- status: completed
+- completed_at: '2026-12-11T07:42:00Z'
 - issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261211T072052Z/issues/I-20261211T072052Z-A.md
 ### completed_issues
+1. `I-20261211T072052Z-A`
+- milestone: M-20261211T072052Z-A
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-11T07:42:00Z'
+- issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261211T072052Z/issues/I-20261211T072052Z-A.md
