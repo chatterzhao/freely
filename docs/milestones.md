@@ -1,3 +1,23 @@
+## M-20261211T142429Z-A
+- title: fix — harness_config 能力判据与 harness_status 对齐
+- status: active
+### candidate_issues
+1. `C-20261211T142429Z-A`
+- milestone: M-20261211T142429Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T142429Z-A`
+- promoted_issue_path: docs/B2-docs/acp/harness-capability-model-alignment/raw-20261211T142429Z/issues/I-20261211T142429Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T142429Z/candidates.md#C-20261211T142429Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T142429Z-A`
+- milestone: M-20261211T142429Z-A
+- status: completed
+- completed_at: '2026-12-11T15:30:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/acp/harness-capability-model-alignment/raw-20261211T142429Z/issues/I-20261211T142429Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T142429Z/candidates.md#C-20261211T142429Z-A
+
 ## M-20261211T100443Z-A
 - title: fix — acp-bridge 握手 fail-closed 与能力声明诚实化
 - status: active

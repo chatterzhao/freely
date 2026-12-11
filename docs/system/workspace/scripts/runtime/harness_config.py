@@ -97,7 +97,17 @@ def _capabilities(tool: str, registry: dict) -> dict:
     launch = str(adapters.get("launch_kinds", {}).get("acp", "")) if isinstance(adapters.get("launch_kinds"), dict) else ""
     kinds = {x.strip() for x in launch.split(",") if x.strip()}
     fork = fork_mode_for(tool, entry, kinds)
+    # raw-20261211T142429Z: same capability truth as harness_status. A tool
+    # whose ACP binary cannot complete the bridge handshake is unsupported in
+    # BOTH models — otherwise harness_select validate reports satisfied while
+    # harness-status reports unsatisfied (second-semantics split).
+    if acp.get("handshake_supported") is False:
+        return {"session_new": "unsupported", "resume": "unsupported",
+                "fork": "unsupported", "acp_handshake": False,
+                "tools": True, "skills": True, "usage": "unknown",
+                "cache": "unknown", "mcp": "unknown"}
     return {"session_new": "fresh" in kinds, "resume": "resume" in kinds, "fork": fork,
+            "acp_handshake": True,
             "tools": True, "skills": True, "usage": "unknown", "cache": "unknown", "mcp": "unknown"}
 
 
