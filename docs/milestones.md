@@ -6148,3 +6148,20 @@
 - status: completed
 - completed_at: '2026-12-11T07:05:00Z'
 - issue_path: docs/B2-docs/platform/pr-adoption/raw-20261211T055438Z/issues/I-20261211T055438Z-A.md
+
+## M-20261210T082727Z-A
+- title: fix — ensure-acp-binary registry 路径与跨平台 triplet
+- status: active
+### candidate_issues
+1. `C-20261210T082727Z-A`
+- milestone: M-20261210T082727Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082727Z-A`
+- promoted_issue_path: docs/B2-docs/config/acp-binary-registry/raw-20261210T082727Z/issues/I-20261210T082727Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082727Z/candidates.md#C-20261210T082727Z-A
+### committed_issues
+1. `I-20261210T082727Z-A`
+- milestone: M-20261210T082727Z-A
+- phase_state: in_dev
+- issue_path: docs/B2-docs/config/acp-binary-registry/raw-20261210T082727Z/issues/I-20261210T082727Z-A.md
+### completed_issues
