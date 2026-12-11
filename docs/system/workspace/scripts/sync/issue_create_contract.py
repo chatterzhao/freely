@@ -273,6 +273,17 @@ def platform_body(
         body_lines.pop(0)
     while body_lines and not body_lines[-1].strip():
         body_lines.pop()
+    dropped = len(body_lines) - max_lines
+    if dropped > 0:
+        # raw-20261210T102534Z: never silently drop the tail of a raw body
+        # (usually the fix plan / repro / links). rc stays 0 so existing
+        # callers keep working, but the operator gets a loud signal.
+        print(
+            f"[issue_create_contract] WARNING: body truncated from {len(body_lines)} "
+            f"to {max_lines} lines ({dropped} line(s) dropped); "
+            f"full body kept in local issue.md",
+            file=sys.stderr,
+        )
     lines += body_lines[:max_lines]
 
     if kind == "raw":
