@@ -6,6 +6,9 @@ phase_state: completed
 
 # Implementation Decision Note: I-20261210T082727Z-A
 
+- issue_id: I-20261210T082727Z-A
+- issue_path: docs/B2-docs/config/acp-binary-registry/raw-20261210T082727Z/issues/I-20261210T082727Z-A.md
+
 ## Implementation Decision Note
 
 - decision: ensure-acp-binary source paths.sh 并用 freely_tool_registry_path / freely_tool_registry_query_path 解析 registry 与 query 路径；freely 调用方捕获 stderr 写入 WARN；case 增加 MINGW/MSYS/CYGWIN 的 windows-gnu triplet；download_version 缺失时不再被 set -e 中断。
