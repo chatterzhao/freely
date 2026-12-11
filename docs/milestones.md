@@ -5830,6 +5830,24 @@
 
 ### completed_issues
 
+## M-20261210T112020Z-A
+- title: feat — 注册 hwdevspace ACP adapter
+- status: active
+### candidate_issues
+1. `C-20261210T112020Z-A`
+- milestone: M-20261210T112020Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T112020Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/agent-roles-schema/raw-20261210T112020Z/issues/I-20261210T112020Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T112020Z/candidates.md#C-20261210T112020Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T112020Z-A`
+- milestone: M-20261210T112020Z-A
+- status: completed
+- completed_at: '2026-12-10T11:29:07Z'
+- issue_path: docs/B2-docs/runtime/agent-roles-schema/raw-20261210T112020Z/issues/I-20261210T112020Z-A.md
+
 ## M-20261210T111642Z-A
 - title: fix — task-scan 命令分派补齐
 - status: active
