@@ -1,0 +1,12 @@
+# Test evidence: I-20261210T082712Z-A
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-init-ai-param-01.py
+
+## RED (baseline HEAD blob, mirrored in temp dir)
+[FAIL] AT-001-no-ai-in-init: still present: ['║    freely init --reset --ai <tool:model:mode> ...              ║', '║    freely init --reset --auto --ai <tool:model:mode> ...       ║']
+[FAIL] AT-002-hint-updated: hint still uses --ai
+SUMMARY: 0 ok, 2 failed
+
+## GREEN (after fix, in worktree)
+[ok] AT-001-no-ai-in-init: no --ai in init hints/self-call
+[ok] AT-002-hint-updated: hint uses --tool-adapter
+SUMMARY: 2 ok, 0 failed

@@ -1,0 +1,8 @@
+test_cmd_init_calls_sync_with_self_root (__main__.InitToolingSyncTests.test_cmd_init_calls_sync_with_self_root) ... ok
+test_lib_is_sourced_by_monolith (__main__.InitToolingSyncTests.test_lib_is_sourced_by_monolith) ... ok
+test_sync_extracted_to_lib (__main__.InitToolingSyncTests.test_sync_extracted_to_lib) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.018s
+
+OK
