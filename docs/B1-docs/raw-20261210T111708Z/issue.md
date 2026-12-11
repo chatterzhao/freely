@@ -18,16 +18,17 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T11:17:09Z'
-updated_at: '2026-12-11T17:44:23Z'
+updated_at: '2026-12-11T17:47:10Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children: []
 source_candidate: ''
 completed_at: '2026-12-11T17:45:00Z'
-closeout_note: 'evidence-backed dropped：task-scan 别名已由 2f1f04cc1 (raw-20261210T111642Z) 实现'
+closeout_note: evidence-backed dropped：task-scan 别名已由 2f1f04cc1 (raw-20261210T111642Z)
+  实现
 severity: P2
 ---
 
