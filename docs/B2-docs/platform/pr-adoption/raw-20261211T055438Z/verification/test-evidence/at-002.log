@@ -1,0 +1,1 @@
+PASS AT-002: divergence fail-closed; resume reused; fork fetched from head clone_url

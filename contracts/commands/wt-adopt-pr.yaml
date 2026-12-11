@@ -1,11 +1,35 @@
-# Manifest for bin/wt-adopt-pr (scaffolded; set audit_status=audited after review)
+# Manifest for bin/wt-adopt-pr (audited for raw-20261211T055438Z).
 name: wt-adopt-pr
-inputs: []
-exit_codes: []
-platform_writes: []
-file_writes: []
+inputs:
+  - pr_ref (github:<n> | gitee:<n> | pull URL | bare number with --platform)
+  - --platform (github|gitee)
+  - --take-over + --reason (explicit, audited claim transfer)
+exit_codes:
+  - "0: adopted / resumed; dev branch == PR head ref, companion test worktree ready"
+  - "1: invalid ref, unreadable PR, non-open PR, non-integration base, missing raw key, duplicate PR, claim conflict, fork without clone_url, no configured remote, unpushed divergence, or worktree creation failure"
+  - "3: platform claim held by another session (wt-claim-decision); --take-over --reason required"
+platform_writes:
+  - read: platform-adapter fetch-pr (state/head/base/labels/body)
+  - read: platform-adapter find-prs-by-raw (duplicate check across all configured platforms)
+  - read/write: platform-adapter wt-claim-decision / doing-abandon / release-doing --human-authorized --reason
+  - audit: .freely/doing-claims/audit.jsonl (action=take_over, reason, pr)
+  - none: PR body/title/labels are never modified; only the existing PR head is fetched
+file_writes:
+  - dev worktree at <repo>-worktrees/<PR head ref> (branch name == PR head ref)
+  - companion test-pre-merge-<raw key>-<slug> worktree, seeded like wt-create
+  - .freely/run/test-gate.env in the test worktree (not_tested)
+  - docs/B1-docs/raw-<key>/issue.md via raw-issue-pull when missing
 issues_closed: false
-gates: []
+gates:
+  - GATE 1: raw key derived from PR head branch (or PR body fallback)
+  - PR base must be develop or main (integration lanes)
+  - PR state must be open
+  - duplicate open/merged PR for the same raw key blocks adoption
+  - doing claim must be free or explicitly taken over with a recorded reason
+  - fork head is fetched from head repo clone_url; own PR from adapter-resolved remote
+  - local branch with commits not pushed to the PR fails closed (never reset away)
+  - resume: existing worktree/branch for the PR head is reused, not duplicated
+  - continuation is pr-review-guarded -> pr-merge-guarded -> wt-close; pr-create-guarded is NOT re-run
 dry_run: false
-idempotency: unknown
-audit_status: scaffolded
+idempotency: "re-running with the same PR ref is a no-op/resume: dev and test worktrees are reused, branch is re-aligned to the PR head"
+audit_status: audited

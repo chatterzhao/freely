@@ -1,0 +1,14 @@
+RED evidence — raw-20261211T055438Z
+Command: python3 docs/system/workspace/scripts/tests/test-wt-adopt-pr.py
+Baseline: git show HEAD:docs/system/workspace/scripts/worktree/wt-adopt-pr (old implementation)
+
+Ran 9 tests — FAILED (failures=9)
+- test_adopts_with_pr_head_branch_name: old code creates fix/raw-...-adopt; no PR-head branch
+- test_duplicate_pr_blocks_adoption: old code uses first-page-only merged check
+- test_foreign_claim_blocks_without_take_over: old release-doing is a no-op
+- test_fork_pr_uses_head_clone_url: old code hardcodes remote=$PLATFORM (gitee remote absent)
+- test_help_documents_pr_head_semantics: old help says pr-create-guarded
+- test_never_calls_platform_api_directly: old script shells out to gh api / curl
+- test_resume_reuses_existing_worktree: fuzzy-match rejects resume
+- test_take_over_writes_audit: no audit record
+- test_unpushed_divergence_fails_closed: reset --hard discards divergence
