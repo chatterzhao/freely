@@ -725,4 +725,8 @@
   <text x="50" y="5236" font-size="14" font-weight="bold" fill="#ad1457">hooks</text>
   <rect id="story-protected-branch" x="55" y="5240" width="690" height="18" fill="#fff" stroke="#ad1457" stroke-width="1" rx="2"/>
   <text x="65" y="5253" fill="#333">protected-branch</text>
+<rect id="epic-command" x="35" y="5300" width="730" height="60" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" rx="4"/>
+  <text x="50" y="5316" font-size="14" font-weight="bold" fill="#1565c0">command</text>
+  <rect id="story-feedback-edit" x="55" y="5320" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
+  <text x="65" y="5333" fill="#333">feedback-edit</text>
 </svg>

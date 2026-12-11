@@ -5829,6 +5829,30 @@
 - phase_state: completed
 - completed_at: 2026-12-10T11:45:00Z
 - issue_path: docs/B2-docs/command-wrapper/cli-help-contract/raw-20261210T112350Z/issues/I-20261210T112350Z-A.md
+
+## M-20261210T100818Z-A
+- title: fix — feedback edit 临时文件生命周期与谎报修复
+- status: active
+### candidate_issues
+1. `C-20261210T100818Z-A`
+- milestone: M-20261210T100818Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T100818Z-A`
+- promoted_issue_path: docs/B2-docs/command/feedback-edit/raw-20261210T100818Z/issues/I-20261210T100818Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T100818Z/candidates.md#C-20261210T100818Z-A
+### committed_issues
+1. `I-20261210T100818Z-A`
+- milestone: M-20261210T100818Z-A
+- status: completed
+- completed_at: '2026-12-10T11:35:00Z'
+- issue_path: docs/B2-docs/command/feedback-edit/raw-20261210T100818Z/issues/I-20261210T100818Z-A.md
+
+### completed_issues
+1. `I-20261210T100818Z-A`
+- milestone: M-20261210T100818Z-A
+- status: completed
+- completed_at: '2026-12-10T11:35:00Z'
+- issue_path: docs/B2-docs/command/feedback-edit/raw-20261210T100818Z/issues/I-20261210T100818Z-A.md
 ## M-20261210T105100Z-A
 - title: fix — task-source-scan 去重 platform-open 项并纠正 station 路由
 - status: active

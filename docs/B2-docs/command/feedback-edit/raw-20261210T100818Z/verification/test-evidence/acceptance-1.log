@@ -1,0 +1,9 @@
+  [ok] edit branch extracted from real source
+  [ok] stub/真实文档区分标志存在
+  [ok] mktemp 分支设置 stub 标志
+  [ok] 本地写回受 stub 标志门控
+  [ok] stub 路径输出 platform-only 提示
+  [ok] 成功路径含临时文件清理
+  [ok] 真实本地文档路径回归保留
+  [ok] cleanup 行在真实文件上生效
+SUMMARY: 8 ok, 0 failed
