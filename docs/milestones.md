@@ -6479,3 +6479,10 @@
 - completed_at: '2026-12-11T14:20:00Z'
 - issue_path: docs/B2-docs/worktree-lifecycle/wt-adopt-pr/raw-20261210T080526Z/issues/I-20261210T080526Z-A.md
 - path: docs/B2-docs/worktree-lifecycle/wt-adopt-pr/raw-20261210T080526Z/issues/I-20261210T080526Z-A.md
+### completed_issues
+1. `I-20261210T080526Z-A`
+- milestone: M-20261210T080526Z-A
+- status: completed
+- phase_state: completed
+- completed_at: '2026-12-11T14:30:00Z'
+- issue_path: docs/B2-docs/worktree-lifecycle/wt-adopt-pr/raw-20261210T080526Z/issues/I-20261210T080526Z-A.md
