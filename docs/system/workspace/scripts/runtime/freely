@@ -25708,6 +25708,11 @@ for name in sorted(obj or {}):
     if [[ "$_st" == "created" ]]; then
       _ok_count=$((_ok_count + 1))
       echo "[feedback] $_pf: created #$_id"
+    elif [[ "$_st" == "skipped" ]]; then
+      # raw-20261211T080419Z: capability roles make intake issue-entry-only;
+      # `skipped` is the adapter's explicit success contract (LAWS 4f), not a
+      # failure. Counting it as an error made every feedback return rc=3.
+      echo "[feedback] $_pf: skipped ($_id) — capability role"
     else
       _err_count=$((_err_count + 1))
       echo "[feedback] ERROR: $_pf platform creation failed: $_id" >&2

@@ -1,0 +1,3 @@
+source-dir: /root/workspace/codespace/freely-worktrees/fix-raw-20261211T080419Z-feedback-skipped-status mode: at-001
+  [ok] AT-001 feedback rc=0 when intake skipped
+SUMMARY: 1 ok, 0 failed

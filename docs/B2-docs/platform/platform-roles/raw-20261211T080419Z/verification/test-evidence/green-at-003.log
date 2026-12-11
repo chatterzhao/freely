@@ -1,0 +1,3 @@
+source-dir: /root/workspace/codespace/freely-worktrees/fix-raw-20261211T080419Z-feedback-skipped-status mode: at-003
+  [ok] AT-003 real platform error still fails (rc=1)
+SUMMARY: 1 ok, 0 failed
