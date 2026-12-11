@@ -63,3 +63,6 @@ docs/system/workspace/release-build-allowlist.txt
 
 # Owner: runtime-maintainer — 工具边界引导
 .freely/tool-boundary-bootstrap.md
+
+# Owner: tooling-maintainer — Python 依赖清单（安装态 check-python-deps 真源）
+requirements.txt
