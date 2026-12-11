@@ -1,3 +1,21 @@
+## M-20261210T135849Z-A
+- title: fix — pr-create-guarded 帮助/实现参数接口统一
+- status: active
+### candidate_issues
+1. `C-20261210T135849Z-A`
+- milestone: M-20261210T135849Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T135849Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/branch-pr/raw-20261210T135849Z/issues/I-20261210T135849Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T135849Z/candidates.md#C-20261210T135849Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T135849Z-A`
+- milestone: M-20261210T135849Z-A
+- status: completed
+- completed_at: 2026-12-11T06:50:00Z
+- issue_path: docs/B2-docs/git-worktree/branch-pr/raw-20261210T135849Z/issues/I-20261210T135849Z-A.md
+
 ## M-20261210T082759Z-A
 - title: fix — tool-registry-query --base-tool 缺 import Path + 失败归因
 - status: active
@@ -5978,6 +5996,24 @@
 - completed_at: '2026-12-10T20:30:00Z'
 - issue_path: docs/B2-docs/ibm/b2-governance/raw-20261210T050124Z/issues/I-20261210T050124Z-A.md
 
+## M-20261210T133540Z-A
+- title: fix — wt-close 平台真相优先的收口门禁
+- status: active
+### candidate_issues
+1. `C-20261210T133540Z-A`
+- milestone: M-20261210T133540Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T133540Z-A`
+- promoted_issue_path: docs/B2-docs/worktree/closeout-platform-truth/raw-20261210T133540Z/issues/I-20261210T133540Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T133540Z/candidates.md#C-20261210T133540Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T133540Z-A`
+- milestone: M-20261210T133540Z-A
+- status: completed
+- completed_at: '2026-12-11T06:40:45Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/worktree/closeout-platform-truth/raw-20261210T133540Z/issues/I-20261210T133540Z-A.md
 
 ## M-20261210T050048Z-A
 - title: fix — milestone 确定性收口 + detector 模型修复 + 门禁接线
