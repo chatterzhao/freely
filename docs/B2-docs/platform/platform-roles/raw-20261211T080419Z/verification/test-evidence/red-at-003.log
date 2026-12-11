@@ -1,0 +1,3 @@
+source-dir: /tmp/freely-080419-baseline mode: at-003
+  [ok] AT-003 real platform error still fails (rc=1)
+SUMMARY: 1 ok, 0 failed
