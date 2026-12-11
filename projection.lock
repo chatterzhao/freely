@@ -309,7 +309,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-merge-guarded",
       "target": "bin/pr-merge-guarded",
-      "sha256": "484b2f046263758d4790d59379c761b7127e0eb82d9534928c13c95636cd2a33",
+      "sha256": "659f3340267e458374d9e861ef387bb98c1db20044d7aadf3961a288ee598ea5",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -621,7 +621,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-close",
       "target": "bin/wt-close",
-      "sha256": "80bb33a12d9b5d4dbb12c5797d6b66370b35ba0dadb85dfa0f17803a5c5a1d63",
+      "sha256": "7cbdb0ff8b9ab296e8fd89a38192c18ae12cdd1ed54cb4e6c5c338c445b42aa7",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -629,7 +629,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-create",
       "target": "bin/wt-create",
-      "sha256": "adfab7873e6ac009ef420bb849be8d89c7c734d204beebe83ea8fd909b28e61a",
+      "sha256": "32e5ffd22e15029a3c9503dca0de5bbce13fe1ee6ddb2742c6958acdfef05912",
       "mode": "delegate",
       "note": "exec projection"
     },

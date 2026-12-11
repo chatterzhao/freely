@@ -1,6 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Platform roles (raw-20261211T082756Z): code remotes are the primary platform
+# only; intake platforms carry issues, not develop. The divergence gate must
+# compare code remotes, not every configured remote.
+_ROLES_HELPER="$(cd "$(dirname "${BASH_SOURCE[0]}")/../runtime" && pwd -P)/platform-roles.sh"
+if [[ -f "$_ROLES_HELPER" ]]; then
+  # shellcheck source=/dev/null
+  source "$_ROLES_HELPER"
+else
+  freely_platform_code_remotes() { git -C "$1" remote 2>/dev/null | grep -v '^all$' || true; }
+fi
+
 usage() {
   cat <<USAGE
 Usage:
@@ -1062,18 +1073,26 @@ _require_issue_exists "$dev_branch" || exit 1
 
 # ── Sync local develop with remote ───────────────────────
 echo "=== Syncing local develop ==="
-_github_head=""
-_origin_head=""
-git fetch github develop 2>/dev/null && _github_head="$(git rev-parse refs/remotes/github/develop 2>/dev/null || true)" || true
-git fetch origin develop 2>/dev/null && _origin_head="$(git rev-parse refs/remotes/origin/develop 2>/dev/null || true)" || true
-if [[ -n "$_github_head" ]] && [[ -n "$_origin_head" ]] && [[ "$_github_head" != "$_origin_head" ]]; then
-  echo "ERROR: Platform divergence detected" >&2
-  echo "  github: $_github_head" >&2
-  echo "  origin: $_origin_head" >&2
-  echo "  Cannot create worktree. Run: freely develop-push attempt" >&2
-  exit 1
-fi
-_sync_head="${_github_head:-$_origin_head}"
+# raw-20261211T082756Z: only code remotes participate in the develop
+# consistency gate. An intake platform (e.g. github) may legitimately lag.
+_code_remotes="$(freely_platform_code_remotes "$ROOT_DIR" 2>/dev/null || true)"
+[[ -n "$_code_remotes" ]] || _code_remotes="$(git -C "$ROOT_DIR" remote 2>/dev/null | grep -v '^all$' || true)"
+_sync_head=""
+_first_remote_head=""
+for _remote in $_code_remotes; do
+  git fetch "$_remote" develop 2>/dev/null || true
+  _rh="$(git rev-parse "refs/remotes/$_remote/develop" 2>/dev/null | tr -d '\r\n' || true)"
+  [[ -z "$_rh" ]] && continue
+  if [[ -n "$_first_remote_head" && "$_rh" != "$_first_remote_head" ]]; then
+    echo "ERROR: Platform divergence detected between code remotes" >&2
+    echo "  $_remote: $_rh" >&2
+    echo "  code remote: $_first_remote_head" >&2
+    echo "  Cannot create worktree. Run: freely develop-push attempt" >&2
+    exit 1
+  fi
+  [[ -z "$_first_remote_head" ]] && _first_remote_head="$_rh"
+  _sync_head="$_rh"
+done
 if [[ -n "$_sync_head" ]]; then
   # raw-20261130T114703Z: update-ref moves only the ref. When develop is the
   # checked-out branch in the primary worktree, HEAD moves while index/worktree

@@ -1,0 +1,22 @@
+# Candidates
+## C-20261210T052725Z-A: 修正 foreign merge 归因并给可恢复收口路径
+- candidate_format_version: v2
+- title: wt-close 区分本分支合并与他人合并
+- status: promoted
+- design_verdict: bug（归因错误）
+- anchor_refs:
+  - docs/system/workspace/scripts/worktree/postmerge_commit_guard.py
+  - docs/system/workspace/scripts/worktree/wt-close
+- decision_reason: 并行重复实现的 patch-id 不可能等价，需按 archive 证据收口而非伪造新 raw
+- next_action: B2 物化 I-20261210T052725Z-A + foreign-merge RED/GREEN
+- revisit_trigger: N/A
+- acceptance_criteria:
+  - 他人分支携带 raw-key merge 时 classify 返回 superseded_by_foreign_merge / foreign_merge=true / has_merge=false
+  - 本分支被合并仍判 post_merge_additions（保护不放松）
+  - foreign 场景无 archive ref 时拒绝，prompt 给出 update-ref 路径
+- promotion_gate: B1 判定继续
+- open_questions: []
+- promoted_issue_id: I-20261210T052725Z-A
+- promoted_issue_path: docs/B2-docs/worktree/foreign-merge-attribution/raw-20261210T052725Z/issues/I-20261210T052725Z-A.md
+- milestone: M-20261210T052725Z-A
+- session_refs: []
