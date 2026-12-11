@@ -747,4 +747,6 @@
   <text x="65" y="4485" fill="#333">package-allowlist-commands</text>
   <rect id="story-develop-push-platform-sync" x="55" y="4474" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4487" fill="#333">develop-push-platform-sync</text>
+  <rect id="story-develop-push-rev-parse-cr" x="55" y="4476" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4489" fill="#333">develop-push-rev-parse-cr</text>
 </svg>
