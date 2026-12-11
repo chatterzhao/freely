@@ -1718,7 +1718,7 @@ def _issue_write_targets(platform_ids: dict | None = None) -> tuple[list[str], t
     Without roles, every configured platform stays required (legacy).
     """
     configured = configured_platforms()
-    roles = resolve_roles(configured, os.environ)
+    roles = resolve_roles(configured, role_env_with_config())
     if not roles.primary:
         return configured, ()
     refs = platform_ids or {}
@@ -1764,7 +1764,7 @@ def _claim_platforms() -> list[str]:
     "every configured platform" behaviour is preserved.
     """
     configured = configured_platforms()
-    roles = resolve_roles(configured, os.environ)
+    roles = resolve_roles(configured, role_env_with_config())
     return [roles.primary] if roles.primary else configured
 
 
@@ -3012,7 +3012,7 @@ def pr_open_check(branch: str, platforms=None, lister=None) -> dict:
     in ``health``/``error`` and is never reported as "no PR" (fail-closed).
     """
     plats = platforms if platforms is not None else configured_platforms()
-    roles = resolve_roles(plats, os.environ)
+    roles = resolve_roles(plats, role_env_with_config())
     ordered: list[str] = []
     if roles.primary:
         ordered.append(roles.primary)
