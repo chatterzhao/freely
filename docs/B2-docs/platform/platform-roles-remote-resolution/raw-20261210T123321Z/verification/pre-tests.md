@@ -104,9 +104,18 @@
 - blocker_taxonomy: execution_pending_or_failed
 - acceptance_target: 静态结构（source_config 调用存在且在 adapter 调用前）
 - testing_layer: unit
+- surface_kind: function
+- target_lane: feature-local
+- promotion_gate: develop_merge
 - target_environment: fix/raw-20261210T123321Z-feedback-platform-roles
 - required_evidence: 测试通过
-1. `python3 docs/system/workspace/scripts/tests/test-feedback-platform-roles.py all`。
+- evidence_level: unit
+- artifact_ref: docs/B2-docs/platform/platform-roles-remote-resolution/raw-20261210T123321Z/verification/test-evidence/green-unit.log
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-feedback-platform-roles.py
+- expected_RED_output: `[FAIL] cmd_feedback create calls source_config`（见 red-unit.log，rc=1）
+- actual_output: `[ok] ...` 3 条；rc=0（见 green-unit.log）
+- red-green-status: green
+1. `python3 docs/system/workspace/scripts/tests/unit/test-feedback-platform-roles.py`。
 
 ## Integration
 - blocker_taxonomy: execution_pending_or_failed
