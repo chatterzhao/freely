@@ -18,14 +18,14 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-11T07:25:39Z'
-updated_at: '2026-12-11T07:26:29Z'
+updated_at: '2026-12-11T08:59:34Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
-  - I-20261211T072539Z-A
+- I-20261211T072539Z-A
 source_candidate: docs/B1-docs/raw-20261211T072539Z/candidates.md#C-20261211T072539Z-A
 completed_at: '2026-12-11T07:45:00Z'
 closeout_note: ''
