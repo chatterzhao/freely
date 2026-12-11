@@ -2725,6 +2725,56 @@ def find_prs_by_raw_key(raw_key: str, platforms=None):
             "matches": matches, "platform_health": health}
 
 
+def pr_open_check(branch: str, platforms=None, lister=None) -> dict:
+    """Return the OPEN-PR gate result for ``branch`` across configured platforms.
+
+    The primary platform is checked first; other configured platforms are
+    checked as fallbacks. ``lister`` is injectable for offline tests and must
+    accept a platform name and return a list of PR dicts with ``head_ref``,
+    ``state``, ``number`` and ``url`` keys. A platform read failure is recorded
+    in ``health``/``error`` and is never reported as "no PR" (fail-closed).
+    """
+    plats = platforms if platforms is not None else configured_platforms()
+    roles = resolve_roles(plats, os.environ)
+    ordered: list[str] = []
+    if roles.primary:
+        ordered.append(roles.primary)
+    for platform in plats:
+        if platform not in ordered:
+            ordered.append(platform)
+
+    def default_lister(platform):
+        handler = _handler_for(platform)
+        if handler is None:
+            raise RuntimeError("%s: no handler" % platform)
+        return _list_prs_for_handler(handler, "open")
+
+    read = lister or default_lister
+    matches: list[dict] = []
+    health: dict[str, dict] = {}
+    errors: list[str] = []
+    for platform in ordered:
+        try:
+            prs = read(platform)
+            health[platform] = {"ok": True, "error": ""}
+        except Exception as exc:
+            health[platform] = {"ok": False, "error": str(exc)[:200]}
+            errors.append("%s: %s" % (platform, str(exc)[:200]))
+            continue
+        for pr in prs or []:
+            head = str(pr.get("head_ref") or "")
+            state = str(pr.get("state") or "").lower()
+            if head == branch and state == "open":
+                matches.append({
+                    "platform": platform,
+                    "number": str(pr.get("number") or ""),
+                    "url": str(pr.get("url") or ""),
+                    "state": "open",
+                })
+    return {"found": bool(matches), "matches": matches,
+            "health": health, "error": "; ".join(errors)}
+
+
 def existing_pr_gate(branch: str, local_head: str, platforms=None,
                      is_ancestor=None, finder=None):
     """Check A: block pr-create when the same raw key already has a foreign PR.
@@ -3525,6 +3575,14 @@ if __name__ == "__main__":
             result = {"status": "error", "error": str(exc)[:200]}
         print(json.dumps({platform: result}, indent=2))
         raise SystemExit(0 if result.get("status") != "error" else 1)
+    elif len(a) > 1 and a[1] == "pr-open-check":
+        # Platform-neutral PR gate used by pr-merge-guarded. Exit 0 = an OPEN
+        # PR exists for this head branch; 2 = none; 1 = platform read failed.
+        result = pr_open_check(a[2] if len(a) > 2 else "")
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        if result["found"]:
+            raise SystemExit(0)
+        raise SystemExit(1 if result["error"] else 2)
     elif len(a) > 1 and a[1] == "get-issue-state":
         print(_resolve_issue_state(a[2]) if len(a) > 2 else "unknown")
     elif len(a) > 1 and a[1] == "delete-comment":

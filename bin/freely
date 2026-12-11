@@ -89,6 +89,10 @@ if [[ "${1:-}" == "issue-adopt" ]]; then
   shift
   exec python3 "$ROOT_DIR/docs/system/workspace/scripts/lifecycle/issue-adopt.py" "$@"
 fi
+if [[ "${1:-}" == "milestone-close" ]]; then
+  shift
+  exec "$ROOT_DIR/bin/milestone-close" "$@"
+fi
 
 # thin command: guided platform access-token setup (gitee issue IL0H31)
 if [[ "${1:-}" == "credentials-setup" ]]; then
