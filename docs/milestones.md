@@ -5972,11 +5972,13 @@
 - promoted_issue_path: docs/B2-docs/worktree/closeout-platform-truth/raw-20261210T133540Z/issues/I-20261210T133540Z-A.md
 - source_candidate: docs/B1-docs/raw-20261210T133540Z/candidates.md#C-20261210T133540Z-A
 ### committed_issues
+### completed_issues
 1. `I-20261210T133540Z-A`
 - milestone: M-20261210T133540Z-A
-- phase_state: in_dev
+- status: completed
+- completed_at: '2026-12-11T06:40:45Z'
+- phase_state: completed
 - issue_path: docs/B2-docs/worktree/closeout-platform-truth/raw-20261210T133540Z/issues/I-20261210T133540Z-A.md
-### completed_issues
 
 ## M-20261210T050048Z-A
 - title: fix — milestone 确定性收口 + detector 模型修复 + 门禁接线
