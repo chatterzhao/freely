@@ -6186,6 +6186,7 @@
 1. `I-20261211T073212Z-A`
 - milestone: M-20261211T073212Z-A
 - status: completed
+- status: completed
 - phase_state: completed
 - completed_at: '2026-12-11T07:40:00Z'
 - issue_path: docs/B2-docs/runtime/scan/raw-20261211T073212Z/issues/I-20261211T073212Z-A.md

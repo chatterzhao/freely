@@ -1,5 +1,7 @@
 # Implementation Decision Note — I-20261211T073212Z-A
 
+## Implementation Decision Note
+
 - issue_id: I-20261211T073212Z-A
 - issue_path: docs/B2-docs/runtime/scan/raw-20261211T073212Z/issues/I-20261211T073212Z-A.md
 - decision: scan 新增 list_remote_claimed_keys(project) 读取 git ls-remote --heads，按 raw key 匹配远端 fix/feature 分支；命中则 emitting doing item（ready=false），并加 --include-claimed 逃生口。
