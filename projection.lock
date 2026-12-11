@@ -205,7 +205,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/runtime/gitee-issue.py",
       "target": "bin/gitee-issue",
-      "sha256": "0590ac90a44e13db74f267aaca5ab6423a413cb9ca017ceeeac812cccb28e358",
+      "sha256": "48d2502992feffb406fbdd52053173b0a45954afdcb2ab0cfba2105f27a446ee",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -309,7 +309,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-merge-guarded",
       "target": "bin/pr-merge-guarded",
-      "sha256": "7c6e236d264fbce21613b0176647d9802491ecdd2be7e6463ff45890b948d8d9",
+      "sha256": "7fb240992100dd1854d9334bb73fa38a2098b75452a5c13b370573c126b2b981",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -613,7 +613,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-adopt-pr",
       "target": "bin/wt-adopt-pr",
-      "sha256": "2f676e54c08bea5aa5d6ef0f808e5bae0a64b6d6473bf369fb92dbc64d59d80d",
+      "sha256": "fd934274bbaa6dd34b1d22b00bd886f5aff4f3cbc104f01353e69c7f13b6c02b",
       "mode": "delegate",
       "note": "exec projection"
     },

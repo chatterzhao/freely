@@ -1,0 +1,5 @@
+RED: AssertionError init still fail-closes on fresh project path without raw_key
+GREEN:
+OK_INIT_SKIPS_RAWKEY_BINDING
+OK_HOOK_SYNC_PRESERVED
+OK_WORKER_LAUNCH_GUARD_INTACT

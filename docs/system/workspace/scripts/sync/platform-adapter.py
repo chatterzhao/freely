@@ -52,6 +52,19 @@ def is_identity_title(title: object, raw_key: str) -> bool:
     return bool(pattern.match(str(title or "")))
 
 
+def _identity_key_matches_title(title: object, needle: str) -> bool:
+    """raw-20261211T141947Z: list-fallback must match by identity title only.
+
+    ``needle`` is the search keyword (``raw-{key}``). Extract the canonical
+    key and delegate to is_identity_title so body mentions never count as
+    replicas (same contract as the GitHub/gitee server-side search path).
+    """
+    m = re.search(r"(?:raw|i)-(\d{8}T\d{6}Z)", str(needle or ""), re.IGNORECASE)
+    if not m:
+        return False
+    return is_identity_title(title, m.group(1))
+
+
 def issue_label_names(raw_labels) -> list[str]:
     """Normalize GitHub label objects / Gitee label names to lowercase names.
 
@@ -1262,6 +1275,19 @@ class GiteeHandler(PlatformHandler):
             state = ""
         r = self._run("search", "--q", keywords, "--state", state)
         if r.returncode != 0 or not r.stdout.strip():
+            # raw-20261211T141602Z: a repo-scoped Gitee token has no
+            # /search/issues permission (HTTP 403) but list/get/create work.
+            # Fall back to the available paginated `list` read and filter
+            # locally by keywords. This is NOT silent degradation: the
+            # fallback is announced and only triggers on an explicit 403,
+            # never on a generic transport failure (which stays None =
+            # unknown, per raw-20261207T055200Z).
+            out = (r.stdout or "") + (r.stderr or "")
+            if r.returncode != 0 and ("403" in out or "无权" in out or "permission" in out.lower()):
+                print(f"[gitee-search] 403 on /search/issues; falling back to "
+                      f"paginated list for keywords={keywords!r} (raw-20261211T141602Z)",
+                      file=sys.stderr)
+                return self._search_issues_via_list(keywords, state)
             return None
         try:
             payload = json.loads(r.stdout)
@@ -1286,18 +1312,90 @@ class GiteeHandler(PlatformHandler):
             })
         return results
 
+    def _search_issues_via_list(self, keywords, state="open"):
+        """raw-20261211T141602Z: filter the available `list` read locally.
+
+        Used only when /search/issues is denied (403). Keeps the same
+        normalized entry shape as search_issues so callers (search_raw_issue,
+        discover_raw_replicas) are unchanged.
+
+        raw-20261211T141947Z: use the CORRECT Gitee list contract — a single
+        `list --state ''` read covers open+closed (Gitee v5; --state '' is not
+        the illegal --state all). Stop paging as soon as the identity match is
+        found instead of enumerating all 20 pages (that was the #4976-style
+        stall this fallback was meant to avoid). A read failure returns None
+        (unknown, never a false "no hit").
+        """
+        repo = self._repo()
+        if not repo:
+            return None
+        needle = str(keywords or "").lower()
+        if not needle:
+            return None
+        results = []
+        seen = set()
+        # One read covers open+closed; --state all is rejected by Gitee v5.
+        for page in range(1, 21):
+            try:
+                r = self._run("list", "--state", "", "--per-page", "100",
+                              "--page", str(page))
+            except Exception:
+                return None
+            if r.returncode != 0 or not r.stdout.strip():
+                # A non-last empty page is a read failure (unknown), not absence.
+                return None
+            try:
+                batch = json.loads(r.stdout)
+            except Exception:
+                return None
+            if not isinstance(batch, list):
+                return None
+            if not batch:
+                break
+            exhausted = len(batch) < 100
+            for issue in batch:
+                if not isinstance(issue, dict):
+                    continue
+                number = str(issue.get("number", issue.get("id", "")) or "")
+                if not number or number in seen:
+                    continue
+                title = str(issue.get("title", "") or "")
+                # raw-20261211T141947Z: match ONLY the identity title prefix
+                # [RAW-{key}]. Body keyword matching wrongly returned issues
+                # that merely *mention* the key in their description (the
+                # #4743 contract: body references are not replicas).
+                if not _identity_key_matches_title(title, needle):
+                    continue
+                seen.add(number)
+                item_repo = issue.get("repo") or issue.get("repository") or repo
+                if isinstance(item_repo, dict):
+                    item_repo = item_repo.get("full_name", "")
+                results.append({
+                    "number": number,
+                    "title": title,
+                    "url": str(issue.get("html_url", issue.get("url", "")) or ""),
+                    "state": str(issue.get("state", "") or "").upper(),
+                    "repo": str(item_repo),
+                })
+            # Found the identity match — stop paging (no full enumeration).
+            if results and not exhausted:
+                break
+            if exhausted:
+                break
+        return results
+
     def search_raw_issue(self, raw_key):
         # raw-20261208T060346Z: server-side keyword search replaces the former
         # 20-page full enumeration (#4976 root cause).
-        # raw-20261208T105104Z: Gitee v5 GET /search/issues rejects state=all
-        # (HTTP 400). Use two legal reads (open + closed) to keep historical
-        # replica coverage. A read failure is unknown (None), never absence.
-        issues = []
-        for state in ("open", "closed"):
-            batch = self.search_issues(f"raw-{raw_key}", state=state)
-            if batch is None:
-                return None  # read failure != confirmed no-hit
-            issues.extend(batch)
+        # raw-20261211T141947Z: a single state-less read covers open+closed.
+        # Gitee v5 /search/issues with repository-scoped tokens returns 403
+        # regardless of state; search_issues then falls back to ONE
+        # `list --state ''` read (all states). Do NOT split into open+closed —
+        # that doubled the fallback cost. A read failure stays None (unknown).
+        batch = self.search_issues(f"raw-{raw_key}", state="")
+        if batch is None:
+            return None  # read failure != confirmed no-hit
+        issues = batch
         matches = {}
         for issue in issues:
             title = issue.get("title", "")
@@ -1447,9 +1545,37 @@ class GiteeHandler(PlatformHandler):
             return {"status": "error", "error": str(exc)[:300]}
 
     def merge_pr(self, pr_number):
-        return {"status": "skipped", "error": "gitee PR merge via API not yet implemented"}
+        # raw-20261211T141830Z: gitee PR merge via v5 API (was silent skipped).
+        # Gitee v5 PUT /repos/{owner}/{repo}/pulls/{n}/merge; repo-scoped token
+        # verified to have write access (404 on unknown PR, not 403).
+        repo = self._repo()
+        if not repo:
+            return {"status": "error", "error": "gitee repo unresolved"}
+        out = self._write(
+            ["pr", "merge", str(pr_number), "--repo", repo],
+            "PUT", f"repos/{repo}/pulls/{pr_number}/merge",
+            {"merge_method": "squash"},
+        )
+        if not out.ok:
+            return {"status": "error", "error": str(out.result)[:300], **out.receipt}
+        return {"status": "merged", "platform": self.name,
+                "number": str(pr_number), **out.receipt}
+
     def close_pr(self, pr_number):
-        return {"status": "skipped", "error": "gitee PR close via API not yet implemented"}
+        # raw-20261211T141830Z: gitee PR close via v5 API (was silent skipped).
+        # Gitee v5 PATCH /repos/{owner}/{repo}/pulls/{n} {"state":"closed"}.
+        repo = self._repo()
+        if not repo:
+            return {"status": "error", "error": "gitee repo unresolved"}
+        out = self._write(
+            ["pr", "close", str(pr_number), "--repo", repo],
+            "PATCH", f"repos/{repo}/pulls/{pr_number}",
+            {"state": "closed"},
+        )
+        if not out.ok:
+            return {"status": "error", "error": str(out.result)[:300], **out.receipt}
+        return {"status": "closed", "platform": self.name,
+                "number": str(pr_number), **out.receipt}
 
     def get_assignees(self, issue_number):
         try:
@@ -2866,7 +2992,9 @@ def find_prs_by_raw_key(raw_key: str, platforms=None):
             health[platform] = {"ok": True, "error": ""}
             for pr in prs:
                 if needle in (pr.get("head_ref") or ""):
-                    matches.append(pr)
+                    # raw-20261211T141830Z: tag the match with its platform so
+                    # callers (pr-merge close-pr) can pick the right PR number.
+                    matches.append({**pr, "platform": platform})
         except Exception as exc:
             health[platform] = {"ok": False, "error": str(exc)[:300]}
             errors.append("%s: %s" % (platform, str(exc)[:200]))
