@@ -13,7 +13,25 @@
 - milestone: M-20261210T082550Z-A
 - status: in_dev
 - issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082550Z/issues/I-20261210T082550Z-A.md
+
+## M-20261211T082756Z-A
+- title: fix — wt-create 分叉门禁按平台角色
+- status: active
+### candidate_issues
+1. `C-20261211T082756Z-A`
+- milestone: M-20261211T082756Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T082756Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/wt-create-platform-roles/raw-20261211T082756Z/issues/I-20261211T082756Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T082756Z/candidates.md#C-20261211T082756Z-A
+### committed_issues
 ### completed_issues
+1. `I-20261211T082756Z-A`
+- milestone: M-20261211T082756Z-A
+- status: completed
+- completed_at: '2026-12-11T08:35:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/wt-create-platform-roles/raw-20261211T082756Z/issues/I-20261211T082756Z-A.md
 
 ## M-20261211T080613Z-A
 - title: fix — rev-parse 结果去 CR
@@ -6301,6 +6319,23 @@
 - status: completed
 - completed_at: '2026-12-11T07:05:00Z'
 - issue_path: docs/B2-docs/platform/pr-adoption/raw-20261211T055438Z/issues/I-20261211T055438Z-A.md
+
+## M-20261210T050149Z-A
+- title: fix — 关闭路径统一释放 doing 标签
+- status: active
+### candidate_issues
+1. `C-20261210T050149Z-A`
+- milestone: M-20261210T050149Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T050149Z-A`
+- promoted_issue_path: docs/B2-docs/platform-sync/doing-release-on-close/raw-20261210T050149Z/issues/I-20261210T050149Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T050149Z/candidates.md#C-20261210T050149Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T050149Z-A`
+- milestone: M-20261210T050149Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform-sync/doing-release-on-close/raw-20261210T050149Z/issues/I-20261210T050149Z-A.md
 ## M-20261210T082727Z-A
 - title: fix — ensure-acp-binary registry 路径与跨平台 triplet
 - status: active
@@ -6437,6 +6472,24 @@
 - completed_at: '2026-12-11T08:50:00Z'
 - issue_path: docs/B2-docs/platform/platform-roles/raw-20261211T080419Z/issues/I-20261211T080419Z-A.md
 
+## M-20261211T014636Z-A
+- title: fix — test-gate run -- 后 argv 保真
+- status: active
+### candidate_issues
+1. `C-20261211T014636Z-A`
+- milestone: M-20261211T014636Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T014636Z-A`
+- promoted_issue_path: docs/B2-docs/cli/test-gate/raw-20261211T014636Z/issues/I-20261211T014636Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T014636Z/candidates.md#C-20261211T014636Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T014636Z-A`
+- milestone: M-20261211T014636Z-A
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-11T09:40:00Z'
+- issue_path: docs/B2-docs/cli/test-gate/raw-20261211T014636Z/issues/I-20261211T014636Z-A.md
 ## M-20261211T080409Z-A
 - title: fix — github 评论 id 形状对齐
 - status: active
