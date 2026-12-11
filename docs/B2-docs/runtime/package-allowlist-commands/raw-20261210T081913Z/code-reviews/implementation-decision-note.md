@@ -1,7 +1,7 @@
 ---
 issue_id: I-20261210T081913Z-A
 issue_path: docs/B2-docs/runtime/package-allowlist-commands/raw-20261210T081913Z/issues/I-20261210T081913Z-A.md
-phase_state: in_dev
+phase_state: completed
 ---
 
 - issue_id: I-20261210T081913Z-A

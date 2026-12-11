@@ -6031,7 +6031,7 @@
 ### committed_issues
 1. `I-20261210T081913Z-A`
 - milestone: M-20261210T081913Z-A
-- status: in_dev
+- status: completed
 - issue_path: docs/B2-docs/runtime/package-allowlist-commands/raw-20261210T081913Z/issues/I-20261210T081913Z-A.md
 ### completed_issues
 
