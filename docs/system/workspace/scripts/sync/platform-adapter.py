@@ -116,7 +116,7 @@ def _assert_raw_close_legal(raw_key: str) -> None:
 # network used to hang `git fetch` indefinitely and stall the whole guarded
 # command for minutes with no diagnostic. Keep this in one place; do not
 # sprinkle literals across the three git calls in fetch_branch_head().
-GIT_FETCH_TIMEOUT_SECS = 30
+GIT_FETCH_TIMEOUT_SECS = int(os.environ.get("FREELY_GIT_FETCH_TIMEOUT_SECS", "30"))
 # raw-20261208T061941Z: enumeration reads must be time-bounded and configurable.
 # They are a bounded degradation, never an unbounded retry loop.
 GITEE_ENUM_TIMEOUT_SECS = 5.0
