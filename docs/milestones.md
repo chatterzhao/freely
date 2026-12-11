@@ -6276,7 +6276,18 @@
 - promoted_issue_path: docs/B2-docs/agent-orchestration/reviewer-identity/raw-20261211T072539Z/issues/I-20261211T072539Z-A.md
 - source_candidate: docs/B1-docs/raw-20261211T072539Z/candidates.md#C-20261211T072539Z-A
 ### committed_issues
+1. `I-20261211T072539Z-A`
+- milestone: M-20261211T072539Z-A
+- status: completed
+- completed_at: '2026-12-11T07:45:00Z'
+- issue_path: docs/B2-docs/agent-orchestration/reviewer-identity/raw-20261211T072539Z/issues/I-20261211T072539Z-A.md
 ### completed_issues
+1. `I-20261211T072539Z-A`
+- milestone: M-20261211T072539Z-A
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-11T07:45:00Z'
+- issue_path: docs/B2-docs/agent-orchestration/reviewer-identity/raw-20261211T072539Z/issues/I-20261211T072539Z-A.md
 
 ## M-20261210T123321Z-A
 - title: fix — feedback 出站写遵循平台能力角色

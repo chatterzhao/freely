@@ -1,3 +1,12 @@
+---
+issue_id: I-20261211T072539Z-A
+issue_path: docs/B2-docs/agent-orchestration/reviewer-identity/raw-20261211T072539Z/issues/I-20261211T072539Z-A.md
+phase_state: completed
+---
+
+- issue_id: I-20261211T072539Z-A
+- issue_path: docs/B2-docs/agent-orchestration/reviewer-identity/raw-20261211T072539Z/issues/I-20261211T072539Z-A.md
+
 # Implementation Decision Note: I-20261211T072539Z-A
 
 ## 决策
