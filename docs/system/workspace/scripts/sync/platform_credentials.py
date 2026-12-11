@@ -8,9 +8,14 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parents[5]
+_RUNTIME_DIR = Path(__file__).resolve().parents[1] / "runtime"
+if str(_RUNTIME_DIR) not in sys.path:
+    sys.path.insert(0, str(_RUNTIME_DIR))
+from freely_user_env import default_credentials_env_candidates  # noqa: E402
 _ENV_KEYS = {
     "gitee": ("GITEE_ACCESS_TOKEN", "GITEE_TOKEN"),
     "github": ("GITHUB_ACCESS_TOKEN", "GH_TOKEN"),
@@ -19,12 +24,15 @@ _ENV_KEYS = {
 
 def _env_file_values() -> dict[str, str]:
     out = {}
-    for candidate in (
-        Path(os.environ.get("FREELY_ENV_FILE", "")) if os.environ.get("FREELY_ENV_FILE") else None,
-        Path.home() / ".config/freely/credentials.env",
-        Path.home() / ".freely/credentials.env",
-        _ROOT / ".env",
-    ):
+    # raw-20261210T082623Z: reuse the single source of truth for credential
+    # candidates (Windows %APPDATA%/Freely, XDG_CONFIG_HOME, ~/.freely). The
+    # former hardcoded POSIX-only list made `freely auth` report ready=false
+    # on Windows even though the credential file existed.
+    explicit = os.environ.get("FREELY_ENV_FILE", "")
+    candidates: list[Path | None] = [Path(explicit).expanduser()] if explicit else []
+    candidates.extend(default_credentials_env_candidates())
+    candidates.append(_ROOT / ".env")
+    for candidate in candidates:
         if candidate is None or not candidate.is_file():
             continue
         for line in candidate.read_text(encoding="utf-8").splitlines():
