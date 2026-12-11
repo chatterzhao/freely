@@ -1545,9 +1545,37 @@ class GiteeHandler(PlatformHandler):
             return {"status": "error", "error": str(exc)[:300]}
 
     def merge_pr(self, pr_number):
-        return {"status": "skipped", "error": "gitee PR merge via API not yet implemented"}
+        # raw-20261211T141830Z: gitee PR merge via v5 API (was silent skipped).
+        # Gitee v5 PUT /repos/{owner}/{repo}/pulls/{n}/merge; repo-scoped token
+        # verified to have write access (404 on unknown PR, not 403).
+        repo = self._repo()
+        if not repo:
+            return {"status": "error", "error": "gitee repo unresolved"}
+        out = self._write(
+            ["pr", "merge", str(pr_number), "--repo", repo],
+            "PUT", f"repos/{repo}/pulls/{pr_number}/merge",
+            {"merge_method": "squash"},
+        )
+        if not out.ok:
+            return {"status": "error", "error": str(out.result)[:300], **out.receipt}
+        return {"status": "merged", "platform": self.name,
+                "number": str(pr_number), **out.receipt}
+
     def close_pr(self, pr_number):
-        return {"status": "skipped", "error": "gitee PR close via API not yet implemented"}
+        # raw-20261211T141830Z: gitee PR close via v5 API (was silent skipped).
+        # Gitee v5 PATCH /repos/{owner}/{repo}/pulls/{n} {"state":"closed"}.
+        repo = self._repo()
+        if not repo:
+            return {"status": "error", "error": "gitee repo unresolved"}
+        out = self._write(
+            ["pr", "close", str(pr_number), "--repo", repo],
+            "PATCH", f"repos/{repo}/pulls/{pr_number}",
+            {"state": "closed"},
+        )
+        if not out.ok:
+            return {"status": "error", "error": str(out.result)[:300], **out.receipt}
+        return {"status": "closed", "platform": self.name,
+                "number": str(pr_number), **out.receipt}
 
     def get_assignees(self, issue_number):
         try:
@@ -2964,7 +2992,9 @@ def find_prs_by_raw_key(raw_key: str, platforms=None):
             health[platform] = {"ok": True, "error": ""}
             for pr in prs:
                 if needle in (pr.get("head_ref") or ""):
-                    matches.append(pr)
+                    # raw-20261211T141830Z: tag the match with its platform so
+                    # callers (pr-merge close-pr) can pick the right PR number.
+                    matches.append({**pr, "platform": platform})
         except Exception as exc:
             health[platform] = {"ok": False, "error": str(exc)[:300]}
             errors.append("%s: %s" % (platform, str(exc)[:200]))

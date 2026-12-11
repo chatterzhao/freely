@@ -21234,6 +21234,12 @@ REASON_GATE
   project="$(resolve_project_or_fail "$project" 1)"
   check_python_yaml_or_warn
   [[ -d "$project" ]] || { log_error "project not found: $project"; exit 1; }
+  # raw-20261210T082641Z: in --auto mode materialize templates BEFORE the
+  # existence check so a greenfield project can bootstrap. Helper lives in
+  # bin/ to keep the runtime line budget (net line reduction).
+  if [[ "$auto_mode" == "true" ]]; then
+    "$SELF_ROOT/bin/init-materialize-templates" "$SELF_ROOT" "$project" "$intent" "$constitution" "$force" "true"
+  fi
   [[ -f "$intent" ]] || { log_error "intent file not found: $intent"; exit 1; }
   [[ -f "$constitution" ]] || { log_error "constitution file not found: $constitution"; exit 1; }
   validate_project_branch_names "$project"
@@ -21648,23 +21654,10 @@ EOF
     log_info ".gitignore: .freely/ appended to existing file"
   fi
 
-  # ── Copy project templates to docs/ ──
-  local template_dir="$SELF_ROOT/templates"
-  if [[ -d "$template_dir" ]]; then
-    for tmpl in "$template_dir"/*.md.template; do
-      [[ -f "$tmpl" ]] || continue
-      base_name="${tmpl##*/}"
-      target_name="${base_name%.template}"
-      target_file="$project/docs/$target_name"
-      if [[ -f "$target_file" && "$force" != "true" ]]; then
-        log_info "skip: $target_file already exists (use --force to overwrite)"
-      else
-        cp "$tmpl" "$target_file"
-        project_dir_name="$(basename "$project")"
-        sed -i.bak "s/\$(project_name)/$project_dir_name/g" "$target_file"; rm -f "$target_file.bak"
-        log_info "created: $target_file from template"
-      fi
-    done
+  # raw-20261210T082641Z: template materialization is in bin/. In --auto mode
+  # it already ran before validation; otherwise run it here as before.
+  if [[ "$auto_mode" != "true" ]]; then
+    "$SELF_ROOT/bin/init-materialize-templates" "$SELF_ROOT" "$project" "$intent" "$constitution" "$force" "false"
   fi
 
   # Initialize freely.db via daemon (handles all tables including a2a_tasks)

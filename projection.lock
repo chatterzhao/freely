@@ -205,7 +205,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/runtime/gitee-issue.py",
       "target": "bin/gitee-issue",
-      "sha256": "0590ac90a44e13db74f267aaca5ab6423a413cb9ca017ceeeac812cccb28e358",
+      "sha256": "48d2502992feffb406fbdd52053173b0a45954afdcb2ab0cfba2105f27a446ee",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -309,7 +309,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-merge-guarded",
       "target": "bin/pr-merge-guarded",
-      "sha256": "73775152030fef3579bc7cc7534874f5b5fa725aba9743621c36efa38d469395",
+      "sha256": "7fb240992100dd1854d9334bb73fa38a2098b75452a5c13b370573c126b2b981",
       "mode": "delegate",
       "note": "exec projection"
     },
