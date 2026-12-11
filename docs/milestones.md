@@ -1,3 +1,22 @@
+## M-20261210T140952Z-A
+- title: fix — acp-bridge v2 入口缺失时显式回退 legacy
+- status: active
+### candidate_issues
+1. `C-20261210T140952Z-A`
+- milestone: M-20261210T140952Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T140952Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/acp-bridge-fallback/raw-20261210T140952Z/issues/I-20261210T140952Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T140952Z/candidates.md#C-20261210T140952Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T140952Z-A`
+- milestone: M-20261210T140952Z-A
+- status: completed
+- completed_at: '2026-12-11T07:30:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/acp-bridge-fallback/raw-20261210T140952Z/issues/I-20261210T140952Z-A.md
+
 ## M-20261210T135849Z-A
 - title: fix — pr-create-guarded 帮助/实现参数接口统一
 - status: active
