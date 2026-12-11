@@ -1,3 +1,16 @@
+## M-20261210T130200Z-A
+- title: fix — deploy-skills 读取 ACP overlay skill dir
+- status: active
+### candidate_issues
+1. `C-20261210T130200Z-A`
+- milestone: M-20261210T130200Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T130200Z-A`
+- promoted_issue_path: docs/B2-docs/config/acp-tool-config/raw-20261210T130200Z/issues/I-20261210T130200Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T130200Z/candidates.md#C-20261210T130200Z-A
+### committed_issues
+### completed_issues
+
 ## M-20261210T135849Z-A
 - title: fix — pr-create-guarded 帮助/实现参数接口统一
 - status: active
