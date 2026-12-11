@@ -6204,6 +6204,7 @@
 ### committed_issues
 1. `I-20261210T082727Z-A`
 - milestone: M-20261210T082727Z-A
+- status: completed
 - phase_state: completed
 - issue_path: docs/B2-docs/config/acp-binary-registry/raw-20261210T082727Z/issues/I-20261210T082727Z-A.md
 ### completed_issues
