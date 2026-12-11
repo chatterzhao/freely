@@ -6171,3 +6171,16 @@
 - status: completed
 - completed_at: '2026-12-11T07:05:00Z'
 - issue_path: docs/B2-docs/platform/pr-adoption/raw-20261211T055438Z/issues/I-20261211T055438Z-A.md
+
+## M-20261211T072539Z-A
+- title: fix — 迁移后 pr-review 身份解析 fallback 到项目根
+- status: active
+### candidate_issues
+1. `C-20261211T072539Z-A`
+- milestone: M-20261211T072539Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T072539Z-A`
+- promoted_issue_path: docs/B2-docs/agent-orchestration/reviewer-identity/raw-20261211T072539Z/issues/I-20261211T072539Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T072539Z/candidates.md#C-20261211T072539Z-A
+### committed_issues
+### completed_issues

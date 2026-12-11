@@ -61,8 +61,7 @@ def _home(project: str) -> str:
     return project
 
 
-def _managers(project: str) -> list:
-    home = _home(project)
+def _managers_from(home: str) -> list:
     table = Path(home) / ".freely" / "agent-table.toml"
     query = Path(home) / "bin" / "agent-table-query"
     if not table.is_file() or not query.is_file():
@@ -74,6 +73,20 @@ def _managers(project: str) -> list:
     if result.returncode != 0:
         return []
     return [line.strip() for line in result.stdout.splitlines() if line.strip()]
+
+
+def _managers(project: str) -> list:
+    home = _home(project)
+    managers = _managers_from(home)
+    if managers:
+        return managers
+    # After a path migration FREELY_HOME is stale (raw-20261211T072539Z):
+    # the owner home no longer carries agent-table.toml. Fall back to the
+    # current project root, which owns the single source of truth. Never
+    # copy the table into the worktree (bootstrap_contract forbids it).
+    if os.path.normpath(home) != os.path.normpath(project):
+        return _managers_from(project)
+    return []
 
 
 def _worktrees(project: str) -> dict:
