@@ -6346,5 +6346,3 @@
 - status: completed
 - completed_at: '2026-12-11T08:12:00Z'
 - issue_path: docs/B2-docs/platform/platform-roles/raw-20261211T080419Z/issues/I-20261211T080419Z-A.md
-- completed_at: '2026-12-11T07:40:00Z'
-- issue_path: docs/B2-docs/runtime/scan/raw-20261211T073212Z/issues/I-20261211T073212Z-A.md
