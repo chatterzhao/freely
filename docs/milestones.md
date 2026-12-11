@@ -1,3 +1,40 @@
+## M-20261210T082759Z-A
+- title: fix — tool-registry-query --base-tool 缺 import Path + 失败归因
+- status: active
+### candidate_issues
+1. `C-20261210T082759Z-A`
+- milestone: M-20261210T082759Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082759Z-A`
+- promoted_issue_path: docs/B2-docs/config/tool-registry/raw-20261210T082759Z/issues/I-20261210T082759Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082759Z/candidates.md#C-20261210T082759Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T082759Z-A`
+- milestone: M-20261210T082759Z-A
+- status: completed
+- completed_at: 2026-12-10T14:22:00Z
+- issue_path: docs/B2-docs/config/tool-registry/raw-20261210T082759Z/issues/I-20261210T082759Z-A.md
+
+## M-20261210T133154Z-A
+- title: fix — platform-roles.sh 根路径修正 + 平台名→git remote 名解析
+- status: active
+### candidate_issues
+1. `C-20261210T133154Z-A`
+- milestone: M-20261210T133154Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T133154Z-A`
+- promoted_issue_path: docs/B2-docs/platform/platform-roles-remote-resolution/raw-20261210T133154Z/issues/I-20261210T133154Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T133154Z/candidates.md#C-20261210T133154Z-A
+- revisit_trigger: 若统一 remote 命名或新增平台，复用本 candidate 的解析函数，不重定义
+### committed_issues
+
+### completed_issues
+1. `I-20261210T133154Z-A`
+- milestone: M-20261210T133154Z-A
+- status: completed
+- completed_at: 2026-12-10T14:10:00Z
+- issue_path: docs/B2-docs/platform/platform-roles-remote-resolution/raw-20261210T133154Z/issues/I-20261210T133154Z-A.md
 ## M-20261210T083332Z-A
 - title: fix — init 对宿主资产改为保留式写入
 - status: active
@@ -11,10 +48,15 @@
 ### committed_issues
 1. `I-20261210T083332Z-A`
 - milestone: M-20261210T083332Z-A
-- status: in_dev
+- status: completed
+- completed_at: '2026-12-10T14:03:00Z'
 - issue_path: docs/B2-docs/runtime/selfhost-init/raw-20261210T083332Z/issues/I-20261210T083332Z-A.md
 ### completed_issues
-
+1. `I-20261210T083332Z-A`
+- milestone: M-20261210T083332Z-A
+- status: completed
+- completed_at: '2026-12-10T14:03:00Z'
+- issue_path: docs/B2-docs/runtime/selfhost-init/raw-20261210T083332Z/issues/I-20261210T083332Z-A.md
 ## M-20261210T102705Z-A
 - title: feature — raw issue 创建后支持重分类 severity/kind
 - status: active
@@ -5542,8 +5584,17 @@
 - source_candidate: docs/B1-docs/raw-20261209T080840Z/candidates.md#C-20261209T080840Z-A
 ### committed_issues
 1. `I-20261209T080840Z-A`
+- completed_at: '2026-12-10T13:42:24Z'
+- status: completed
 - milestone: M-20261209T080840Z-A
 - phase_state: completed
+- issue_path: docs/B2-docs/config/acp-tool-config/raw-20261209T080840Z/issues/I-20261209T080840Z-A.md
+
+### completed_issues
+1. `I-20261209T080840Z-A`
+- milestone: M-20261209T080840Z-A
+- status: completed
+- completed_at: '2026-12-10T13:42:24Z'
 - issue_path: docs/B2-docs/config/acp-tool-config/raw-20261209T080840Z/issues/I-20261209T080840Z-A.md
 
 ## M-20261209T104345Z-A
@@ -5778,6 +5829,30 @@
 - phase_state: completed
 - completed_at: 2026-12-10T11:45:00Z
 - issue_path: docs/B2-docs/command-wrapper/cli-help-contract/raw-20261210T112350Z/issues/I-20261210T112350Z-A.md
+
+## M-20261210T100818Z-A
+- title: fix — feedback edit 临时文件生命周期与谎报修复
+- status: active
+### candidate_issues
+1. `C-20261210T100818Z-A`
+- milestone: M-20261210T100818Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T100818Z-A`
+- promoted_issue_path: docs/B2-docs/command/feedback-edit/raw-20261210T100818Z/issues/I-20261210T100818Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T100818Z/candidates.md#C-20261210T100818Z-A
+### committed_issues
+1. `I-20261210T100818Z-A`
+- milestone: M-20261210T100818Z-A
+- status: completed
+- completed_at: '2026-12-10T11:35:00Z'
+- issue_path: docs/B2-docs/command/feedback-edit/raw-20261210T100818Z/issues/I-20261210T100818Z-A.md
+
+### completed_issues
+1. `I-20261210T100818Z-A`
+- milestone: M-20261210T100818Z-A
+- status: completed
+- completed_at: '2026-12-10T11:35:00Z'
+- issue_path: docs/B2-docs/command/feedback-edit/raw-20261210T100818Z/issues/I-20261210T100818Z-A.md
 ## M-20261210T105100Z-A
 - title: fix — task-source-scan 去重 platform-open 项并纠正 station 路由
 - status: active
@@ -5851,6 +5926,23 @@
 
 ### completed_issues
 
+## M-20261210T113200Z-A
+- title: fix — governance-check 无 rg 时误报字段缺失
+- status: active
+### candidate_issues
+1. `C-20261210T113200Z-A`
+- milestone: M-20261210T113200Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T113200Z-A`
+- promoted_issue_path: docs/B2-docs/quality/governance-check/raw-20261210T113200Z/issues/I-20261210T113200Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T113200Z/candidates.md#C-20261210T113200Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T113200Z-A`
+- milestone: M-20261210T113200Z-A
+- phase_state: completed
+- completed_at: 2026-12-10T12:30:00Z
+- issue_path: docs/B2-docs/quality/governance-check/raw-20261210T113200Z/issues/I-20261210T113200Z-A.md
 ## M-20261210T050124Z-A
 - title: fix — I-* 模板验收章节改用 pre_tests_path 真源
 - status: active
@@ -5885,6 +5977,54 @@
 - phase_state: in_dev
 - issue_path: docs/B2-docs/worktree/closeout-platform-truth/raw-20261210T133540Z/issues/I-20261210T133540Z-A.md
 ### completed_issues
+
+## M-20261210T050048Z-A
+- title: fix — milestone 确定性收口 + detector 模型修复 + 门禁接线
+- status: active
+### candidate_issues
+1. `C-20261210T050048Z-A`
+- milestone: M-20261210T050048Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T050048Z-A`
+- promoted_issue_path: docs/B2-docs/ibm/milestone-closeout-governance/raw-20261210T050048Z/issues/I-20261210T050048Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T050048Z/candidates.md#C-20261210T050048Z-A
+### committed_issues
+1. `I-20261210T050048Z-A`
+- milestone: M-20261210T050048Z-A
+- status: completed
+- completed_at: '2026-12-10T13:50:00Z'
+- issue_path: docs/B2-docs/ibm/milestone-closeout-governance/raw-20261210T050048Z/issues/I-20261210T050048Z-A.md
+### completed_issues
+1. `I-20261210T050048Z-A`
+- milestone: M-20261210T050048Z-A
+- status: completed
+- completed_at: '2026-12-10T13:50:00Z'
+- issue_path: docs/B2-docs/ibm/milestone-closeout-governance/raw-20261210T050048Z/issues/I-20261210T050048Z-A.md
+
+
+## M-20261210T125009Z-A
+- title: fix — 合并门禁 PR 判定支持 gitee primary
+- status: active
+### candidate_issues
+1. `C-20261210T125009Z-A`
+- milestone: M-20261210T125009Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T125009Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/pr-merge-gate/raw-20261210T125009Z/issues/I-20261210T125009Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T125009Z/candidates.md#C-20261210T125009Z-A
+### committed_issues
+1. `I-20261210T125009Z-A`
+- milestone: M-20261210T125009Z-A
+- status: completed
+- completed_at: '2026-12-10T22:10:00Z'
+- issue_path: docs/B2-docs/runtime/pr-merge-gate/raw-20261210T125009Z/issues/I-20261210T125009Z-A.md
+### completed_issues
+1. `I-20261210T125009Z-A`
+- milestone: M-20261210T125009Z-A
+- status: completed
+- completed_at: '2026-12-10T22:10:00Z'
+- issue_path: docs/B2-docs/runtime/pr-merge-gate/raw-20261210T125009Z/issues/I-20261210T125009Z-A.md
+
 ## M-20261210T133005Z-A
 - title: fix — config schema 接受动态 FREELY_ACP_<TOOL>_BIN 键
 - status: active

@@ -1,0 +1,11 @@
+test_01_gitee_open_pr_satisfies_check (__main__.PrMergeGiteeGateTest.test_01_gitee_open_pr_satisfies_check)
+AT-001: injected Gitee OPEN PR is found; read errors are not 'no PR'. ... ok
+test_02_merge_guard_uses_adapter_with_gh_fallback (__main__.PrMergeGiteeGateTest.test_02_merge_guard_uses_adapter_with_gh_fallback)
+AT-002: merge gate queries the adapter and keeps gh as fallback. ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.073s
+
+OK
+  [ok] Gitee OPEN PR satisfies merge PR gate
+SUMMARY: 1 ok, 0 failed
