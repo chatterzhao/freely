@@ -1,3 +1,21 @@
+## M-20261210T135849Z-A
+- title: fix — pr-create-guarded 帮助/实现参数接口统一
+- status: active
+### candidate_issues
+1. `C-20261210T135849Z-A`
+- milestone: M-20261210T135849Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T135849Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/branch-pr/raw-20261210T135849Z/issues/I-20261210T135849Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T135849Z/candidates.md#C-20261210T135849Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T135849Z-A`
+- milestone: M-20261210T135849Z-A
+- status: completed
+- completed_at: 2026-12-11T06:50:00Z
+- issue_path: docs/B2-docs/git-worktree/branch-pr/raw-20261210T135849Z/issues/I-20261210T135849Z-A.md
+
 ## M-20261210T082759Z-A
 - title: fix — tool-registry-query --base-tool 缺 import Path + 失败归因
 - status: active
@@ -5811,6 +5829,42 @@
 - issue_path: docs/B2-docs/hooks/protected-branch/raw-20261210T080507Z/issues/I-20261210T080507Z-A.md
 
 ### completed_issues
+
+## M-20261210T112020Z-A
+- title: feat — 注册 hwdevspace ACP adapter
+- status: active
+### candidate_issues
+1. `C-20261210T112020Z-A`
+- milestone: M-20261210T112020Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T112020Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/agent-roles-schema/raw-20261210T112020Z/issues/I-20261210T112020Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T112020Z/candidates.md#C-20261210T112020Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T112020Z-A`
+- milestone: M-20261210T112020Z-A
+- status: completed
+- completed_at: '2026-12-10T11:29:07Z'
+- issue_path: docs/B2-docs/runtime/agent-roles-schema/raw-20261210T112020Z/issues/I-20261210T112020Z-A.md
+
+## M-20261210T111642Z-A
+- title: fix — task-scan 命令分派补齐
+- status: active
+### candidate_issues
+1. `C-20261210T111642Z-A`
+- milestone: M-20261210T111642Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T111642Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/command-dispatch/raw-20261210T111642Z/issues/I-20261210T111642Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T111642Z/candidates.md#C-20261210T111642Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T111642Z-A`
+- milestone: M-20261210T111642Z-A
+- status: completed
+- completed_at: '2026-12-10T19:30:00Z'
+- issue_path: docs/B2-docs/runtime/command-dispatch/raw-20261210T111642Z/issues/I-20261210T111642Z-A.md
 
 ## M-20261210T112350Z-A
 - title: fix — raw-issue-pull 顶层 help 与实现参数集对齐

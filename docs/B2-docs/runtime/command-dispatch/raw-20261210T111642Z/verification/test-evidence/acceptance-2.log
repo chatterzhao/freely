@@ -1,0 +1,8 @@
+test_task_scan_cli_runs_without_unknown_command (__main__.TaskScanDispatchTest.test_task_scan_cli_runs_without_unknown_command) ... ok
+test_task_source_scan_preserved (__main__.TaskScanDispatchTest.test_task_source_scan_preserved) ... ok
+test_usage_and_dispatch_are_consistent (__main__.TaskScanDispatchTest.test_usage_and_dispatch_are_consistent) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 19.147s
+
+OK
