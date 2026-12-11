@@ -14,12 +14,12 @@ canonical_issue_path: docs/B2-docs/cli/init-help-flags/raw-20261210T083230Z/issu
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T08:32:31Z'
-updated_at: '2026-12-11T08:55:24Z'
+updated_at: '2026-12-11T09:40:26Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261210T083230Z-A
 source_candidate: ''
