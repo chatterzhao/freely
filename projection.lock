@@ -253,7 +253,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/runtime/harness_status.py",
       "target": "bin/harness-status",
-      "sha256": "ae2c164a84fc23f9ddbb2726403c8c4ef394b0fcfdef470255eb3c3949048c0b",
+      "sha256": "2c6424bdc3973b2ba25d37c75f39d8692da6295660edecab22b8d7dc9ec41c49",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -309,7 +309,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-merge-guarded",
       "target": "bin/pr-merge-guarded",
-      "sha256": "659f3340267e458374d9e861ef387bb98c1db20044d7aadf3961a288ee598ea5",
+      "sha256": "014ef236c324863c60ac07c16d7b4a2214062c65d90b236c7dd091738326a10c",
       "mode": "delegate",
       "note": "exec projection"
     },

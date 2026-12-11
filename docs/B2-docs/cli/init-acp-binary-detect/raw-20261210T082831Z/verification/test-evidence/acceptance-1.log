@@ -1,0 +1,5 @@
+RED: AssertionError ACP binary setup is still gated by adapter==acp
+GREEN:
+OK_SDK_GUARD_PRESERVED
+OK_BINARY_SETUP_DECOUPLED
+OK_DEFAULT_POLICY_UNCHANGED
