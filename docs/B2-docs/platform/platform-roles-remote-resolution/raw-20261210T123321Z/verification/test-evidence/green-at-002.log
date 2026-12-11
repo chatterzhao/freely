@@ -1,0 +1,4 @@
+AT source-dir: /root/workspace/codespace/freely-worktrees/fix-raw-20261210T123321Z-feedback-platform-roles mode: at-002
+=== BEHAVIOR: feedback threads capability roles to adapter ===
+  [ok] AT-002 feedback adapter env FREELY_INTAKE_PLATFORMS=github
+SUMMARY: 1 ok, 0 failed

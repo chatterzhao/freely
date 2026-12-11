@@ -1,0 +1,4 @@
+AT source-dir: /tmp/freely-123321-baseline mode: at-001
+=== BEHAVIOR: feedback threads capability roles to adapter ===
+  [FAIL] AT-001 feedback adapter env primary=''
+SUMMARY: 0 ok, 1 failed

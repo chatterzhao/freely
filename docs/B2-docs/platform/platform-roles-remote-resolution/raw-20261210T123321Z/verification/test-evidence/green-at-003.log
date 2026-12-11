@@ -1,0 +1,4 @@
+AT source-dir: /root/workspace/codespace/freely-worktrees/fix-raw-20261210T123321Z-feedback-platform-roles mode: at-003
+=== BEHAVIOR: feedback threads capability roles to adapter ===
+  [ok] AT-003 raw metadata primary_platform=gitee (role, not configured-first)
+SUMMARY: 1 ok, 0 failed
