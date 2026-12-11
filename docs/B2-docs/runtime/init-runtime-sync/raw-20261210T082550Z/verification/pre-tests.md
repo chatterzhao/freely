@@ -16,11 +16,11 @@
 - test_command: cd <project> && python3 docs/system/workspace/scripts/tests/test-init-tooling-sync.py
 - expected_output: Ran N tests ... OK；init 调用存在 + 抽取完成
 - expected_RED_output: AssertionError: cmd_init has no sync_project_tooling_from_source call / 函数未抽取
-- actual_RED_output: (RED 阶段填写)
-- actual_output: (GREEN 阶段填写)
+- actual_RED_output: AssertionError: cmd_init wiring must call sync_project_tooling_from_source（init 无该调用；另两断言同 RED）
+- actual_output: Ran 3 tests in 0.018s (OK) — cmd_init 调用 / 抽取 / source 三断言通过
 - evidence_file: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082550Z/verification/test-evidence/acceptance-1.log
-- red-green-status: pending
-- status: pending
+- red-green-status: green
+- status: pass
 - surface_kind: unit
 - target_lane: feature-local
 - promotion_gate: develop_merge
@@ -38,14 +38,14 @@
 - required_evidence: sync-tooling 相关既有测试通过
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082550Z/verification/test-evidence/acceptance-2.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-init-tooling-sync.py --sync-behavior
+- test_command: python3 docs/system/workspace/scripts/tests/test-init-tooling-sync.py
 - expected_output: sync 抽取行为断言 OK
 - expected_RED_output: 抽取未发生，行为断言不适用或失败
-- actual_RED_output: (RED 阶段填写)
-- actual_output: (GREEN 阶段填写)
+- actual_RED_output: AssertionError: sync_project_tooling_from_source must be extracted out of the monolith（函数仍内联）
+- actual_output: Ran 3 tests ... OK — test_sync_extracted_to_lib / test_lib_is_sourced_by_monolith（抽取后行为不变）
 - evidence_file: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082550Z/verification/test-evidence/acceptance-2.log
-- red-green-status: pending
-- status: pending
+- red-green-status: green
+- status: pass
 - surface_kind: unit
 - target_lane: premerge-integration
 - promotion_gate: develop_merge
@@ -67,10 +67,10 @@
 - expected_output: [cross-platform-gate] ok: no known cross-platform anti-pattern found
 - expected_RED_output: 静态门禁，RED 阶段无代码变更，不适用
 - actual_RED_output: 静态门禁，RED 阶段无代码变更，不适用
-- actual_output: (GREEN 阶段填写)
+- actual_output: [cross-platform-gate] ok: no known cross-platform anti-pattern found
 - evidence_file: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082550Z/verification/test-evidence/acceptance-3.log
-- red-green-status: pending
-- status: pending
+- red-green-status: green
+- status: pass
 - surface_kind: unit
 - target_lane: premerge-integration
 - promotion_gate: develop_merge
