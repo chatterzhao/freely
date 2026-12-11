@@ -817,7 +817,7 @@
 ### committed_issues
 1. `I-20261130T100418Z-A`
 - milestone: M-20261130T100418Z-A
-- phase_state: completed
+- phase_state: in_dev
 - issue_path: docs/B2-docs/command-wrapper/guidance-text-single-source/raw-20261130T100418Z/issues/I-20261130T100418Z-A.md
 
 ## M-20261130T073134Z-A
@@ -6010,11 +6010,13 @@
 - promoted_issue_path: docs/B2-docs/command-wrapper/implementation-projection/raw-20261210T122017Z/issues/I-20261210T122017Z-A.md
 - source_candidate: docs/B1-docs/raw-20261210T122017Z/candidates.md#C-20261210T122017Z-A
 ### committed_issues
+### completed_issues
 1. `I-20261210T122017Z-A`
 - milestone: M-20261210T122017Z-A
-- phase_state: in_dev
+- phase_state: completed
+- status: completed
+- completed_at: 2026-12-11T07:45:00Z
 - issue_path: docs/B2-docs/command-wrapper/implementation-projection/raw-20261210T122017Z/issues/I-20261210T122017Z-A.md
-### completed_issues
 
 ## M-20261210T113200Z-A
 - title: fix — governance-check 无 rg 时误报字段缺失
