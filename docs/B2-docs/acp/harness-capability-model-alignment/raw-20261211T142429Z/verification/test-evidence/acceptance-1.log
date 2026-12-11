@@ -1,0 +1,5 @@
+RED: AssertionError harness_config session_new not unsupported
+GREEN:
+OK_CONFIG_UNSUPPORTED
+OK_MODELS_AGREE
+OK_SUPPORTED_UNCHANGED
