@@ -1,0 +1,4 @@
+[ok] AT-001 frontmatter phase_state + effective queue model
+[ok] AT-002 milestone-close write-back + fail-closed
+[ok] AT-003 governance-merge-gate blocks queue drift
+SUMMARY: 3 ok, 0 failed

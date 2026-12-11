@@ -73,6 +73,8 @@
   <text x="65" y="605" fill="#333">feedback-edit-platform-discovery</text>
   <rect id="story-feedback-safe-delete" x="55" y="604" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="617" fill="#333">feedback-safe-delete</text>
+  <rect id="story-feedback-relabel" x="55" y="586" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="599" fill="#333">feedback-relabel</text>
   <rect id="story-project-docs" x="55" y="5038" width="690" height="18" fill="#fff" stroke="#3949ab" stroke-width="1" rx="2"/>
   <rect id="story-governance-alignment" x="55" y="5056" width="690" height="18" fill="#fff" stroke="#3949ab" stroke-width="1" rx="2"/>
   <text x="65" y="5069" fill="#333">governance-alignment</text>
@@ -93,6 +95,8 @@
   <text x="65" y="729" fill="#333">tool-registry</text>
   <rect id="story-acp-tool-config" x="55" y="732" width="690" height="18" fill="#fff" stroke="#616161" stroke-width="1" rx="2"/>
   <text x="65" y="745" fill="#333">acp-tool-config</text>
+  <rect id="story-schema-dynamic-acp-bin" x="55" y="730" width="690" height="18" fill="#fff" stroke="#616161" stroke-width="1" rx="2"/>
+  <text x="65" y="743" fill="#333">schema-dynamic-acp-bin</text>
   <rect id="epic-config-toml-complete" x="35" y="742" width="730" height="26" fill="#f5f5f5" stroke="#616161" stroke-width="2" rx="4"/>
   <text x="50" y="758" font-size="14" font-weight="bold" fill="#616161">config-toml-complete</text>
   <rect id="epic-data-contracts" x="35" y="776" width="730" height="44" fill="#f5f5f5" stroke="#6a1b9a" stroke-width="2" rx="4"/>
@@ -263,6 +267,8 @@
   <text x="65" y="1797" fill="#333">auth-switch-real-environment-and-e2e-adequacy-governance</text>
   <rect id="story-b2-governance" x="55" y="1802" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>
   <text x="65" y="1815" fill="#333">b2-governance</text>
+  <rect id="story-milestone-closeout-governance" x="55" y="1812" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>
+  <text x="65" y="1825" fill="#333">milestone-closeout-governance</text>
   <rect id="story-baseline-status-command-and-status-family-governance" x="55" y="1820" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>
   <text x="65" y="1833" fill="#333">baseline-status-command-and-status-family-governance</text>
   <rect id="story-bootstrap-routing-foundation-artifacts" x="55" y="1838" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>
@@ -487,6 +493,8 @@
   <text x="65" y="3679" fill="#333">windows-test-lane</text>
   <rect id="story-capability-roles-primary-authority" x="55" y="3648" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3661" fill="#333">capability-roles-primary-authority</text>
+  <rect id="story-platform-roles-remote-resolution" x="55" y="3658" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3671" fill="#333">platform-roles-remote-resolution</text>
   <rect id="story-pr-claim-doing" x="55" y="3672" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3685" fill="#333">pr-claim-doing</text>
   <rect id="story-credential-readiness" x="55" y="3650" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
@@ -498,7 +506,11 @@
   <text x="65" y="3728" fill="#333">b0-broad-search</text>
   <text x="65" y="3719" fill="#333">close-merged</text>
   <rect id="epic-runtime" x="35" y="3732" width="730" height="746" fill="#e0f2f1" stroke="#00695c" stroke-width="2" rx="4"/>
+  <rect id="story-config" x="55" y="4460" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4473" fill="#333">config</text>
   <text x="50" y="3748" font-size="14" font-weight="bold" fill="#00695c">runtime</text>
+  <rect id="story-command-dispatch" x="55" y="4460" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4473" fill="#333">command-dispatch</text>
   <rect id="story-acp-session-usage-accounting" x="55" y="4462" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4475" fill="#333">acp-session-usage-accounting</text>
   <rect id="story-sync-tooling-windows" x="55" y="4450" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
@@ -611,6 +623,8 @@
   <text x="65" y="4463" fill="#333">agent-roles-schema</text>
   <rect id="story-harness-project-overlay" x="55" y="4460" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4473" fill="#333">harness-project-overlay</text>
+  <rect id="story-pr-merge-gate" x="55" y="4462" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4475" fill="#333">pr-merge-gate</text>
   <rect id="epic-skills" x="35" y="4486" width="730" height="80" fill="#fff8e1" stroke="#f57f17" stroke-width="2" rx="4"/>
   <text x="50" y="4502" font-size="14" font-weight="bold" fill="#f57f17">skills</text>
   <rect id="story-skill-merge-compat" x="55" y="4512" width="690" height="18" fill="#fff" stroke="#f57f17" stroke-width="1" rx="2"/>
@@ -703,12 +717,20 @@
   <text x="50" y="5086" font-size="14" font-weight="bold" fill="#1565c0">worktree</text>
   <rect id="story-develop-ref-sync" x="55" y="5090" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
   <text x="65" y="5103" fill="#333">develop-ref-sync</text>
+  <rect id="story-closeout-platform-truth" x="55" y="5108" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
+  <text x="65" y="5121" fill="#333">closeout-platform-truth</text>
   <rect id="epic-quality" x="35" y="5140" width="730" height="60" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" rx="4"/>
   <text x="50" y="5156" font-size="14" font-weight="bold" fill="#1565c0">quality</text>
   <rect id="story-doc-schema" x="55" y="5160" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
   <text x="65" y="5173" fill="#333">doc-schema</text>
+  <rect id="story-governance-check" x="55" y="5182" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
+  <text x="65" y="5195" fill="#333">governance-check</text>
 <rect id="epic-hooks" x="35" y="5220" width="730" height="40" fill="#fce4ec" stroke="#ad1457" stroke-width="2" rx="4"/>
   <text x="50" y="5236" font-size="14" font-weight="bold" fill="#ad1457">hooks</text>
   <rect id="story-protected-branch" x="55" y="5240" width="690" height="18" fill="#fff" stroke="#ad1457" stroke-width="1" rx="2"/>
   <text x="65" y="5253" fill="#333">protected-branch</text>
+<rect id="epic-command" x="35" y="5300" width="730" height="60" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" rx="4"/>
+  <text x="50" y="5316" font-size="14" font-weight="bold" fill="#1565c0">command</text>
+  <rect id="story-feedback-edit" x="55" y="5320" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
+  <text x="65" y="5333" fill="#333">feedback-edit</text>
 </svg>

@@ -1,0 +1,25 @@
+  [ok] raw skeleton has canonical kind/phase
+  [ok] raw skeleton has all required sections
+  [ok] raw skeleton body projection matches frontmatter
+  [ok] linked skeleton has schema_version '1' and kind linked
+  [ok] linked skeleton defaults to in_b2_ibm
+  [ok] linked skeleton derives the candidate anchor
+  [ok] linked skeleton emits a forward-slash tasks_path
+  [FAIL] linked acceptance section references pre_tests_path
+  [FAIL] linked acceptance section does not use bare relative pre-tests path
+  [ok] meta and contract share one linked phase set
+  [ok] linked phase set includes dropped
+  [ok] IDN skeleton has required section
+  [ok] IDN skeleton has all 5 gate-checked fields
+  [ok] pretests skeleton has AT items
+  [ok] pretests skeleton has required fields
+  [ok] fresh skeleton has zero drift
+  [ok] frontmatter/body-table drift detected
+  [ok] sync repaired projection table
+  [ok] post-sync has zero drift
+  [ok] synced table reflects frontmatter truth
+  [ok] illegal kind detected
+  [ok] fresh linked skeleton has zero drift
+  [ok] dropped linked issue without closeout_note is rejected
+  [ok] dropped linked issue with closeout_note passes
+SUMMARY: 22 ok, 2 failed
