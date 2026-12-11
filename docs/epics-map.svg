@@ -755,6 +755,8 @@
   <text x="65" y="5457" fill="#333">feedback-platform-config</text>
   <rect id="story-init-db-daemon-gate" x="55" y="5448" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="5461" fill="#333">init-db-daemon-gate</text>
+  <rect id="story-init-ai-param" x="55" y="5450" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="5463" fill="#333">init-ai-param</text>
   <rect id="story-test-gate" x="55" y="5438" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="5451" fill="#333">test-gate</text>
   <rect id="story-package-allowlist-commands" x="55" y="4472" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
