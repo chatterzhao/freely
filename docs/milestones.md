@@ -7474,7 +7474,17 @@
 - phase_state: completed
 - issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141602Z/issues/I-20261211T141602Z-A.md
 
-
+## M-20261210T082432Z-A
+- title: fix — AF_UNIX RPC 无 Windows 回退（复盘后 dropped）
+- status: active
+### candidate_issues
+1. `C-20261210T082432Z-A`
+- milestone: M-20261210T082432Z-A
+- status: dropped
+- source_candidate: docs/B1-docs/raw-20261210T082432Z/candidates.md#C-20261210T082432Z-A
+- dropped_reason: 核心为 #4798 non_goal，init WARN 重复 #5118，契约/门禁 owner 为 #5270；无独立 I-* owner
+### committed_issues
+### completed_issues
 ## M-20261211T141947Z-A
 - title: fix — search 403 回退 state-less 单次读
 - status: active
