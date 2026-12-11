@@ -127,4 +127,10 @@ fi
 # Older shells may still carry an inert `# @freely-dev-path` line from the old
 # dev recipe — no installer removes it, delete it manually if present.
 
+# thin command: issue index maintenance (raw-20261210T122017Z)
+if [[ "${1:-}" == "issue-index" ]]; then
+  shift
+  exec "$ROOT_DIR/bin/issue-index" "$@"
+fi
+
 exec bash "$ROOT_DIR/docs/system/workspace/scripts/runtime/freely" "$@"
