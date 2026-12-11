@@ -36,7 +36,18 @@ elif git -C "$ROOT_DIR" rev-parse --git-dir >/dev/null 2>&1; then
 fi
 
 if $_is_dev; then
-  echo "  ▸ freely [dev]" >&2
+  # raw-20261210T135832Z: suppress the dev banner in --json mode so machine
+  # consumers that merge stderr into stdout still get pure JSON.
+  _freely_banner=1
+  for _freely_arg in "$@"; do
+    if [[ "$_freely_arg" == "--json" ]]; then
+      _freely_banner=0
+      break
+    fi
+  done
+  if [[ "$_freely_banner" == "1" ]]; then
+    echo "  ▸ freely [dev]" >&2
+  fi
 fi
 
 # raw-20261202T125255Z: thin commands are dispatched here so the runtime
@@ -115,5 +126,11 @@ fi
 # development PATH entry manually when switching to a packaged version.
 # Older shells may still carry an inert `# @freely-dev-path` line from the old
 # dev recipe — no installer removes it, delete it manually if present.
+
+# thin command: issue index maintenance (raw-20261210T122017Z)
+if [[ "${1:-}" == "issue-index" ]]; then
+  shift
+  exec "$ROOT_DIR/bin/issue-index" "$@"
+fi
 
 exec bash "$ROOT_DIR/docs/system/workspace/scripts/runtime/freely" "$@"

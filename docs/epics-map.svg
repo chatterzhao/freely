@@ -495,6 +495,8 @@
   <text x="65" y="3661" fill="#333">capability-roles-primary-authority</text>
   <rect id="story-platform-roles-remote-resolution" x="55" y="3658" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3671" fill="#333">platform-roles-remote-resolution</text>
+  <rect id="story-pr-adoption" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3673" fill="#333">pr-adoption</text>
   <rect id="story-pr-claim-doing" x="55" y="3672" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3685" fill="#333">pr-claim-doing</text>
   <rect id="story-credential-readiness" x="55" y="3650" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
@@ -733,4 +735,12 @@
   <text x="50" y="5316" font-size="14" font-weight="bold" fill="#1565c0">command</text>
   <rect id="story-feedback-edit" x="55" y="5320" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
   <text x="65" y="5333" fill="#333">feedback-edit</text>
+  <rect id="story-acp-bridge-fallback" x="55" y="4470" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4483" fill="#333">acp-bridge-fallback</text>
+  <rect id="epic-cli" x="35" y="5400" width="730" height="60" fill="#eceff1" stroke="#455a64" stroke-width="2" rx="4"/>
+  <text x="50" y="5416" font-size="14" font-weight="bold" fill="#455a64">cli</text>
+  <rect id="story-harness-status" x="55" y="5420" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="5433" fill="#333">harness-status</text>
+  <rect id="story-package-allowlist-commands" x="55" y="4472" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4485" fill="#333">package-allowlist-commands</text>
 </svg>

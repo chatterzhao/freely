@@ -467,3 +467,104 @@ requires_project_owned_fallback = false
 
 [cline.skill]
 dir = "${HOME}/.cline/skills"
+
+# ── hwdevspace ACP ────────────────────────────────────────────────────────
+# 本机开发者空间 ACP 账号（slot: hwdevspace-account-default）。
+# 复用 opencode 的 ACP 实现与 slot 机制，模型 provider 由 OPENCODE_CONFIG
+# 指向的 settings.json 注入（本地网关 http://127.0.0.1:8725/v1）。
+[hwdevspace]
+display_name = "hwdevspace ACP"
+binary_resolution = "path"
+aliases = []
+fallback_priority = 45
+test_command = "opencode run 'say hi' --pure"
+
+[hwdevspace.acp]
+binary = "opencode"
+args = ["acp"]
+install_method = "npm"
+download_url = "npm:opencode-ai"
+bridge_socket_suffix = "opencode"
+
+[hwdevspace.permission]
+mechanism = "env_var"
+config_field = "permission"
+env_var = "OPENCODE_CONFIG"
+
+[hwdevspace.slot]
+discovery = "alias_env_var"
+alias_key = "OPENCODE_CONFIG"
+config_file = "settings.json"
+is_dir = false
+bridge_config_env = "OPENCODE_CONFIG"
+post_init = ""
+
+[hwdevspace.config_schema]
+file_format = "json"
+file_name = "settings.json"
+
+[hwdevspace.config_schema.fields]
+permission_bypass = { path = "permission" }
+model = { path = "model" }
+reasoning_effort = { path = "reasoning_effort" }
+
+[hwdevspace.session]
+supports_fork = true
+fork_mode = "native"
+supports_resume = true
+id_format = "ses_xxx"
+directory_template = "${HOME}/.opencode/sessions"
+extract_regex = 'service=session id=(ses_[A-Za-z0-9_]*)'
+
+[hwdevspace.session.cli]
+fresh = ["--session", "{id}"]
+resume = ["--session", "{target}", "--continue"]
+fork = ["--session", "{parent}", "--fork"]
+
+[hwdevspace.adapters]
+supported = ["direct", "acp"]
+default = "acp"
+
+[hwdevspace.adapters.launch_kinds]
+acp = "fresh,resume,fork,fresh_with_handoff,prompt"
+direct = "fresh,resume,fresh_with_handoff"
+
+[hwdevspace.launch.direct]
+binary = "opencode"
+args = ["run", "--print-logs", "--dir", "{project}"]
+session_flag = "-s"
+resume_flag = "-s"
+add_dir_boundary = false
+
+[hwdevspace.launch.acp]
+model_flag = "--model"
+session_flag = "--session-id"
+resume_flag = "--resume"
+
+[hwdevspace.error_patterns]
+auth_failure = []
+quota_exhausted = []
+rate_limited = []
+
+[hwdevspace.auto_recovery]
+command_name = "opencode"
+supports_same_tool_slot = true
+supports_proxy_self_heal = false
+requires_project_config = false
+
+[hwdevspace.auto_recovery.failure_scope]
+auth_failure = "slot_local"
+network_failure = "network_local"
+
+[hwdevspace.boundary]
+project_config_surface = "none materialized by Freely yet"
+launch_note = "passthrough wrapper only"
+sync_note = "copy `.freely/config.toml`, then rematerialize wrapper in each new worktree"
+
+[hwdevspace.process_match]
+fragments = ["opencode"]
+fallback_token = "opencode"
+requires_project_owned_fallback = false
+
+[hwdevspace.skill]
+dir = "${HOME}/.config/opencode/skills"

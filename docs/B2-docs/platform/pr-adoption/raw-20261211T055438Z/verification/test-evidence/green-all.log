@@ -1,0 +1,15 @@
+GREEN evidence — raw-20261211T055438Z
+Command: python3 docs/system/workspace/scripts/tests/test-wt-adopt-pr.py -v
+
+test_adopts_with_pr_head_branch_name ... ok
+test_duplicate_pr_blocks_adoption ... ok
+test_foreign_claim_blocks_without_take_over ... ok
+test_fork_pr_uses_head_clone_url ... ok
+test_help_documents_pr_head_semantics ... ok
+test_never_calls_platform_api_directly ... ok
+test_resume_reuses_existing_worktree ... ok
+test_take_over_writes_audit ... ok
+test_unpushed_divergence_fails_closed ... ok
+
+Ran 9 tests — OK
+Also: python3 -m py_compile docs/system/workspace/scripts/sync/platform-adapter.py -> OK

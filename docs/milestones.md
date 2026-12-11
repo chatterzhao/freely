@@ -9,12 +9,51 @@
 - promoted_issue_path: docs/B2-docs/platform/issue-parity/raw-20261210T050107Z/issues/I-20261210T050107Z-A.md
 - source_candidate: docs/B1-docs/raw-20261210T050107Z/candidates.md#C-20261210T050107Z-A
 ### committed_issues
+### completed_issues
 1. `I-20261210T050107Z-A`
 - milestone: M-20261210T050107Z-A
-- status: in_dev
+- status: completed
+- completed_at: '2026-12-11T08:05:00Z'
+- phase_state: completed
 - issue_path: docs/B2-docs/platform/issue-parity/raw-20261210T050107Z/issues/I-20261210T050107Z-A.md
-- pre_tests_path: docs/B2-docs/platform/issue-parity/raw-20261210T050107Z/verification/pre-tests.md
+
+## M-20261211T071250Z-A
+- title: fix — 登记 commands.md 到打包清单
+- status: active
+### candidate_issues
+1. `C-20261211T071250Z-A`
+- milestone: M-20261211T071250Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T071250Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/package-allowlist-commands/raw-20261211T071250Z/issues/I-20261211T071250Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T071250Z/candidates.md#C-20261211T071250Z-A
+### committed_issues
 ### completed_issues
+1. `I-20261211T071250Z-A`
+- milestone: M-20261211T071250Z-A
+- status: completed
+- completed_at: '2026-12-11T07:45:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/package-allowlist-commands/raw-20261211T071250Z/issues/I-20261211T071250Z-A.md
+
+## M-20261210T140952Z-A
+- title: fix — acp-bridge v2 入口缺失时显式回退 legacy
+- status: active
+### candidate_issues
+1. `C-20261210T140952Z-A`
+- milestone: M-20261210T140952Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T140952Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/acp-bridge-fallback/raw-20261210T140952Z/issues/I-20261210T140952Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T140952Z/candidates.md#C-20261210T140952Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T140952Z-A`
+- milestone: M-20261210T140952Z-A
+- status: completed
+- completed_at: '2026-12-11T07:30:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/acp-bridge-fallback/raw-20261210T140952Z/issues/I-20261210T140952Z-A.md
 
 ## M-20261210T135849Z-A
 - title: fix — pr-create-guarded 帮助/实现参数接口统一
@@ -5848,6 +5887,24 @@
 
 ### completed_issues
 
+## M-20261210T112020Z-A
+- title: feat — 注册 hwdevspace ACP adapter
+- status: active
+### candidate_issues
+1. `C-20261210T112020Z-A`
+- milestone: M-20261210T112020Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T112020Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/agent-roles-schema/raw-20261210T112020Z/issues/I-20261210T112020Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T112020Z/candidates.md#C-20261210T112020Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T112020Z-A`
+- milestone: M-20261210T112020Z-A
+- status: completed
+- completed_at: '2026-12-10T11:29:07Z'
+- issue_path: docs/B2-docs/runtime/agent-roles-schema/raw-20261210T112020Z/issues/I-20261210T112020Z-A.md
+
 ## M-20261210T111642Z-A
 - title: fix — task-scan 命令分派补齐
 - status: active
@@ -5979,6 +6036,25 @@
 - issue_path: docs/B2-docs/platform-sync/b0-broad-search/raw-20261210T112340Z/issues/I-20261210T112340Z-A.md
 
 ### completed_issues
+
+## M-20261210T122017Z-A
+- title: fix — freely issue-index 子命令接线
+- status: active
+### candidate_issues
+1. `C-20261210T122017Z-A`
+- milestone: M-20261210T122017Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T122017Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/implementation-projection/raw-20261210T122017Z/issues/I-20261210T122017Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T122017Z/candidates.md#C-20261210T122017Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T122017Z-A`
+- milestone: M-20261210T122017Z-A
+- phase_state: completed
+- status: completed
+- completed_at: 2026-12-11T07:45:00Z
+- issue_path: docs/B2-docs/command-wrapper/implementation-projection/raw-20261210T122017Z/issues/I-20261210T122017Z-A.md
 
 ## M-20261210T113200Z-A
 - title: fix — governance-check 无 rg 时误报字段缺失
@@ -6124,3 +6200,50 @@
 - milestone: M-20261210T130754Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/git-worktree/wt-create/raw-20261210T130754Z/issues/I-20261210T130754Z-A.md
+
+## M-20261210T135832Z-A
+- title: fix — --json 模式抑制 dev banner 保证机器可解析
+- status: active
+### candidate_issues
+1. `C-20261210T135832Z-A`
+- milestone: M-20261210T135832Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T135832Z-A`
+- promoted_issue_path: docs/B2-docs/cli/harness-status/raw-20261210T135832Z/issues/I-20261210T135832Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T135832Z/candidates.md#C-20261210T135832Z-A
+### committed_issues
+1. `I-20261210T135832Z-A`
+- milestone: M-20261210T135832Z-A
+- phase_state: completed
+- status: completed
+- issue_path: docs/B2-docs/cli/harness-status/raw-20261210T135832Z/issues/I-20261210T135832Z-A.md
+### completed_issues
+1. `I-20261210T135832Z-A`
+- milestone: M-20261210T135832Z-A
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-11T07:00:00Z'
+- issue_path: docs/B2-docs/cli/harness-status/raw-20261210T135832Z/issues/I-20261210T135832Z-A.md
+## M-20261211T055438Z-A
+- title: fix — wt-adopt-pr 以 PR 为真源原名拉取并从 pr-review 接续
+- status: active
+### candidate_issues
+1. `C-20261211T055438Z-A`
+- milestone: M-20261211T055438Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T055438Z-A`
+- promoted_issue_path: docs/B2-docs/platform/pr-adoption/raw-20261211T055438Z/issues/I-20261211T055438Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T055438Z/candidates.md#C-20261211T055438Z-A
+### committed_issues
+1. `I-20261211T055438Z-A`
+- milestone: M-20261211T055438Z-A
+- status: completed
+- completed_at: '2026-12-11T07:05:00Z'
+- issue_path: docs/B2-docs/platform/pr-adoption/raw-20261211T055438Z/issues/I-20261211T055438Z-A.md
+### completed_issues
+1. `I-20261211T055438Z-A`
+- milestone: M-20261211T055438Z-A
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-11T07:05:00Z'
+- issue_path: docs/B2-docs/platform/pr-adoption/raw-20261211T055438Z/issues/I-20261211T055438Z-A.md

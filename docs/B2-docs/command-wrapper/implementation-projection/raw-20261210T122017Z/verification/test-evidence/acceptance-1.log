@@ -1,0 +1,19 @@
+# acceptance-1 evidence — test-issue-index-dispatch.py
+
+## RED (baseline: develop tree /root/job-envs/sandboxes/jiuwenswarm-1793704722/codespace/freely, unmodified)
+$ python3 docs/system/workspace/scripts/tests/test-issue-index-dispatch.py --project /root/job-envs/sandboxes/jiuwenswarm-1793704722/codespace/freely
+[FAIL] S1 bin/freely dispatches issue-index to bin/issue-index
+[FAIL] S2 bin/issue-index forwards --project ROOT_DIR
+[FAIL] E1 freely issue-index exit code 0 rc=1 out='Usage:\n  freely init [--project <abs_path>] ...'
+[FAIL] E2 output does not report unknown command out='Usage:\n  freely init [--project <abs_path>] ...'
+SUMMARY: 0 ok, 4 failed
+exit=1
+
+## GREEN (fixed worktree: fix/raw-20261210T122017Z-issue-index-dispatch)
+$ python3 docs/system/workspace/scripts/tests/test-issue-index-dispatch.py --project /root/job-envs/sandboxes/jiuwenswarm-1793704722/codespace/freely-worktrees/fix-raw-20261210T122017Z-issue-index-dispatch
+[PASS] S1 bin/freely dispatches issue-index to bin/issue-index
+[PASS] S2 bin/issue-index forwards --project ROOT_DIR
+[PASS] E1 freely issue-index exit code 0
+[PASS] E2 output does not report unknown command
+SUMMARY: 4 ok, 0 failed
+exit=0

@@ -1,65 +1,205 @@
 #!/usr/bin/env python3
-"""Contract: wt-adopt-pr adopts a foreign PR without loosening any gate."""
-from pathlib import Path
+"""Behavioral contract: wt-adopt-pr reproduces the PR head branch (raw-20261211T055438Z).
+
+Old tests asserted source strings; this file runs the script against a real
+temporary git repo with a stub platform-adapter and asserts observable
+behaviour: the local branch keeps the PR head name, only that PR is touched,
+divergence fails closed, resume reuses the worktree, and claim transfer leaves
+an audit record.
+"""
+import json
+import os
+import shutil
 import subprocess
+import tempfile
+import textwrap
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
 SCRIPT = ROOT / "docs/system/workspace/scripts/worktree/wt-adopt-pr"
-FREELY = ROOT / "bin/freely"
-SHIM = ROOT / "bin/wt-adopt-pr"
+COMMON = ROOT / "docs/system/workspace/scripts/worktree/worktree-common.sh"
+
+RAW = "20260101T000000Z"
+HEAD_REF = f"fix/raw-{RAW}-adopt-target"
+PR_NUMBER = "101"
+
+
+def _git(*args, cwd):
+    return subprocess.run(["git", *args], cwd=str(cwd), check=True,
+                          capture_output=True, text=True).stdout.strip()
+
+
+class AdoptFixture:
+    """A tiny repo + fake adapter that drives the real wt-adopt-pr script."""
+
+    def __init__(self, tmp, *, fork=False, claim_blocked=False, duplicate=False):
+        self.tmp = Path(tmp)
+        self.project = self.tmp / "project"
+        self.project.mkdir()
+        self.remote = self.tmp / "remote.git"
+        subprocess.run(["git", "init", "--bare", str(self.remote)], check=True, capture_output=True)
+        subprocess.run(["git", "init", "-b", "develop", str(self.project)], check=True, capture_output=True)
+        _git("config", "user.email", "t@t", cwd=self.project)
+        _git("config", "user.name", "t", cwd=self.project)
+        (self.project / "base.txt").write_text("base\n")
+        _git("add", "-A", cwd=self.project)
+        _git("commit", "-m", "base", cwd=self.project)
+        _git("remote", "add", "github", str(self.remote), cwd=self.project)
+        _git("push", "-u", "github", "develop", cwd=self.project)
+        _git("checkout", "-b", HEAD_REF, cwd=self.project)
+        (self.project / "head.txt").write_text("head\n")
+        _git("add", "-A", cwd=self.project)
+        _git("commit", "-m", "head", cwd=self.project)
+        self.head_sha = _git("rev-parse", "HEAD", cwd=self.project)
+        _git("push", "-u", "github", HEAD_REF, cwd=self.project)
+        _git("checkout", "develop", cwd=self.project)
+
+        # Minimal scaffolding the script consults.
+        (self.project / "bin").mkdir()
+        scripts = self.project / "docs/system/workspace/scripts/worktree"
+        scripts.mkdir(parents=True)
+        shutil.copy(COMMON, scripts / "worktree-common.sh")
+        (scripts / "worktree-common.sh").chmod(0o644)
+        (scripts / "worktree_seed.py").write_text("# no-op seed for contract test\n")
+        (self.project / "bin/worktree-common.sh").write_text(
+            '#!/usr/bin/env bash\nsource "$(dirname "${BASH_SOURCE[0]}")/../docs/system/workspace/scripts/worktree/worktree-common.sh" "$@"\n'
+        )
+        (self.project / "bin/freely").write_text('#!/usr/bin/env bash\nexit 0\n')
+        for p in (self.project / "bin/worktree-common.sh", self.project / "bin/freely"):
+            p.chmod(0o755)
+        (self.project / ".freely/run").mkdir(parents=True)
+
+        self.adapter = self.tmp / "adapter.py"
+        self.adapter.write_text(textwrap.dedent(f'''
+            import json, os, sys
+            a = sys.argv
+            action = a[1] if len(a) > 1 else ""
+            if action == "fetch-pr":
+                print(json.dumps({{
+                    "status": "ok", "number": "{PR_NUMBER}", "state": "open",
+                    "head_ref": "{HEAD_REF}", "head_sha": "{self.head_sha}",
+                    "head_repo": {json.dumps('contrib/freely' if fork else 'owner/freely')},
+                    "head_clone_url": {json.dumps(str(self.remote))},
+                    "head_fork": {fork!r},
+                    "base_ref": "develop", "base_repo": "owner/freely",
+                    "title": "adopt me", "labels": [], "body": "",
+                }}))
+            elif action == "find-prs-by-raw":
+                dup = [{{"number": 999, "title": "other", "state": "open"}}] if {duplicate!r} else []
+                print(json.dumps({{"ok": True, "matches": dup}}))
+            elif action == "remote-name":
+                print("github")
+            elif action == "wt-claim-decision":
+                print(json.dumps({{"decision": "blocked"}}))
+                raise SystemExit(3 if {claim_blocked!r} else 0)
+            elif action in ("doing-abandon", "release-doing"):
+                print(json.dumps({{"status": "ok"}}))
+            else:
+                print(json.dumps({{"status": "error", "error": "unknown " + action}}))
+        '''))
+
+    def run(self, *extra):
+        env = dict(os.environ,
+                   FREELY_ROOT=str(self.project),
+                   FREELY_PLATFORM_ADAPTER=str(self.adapter))
+        return subprocess.run(
+            ["bash", str(SCRIPT), f"github:{PR_NUMBER}", *extra],
+            cwd=str(self.project), env=env, capture_output=True, text=True)
+
+    def branches(self):
+        return _git("for-each-ref", "--format=%(refname:short)", "refs/heads",
+                    cwd=self.project).splitlines()
+
+    def worktree_branches(self):
+        raw = _git("worktree", "list", "--porcelain", cwd=self.project)
+        return [line.split(" ", 1)[1].removeprefix("refs/heads/")
+                for line in raw.splitlines() if line.startswith("branch ")]
+
+    def worktree_for_branch(self, branch):
+        raw = _git("worktree", "list", "--porcelain", cwd=self.project)
+        wt = ""
+        for line in raw.splitlines():
+            if line.startswith("worktree "):
+                wt = line.split(" ", 1)[1]
+            elif line == "branch refs/heads/" + branch:
+                return wt
+        raise AssertionError(f"no worktree for {branch}")
 
 
 class WtAdoptPrTests(unittest.TestCase):
     def setUp(self):
-        self.src = SCRIPT.read_text(encoding="utf-8")
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
 
-    def test_help_documents_adoption_flow(self):
-        out = subprocess.run([str(FREELY), "wt-adopt-pr", "--help"],
+    def test_help_documents_pr_head_semantics(self):
+        out = subprocess.run([str(ROOT / "bin/freely"), "wt-adopt-pr", "--help"],
                              capture_output=True, text=True)
         self.assertEqual(out.returncode, 0, out.stderr)
-        self.assertIn("wt-adopt-pr <pr-ref>", out.stdout)
-        self.assertIn("--take-over", out.stdout)
-        self.assertIn("gitee:", out.stdout)
+        self.assertIn("ORIGINAL name", out.stdout)
+        self.assertNotIn("pr-create-guarded", out.stdout)
 
-    def test_dispatch_wired(self):
-        self.assertIn('"wt-adopt-pr"', FREELY.read_text(encoding="utf-8"))
-        self.assertTrue(SHIM.is_file())
+    def test_never_calls_platform_api_directly(self):
+        src = SCRIPT.read_text(encoding="utf-8")
+        for bad in ("gh api", "curl -fsS", "gitee.com/api/v5"):
+            self.assertNotIn(bad, src)
 
-    def test_resolves_pr_ref(self):
-        self.assertIn('^(github|gitee):([0-9]+)$', self.src)
-        self.assertIn('pulls/([0-9]+)', self.src)
-        self.assertIn("--platform github|gitee is required", self.src)
+    def test_adopts_with_pr_head_branch_name(self):
+        f = AdoptFixture(self.tmp.name)
+        out = f.run()
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn(HEAD_REF, f.branches(), f"local branch must equal PR head ref; got {f.branches()}")
+        self.assertFalse([b for b in f.branches() if b.endswith("-adopt")],
+                         "no second *-adopt branch may be created")
+        self.assertIn(HEAD_REF, f.worktree_branches())
+        self.assertTrue(any(b.startswith("test-pre-merge-") for b in f.worktree_branches()))
+        self.assertIn("do NOT re-run pr-create-guarded", out.stdout)
+
+    def test_resume_reuses_existing_worktree(self):
+        f = AdoptFixture(self.tmp.name)
+        self.assertEqual(f.run().returncode, 0)
+        out = f.run()
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn("resuming existing dev worktree", out.stderr)
+
+    def test_unpushed_divergence_fails_closed(self):
+        f = AdoptFixture(self.tmp.name)
+        self.assertEqual(f.run().returncode, 0)
+        dev = f.worktree_for_branch(HEAD_REF)
+        (Path(dev) / "unpushed.txt").write_text("local only\n")
+        _git("add", "-A", cwd=dev)
+        _git("commit", "-m", "unpushed", cwd=dev)
+        out = f.run()
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("not pushed to the PR", out.stderr)
+        self.assertIn("fail-closed", out.stderr)
+
+    def test_take_over_writes_audit(self):
+        f = AdoptFixture(self.tmp.name, claim_blocked=True)
+        out = f.run("--take-over", "--reason", "owner resumed after interruption")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        audit = (f.project / ".freely/doing-claims/audit.jsonl").read_text()
+        rec = json.loads(audit.strip().splitlines()[-1])
+        self.assertEqual(rec["action"], "take_over")
+        self.assertIn("owner resumed", rec["reason"])
+
+    def test_foreign_claim_blocks_without_take_over(self):
+        f = AdoptFixture(self.tmp.name, claim_blocked=True)
+        out = f.run()
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("--take-over", out.stderr)
 
     def test_duplicate_pr_blocks_adoption(self):
-        self.assertIn("duplicate", self.src.lower())
-        self.assertIn("Close this PR instead of adopting it", self.src)
+        f = AdoptFixture(self.tmp.name, duplicate=True)
+        out = f.run()
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("duplicate", out.stderr)
 
-    def test_honours_doing_claim(self):
-        self.assertIn("wt-claim-decision", self.src)
-        self.assertIn("--take-over requires --reason", self.src)
-        self.assertIn("release-doing", self.src)
-
-    def test_creates_normal_worktree_then_fills_from_pr_branch(self):
-        self.assertIn("wt-create --raw-key", self.src)
-        self.assertIn("fetch \"$REMOTE\" \"$HEAD_REF\"", self.src)
-        self.assertIn("reset --hard FETCH_HEAD", self.src)
-        fill_at = self.src.index("reset --hard FETCH_HEAD")
-        create_at = self.src.index("wt-create --raw-key")
-        self.assertLess(create_at, fill_at, "wt-create must run before branch fill")
-
-    def test_syncs_companion_test_worktree(self):
-        self.assertIn("test-pre-merge-", self.src)
-        self.assertIn("reset --hard \"$HEAD_SHA\"", self.src)
-
-    def test_remaining_steps_are_standard_guarded_flow(self):
-        for cmd in ("pr-create-guarded", "pr-review-guarded",
-                    "pr-merge-guarded", "wt-close"):
-            self.assertIn(cmd, self.src)
-
-    def test_no_gate_bypass(self):
-        for bad in ("--no-verify", "--force", "FREELY_SKIP_IBM_GATE"):
-            self.assertNotIn(bad, self.src)
+    def test_fork_pr_uses_head_clone_url(self):
+        f = AdoptFixture(self.tmp.name, fork=True)
+        out = f.run()
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn(HEAD_REF, f.branches())
 
 
 if __name__ == "__main__":
