@@ -1,0 +1,4 @@
+source-dir: /tmp/freely-080409-baseline
+  [FAIL] AT-001 comment ids are numeric — ids=['IC_kwDO_example']
+  [FAIL] AT-002 REST comments endpoint used — calls=[['gh', 'issue', 'view', '5299', '--json', 'comments', '--repo', 'o/r']]
+SUMMARY: 0 ok, 2 failed
