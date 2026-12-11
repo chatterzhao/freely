@@ -1,3 +1,22 @@
+## M-20261211T142309Z-A
+- title: fix — 合并门禁平台角色中立化
+- status: active
+### candidate_issues
+1. `C-20261211T142309Z-A`
+- milestone: M-20261211T142309Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T142309Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/gitee-primary-merge-gates/raw-20261211T142309Z/issues/I-20261211T142309Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T142309Z/candidates.md#C-20261211T142309Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T142309Z-A`
+- milestone: M-20261211T142309Z-A
+- status: completed
+- completed_at: '2026-12-11T14:45:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/gitee-primary-merge-gates/raw-20261211T142309Z/issues/I-20261211T142309Z-A.md
+
 ## M-20261210T082550Z-A
 - title: fix — init 不调用 tooling sync，新项目缺 bin/scripts/agents
 - status: active
