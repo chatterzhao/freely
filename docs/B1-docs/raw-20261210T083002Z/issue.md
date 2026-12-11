@@ -8,8 +8,11 @@ platform_ids:
   github:
     issue_id: '5277'
     url: https://github.com/chatterzhao/freely/issues/5277
+    synced_at: '2026-12-11T16:30:00Z'
   gitee:
     issue_id: IL1WLI
+    url: https://gitee.com/zhaoquan/freely/issues/IL1WLI
+    synced_at: '2026-12-11T16:30:00Z'
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/tooling/acp-tool-config/raw-20261210T083002Z/issues/I-20261210T083002Z-A.md
 last_synced_comment_at: {}
