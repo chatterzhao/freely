@@ -7144,6 +7144,17 @@
 - completed_at: '2026-12-11T08:40:00Z'
 - issue_path: docs/B2-docs/platform/github-adapter/raw-20261211T080409Z/issues/I-20261211T080409Z-A.md
 
+## M-20261210T080546Z-A
+- title: docs — 研究 docs/system/workspace 源码布局成因与迁出可行性
+- status: active
+### candidate_issues
+1. `C-20261210T080546Z-A`
+- milestone: M-20261210T080546Z-A
+- status: dropped
+- source_candidate: docs/B1-docs/raw-20261210T080546Z/candidates.md#C-20261210T080546Z-A
+- dropped_reason: 研究结论已落 brainstorms.md，目录/根路径决策 owner 为 raw-20261210T102417Z (GH #5292)；本 raw 不实现、无 I-* owner
+### committed_issues
+### completed_issues
 ## M-20261210T083230Z-A
 - title: fix — init --help 与缺参定向报错
 - status: active
@@ -7321,4 +7332,28 @@
 - milestone: M-20261210T082712Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/cli/init-ai-param/raw-20261210T082712Z/issues/I-20261210T082712Z-A.md
+
+
+
+## M-20261211T141602Z-A
+- title: fix — gitee search 403 回退到可用 list 读
+- status: active
+### candidate_issues
+1. `C-20261211T141602Z-A`
+- milestone: M-20261211T141602Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T141602Z-A`
+- promoted_issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141602Z/issues/I-20261211T141602Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T141602Z/candidates.md#C-20261211T141602Z-A
+### committed_issues
+1. `I-20261211T141602Z-A`
+- milestone: M-20261211T141602Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141602Z/issues/I-20261211T141602Z-A.md
+### completed_issues
+1. `I-20261211T141602Z-A`
+- milestone: M-20261211T141602Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141602Z/issues/I-20261211T141602Z-A.md
 
