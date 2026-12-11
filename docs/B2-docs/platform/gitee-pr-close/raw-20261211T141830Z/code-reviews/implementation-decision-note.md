@@ -1,6 +1,7 @@
 # Implementation Decision Note — I-20261211T141830Z-A
 - issue_id: I-20261211T141830Z-A
 - issue_path: docs/B2-docs/platform/gitee-pr-close/raw-20261211T141830Z/issues/I-20261211T141830Z-A.md
+- verdict: pass
 ## 决策
 补 gitee v5 PR merge/close 能力；close-pr 按 PR 号（经 find-prs-by-raw）而非分支名；失败 fail-closed。
 ## 理由
