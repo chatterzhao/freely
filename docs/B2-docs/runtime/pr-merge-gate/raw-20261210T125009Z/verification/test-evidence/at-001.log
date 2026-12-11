@@ -1,0 +1,3 @@
+RED before fix: 2 tests failed
+test_01: AttributeError: module has no attribute pr_open_check
+test_02: AssertionError: pr-open-check not found in pr-merge-guarded
