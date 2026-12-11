@@ -1,3 +1,23 @@
+## M-20261211T101019Z-A
+- title: fix — pr-create gate 基线切 origin ref
+- status: active
+### candidate_issues
+1. `C-20261211T101019Z-A`
+- milestone: M-20261211T101019Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T101019Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/pr-create-gate-base/raw-20261211T101019Z/issues/I-20261211T101019Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T101019Z/candidates.md#C-20261211T101019Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T101019Z-A`
+- milestone: M-20261211T101019Z-A
+- status: completed
+- completed_at: '2026-12-11T18:43:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/git-worktree/pr-create-gate-base/raw-20261211T101019Z/issues/I-20261211T101019Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T101019Z/candidates.md#C-20261211T101019Z-A
+
 ## M-20261210T102534Z-A
 - title: fix — 正文截断告警
 - status: active
