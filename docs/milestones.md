@@ -6402,3 +6402,15 @@
 - status: completed
 - completed_at: '2026-12-11T08:40:00Z'
 - issue_path: docs/B2-docs/platform/github-adapter/raw-20261211T080409Z/issues/I-20261211T080409Z-A.md
+
+## M-20261210T080546Z-A
+- title: docs — 研究 docs/system/workspace 源码布局成因与迁出可行性
+- status: active
+### candidate_issues
+1. `C-20261210T080546Z-A`
+- milestone: M-20261210T080546Z-A
+- status: dropped
+- source_candidate: docs/B1-docs/raw-20261210T080546Z/candidates.md#C-20261210T080546Z-A
+- dropped_reason: 研究结论已落 brainstorms.md，目录/根路径决策 owner 为 raw-20261210T102417Z (GH #5292)；本 raw 不实现、无 I-* owner
+### committed_issues
+### completed_issues
