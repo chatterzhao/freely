@@ -7074,3 +7074,25 @@
 - status: completed
 - completed_at: '2026-12-11T07:45:00Z'
 - issue_path: docs/B2-docs/agent-orchestration/reviewer-identity/raw-20261211T072539Z/issues/I-20261211T072539Z-A.md
+
+## M-20261210T082608Z-A
+- title: fix — feedback 平台配置按项目根解析
+- status: active
+### candidate_issues
+1. `C-20261210T082608Z-A`
+- milestone: M-20261210T082608Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082608Z-A`
+- promoted_issue_path: docs/B2-docs/cli/feedback-platform-config/raw-20261210T082608Z/issues/I-20261210T082608Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082608Z/candidates.md#C-20261210T082608Z-A
+### committed_issues
+1. `I-20261210T082608Z-A`
+- milestone: M-20261210T082608Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/cli/feedback-platform-config/raw-20261210T082608Z/issues/I-20261210T082608Z-A.md
+### completed_issues
+1. `I-20261210T082608Z-A`
+- milestone: M-20261210T082608Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/cli/feedback-platform-config/raw-20261210T082608Z/issues/I-20261210T082608Z-A.md
