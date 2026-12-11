@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/git-worktree/merge-guard/raw-20261211T014924Z
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-11T01:49:24Z'
-updated_at: '2026-12-11T10:28:52Z'
+updated_at: '2026-12-11T15:55:00Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children: []
 source_candidate: ''
 completed_at: '2026-12-11T10:35:00Z'
