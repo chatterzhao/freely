@@ -6282,3 +6282,21 @@
 - status: completed
 - completed_at: '2026-12-11T07:30:00Z'
 - issue_path: docs/B2-docs/platform/platform-roles-remote-resolution/raw-20261210T123321Z/issues/I-20261210T123321Z-A.md
+
+## M-20261211T080419Z-A
+- title: fix — feedback skipped 状态语义
+- status: active
+### candidate_issues
+1. `C-20261211T080419Z-A`
+- milestone: M-20261211T080419Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T080419Z-A`
+- promoted_issue_path: docs/B2-docs/platform/platform-roles/raw-20261211T080419Z/issues/I-20261211T080419Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T080419Z/candidates.md#C-20261211T080419Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T080419Z-A`
+- milestone: M-20261211T080419Z-A
+- status: completed
+- completed_at: '2026-12-11T08:12:00Z'
+- issue_path: docs/B2-docs/platform/platform-roles/raw-20261211T080419Z/issues/I-20261211T080419Z-A.md
