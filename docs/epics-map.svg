@@ -763,4 +763,6 @@
   <text x="65" y="4490" fill="#333">wt-create-platform-roles</text>
   <rect id="story-milestone-calibration" x="55" y="4475" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4488" fill="#333">milestone-calibration</text>
+  <rect id="story-foreign-merge-attribution" x="55" y="5126" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="5139" fill="#333">foreign-merge-attribution</text>
 </svg>
