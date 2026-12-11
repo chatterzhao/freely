@@ -9,12 +9,16 @@ platform_ids:
     issue_id: '5372'
     url: https://github.com/chatterzhao/freely/issues/5372
     synced_at: ''
+  gitee:
+    issue_id: IL20QI
+    url: https://gitee.com/zhaoquan/freely/issues/IL20QI
+    synced_at: '2026-12-11T10:28:52Z'
 primary_platform: github
 canonical_issue_path: docs/B2-docs/git-worktree/merge-guard/raw-20261211T014924Z/issues/I-20261211T014924Z-A.md
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-11T01:49:24Z'
-updated_at: '2026-12-11T10:24:58Z'
+updated_at: '2026-12-11T10:28:52Z'
 intake_id: ''
 author: platform
 channel: gitee
