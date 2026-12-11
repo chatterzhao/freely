@@ -21809,7 +21809,7 @@ EOF
       python3 "$cli" --project "$project" db.ping >/dev/null 2>&1 && break
       sleep 0.1
     done
-  fi
+  fi; python3 "$cli" --project "$project" db.ping >/dev/null 2>&1 || { log_error "freely DB daemon failed to start; init aborted"; return 1; }
   ensure_a2a_server_running "$project"
   ensure_task_mode_gate "$project" "wait"
   log_info "init complete"
