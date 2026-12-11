@@ -7307,3 +7307,25 @@
 - milestone: M-20261210T082712Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/cli/init-ai-param/raw-20261210T082712Z/issues/I-20261210T082712Z-A.md
+
+## M-20261211T141602Z-A
+- title: fix — gitee search 403 回退到可用 list 读
+- status: active
+### candidate_issues
+1. `C-20261211T141602Z-A`
+- milestone: M-20261211T141602Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T141602Z-A`
+- promoted_issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141602Z/issues/I-20261211T141602Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T141602Z/candidates.md#C-20261211T141602Z-A
+### committed_issues
+1. `I-20261211T141602Z-A`
+- milestone: M-20261211T141602Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141602Z/issues/I-20261211T141602Z-A.md
+### completed_issues
+1. `I-20261211T141602Z-A`
+- milestone: M-20261211T141602Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141602Z/issues/I-20261211T141602Z-A.md

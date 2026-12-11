@@ -1,0 +1,11 @@
+=== AT-001/002: test-gitee-search-403-list-fallback.py ===
+[gitee-search] 403 on /search/issues; falling back to paginated list for keywords='raw-20261211T141602Z' (raw-20261211T141602Z)
+[gitee-search] 403 on /search/issues; falling back to paginated list for keywords='raw-20261211T141602Z' (raw-20261211T141602Z)
+.[gitee-search] 403 on /search/issues; falling back to paginated list for keywords='raw-20261211T141602Z' (raw-20261211T141602Z)
+[gitee-search] 403 on /search/issues; falling back to paginated list for keywords='raw-20261211T141602Z' (raw-20261211T141602Z)
+...
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+EXIT=0
