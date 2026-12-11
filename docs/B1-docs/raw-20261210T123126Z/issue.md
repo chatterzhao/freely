@@ -18,16 +18,19 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T12:31:27Z'
-updated_at: '2026-12-11T14:36:05+08:00'
+updated_at: '2026-12-11T06:45:36Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children: []
 source_candidate: ''
 completed_at: '2026-12-11T06:38:26Z'
-closeout_note: 'dropped: duplicate of raw-20261210T105100Z (GH #5297, absorbed into I-20261210T105100Z-A); same 1a/1c double-emit + station misroute already fixed by commit 7b07cbc50 on develop, verified by direct scan on 46972a3d7 (B1_proposed/1a_fresh=64, 1c_platform_only=0). See brainstorms.md §0.'
+closeout_note: 'dropped: duplicate of raw-20261210T105100Z (GH #5297, absorbed into
+  I-20261210T105100Z-A); same 1a/1c double-emit + station misroute already fixed by
+  commit 7b07cbc50 on develop, verified by direct scan on 46972a3d7 (B1_proposed/1a_fresh=64,
+  1c_platform_only=0). See brainstorms.md §0.'
 severity: P2
 ---
 
