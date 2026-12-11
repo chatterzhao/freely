@@ -6067,6 +6067,7 @@
 1. `I-20261210T135832Z-A`
 - milestone: M-20261210T135832Z-A
 - phase_state: completed
+- status: completed
 - issue_path: docs/B2-docs/cli/harness-status/raw-20261210T135832Z/issues/I-20261210T135832Z-A.md
 ### completed_issues
 1. `I-20261210T135832Z-A`
