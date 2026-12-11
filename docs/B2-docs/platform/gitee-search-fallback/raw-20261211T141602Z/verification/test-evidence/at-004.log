@@ -1,0 +1,13 @@
+=== AT-004: 真实 token raw-issue-pull（已实测，rc=3 部分成功）===
+[gitee-search] 403 on /search/issues; falling back to paginated list
+[assignee] gitee: HTTP 403 负责人不在仓库内 -> 记 sync-debt，非阻塞
+[severity] materialized as P0
+issue.md platform_ids:
+platform_ids:
+  gitee:
+    issue_id: IL28KK
+    url: https://gitee.com/zhaoquan/freely/issues/IL28KK
+    synced_at: ''
+  github:
+    issue_id: '5467'
+RESULT: 物化成功，gitee IL28KK + github 5467 双副本识别
