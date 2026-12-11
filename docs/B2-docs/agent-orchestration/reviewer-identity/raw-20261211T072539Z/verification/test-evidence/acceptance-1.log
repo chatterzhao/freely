@@ -1,0 +1,16 @@
+[RED baseline: owner_lane.py from HEAD (unfixed)]
+FAILED (failures=1)
+AssertionError: _managers must fall back to project when FREELY_HOME is stale, got []
+Ran 3 tests in 0.077s
+
+[GREEN: owner_lane.py with _managers fallback fix]
+...
+Ran 3 tests in 0.093s
+OK
+
+[regression: test-owner-lane-claim.py] Ran 9 tests, OK
+[regression: test-owner-lane-claim-wiring.py] Ran 3 tests, OK
+[bash -n pr-review-guarded] OK
+[py_compile owner_lane.py] OK
+
+SUMMARY: 3 ok, 0 failed (new unit); 12 ok, 0 failed (regression)
