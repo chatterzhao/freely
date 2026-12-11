@@ -5,8 +5,8 @@
 
 ### acceptance-1
 - id: AT-001
-- requirement: `freely test-gate run -- <cmd...>` push 前重新 fetch 且 behind 归零，不再误判 force
-- acceptance_target: raw 验收「push 前重新 fetch 并受控合并远端 develop」
+- requirement: `freely test-gate run -- <cmd...>` 复合命令不挂起、rc 真实写回
+- acceptance_target: raw 验收「`--` 后命令保留 argv 边界」
 - testing_layer: end-to-end
 - surface_kind: end-to-end
 - target_lane: feature-local
@@ -30,7 +30,7 @@
 ### acceptance-2
 - id: AT-002
 - requirement: `--command` 仍优先，含空格 argv 保真
-- acceptance_target: raw 验收「保持既有 push 语义与门禁」
+- acceptance_target: raw 验收「不降级既有 --command 行为」
 - testing_layer: integration
 - surface_kind: integration
 - target_lane: feature-local
