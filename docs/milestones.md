@@ -6125,6 +6125,29 @@
 - phase_state: completed
 - issue_path: docs/B2-docs/git-worktree/wt-create/raw-20261210T130754Z/issues/I-20261210T130754Z-A.md
 
+## M-20261210T135832Z-A
+- title: fix — --json 模式抑制 dev banner 保证机器可解析
+- status: active
+### candidate_issues
+1. `C-20261210T135832Z-A`
+- milestone: M-20261210T135832Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T135832Z-A`
+- promoted_issue_path: docs/B2-docs/cli/harness-status/raw-20261210T135832Z/issues/I-20261210T135832Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T135832Z/candidates.md#C-20261210T135832Z-A
+### committed_issues
+1. `I-20261210T135832Z-A`
+- milestone: M-20261210T135832Z-A
+- phase_state: completed
+- status: completed
+- issue_path: docs/B2-docs/cli/harness-status/raw-20261210T135832Z/issues/I-20261210T135832Z-A.md
+### completed_issues
+1. `I-20261210T135832Z-A`
+- milestone: M-20261210T135832Z-A
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-11T07:00:00Z'
+- issue_path: docs/B2-docs/cli/harness-status/raw-20261210T135832Z/issues/I-20261210T135832Z-A.md
 ## M-20261211T055438Z-A
 - title: fix — wt-adopt-pr 以 PR 为真源原名拉取并从 pr-review 接续
 - status: active
