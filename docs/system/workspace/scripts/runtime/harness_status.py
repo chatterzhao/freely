@@ -114,8 +114,30 @@ def capabilities_for(tool: str, entry: dict) -> dict:
     session = entry.get("session") if isinstance(entry.get("session"), dict) else {}
     if not acp:
         return {}
+    # raw-20261211T100443Z: launch_kinds declares intent, not whether the ACP
+    # binary actually completes the bridge's initialize handshake. When a tool
+    # explicitly declares handshake_supported=false, capability must be
+    # "unsupported" so role_requirements() stops reporting satisfied=true for
+    # binaries (opencode/hwcloud) that hang at handshake in dogfood.
+    handshake = acp.get("handshake_supported")
+    if handshake is False:
+        return {
+            "session_new": "unsupported",
+            "resume": "unsupported",
+            "fork": "unsupported",
+            "stream": True,
+            "interrupt": True,
+            "tools": True,
+            "skills": True,
+            "acp_handshake": False,
+            "usage": "unknown",
+            "cache": "unknown",
+            "subagent": "unknown",
+            "mcp": "unknown",
+        }
     return {
         "session_new": "fresh" in kinds,
+        "acp_handshake": handshake is not False,
         "resume": "resume" in kinds and bool(session.get("supports_resume", True)),
         "fork": fork_mode_for(tool, entry, kinds),
         "stream": True,
@@ -169,6 +191,11 @@ def enrich_role(role: dict, registry: dict, config: dict, warnings: list[str]) -
         warnings.append(f"ACP binary missing for {role['role']} ({role['id']}): {entry.get('acp', {}).get('binary', tool)}")
     elif status == "direct-only":
         warnings.append(f"{role['role']} ({role['id']}) resolves only the direct CLI '{tool}', not its ACP binary")
+    if capabilities.get("acp_handshake") is False:
+        warnings.append(
+            f"{role['role']} ({role['id']}) ACP handshake unsupported for '{tool}'; "
+            f"role is not satisfied (delegation falls back to owner lane)"
+        )
     return {**role, "known": known, "capabilities": capabilities, "binary": binary, "binary_status": status}
 
 

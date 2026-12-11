@@ -20,6 +20,8 @@
   <rect id="story-task-role-required" x="55" y="202" width="690" height="18" fill="#fff" stroke="#2e7d32" stroke-width="1" rx="2"/>
   <text x="65" y="215" fill="#333">task-role-required</text>
   <rect id="epic-acp" x="35" y="228" width="730" height="152" fill="#fce4ec" stroke="#c62828" stroke-width="2" rx="4"/>
+  <rect id="story-harness-capability-model-alignment" x="55" y="366" width="690" height="18" fill="#fff" stroke="#c62828" stroke-width="1" rx="2"/>
+  <text x="65" y="379" fill="#333">harness-capability-model-alignment</text>
   <text x="50" y="244" font-size="14" font-weight="bold" fill="#c62828">acp</text>
   <rect id="story-acp-bridge-crash-resilience" x="55" y="254" width="690" height="18" fill="#fff" stroke="#c62828" stroke-width="1" rx="2"/>
   <text x="65" y="267" fill="#333">acp-bridge-crash-resilience</text>
@@ -510,6 +512,8 @@
   <rect id="story-credential-readiness" x="55" y="3650" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3663" fill="#333">credential-readiness</text>
   <rect id="epic-platform-sync" x="35" y="3680" width="730" height="44" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2" rx="4"/>
+  <rect id="story-pr-plan-intake-role" x="55" y="3718" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="3731" fill="#333">pr-plan-intake-role</text>
   <text x="50" y="3696" font-size="14" font-weight="bold" fill="#7b1fa2">platform-sync</text>
   <rect id="story-doing-release-on-close" x="55" y="3699" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
   <text x="65" y="3712" fill="#333">doing-release-on-close</text>
@@ -518,6 +522,8 @@
   <text x="65" y="3728" fill="#333">b0-broad-search</text>
   <text x="65" y="3719" fill="#333">close-merged</text>
   <rect id="epic-runtime" x="35" y="3732" width="730" height="746" fill="#e0f2f1" stroke="#00695c" stroke-width="2" rx="4"/>
+  <rect id="story-acp-bridge-handshake-failclosed" x="55" y="4474" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4487" fill="#333">acp-bridge-handshake-failclosed</text>
   <rect id="story-config" x="55" y="4460" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4473" fill="#333">config</text>
   <text x="50" y="3748" font-size="14" font-weight="bold" fill="#00695c">runtime</text>
@@ -750,6 +756,8 @@
   <rect id="story-acp-bridge-fallback" x="55" y="4470" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4483" fill="#333">acp-bridge-fallback</text>
   <rect id="epic-cli" x="35" y="5400" width="730" height="60" fill="#eceff1" stroke="#455a64" stroke-width="2" rx="4"/>
+  <rect id="story-init-acp-binary-detect" x="55" y="5452" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>
+  <text x="65" y="5465" fill="#333">init-acp-binary-detect</text>
   <text x="50" y="5416" font-size="14" font-weight="bold" fill="#455a64">cli</text>
   <rect id="story-harness-status" x="55" y="5420" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="5433" fill="#333">harness-status</text>
@@ -777,4 +785,6 @@
   <text x="65" y="5335" fill="#333">meta-scaffold</text>
   <rect id="story-pr-lifecycle-roles" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#ad1457" stroke-width="1" rx="2"/>
   <text x="65" y="3673" fill="#333">pr-lifecycle-roles</text>
+  <rect id="story-gitee-primary-merge-gates" x="55" y="4473" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4486" fill="#333">gitee-primary-merge-gates</text>
 </svg>

@@ -1006,30 +1006,33 @@ do_initial_merge() {
   fi
   # ── Local↔Remote sync check: local branch must match what's in the PR ──
   # Catches the case where local commits (review, fixes) weren't pushed to the PR.
-  git fetch github "$source_branch" 2>/dev/null || true
-  if git rev-parse --verify "refs/remotes/github/$source_branch" >/dev/null 2>&1; then
+  # raw-20261211T142309Z: the authoritative code remote is the platform-roles
+  # primary (e.g. origin=gitee), never the intake platform (github). Compare
+  # against the primary tracking ref so a branch pushed only to gitee is not
+  # mistaken for unpushed code because the github replica is stale.
+  git fetch "$_PM_PRIMARY_REMOTE" "$source_branch" 2>/dev/null || true
+  if git rev-parse --verify "refs/remotes/$_PM_PRIMARY_REMOTE/$source_branch" >/dev/null 2>&1; then
     local _local_head _remote_head
     _local_head=$(git rev-parse "$source_branch" 2>/dev/null || true)
-    _remote_head=$(git rev-parse "refs/remotes/github/$source_branch" 2>/dev/null || true)
+    _remote_head=$(git rev-parse "refs/remotes/$_PM_PRIMARY_REMOTE/$source_branch" 2>/dev/null || true)
     if [[ -n "$_local_head" && -n "$_remote_head" && "$_local_head" != "$_remote_head" ]]; then
       cat >&2 <<LOCAL_REMOTE_SYNC
 ╔══════════════════════════════════════════════════════════════╗
 ║  ⚠️  PR 分支与本地不一致 — 本地有未推送的提交                ║
 ╠══════════════════════════════════════════════════════════════╣
 ║  本地 $source_branch: $_local_head
-║  PR 远程: $_remote_head
+║  PR 远程 ($_PM_PRIMARY_REMOTE): $_remote_head
 ║                                                              ║
 ║  PR 中的代码 ≠ 你要合并的代码。以下提交未在 PR 中:             ║
 ║  \$(git log --oneline $_remote_head..$_local_head 2>/dev/null)
 ║                                                              ║
-║  请推送到 PR 分支后再合并:                                     ║
-║    git push github $source_branch                            ║
-║    git push origin $source_branch                            ║
+║  请推送到权威代码远端后再合并:                                ║
+║    git push $_PM_PRIMARY_REMOTE $source_branch               ║
 ╚══════════════════════════════════════════════════════════════╝
 LOCAL_REMOTE_SYNC
       exit 1
     fi
-    echo "[MERGE-GUARD] local↔remote sync: ✓ ($_local_head)"
+    echo "[MERGE-GUARD] local↔remote sync: ✓ ($_local_head via $_PM_PRIMARY_REMOTE)"
   fi
   # ── Dev↔Test consistency check ──
   # Source worktree-common.sh from the source branch's WORKTREE (not develop).
