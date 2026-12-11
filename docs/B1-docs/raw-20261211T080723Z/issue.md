@@ -18,17 +18,17 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-11T08:07:27Z'
-updated_at: '2026-12-12T00:19:49+08:00'
+updated_at: '2026-12-11T17:32:47Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261211T080723Z-A
 source_candidate: docs/B1-docs/raw-20261211T080723Z/candidates.md#C-20261211T080723Z-A
 completed_at: '2026-12-11T16:20:00Z'
-closeout_note: '已物化为 I-20261211T080723Z-A 并完成实现'
+closeout_note: 已物化为 I-20261211T080723Z-A 并完成实现
 severity: P1
 ---
 
