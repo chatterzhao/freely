@@ -17,7 +17,7 @@
 - required_evidence: 全部断言 ok
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/cli/harness-status/raw-20261210T135832Z/verification/test-evidence/acceptance-1.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-freely-json-banner.py
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-freely-json-banner-01.py
 - expected_output: `SUMMARY: 3 ok, 0 failed`
 - expected_RED_output: `SUMMARY: 2 ok, 1 failed`
 - actual_RED_output: `SUMMARY: 2 ok, 1 failed`
@@ -41,7 +41,7 @@
 - required_evidence: 断言 ok
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/cli/harness-status/raw-20261210T135832Z/verification/test-evidence/acceptance-2.log
-- test_command: python3 docs/system/workspace/scripts/tests/test-freely-json-banner.py
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-freely-json-banner-01.py
 - expected_output: `[ok] non-json still prints banner`
 - expected_RED_output: `[ok] non-json still prints banner`
 - actual_RED_output: `[ok] non-json still prints banner`
@@ -57,7 +57,7 @@
 - target_environment: fix/raw-20261210T135832Z-json-banner
 - required_evidence: 测试脚本全绿
 - blocker_taxonomy: execution_pending_or_failed
-1. 运行 `python3 docs/system/workspace/scripts/tests/test-freely-json-banner.py`。
+1. 运行 `python3 docs/system/workspace/scripts/tests/unit/test-freely-json-banner-01.py`。
 
 ## Integration
 - acceptance_target: 子进程 stdout/stderr 分离语义
@@ -65,7 +65,7 @@
 - target_environment: test-pre-merge-20261210T135832Z-json-banner
 - required_evidence: 测试脚本全绿
 - blocker_taxonomy: execution_pending_or_failed
-1. 运行 `python3 docs/system/workspace/scripts/tests/test-freely-json-banner.py`。
+1. 运行 `python3 docs/system/workspace/scripts/tests/unit/test-freely-json-banner-01.py`。
 
 ## End-to-End
 - acceptance_target: 修复沿 fix → develop 晋级
