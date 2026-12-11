@@ -14,12 +14,12 @@ canonical_issue_path: docs/B2-docs/cli/init-ai-param/raw-20261210T082712Z/issues
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T08:27:13Z'
-updated_at: '2026-12-11T11:30:30Z'
+updated_at: '2026-12-11T15:58:02Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261210T082712Z-A
 source_candidate: ''
