@@ -1,3 +1,15 @@
+## M-20261210T082550Z-A
+- title: fix — init 不调用 tooling sync，新项目缺 bin/scripts/agents
+- status: active
+### candidate_issues
+1. `C-20261210T082550Z-A`
+- milestone: M-20261210T082550Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082550Z-A`
+- source_candidate: docs/B1-docs/raw-20261210T082550Z/candidates.md#C-20261210T082550Z-A
+### committed_issues
+### completed_issues
+
 ## M-20261211T080613Z-A
 - title: fix — rev-parse 结果去 CR
 - status: active
