@@ -751,10 +751,28 @@
   <text x="50" y="5416" font-size="14" font-weight="bold" fill="#455a64">cli</text>
   <rect id="story-harness-status" x="55" y="5420" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="5433" fill="#333">harness-status</text>
+  <rect id="story-init-help-flags" x="55" y="5440" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="5453" fill="#333">init-help-flags</text>
+  <rect id="story-feedback-platform-config" x="55" y="5444" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="5457" fill="#333">feedback-platform-config</text>
+  <rect id="story-init-db-daemon-gate" x="55" y="5448" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="5461" fill="#333">init-db-daemon-gate</text>
+  <rect id="story-test-gate" x="55" y="5438" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="5451" fill="#333">test-gate</text>
   <rect id="story-package-allowlist-commands" x="55" y="4472" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4485" fill="#333">package-allowlist-commands</text>
   <rect id="story-develop-push-platform-sync" x="55" y="4474" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4487" fill="#333">develop-push-platform-sync</text>
   <rect id="story-develop-push-rev-parse-cr" x="55" y="4476" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4489" fill="#333">develop-push-rev-parse-cr</text>
+  <rect id="story-wt-create-platform-roles" x="55" y="4477" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4490" fill="#333">wt-create-platform-roles</text>
+  <rect id="story-milestone-calibration" x="55" y="4475" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4488" fill="#333">milestone-calibration</text>
+  <rect id="story-foreign-merge-attribution" x="55" y="5126" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="5139" fill="#333">foreign-merge-attribution</text>
+  <rect id="story-meta-scaffold" x="55" y="5322" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
+  <text x="65" y="5335" fill="#333">meta-scaffold</text>
+  <rect id="story-pr-lifecycle-roles" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#ad1457" stroke-width="1" rx="2"/>
+  <text x="65" y="3673" fill="#333">pr-lifecycle-roles</text>
 </svg>

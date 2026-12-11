@@ -74,7 +74,7 @@ cmd_run() {
     case "$1" in
       --worktree|--project) target="${2:-}"; shift 2 || true ;;
       --command) command="${2:-}"; shift 2 || true ;;
-      --) shift; command="$*"; break ;;
+      --) shift; command="$(printf '%q ' "$@")" ; break ;;
       -h|--help)
         printf '%s\n' "Usage: freely test-gate run --worktree <test worktree> --command <shell cmd> | -- <cmd...>"
         return 0
