@@ -495,6 +495,8 @@
   <text x="65" y="3661" fill="#333">capability-roles-primary-authority</text>
   <rect id="story-platform-roles-remote-resolution" x="55" y="3658" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3671" fill="#333">platform-roles-remote-resolution</text>
+  <rect id="story-platform-roles" x="55" y="3658" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3671" fill="#333">platform-roles</text>
   <rect id="story-pr-adoption" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3673" fill="#333">pr-adoption</text>
   <rect id="story-pr-claim-doing" x="55" y="3672" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
@@ -507,8 +509,6 @@
   <rect id="story-b0-broad-search" x="55" y="3715" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
   <text x="65" y="3728" fill="#333">b0-broad-search</text>
   <text x="65" y="3719" fill="#333">close-merged</text>
-  <rect id="story-platform-roles" x="55" y="3722" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
-  <text x="65" y="3735" fill="#333">platform-roles</text>
   <rect id="epic-runtime" x="35" y="3732" width="730" height="746" fill="#e0f2f1" stroke="#00695c" stroke-width="2" rx="4"/>
   <rect id="story-config" x="55" y="4460" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4473" fill="#333">config</text>
