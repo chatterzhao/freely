@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082641
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T08:26:41Z'
-updated_at: '2026-12-12T01:15:05+08:00'
+updated_at: '2026-12-11T17:29:32Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children: []
 source_candidate: ''
 completed_at: '2026-12-11T17:25:00Z'
