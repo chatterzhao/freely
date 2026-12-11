@@ -1,3 +1,12 @@
+---
+issue_id: I-20261211T142309Z-A
+issue_path: docs/B2-docs/runtime/gitee-primary-merge-gates/raw-20261211T142309Z/issues/I-20261211T142309Z-A.md
+phase_state: done_b2_ibm
+---
+
+- issue_id: I-20261211T142309Z-A
+- issue_path: docs/B2-docs/runtime/gitee-primary-merge-gates/raw-20261211T142309Z/issues/I-20261211T142309Z-A.md
+
 # Implementation Decision Note — I-20261211T142309Z-A
 
 - 决策：复用既有 platform-roles primary 与 platform-adapter pr_open_check，不新增抽象。
