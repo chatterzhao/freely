@@ -1,0 +1,12 @@
+governance-check rg fallback source: /root/job-envs/sandboxes/deepseek-harness-1796539994/freely-worktrees/fix-raw-20261210T113200Z-governance-check-rg-fallback
+=== STATIC: shim markers and guard ===
+  [ok] S1 BEGIN marker present
+  [ok] S2 END marker present
+  [ok] S3 shim guarded by command -v rg
+  [ok] S4 shim falls back to grep
+  [ok] S5 existing check sites unchanged
+=== BEHAVIOUR: real shim, rg absent ===
+  [ok] E1 fixed-string check finds present field (no false FAIL)
+  [ok] E2 fixed-string check still fails when field truly absent
+  [ok] E3 regex -n check works via grep -E
+SUMMARY: 8 ok, 0 failed

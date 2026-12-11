@@ -1,0 +1,7 @@
+# RED captured against pre-fix platform-roles.sh (HEAD)
+ok   AT-014 platform-roles.sh helper exists
+FAIL AT-014 primary resolves to real git remote 'origin' — primary='' stderr=
+FAIL AT-014 code remotes == ['origin'] — code=['github', 'origin']
+FAIL AT-014 intake github NOT in code remotes — code=['github', 'origin']
+ok   AT-014 ci empty when unconfigured
+rc=1
