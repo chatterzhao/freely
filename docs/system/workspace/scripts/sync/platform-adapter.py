@@ -1542,6 +1542,29 @@ def configured_platforms() -> list[str]:
     return list(dict.fromkeys(p.strip() for p in configured.split(",") if p.strip()))
 
 
+def role_env_with_config() -> dict:
+    """raw-20261211T144856Z: env wins, otherwise read roles from config.toml.
+
+    The shell wrappers export roles via platform-roles.sh, but Python callers
+    (e.g. guarded_pr_update) were invoked without those exports and silently
+    fell back to legacy all-platform behaviour — blocking a gitee-primary /
+    github-intake repository. Config is the same truth configured_platforms()
+    already uses for FREELY_REPO_PLATFORMS.
+    """
+    env = dict(os.environ)
+    project = env.get("FREELY_PROJECT_ROOT", "").strip()
+    if not project:
+        resolved = run_text(["git", "rev-parse", "--show-toplevel"],
+                            capture_output=True, text=True)
+        project = resolved.stdout.strip() if resolved.returncode == 0 else os.getcwd()
+    config = read_config(project)
+    for key in ("FREELY_PRIMARY_PLATFORM", "FREELY_INTAKE_PLATFORMS",
+                "FREELY_CI_PLATFORM", "FREELY_CI_REQUIRED"):
+        if not env.get(key) and config.get(key):
+            env[key] = str(config[key])
+    return env
+
+
 def detected_git_remote_platforms() -> list[str]:
     """Platforms visible from `git remote -v` (github.com / gitee.com).
 
@@ -2947,7 +2970,7 @@ def guarded_pr_update(
                               plan_platform_updates, recovery_for_plan)
 
     all_configured = configured_platforms()
-    roles = resolve_roles(all_configured, os.environ)
+    roles = resolve_roles(all_configured, role_env_with_config())
     platforms = [roles.primary] if roles.primary else all_configured
     detected = detected_git_remote_platforms()
     # A known intake/CI platform may exist as a git remote without receiving
