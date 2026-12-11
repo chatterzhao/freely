@@ -1,3 +1,9 @@
+---
+issue_id: I-20261210T123321Z-A
+issue_path: docs/B2-docs/platform/platform-roles-remote-resolution/raw-20261210T123321Z/issues/I-20261210T123321Z-A.md
+phase_state: completed
+---
+
 # Implementation Decision Note: I-20261210T123321Z-A
 
 ## Decision
