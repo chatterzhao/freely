@@ -758,6 +758,8 @@
   <rect id="story-acp-bridge-fallback" x="55" y="4470" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4483" fill="#333">acp-bridge-fallback</text>
   <rect id="epic-cli" x="35" y="5400" width="730" height="60" fill="#eceff1" stroke="#455a64" stroke-width="2" rx="4"/>
+  <rect id="story-doctor-db-rpc-diagnosis" x="55" y="5448" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>
+  <text x="65" y="5461" fill="#333">doctor-db-rpc-diagnosis</text>
   <rect id="story-init-fresh-project-no-rawkey" x="55" y="5450" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>
   <text x="65" y="5463" fill="#333">init-fresh-project-no-rawkey</text>
   <rect id="story-init-acp-binary-detect" x="55" y="5452" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>
