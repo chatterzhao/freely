@@ -23,9 +23,9 @@ created_at: 2026-12-11
 2. `platform_roles.py:69` 原文：`primary = str(env.get("FREELY_PRIMARY_PLATFORM") or "").strip() or None`
 3. `runtime/freely:4467` `source_config()` 用 `eval "$("$SELF_ROOT/bin/toml2env" ...)"` 把 config.toml 导出成 shell 环境变量；该函数的调用点（:2405/:3990 等）都在真正调用 adapter 之前。
 
-### 判定（五选一）
+### 二元决策（五选一）
 
-**新问题（fix，边界清晰）**：feedback 创建路径是唯一缺少 source_config 的出站写路径，影响新 issue 的 primary 归属，进而破坏 raw replica 对账。
+Decision: **新问题（fix，边界清晰）**：feedback 创建路径是唯一缺少 source_config 的出站写路径，影响新 issue 的 primary 归属，进而破坏 raw replica 对账。
 
 ## 1. 问题边界与根因
 
