@@ -379,11 +379,23 @@ if [[ -z "$_my_worker_id" ]]; then
   # the review itself runs in manual mode because there is no worker session.
   _owner_id=$("$ROOT_DIR/bin/agent-table-query" --project "$ROOT_DIR" --list manager 2>/dev/null | head -1 || true)
   if [[ -z "$_owner_id" ]]; then
-    # A worktree may not carry .freely/agent-table.toml; the owner identity
-    # lives with FREELY_HOME, so resolve it there before failing closed.
+    # A worktree may not carry a usable .freely/agent-table.toml. The owner
+    # identity lives with FREELY_HOME, so resolve it there before failing
+    # closed.  After a path migration FREELY_HOME is stale (raw-20261211T072539Z):
+    # fall back to the primary worktree root, which owns the single source of
+    # truth for agent-table.toml. Never copy the table into the worktree
+    # (bootstrap_contract forbids it).
     _freely_home=$(sed -n 's/^FREELY_HOME = "\(.*\)"/\1/p' "$ROOT_DIR/.freely/config.toml" 2>/dev/null | head -1 || true)
     if [[ -n "$_freely_home" && -f "$_freely_home/.freely/agent-table.toml" ]]; then
       _owner_id=$("$ROOT_DIR/bin/agent-table-query" --project "$_freely_home" --list manager 2>/dev/null | head -1 || true)
+    fi
+    if [[ -z "$_owner_id" ]]; then
+      # Primary worktree (the project root) owns agent-table.toml. Derive it
+      # from the shared git dir so this works from any linked worktree.
+      _primary_root=$(git -C "$ROOT_DIR" worktree list --porcelain 2>/dev/null | awk '$1=="worktree" && $2 !~ /worktrees\// { print $2; exit }')
+      if [[ -n "$_primary_root" && -f "$_primary_root/.freely/agent-table.toml" ]]; then
+        _owner_id=$("$ROOT_DIR/bin/agent-table-query" --project "$_primary_root" --list manager 2>/dev/null | head -1 || true)
+      fi
     fi
   fi
   if [[ -n "$_owner_id" ]]; then
