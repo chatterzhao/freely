@@ -1,0 +1,5 @@
+RED:
+[FAIL] at003 raised TypeError: release_doing() got an unexpected keyword argument 'for_close'
+GREEN:
+[ok] AT003 no-claim for_close release {'ownership': 'close_action_self'}
+SUMMARY: 1 ok, 0 failed
