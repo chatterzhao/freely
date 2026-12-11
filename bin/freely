@@ -94,7 +94,7 @@ if [[ "${1:-}" == "docs" ]]; then
 fi
 if [[ "${1:-}" == "commands" ]]; then
   shift
-  exec "$ROOT_DIR/bin/commands" "$@"
+  exec bash "$ROOT_DIR/bin/commands" "$@"
 fi
 if [[ "${1:-}" == "issue-adopt" ]]; then
   shift
