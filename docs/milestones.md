@@ -6018,6 +6018,23 @@
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/scan/raw-20261210T105100Z/issues/I-20261210T105100Z-A.md
 
+## M-20261210T081913Z-A
+- title: fix — 打包 tools/ 并扩展 parity 门禁
+- status: active
+### candidate_issues
+1. `C-20261210T081913Z-A`
+- milestone: M-20261210T081913Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T081913Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/package-allowlist-commands/raw-20261210T081913Z/issues/I-20261210T081913Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T081913Z/candidates.md#C-20261210T081913Z-A
+### committed_issues
+1. `I-20261210T081913Z-A`
+- milestone: M-20261210T081913Z-A
+- status: in_dev
+- issue_path: docs/B2-docs/runtime/package-allowlist-commands/raw-20261210T081913Z/issues/I-20261210T081913Z-A.md
+### completed_issues
+
 ## M-20261210T124043Z-A
 - title: fix — scan 按父 RAW 状态过滤在研 I-* 假任务
 - status: active
