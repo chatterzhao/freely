@@ -9,8 +9,8 @@ phase_state: done_b2_ibm
 
 ## Implementation Decision Note
 
-- decision: 在 `attempt_develop_push_followthrough_if_needed` 的 push 循环前调用 `reconcile_develop_before_push`：逐 remote fetch develop、计算 behind，behind>0 时 `git merge --no-edit <remote>/develop` 对齐后再 push；失败则标记该 remote 失败并给出明确指引。
-- why_this: issue 明确要求 push 前重新 fetch/校验 behind。新增函数集中处理，用 `--no-edit` 避免交互挂起；失败信息直指 fetch/对齐而非 governance gate。
+- decision: `cmd_run` 的 `--` 分支用 `printf '%q ' "$@"` 逐参数转义重建 command，替代 `command="$*"`；`--command` 仍优先。
+- why_this: 帮助声明 `-- <cmd...>` 可用，必须保真 argv。`%q` 为 bash 内建，无新依赖；复合命令与含空格参数不再被拆分；machine-evidence 契约不变。
 - alternatives_considered: B 只 fail-fast 提示改用 --command（能力降级，违背帮助）；C JSON 化交 Python 执行（引入新解析层，与既有 bash 风格不符）。
-- boundary_non_goals: 不不改 pre-push hook 判定；不改 issue-sync/gate 顺序；不绕过任何门禁；不引入新依赖。
-- residual_risk: reconcile 在受保护 develop 上执行 merge，必须保留 hooks 与门禁；behind 计算依赖 tracking ref，已通过显式 fetch 更新。
+- boundary_non_goals: 不改 test-evidence.py 字段/签名；不改 --command 既有语义；不处理其他命令的 `--` 转发；不引入新依赖。
+- residual_risk: `%q` 重建的字符串依赖 `bash -c` 解释，需显式测试复合命令与含空格参数；已用真实 CLI 验证 rc=0 且 evidence 写入。
