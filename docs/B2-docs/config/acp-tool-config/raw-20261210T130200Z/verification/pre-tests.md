@@ -16,11 +16,11 @@
 - test_command: cd <project> && python3 docs/system/workspace/scripts/tests/test-deploy-skills-acp-dir.py > docs/B2-docs/config/acp-tool-config/raw-20261210T130200Z/verification/test-evidence/acceptance-1.log 2>&1
 - expected_output: Ran N tests ... OK；配置命中 / HOME 展开 / 硬编码回退 / 未知工具 unsupported 全部 ok
 - expected_RED_output: AssertionError: acp skill-dir resolver marker not found in deploy-skills
-- actual_RED_output: (RED 阶段执行后填写)
-- actual_output: (GREEN 阶段填写)
+- actual_RED_output: AssertionError: acp skill-dir resolver marker not found in deploy-skills；Ran 0 tests ... FAILED，证明配置声明未被消费
+- actual_output: Ran 4 tests ... OK；配置命中/HOME 展开/硬编码回退/未知工具 unsupported 全部 ok
 - evidence_file: docs/B2-docs/config/acp-tool-config/raw-20261210T130200Z/verification/test-evidence/acceptance-1.log
-- red-green-status: pending
-- status: pending
+- red-green-status: green
+- status: pass
 - surface_kind: end_to_end
 - target_lane: premerge-integration
 - promotion_gate: develop_merge
@@ -45,10 +45,10 @@
 - expected_output: 退出码 0，无违规
 - expected_RED_output: 引入 bash 反模式则报违规
 - actual_RED_output: 静态门禁，RED 阶段无代码变更，不适用
-- actual_output: (GREEN 阶段填写)
+- actual_output: [cross-platform-gate] ok: no known cross-platform anti-pattern found（退出码 0）
 - evidence_file: docs/B2-docs/config/acp-tool-config/raw-20261210T130200Z/verification/test-evidence/acceptance-2.log
-- red-green-status: pending
-- status: pending
+- red-green-status: green
+- status: pass
 - blocker:
 - not_applicable_reason:
 - not_applicable_explanation:

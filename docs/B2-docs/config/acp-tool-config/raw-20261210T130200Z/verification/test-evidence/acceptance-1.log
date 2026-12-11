@@ -1,17 +1,9 @@
-setUpClass (__main__.DeploySkillsAcpDirTests) ... ERROR
-
-======================================================================
-ERROR: setUpClass (__main__.DeploySkillsAcpDirTests)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/root/workspace/codespace/freely-worktrees/fix-raw-20261210T130200Z-deploy-skills-acp-dir/docs/system/workspace/scripts/tests/test-deploy-skills-acp-dir.py", line 46, in setUpClass
-    cls.block = extract_resolver_block(SCRIPT.read_text(encoding="utf-8"))
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/workspace/codespace/freely-worktrees/fix-raw-20261210T130200Z-deploy-skills-acp-dir/docs/system/workspace/scripts/tests/test-deploy-skills-acp-dir.py", line 35, in extract_resolver_block
-    raise AssertionError("acp skill-dir resolver marker not found in deploy-skills")
-AssertionError: acp skill-dir resolver marker not found in deploy-skills
+test_configured_dir_is_used_and_home_expanded (__main__.DeploySkillsAcpDirTests.test_configured_dir_is_used_and_home_expanded) ... ok
+test_hardcoded_fallback_preserved (__main__.DeploySkillsAcpDirTests.test_hardcoded_fallback_preserved) ... ok
+test_other_configured_tool_without_variable (__main__.DeploySkillsAcpDirTests.test_other_configured_tool_without_variable) ... ok
+test_unknown_tool_still_unsupported (__main__.DeploySkillsAcpDirTests.test_unknown_tool_still_unsupported) ... ok
 
 ----------------------------------------------------------------------
-Ran 0 tests in 0.001s
+Ran 4 tests in 0.366s
 
-FAILED (errors=1)
+OK
