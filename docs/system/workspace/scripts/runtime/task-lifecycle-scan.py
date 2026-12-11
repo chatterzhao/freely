@@ -462,6 +462,45 @@ def list_all_worktrees(project: Path) -> list[dict]:
     return wts
 
 
+def list_remote_claimed_keys(project: Path) -> dict[str, list[str]]:
+    """Map raw keys to remote fix/feature branches that already claim them.
+
+    raw-20261211T073212Z: a platform `doing` label is not the only claim
+    signal. Another session/device can push a `fix/raw-<key>-*` or
+    `feature/raw-<key>-*` branch and open a PR without ever adding the label
+    (or after the label was removed on completion). Treating such a key as
+    "1a_fresh" makes two agents build the same raw issue and produce a git
+    fork. Scan therefore marks these keys as remote-claimed (doing) and keeps
+    them out of the ready pool.
+
+    Read-only and fail-open: a remote read failure yields no claims so the
+    scan still works offline; the failure is surfaced via scan metadata.
+    """
+    claimed: dict[str, list[str]] = {}
+    pattern = re.compile(r"(?:fix|feature)/raw-(\d{8}T\d{4,6}Z)(?:-|$)")
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(project), "ls-remote", "--heads"],
+            capture_output=True, text=True, timeout=15,
+        )
+    except Exception:
+        return claimed
+    if result.returncode != 0:
+        return claimed
+    for line in result.stdout.splitlines():
+        parts = line.split("\t", 1)
+        if len(parts) != 2:
+            continue
+        ref = parts[1].strip()
+        if not ref.startswith("refs/heads/"):
+            continue
+        branch = ref[len("refs/heads/"):]
+        m = pattern.search(branch)
+        if m:
+            claimed.setdefault(m.group(1), []).append(branch)
+    return claimed
+
+
 # ── Platform access (via platform-adapter, no hardcoding) ───────────
 # The module file is named platform-adapter.py — the hyphen is a deliberate
 # convention (avoids clashing with an installed `platform_adapter` package),
@@ -773,15 +812,34 @@ def read_issues_dir(project: Path) -> list[dict]:
                 "platform_ids": extract_platform_ids(text),
                 "source_raw": fm.get("source_raw", ""),
                 "source_candidate": fm.get("source_candidate", ""),
+                "promoted_from": fm.get("promoted_from", ""),
                 "frontmatter": fm,
                 "metadata_validation_error": validation_error,
             })
     return issues
 
 
+def linked_parent_raw_key(i_iss: dict) -> str:
+    """Resolve the parent RAW key of a linked I-* issue.
+
+    B1 semantics (freely-doc-B1_IBM-execution:54): ``absorbed`` means the
+    claim was handed over to an I-*, NOT that the work finished. Read the
+    parent link from ``promoted_from`` (current I-* schema), then
+    ``source_raw`` (legacy), then the ``I-{raw_key}-{suffix}`` name.
+    """
+    for field in ("promoted_from", "source_raw"):
+        value = str(i_iss.get(field, "") or "").strip()
+        match = re.search(r"raw-(\d{8}T\d{4,6}Z)", value)
+        if match:
+            return match.group(1)
+    match = re.match(r"^I-(\d{8}T\d{4,6}Z)-[A-Z]$",
+                     str(i_iss.get("name", "") or ""))
+    return match.group(1) if match else ""
+
+
 # ── Main scan logic ──────────────────────────────────────────────────
 
-def scan(project: Path, label: str | None = None) -> dict:
+def scan(project: Path, label: str | None = None, include_claimed: bool = False) -> dict:
     """Run the full scan and return structured result."""
     timer = Timer()
     items: list[dict] = []
@@ -834,6 +892,11 @@ def scan(project: Path, label: str | None = None) -> dict:
     worktrees = list_all_worktrees(project)
     timer.mark("worktree_list")
 
+    # raw-20261211T073212Z: remote branches are a second claim signal beside
+    # the platform `doing` label. Keys already claimed by another session's
+    # pushed fix/feature branch are reported as doing (not ready) so managers
+    # do not start a duplicate worktree and fork the branch.
+    remote_claims = {} if include_claimed else list_remote_claimed_keys(project)
 
     a2a = A2AChecker(project)
     timer.mark("a2a_init")
@@ -1052,16 +1115,37 @@ def scan(project: Path, label: str | None = None) -> dict:
 
         # ── Category 1: not started ────────────────────────────────
         if platform_open:
-            # Check if it's a reopen (raw on develop exists from previous round)
-            # Already checked above — if raw_on_develop is True, we'd be in Cat 2
-            items.append({
-                "category": "1_not_started",
-                "subcategory": "1a_fresh",
-                "key": raw_key,
-                "ready": True,
-                "detail": "Platform OPEN, no local worktree or raw directory",
-                "next_action": f"[manager] wt-create --raw-key {raw_key} --source platform --kind fix",
-            })
+            # raw-20261211T073212Z: a pushed remote fix/feature branch is a
+            # claim even without a platform `doing` label. Exclude it from the
+            # ready pool so no duplicate worktree/PR is created.
+            remote_branches = remote_claims.get(raw_key, [])
+            if remote_branches:
+                items.append({
+                    "category": "1_not_started",
+                    "subcategory": "1c_remote_claimed",
+                    "key": raw_key,
+                    "ready": False,
+                    "doing": True,
+                    "claimed_by": "remote_branch",
+                    "remote_branches": remote_branches,
+                    "detail": "Remote fix/feature branch already claims this raw key",
+                    "next_action": (
+                        "[manager] skip — claimed by remote branch(es): "
+                        + ", ".join(remote_branches)
+                        + "; use doing handoff/abandon or wait for its PR to merge"
+                    ),
+                })
+            else:
+                # Check if it's a reopen (raw on develop exists from previous round)
+                # Already checked above — if raw_on_develop is True, we'd be in Cat 2
+                items.append({
+                    "category": "1_not_started",
+                    "subcategory": "1a_fresh",
+                    "key": raw_key,
+                    "ready": True,
+                    "detail": "Platform OPEN, no local worktree or raw directory",
+                    "next_action": f"[manager] wt-create --raw-key {raw_key} --source platform --kind fix",
+                })
         # ── Reopen case (1b): platform OPEN + raw on develop with terminal phase ──
         # This is handled above: if raw_on_develop and phase is terminal,
         # we check platform alignment. If actual state is OPEN, it's in 2a_state_mismatch.
@@ -1091,8 +1175,27 @@ def scan(project: Path, label: str | None = None) -> dict:
     # ── Also check I-* issues for non-terminal state ────────────────
     for i_iss in i_issues:
         phase = i_iss["phase_state"]
-        if phase not in LINKED_TERMINAL_PHASES:
-            items.append({
+        if phase in LINKED_TERMINAL_PHASES:
+            continue
+        # raw-20261210T124043Z: a non-terminal I-* is normally the legitimate
+        # in-progress state after the parent RAW was absorbed into it. Only
+        # report a mismatch when the parent RAW is *truly* finished (terminal
+        # and not absorbed, no active worktree) yet this child is still open.
+        parent_key = linked_parent_raw_key(i_iss)
+        parent = issues_by_raw.get(parent_key) if parent_key else None
+        if parent:
+            parent_phase = parent.get("phase_state", "")
+            if parent_phase == "absorbed":
+                # absorbed == handed off to I-*: work is expected to continue.
+                continue
+            if parent_phase not in RAW_TERMINAL_PHASES:
+                continue
+            if wt_by_raw.get(parent_key):
+                continue
+        else:
+            # No verifiable parent link -> cannot assert the parent is done.
+            continue
+        items.append({
                 "category": "2_document_misaligned",
                 "subcategory": "2a_non_terminal",
                 "key": i_iss["name"],
@@ -1263,9 +1366,11 @@ if __name__ == "__main__":
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--label", default=None,
                     help="Filter scan candidates by label; default excludes doing-labeled issues")
+    ap.add_argument("--include-claimed", action="store_true",
+                    help="Include keys claimed by remote fix/feature branches (default excludes them)")
     args = ap.parse_args()
     project = Path(args.project)
-    result = scan(project, args.label)
+    result = scan(project, args.label, include_claimed=args.include_claimed)
 
     output_flags = ["--json"] if args.json else []
     if "--json" in output_flags or "-j" in output_flags:

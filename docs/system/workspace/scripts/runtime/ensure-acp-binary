@@ -5,8 +5,16 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REGISTRY="$SCRIPT_DIR/tool-registry.toml"
-REGISTRY_QUERY="$SCRIPT_DIR/tool-registry-query.py"
+# #4154/#5267: paths.sh is the single owner of runtime resource paths.
+# The registry lives at <root>/docs/system/workspace/tools/tool-registry.toml,
+# not in scripts/runtime. Derive root from this script's fixed location.
+FREELY_ROOT="$(cd "$SCRIPT_DIR/../../../../.." && pwd)"
+# shellcheck source=runtime/paths.sh
+source "$SCRIPT_DIR/paths.sh"
+REGISTRY="$(freely_tool_registry_path "$FREELY_ROOT")"
+REGISTRY_QUERY="$(freely_tool_registry_query_path "$FREELY_ROOT")"
+[[ -f "$REGISTRY" ]] || { echo "ERROR: tool-registry.toml not found: $REGISTRY" >&2; exit 1; }
+[[ -f "$REGISTRY_QUERY" ]] || { echo "ERROR: tool-registry-query.py not found: $REGISTRY_QUERY" >&2; exit 1; }
 
 usage() {
   cat <<'USAGE'
@@ -51,7 +59,9 @@ done
 BINARY="$(_reg_get "$TOOL" "acp.binary")"
 INSTALL_METHOD="$(_reg_get "$TOOL" "acp.install_method")"
 DOWNLOAD_URL="$(_reg_get "$TOOL" "acp.download_url")"
-VERSION="$(_reg_get "$TOOL" "acp.download_version")"
+# download_version is optional; the query returns rc=1 for a missing key and
+# `set -e` would otherwise abort before the "unknown" default below.
+VERSION="$(_reg_get "$TOOL" "acp.download_version" || true)"
 VERSION="${VERSION:-unknown}"
 
 [[ -n "$BINARY" ]] || { echo "ERROR: no acp.binary for tool '$TOOL' in registry" >&2; exit 1; }
@@ -64,6 +74,12 @@ case "$(uname -s):$(uname -m)" in
   Darwin:x86_64) TRIPLET="x86_64-apple-darwin" ;;
   Linux:aarch64|Linux:arm64) TRIPLET="aarch64-unknown-linux-gnu" ;;
   Linux:x86_64)  TRIPLET="x86_64-unknown-linux-gnu" ;;
+  MINGW*|MSYS*|CYGWIN*)
+    case "$(uname -m)" in
+      aarch64|arm64) TRIPLET="aarch64-pc-windows-gnu" ;;
+      *) TRIPLET="x86_64-pc-windows-gnu" ;;
+    esac
+    ;;
   *) TRIPLET="unknown" ;;
 esac
 

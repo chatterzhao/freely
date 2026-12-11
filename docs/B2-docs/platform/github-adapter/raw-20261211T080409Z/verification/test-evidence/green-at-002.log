@@ -1,0 +1,4 @@
+source-dir: /root/workspace/codespace/freely-worktrees/fix-raw-20261211T080409Z-github-comment-delete
+  [ok] AT-001 comment ids are numeric
+  [ok] AT-002 REST comments endpoint used
+SUMMARY: 2 ok, 0 failed

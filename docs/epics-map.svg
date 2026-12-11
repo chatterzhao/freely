@@ -95,6 +95,8 @@
   <text x="65" y="729" fill="#333">tool-registry</text>
   <rect id="story-acp-tool-config" x="55" y="732" width="690" height="18" fill="#fff" stroke="#616161" stroke-width="1" rx="2"/>
   <text x="65" y="745" fill="#333">acp-tool-config</text>
+  <rect id="story-acp-binary-registry" x="55" y="732" width="690" height="18" fill="#fff" stroke="#616161" stroke-width="1" rx="2"/>
+  <text x="65" y="745" fill="#333">acp-binary-registry</text>
   <rect id="story-schema-dynamic-acp-bin" x="55" y="730" width="690" height="18" fill="#fff" stroke="#616161" stroke-width="1" rx="2"/>
   <text x="65" y="743" fill="#333">schema-dynamic-acp-bin</text>
   <rect id="epic-config-toml-complete" x="35" y="742" width="730" height="26" fill="#f5f5f5" stroke="#616161" stroke-width="2" rx="4"/>
@@ -495,6 +497,8 @@
   <text x="65" y="3661" fill="#333">capability-roles-primary-authority</text>
   <rect id="story-platform-roles-remote-resolution" x="55" y="3658" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3671" fill="#333">platform-roles-remote-resolution</text>
+  <rect id="story-platform-roles" x="55" y="3658" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3671" fill="#333">platform-roles</text>
   <rect id="story-pr-adoption" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3673" fill="#333">pr-adoption</text>
   <rect id="story-pr-claim-doing" x="55" y="3672" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
@@ -747,4 +751,6 @@
   <text x="65" y="4485" fill="#333">package-allowlist-commands</text>
   <rect id="story-develop-push-platform-sync" x="55" y="4474" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4487" fill="#333">develop-push-platform-sync</text>
+  <rect id="story-develop-push-rev-parse-cr" x="55" y="4476" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
+  <text x="65" y="4489" fill="#333">develop-push-rev-parse-cr</text>
 </svg>
