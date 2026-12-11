@@ -6320,6 +6320,44 @@
 - status: completed
 - completed_at: '2026-12-11T07:05:00Z'
 - issue_path: docs/B2-docs/platform/pr-adoption/raw-20261211T055438Z/issues/I-20261211T055438Z-A.md
+## M-20261210T082727Z-A
+- title: fix — ensure-acp-binary registry 路径与跨平台 triplet
+- status: active
+### candidate_issues
+1. `C-20261210T082727Z-A`
+- milestone: M-20261210T082727Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082727Z-A`
+- promoted_issue_path: docs/B2-docs/config/acp-binary-registry/raw-20261210T082727Z/issues/I-20261210T082727Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082727Z/candidates.md#C-20261210T082727Z-A
+### committed_issues
+1. `I-20261210T082727Z-A`
+- milestone: M-20261210T082727Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/config/acp-binary-registry/raw-20261210T082727Z/issues/I-20261210T082727Z-A.md
+### completed_issues
+1. `I-20261210T082727Z-A`
+- milestone: M-20261210T082727Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/config/acp-binary-registry/raw-20261210T082727Z/issues/I-20261210T082727Z-A.md
+
+## M-20261210T123321Z-A
+- title: fix — feedback 出站写遵循平台能力角色
+### candidate_issues
+1. `C-20261210T123321Z-A`
+- milestone: M-20261210T123321Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T123321Z-A`
+- promoted_issue_path: docs/B2-docs/platform/platform-roles-remote-resolution/raw-20261210T123321Z/issues/I-20261210T123321Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T123321Z/candidates.md#C-20261210T123321Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T123321Z-A`
+- milestone: M-20261210T123321Z-A
+- status: completed
+- completed_at: '2026-12-11T07:30:00Z'
+- issue_path: docs/B2-docs/platform/platform-roles-remote-resolution/raw-20261210T123321Z/issues/I-20261210T123321Z-A.md
 
 ## M-20261211T073212Z-A
 - title: fix — scan 识别远端 fix/feature 分支认领并标 doing
@@ -6363,3 +6401,21 @@
 - status: completed
 - completed_at: '2026-12-11T08:12:00Z'
 - issue_path: docs/B2-docs/platform/platform-roles/raw-20261211T080419Z/issues/I-20261211T080419Z-A.md
+
+## M-20261211T080409Z-A
+- title: fix — github 评论 id 形状对齐
+- status: active
+### candidate_issues
+1. `C-20261211T080409Z-A`
+- milestone: M-20261211T080409Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T080409Z-A`
+- promoted_issue_path: docs/B2-docs/platform/github-adapter/raw-20261211T080409Z/issues/I-20261211T080409Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T080409Z/candidates.md#C-20261211T080409Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T080409Z-A`
+- milestone: M-20261211T080409Z-A
+- status: completed
+- completed_at: '2026-12-11T08:40:00Z'
+- issue_path: docs/B2-docs/platform/github-adapter/raw-20261211T080409Z/issues/I-20261211T080409Z-A.md

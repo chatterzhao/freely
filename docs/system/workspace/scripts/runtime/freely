@@ -21613,8 +21613,19 @@ sys.exit(1)
       fi
 
       # Download via ensure-acp-binary
+      # #5267: do not swallow stderr — the real cause (missing registry,
+      # bad triplet, network) must reach the log instead of a generic WARN.
       if [[ -x "$ensure_script" ]]; then
-        _found_path="$("$ensure_script" --tool "$_tool" 2>/dev/null)" || true
+        _ensure_err="$project/.freely/run/acp-ensure-$$.err"
+        mkdir -p "$(dirname "$_ensure_err")"
+        if _found_path="$("$ensure_script" --tool "$_tool" 2>"$_ensure_err")"; then
+          rm -f "$_ensure_err"
+        else
+          _ensure_msg="$(tr '\n' ' ' <"$_ensure_err" 2>/dev/null | cut -c1-300)"
+          rm -f "$_ensure_err"
+          log_warn "  $_tool: ensure-acp-binary failed: ${_ensure_msg:-<no stderr>}; retry: $ensure_script --tool $_tool"
+          continue
+        fi
         if [[ -n "$_found_path" && -x "$_found_path" ]]; then
           log_info "  $_tool: installed to $_found_path → config.toml"
           upsert_config_key "$project" "$_config_key" "$_found_path"
