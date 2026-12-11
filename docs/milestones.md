@@ -1,3 +1,22 @@
+## M-20261211T080613Z-A
+- title: fix — rev-parse 结果去 CR
+- status: active
+### candidate_issues
+1. `C-20261211T080613Z-A`
+- milestone: M-20261211T080613Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T080613Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/develop-push-rev-parse-cr/raw-20261211T080613Z/issues/I-20261211T080613Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T080613Z/candidates.md#C-20261211T080613Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T080613Z-A`
+- milestone: M-20261211T080613Z-A
+- status: completed
+- completed_at: '2026-12-11T08:15:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/develop-push-rev-parse-cr/raw-20261211T080613Z/issues/I-20261211T080613Z-A.md
+
 ## M-20261210T130200Z-A
 - title: fix — deploy-skills 读取 ACP overlay skill dir
 - status: active
