@@ -6018,6 +6018,25 @@
 
 ### completed_issues
 
+## M-20261210T122017Z-A
+- title: fix — freely issue-index 子命令接线
+- status: active
+### candidate_issues
+1. `C-20261210T122017Z-A`
+- milestone: M-20261210T122017Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T122017Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/implementation-projection/raw-20261210T122017Z/issues/I-20261210T122017Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T122017Z/candidates.md#C-20261210T122017Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T122017Z-A`
+- milestone: M-20261210T122017Z-A
+- phase_state: completed
+- status: completed
+- completed_at: 2026-12-11T07:45:00Z
+- issue_path: docs/B2-docs/command-wrapper/implementation-projection/raw-20261210T122017Z/issues/I-20261210T122017Z-A.md
+
 ## M-20261210T113200Z-A
 - title: fix — governance-check 无 rg 时误报字段缺失
 - status: active
