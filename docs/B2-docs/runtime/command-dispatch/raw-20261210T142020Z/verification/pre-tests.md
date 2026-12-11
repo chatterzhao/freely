@@ -20,10 +20,10 @@
 - test_command: python3 docs/system/workspace/scripts/tests/test-milestone-close-exec-bit.py
 - expected_output: 2/2 passed
 - expected_RED_output: T1 FAIL — mode 100644
-- actual_RED_output: (RED 填写)
+- actual_RED_output: T1 FAIL mode 100644；T2 FAIL 直接 exec；0/2 passed
 - actual_output: (GREEN 填写)
 - evidence_file: docs/B2-docs/runtime/command-dispatch/raw-20261210T142020Z/verification/test-evidence/acceptance-1.log
-- red-green-status: pending
+- red-green-status: red
 - status: pending
 - blocker: none
 - red_how: fix — 基线 git index 模式 100644，断言 FAIL
@@ -45,10 +45,10 @@
 - test_command: python3 docs/system/workspace/scripts/tests/test-milestone-close-exec-bit.py
 - expected_output: T2 PASS
 - expected_RED_output: T2 FAIL — 基线 exec 直接调用
-- actual_RED_output: (RED 填写)
+- actual_RED_output: T1 FAIL mode 100644；T2 FAIL 直接 exec；0/2 passed
 - actual_output: (GREEN 填写)
 - evidence_file: docs/B2-docs/runtime/command-dispatch/raw-20261210T142020Z/verification/test-evidence/acceptance-2.log
-- red-green-status: pending
+- red-green-status: red
 - status: pending
 - blocker: none
 - red_how: fix — 基线直接 exec，断言 bash 调用 FAIL
