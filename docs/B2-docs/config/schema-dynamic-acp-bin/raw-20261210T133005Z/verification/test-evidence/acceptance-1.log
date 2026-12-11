@@ -1,0 +1,20 @@
+# acceptance-1 / acceptance-2 evidence — raw-20261210T133005Z
+# command: python3 docs/system/workspace/scripts/tests/test-config-schema-dynamic-acp-bin.py
+# RED (baseline, before fix):
+[PASS] T0 validator exists
+[PASS] T0b schema exists
+[FAIL] T1 dynamic FREELY_ACP_HWCLOUD_BIN accepted -- rc=1 unknown key 'FREELY_ACP_HWCLOUD_BIN'
+[PASS] T2 unknown key still rejected
+[PASS] T3 built-in ACP bin type mismatch detected
+[FAIL] T4 dynamic ACP bin type mismatch detected -- reported as unknown key
+4/6 passed
+
+# GREEN (after fix):
+[PASS] T0 validator exists
+[PASS] T0b schema exists
+[PASS] T1 dynamic FREELY_ACP_HWCLOUD_BIN accepted
+[PASS] T2 unknown key still rejected
+[PASS] T3 built-in ACP bin type mismatch detected
+[PASS] T4 dynamic ACP bin type mismatch detected
+
+6/6 passed

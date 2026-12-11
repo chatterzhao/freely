@@ -1,0 +1,11 @@
+test_01_find_project_root_accepts_explicit_project (__main__.HarnessProjectOverlayTest.test_01_find_project_root_accepts_explicit_project)
+AT-001: _find_project_root resolves explicit project regardless of cwd. ... ok
+test_02_resolve_registry_merges_project_overlay (__main__.HarnessProjectOverlayTest.test_02_resolve_registry_merges_project_overlay)
+AT-002: _resolve_registry accepts project and merges its overlay tool. ... ok
+test_03_harness_status_cli_outside_project (__main__.HarnessProjectOverlayTest.test_03_harness_status_cli_outside_project)
+AT-003: CLI --project from a foreign cwd reports known/satisfied roles. ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.133s
+
+OK

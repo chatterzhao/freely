@@ -187,7 +187,10 @@ def _detect_station(item: dict, issues_by_raw: dict, wt_by_raw: dict) -> str:
         return "收口"
 
     # ── Category 1: not started ──
-    if subcategory in ("1a_fresh", "1b_reopen"):
+    # 1c_platform_only is the same "platform OPEN, no local docs" scenario as
+    # 1a_fresh (raw-20261210T105100Z): route it to B1_proposed, not the
+    # fallthrough "收口" below.
+    if subcategory in ("1a_fresh", "1b_reopen", "1c_platform_only"):
         return "B1_proposed"
 
     # ── Category 2: document misaligned ──
@@ -404,20 +407,14 @@ def platform_issue_raw_key(title: str) -> str | None:
     return extract_raw_key(text)
 
 def find_worktree(project: Path, raw_key: str) -> Path | None:
-    """Find worktree path whose branch/dir name contains the raw key."""
-    try:
-        result = subprocess.run(
-            ["git", "-C", str(project), "worktree", "list", "--porcelain"],
-            capture_output=True, text=True, timeout=10
-        )
-        for line in result.stdout.split("\n"):
-            if line.startswith("worktree "):
-                wt = Path(line.split(" ", 1)[1].strip())
-                name = wt.name
-                if raw_key in name:
-                    return wt
-    except Exception:
-        pass
+    """Find a healthy worktree whose dir name contains the raw key.
+
+    raw-20261210T124316Z: reuse list_all_worktrees() so a `prunable` registration
+    (directory already gone) is never returned as an executable worktree.
+    """
+    for wt in list_all_worktrees(project):
+        if raw_key in wt["path"].name:
+            return wt["path"]
     # Also check filesystem
     wt_root = project.parent / f"{project.name}-worktrees"
     if wt_root.is_dir():
@@ -427,7 +424,14 @@ def find_worktree(project: Path, raw_key: str) -> Path | None:
     return None
 
 def list_all_worktrees(project: Path) -> list[dict]:
-    """List all worktrees with metadata."""
+    """List healthy worktrees with metadata.
+
+    raw-20261210T124316Z: `git worktree list --porcelain` emits a `prunable`
+    line for registrations whose directory no longer exists (common after a
+    project move). Such entries cannot be worked in and must not become ready
+    scan tasks. Keep this as the single parsing point so find_worktree() and
+    the scan index agree.
+    """
     wts = []
     try:
         result = subprocess.run(
@@ -435,15 +439,24 @@ def list_all_worktrees(project: Path) -> list[dict]:
             capture_output=True, text=True, timeout=10
         )
         current_wt = None
+        prunable = False
+
+        def flush():
+            if current_wt is not None and not prunable and current_wt["path"].is_dir():
+                wts.append(current_wt)
+
         for line in result.stdout.split("\n"):
             if line.startswith("worktree "):
+                flush()
                 current_wt = {"path": Path(line.split(" ", 1)[1].strip())}
+                prunable = False
             elif line.startswith("branch ") and current_wt:
                 current_wt["branch"] = line.split("refs/heads/", 1)[-1].strip()
             elif line.startswith("HEAD ") and current_wt:
                 current_wt["head"] = line.split(" ", 1)[1].strip()
-                wts.append(current_wt)
-                current_wt = None
+            elif line.startswith("prunable "):
+                prunable = True
+        flush()
     except Exception:
         pass
     return wts
@@ -1118,7 +1131,11 @@ def scan(project: Path, label: str | None = None) -> dict:
         rk = platform_issue_raw_key(pi.get("title", ""))
         if not rk:
             continue
-        if rk in seen_keys:
+        # raw-20261210T105100Z: the main decision-tree loop above already emits
+        # 1a_fresh for every platform key in `all_keys` (platform ∪ local ∪
+        # worktree). Skip any key already handled there to avoid double-reporting
+        # the same issue as both 1a_fresh (B1_proposed) and 1c_platform_only.
+        if rk in seen_keys or rk in all_keys:
             continue
         seen_keys.add(rk)
         # Build per-platform state view from all_platform_states

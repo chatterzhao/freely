@@ -213,7 +213,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/governance-check",
       "target": "bin/governance-check",
-      "sha256": "bb495abbf54b49299899fa750c72056e8e43d7c31479df28130293e828fb443b",
+      "sha256": "5e09fdfbd762ef0cdaab8f87755c1e6ac93455ec65064a9d9808d59d570e7888",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -229,7 +229,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/governance-merge-gate",
       "target": "bin/governance-merge-gate",
-      "sha256": "ce19256fb9ebdd19f6ee7914589430b37233434e8d877b9b4fba8fe65c1e9dd6",
+      "sha256": "c65b938de222bd4a2a91d36931d22b875ae9cfc3f9f3230ced45895fe65d31f9",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -253,7 +253,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/runtime/harness_status.py",
       "target": "bin/harness-status",
-      "sha256": "4c9b4fa477ec92159e0d908571e3812ee300c12cbf4107781d94515031a52dbf",
+      "sha256": "ae2c164a84fc23f9ddbb2726403c8c4ef394b0fcfdef470255eb3c3949048c0b",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -309,7 +309,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-merge-guarded",
       "target": "bin/pr-merge-guarded",
-      "sha256": "dc69da2dbc9bfba729d44b6806050ebcc2a3106bab9e20e5716aef5232750dfd",
+      "sha256": "484b2f046263758d4790d59379c761b7127e0eb82d9534928c13c95636cd2a33",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -629,7 +629,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-create",
       "target": "bin/wt-create",
-      "sha256": "8c39f157b19e00029dc7b976c745f8d39faac4b7db7abcc33982e45b47b12d03",
+      "sha256": "adfab7873e6ac009ef420bb849be8d89c7c734d204beebe83ea8fd909b28e61a",
       "mode": "delegate",
       "note": "exec projection"
     },

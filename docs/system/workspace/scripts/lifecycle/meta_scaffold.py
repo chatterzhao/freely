@@ -164,7 +164,7 @@ def scaffold_linked(*, issue_id: str, title: str, milestone: str, raw_key: str,
         "## 目标\n\n<!-- AI 填写：可验收的目标 -->\n\n"
         "## 方案\n\n<!-- AI 填写：实现路径与边界 -->\n\n"
         "## 边界\n\n<!-- AI 填写：非目标与不做的事 -->\n\n"
-        "## 验收\n\n见 `verification/pre-tests.md`。\n"
+        f"## 验收\n\n见 `{pre_tests_path}`。\n"
     )
     return f"---\n{dumped}\n---{body}"
 

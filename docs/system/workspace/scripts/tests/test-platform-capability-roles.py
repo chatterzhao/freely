@@ -367,10 +367,98 @@ def at013() -> int:
     return 0 if FAIL == 0 else 1
 
 
+def _make_role_fixture(base, primary, intake):
+    """Build a throwaway git repo with origin(gitee)/github remotes + config.toml."""
+    import subprocess
+    proj = base / "proj"
+    proj.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["git", "init", "-q", str(proj)], check=True)
+    subprocess.run(["git", "-C", str(proj), "remote", "add", "origin",
+                    "https://gitee.com/zhaoquan/freely"], check=True)
+    subprocess.run(["git", "-C", str(proj), "remote", "add", "github",
+                    "https://github.com/chatterzhao/freely"], check=True)
+    fm = proj / ".freely"
+    fm.mkdir()
+    lines = []
+    if primary:
+        lines.append('FREELY_PRIMARY_PLATFORM = "%s"' % primary)
+    if intake:
+        lines.append('FREELY_INTAKE_PLATFORMS = "%s"' % intake)
+    (fm / "config.toml").write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+    return proj
+
+
+def _call_roles(helper, proj):
+    """Source platform-roles.sh and call helpers against proj; return parsed dict."""
+    import subprocess
+    script = (
+        'source "%s"\n'
+        'printf "PRIMARY=%%s\\n" "$(freely_platform_primary "%s")"\n'
+        'printf "CI=%%s\\n" "$(freely_platform_ci "%s")"\n'
+        'echo CODE_BEGIN\n'
+        'freely_platform_code_remotes "%s"\n'
+        'echo CODE_END\n'
+    ) % (helper, proj, proj, proj)
+    pr = subprocess.run(["bash", "-c", script], capture_output=True, text=True)
+    res = {"rc": pr.returncode, "stderr": pr.stderr, "primary": "", "ci": "", "code": []}
+    grab = False
+    for ln in pr.stdout.splitlines():
+        if ln.startswith("PRIMARY="):
+            res["primary"] = ln[len("PRIMARY="):]
+        elif ln.startswith("CI="):
+            res["ci"] = ln[len("CI="):]
+        elif ln == "CODE_BEGIN":
+            grab = True
+        elif ln == "CODE_END":
+            grab = False
+        elif grab:
+            res["code"].append(ln)
+    return res
+
+
+def at014() -> int:
+    """Runtime: primary/intake configured -> helpers resolve real git remote names."""
+    import tempfile
+    helper = ROOT / "docs/system/workspace/scripts/runtime/platform-roles.sh"
+    check("AT-014 platform-roles.sh helper exists", helper.is_file(), str(helper))
+    if not helper.is_file():
+        return 1
+    with tempfile.TemporaryDirectory() as td:
+        proj = _make_role_fixture(Path(td), "gitee", "github")
+        r = _call_roles(helper, proj)
+        check("AT-014 primary resolves to real git remote 'origin'",
+              r.get("primary") == "origin",
+              "primary=%r stderr=%s" % (r.get("primary"), r.get("stderr", "")[:200]))
+        check("AT-014 code remotes == ['origin']", r.get("code") == ["origin"],
+              "code=%r" % (r.get("code"),))
+        check("AT-014 intake github NOT in code remotes", "github" not in r.get("code", []),
+              "code=%r" % (r.get("code"),))
+        check("AT-014 ci empty when unconfigured", r.get("ci") == "", "ci=%r" % (r.get("ci"),))
+    return 0 if FAIL == 0 else 1
+
+
+def at015() -> int:
+    """Legacy regression: no primary configured -> byte-for-byte legacy semantics."""
+    import tempfile
+    helper = ROOT / "docs/system/workspace/scripts/runtime/platform-roles.sh"
+    if not helper.is_file():
+        check("AT-015 platform-roles.sh helper exists", False, str(helper))
+        return 1
+    with tempfile.TemporaryDirectory() as td:
+        proj = _make_role_fixture(Path(td), "", "")  # no primary -> legacy
+        r = _call_roles(helper, proj)
+        check("AT-015 legacy primary empty", r.get("primary") == "", "primary=%r" % (r.get("primary"),))
+        check("AT-015 legacy code remotes == all non-all remotes",
+              sorted(r.get("code", [])) == ["github", "origin"], "code=%r" % (r.get("code"),))
+        check("AT-015 legacy ci empty", r.get("ci") == "", "ci=%r" % (r.get("ci"),))
+    return 0 if FAIL == 0 else 1
+
+
 CASES = {"at-001": at001, "at-002": at002, "at-003": at003, "at-004": at004,
          "at-005": at005, "at-006": at006, "at-007": at007, "at-008": at008,
          "at-009": at009, "at-010": at010, "at-011": at011,
-         "at-012": at012, "at-013": at013}
+         "at-012": at012, "at-013": at013,
+         "at-014": at014, "at-015": at015}
 
 
 def main() -> int:

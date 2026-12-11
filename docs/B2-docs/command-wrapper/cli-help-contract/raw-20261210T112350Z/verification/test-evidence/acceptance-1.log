@@ -1,0 +1,16 @@
+help-parity source: /root/job-envs/sandboxes/deepseek-harness-1796539994/freely-worktrees/fix-raw-20261210T112350Z-raw-issue-pull-help-project
+=== E2E: freely --help ===
+  [ok] E1 top-level help declares raw-issue-pull
+  [ok] E2 top-level help has NO phantom --project
+  [ok] E3 top-level help declares --platform
+=== E2E: freely raw-issue-pull --help ===
+  [ok] E4 implementation declares --raw-key
+  [ok] E5 implementation declares --target
+  [ok] E6 implementation declares --platform
+  [ok] E7 implementation has no --project (regression)
+=== E2E: --project is still rejected by design ===
+  [ok] E8 --project still rejected (no accidental implementation)
+=== STATIC: runtime usage source line ===
+  [ok] S1 runtime usage source has no --project
+  [ok] S2 runtime usage source has --platform
+SUMMARY: 10 ok, 0 failed
