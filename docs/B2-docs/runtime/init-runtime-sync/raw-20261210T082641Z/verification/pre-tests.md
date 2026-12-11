@@ -18,10 +18,10 @@
 - test_command: bash docs/system/workspace/scripts/tests/unit/check-init-greenfield-materialize.sh
 - expected_output: OK_INIT_EXIT_0 / OK_TEMPLATES_MATERIALIZED
 - expected_RED_output: FAIL: intent file not found
-- actual_RED_output: (RED 阶段填写)
+- actual_RED_output: FAIL: init exit 1 / [ERROR] intent file not found: <tmp>/docs/PROJECT_INTENT.md
 - actual_output: (GREEN 阶段填写)
 - evidence_file: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082641Z/verification/test-evidence/acceptance-1.log
-- red-green-status: pending
+- red-green-status: red
 - status: pending
 - red_how: fix — 临时 greenfield 目录复现 `[ERROR] intent file not found`
 ## Unit
