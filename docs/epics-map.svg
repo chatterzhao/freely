@@ -45,6 +45,8 @@
   <text x="65" y="445" fill="#333">coordination-contract</text>
   <rect id="story-super-agent-architecture-comparison" x="55" y="450" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>
   <text x="65" y="463" fill="#333">super-agent-architecture-comparison</text>
+  <rect id="story-reviewer-identity" x="55" y="468" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>
+  <text x="65" y="481" fill="#333">reviewer-identity</text>
   <rect id="epic-command-wrapper" x="35" y="476" width="730" height="134" fill="#eceff1" stroke="#455a64" stroke-width="2" rx="4"/>
   <text x="50" y="492" font-size="14" font-weight="bold" fill="#455a64">command-wrapper</text>
   <rect id="story-docs-migrate-cli" x="55" y="500" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
@@ -95,6 +97,8 @@
   <text x="65" y="729" fill="#333">tool-registry</text>
   <rect id="story-acp-tool-config" x="55" y="732" width="690" height="18" fill="#fff" stroke="#616161" stroke-width="1" rx="2"/>
   <text x="65" y="745" fill="#333">acp-tool-config</text>
+  <rect id="story-acp-binary-registry" x="55" y="732" width="690" height="18" fill="#fff" stroke="#616161" stroke-width="1" rx="2"/>
+  <text x="65" y="745" fill="#333">acp-binary-registry</text>
   <rect id="story-schema-dynamic-acp-bin" x="55" y="730" width="690" height="18" fill="#fff" stroke="#616161" stroke-width="1" rx="2"/>
   <text x="65" y="743" fill="#333">schema-dynamic-acp-bin</text>
   <rect id="epic-config-toml-complete" x="35" y="742" width="730" height="26" fill="#f5f5f5" stroke="#616161" stroke-width="2" rx="4"/>
@@ -505,6 +509,8 @@
   <text x="65" y="3663" fill="#333">credential-readiness</text>
   <rect id="epic-platform-sync" x="35" y="3680" width="730" height="44" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2" rx="4"/>
   <text x="50" y="3696" font-size="14" font-weight="bold" fill="#7b1fa2">platform-sync</text>
+  <rect id="story-doing-release-on-close" x="55" y="3699" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
+  <text x="65" y="3712" fill="#333">doing-release-on-close</text>
   <rect id="story-close-merged" x="55" y="3706" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
   <rect id="story-b0-broad-search" x="55" y="3715" width="690" height="18" fill="#fff" stroke="#7b1fa2" stroke-width="1" rx="2"/>
   <text x="65" y="3728" fill="#333">b0-broad-search</text>

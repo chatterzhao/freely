@@ -1,0 +1,5 @@
+RED:
+[FAIL] AT001 close_issue has no release_doing call
+GREEN:
+[ok] AT001 close_issue releases doing
+SUMMARY: 1 ok, 0 failed

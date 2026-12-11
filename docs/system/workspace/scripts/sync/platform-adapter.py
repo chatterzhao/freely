@@ -116,7 +116,7 @@ def _assert_raw_close_legal(raw_key: str) -> None:
 # network used to hang `git fetch` indefinitely and stall the whole guarded
 # command for minutes with no diagnostic. Keep this in one place; do not
 # sprinkle literals across the three git calls in fetch_branch_head().
-GIT_FETCH_TIMEOUT_SECS = 30
+GIT_FETCH_TIMEOUT_SECS = int(os.environ.get("FREELY_GIT_FETCH_TIMEOUT_SECS", "30"))
 # raw-20261208T061941Z: enumeration reads must be time-bounded and configurable.
 # They are a bounded degradation, never an unbounded retry loop.
 GITEE_ENUM_TIMEOUT_SECS = 5.0
@@ -1070,13 +1070,33 @@ class GitHubHandler(PlatformHandler):
             return None
 
     def list_issue_comments(self, issue_number: str) -> list[dict]:
-        data = self._gh_json(["issue", "view", str(issue_number), "--json", "comments"])
-        out = []
-        for c in (data or {}).get("comments", []) or []:
-            out.append({"id": c.get("id"), "author": c.get("author") or {},
-                        "association": c.get("authorAssociation", ""),
-                        "body": c.get("body", ""), "created_at": c.get("createdAt", "")})
-        return out
+        # raw-20261211T080409Z: gh `issue view --json comments` returns GraphQL
+        # node IDs (IC_kw...), but `delete_comment` (REST issues/comments/{id})
+        # and the module-level comment-delete contract require a NUMERIC id.
+        # Read via the REST list endpoint so the id we hand to the caller is
+        # directly usable by comment-delete; no implicit id translation later.
+        repo = self._repo()
+        if not repo:
+            return []
+        try:
+            r = run_text(
+                ["gh", "api", f"repos/{repo}/issues/{issue_number}/comments", "--paginate"],
+                capture_output=True, text=True, timeout=30,
+            )
+        except Exception:
+            return []
+        if r.returncode != 0 or not r.stdout.strip():
+            return []
+        try:
+            rows = json.loads(r.stdout)
+        except Exception:
+            return []
+        return [
+            {"id": str(c.get("id", "")), "author": c.get("user") or {},
+             "association": c.get("author_association", ""),
+             "body": c.get("body", ""), "created_at": c.get("created_at", "")}
+            for c in (rows or []) if str(c.get("id", "")).isdigit()
+        ]
 
     def list_pr_reviews(self, pr_number: str) -> list[dict]:
         data = self._gh_json(["pr", "view", str(pr_number), "--json", "reviews"])
@@ -1200,10 +1220,18 @@ class GiteeHandler(PlatformHandler):
         return {"status": "labelled"}
 
     def remove_label(self, issue_number, label):
-        """Atomic DELETE /issues/{n}/labels/{name} (raw-20261208T061941Z)."""
+        """Atomic DELETE /issues/{n}/labels/{name} (raw-20261208T061941Z).
+
+        raw-20261210T050149Z: Gitee returns 404 `Labels not found` when the
+        label is already absent. That means "already released", not failure.
+        """
         r = self._run("label", "remove", str(issue_number), "--labels", label)
         if r.returncode != 0:
-            return {"status": "error", "error": r.stderr.strip()[:200]}
+            err = r.stderr.strip()[:200]
+            low = err.lower()
+            if "404" in err or "labels not found" in low:
+                return {"status": "unlabelled", "already_absent": True}
+            return {"status": "error", "error": err}
         return {"status": "unlabelled"}
 
     def get_issue_state(self, issue_number):
@@ -1892,20 +1920,29 @@ def wt_claim_decision(raw_key: str) -> tuple[dict, int]:
             "message": "claim incomplete (degraded); proceeding with sync-debt"}, 1
 
 
-def release_doing(raw_key: str, *, human_authorized: bool = False, reason: str = "") -> dict:
+def release_doing(raw_key: str, *, human_authorized: bool = False, reason: str = "",
+                  for_close: bool = False) -> dict:
     """Remove the `doing` label from the authoritative claim set (wt-close / dropped).
 
     Mirrors ``claim_doing``: with roles configured, only the primary ever
-    carries the label, so release must only touch the primary. Ownership is
-    checked first (raw-20261209T104357Z): a claim that is not demonstrably
+    carries the label, so release normally touches only the primary. Ownership
+    is checked first (raw-20261209T104357Z): a claim that is not demonstrably
     ours may only be released with explicit human authorization.
+
+    raw-20261210T050149Z: on a successful CLOSE the close action itself is
+    authorization, so ``for_close=True`` treats a missing local claim as self
+    and sweeps every configured platform (to clear historical residue on
+    intake mirrors). An explicit ``other_session`` claim still needs human
+    authorization.
     """
     is_self, ownership_reason = claim_ownership_decision(raw_key)
+    if for_close and ownership_reason == "no_local_claim":
+        is_self, ownership_reason = True, "close_action_self"
     if not is_self and not human_authorized:
         return {"released": [], "blocked": True, "ownership": ownership_reason,
                 "reason": "not_owner; pass --human-authorized --reason '<original words>' to override",
                 "failures": {"ownership": "unauthorized_release"}}
-    platforms = _claim_platforms()
+    platforms = configured_platforms() if for_close else _claim_platforms()
     released: list[str] = []
     degraded: list[str] = []
     failures: dict[str, object] = {}
@@ -1946,6 +1983,13 @@ def close_issue(local_id: str, platform_ids: dict = None, close_reason: str = ""
             continue
         result = _safe(h.close_issue, issue_id, close_reason, comment_body)
         results[platform] = {**result, "best_effort": True} if best_effort else result
+    # raw-20261210T050149Z: closing authorizes doing release. Keep it inside
+    # the successful close path so every entry point (including lifecycle
+    # close-platforms / close-linked / close-multi) frees the label.
+    try:
+        release_doing(local_id, for_close=True, reason=close_reason or "closed")
+    except Exception as exc:  # noqa: BLE001 - release is best-effort after close
+        pass
     return results
 
 

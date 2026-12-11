@@ -1,0 +1,4 @@
+GREEN evidence:
+T1 PASS: index mode 100755
+T2 PASS: wrapper uses exec bash
+2/2 passed
