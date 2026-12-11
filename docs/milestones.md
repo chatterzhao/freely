@@ -6151,7 +6151,7 @@
 
 ## M-20261210T050149Z-A
 - title: fix — 关闭路径统一释放 doing 标签
-- status: completed
+- status: active
 ### candidate_issues
 1. `C-20261210T050149Z-A`
 - milestone: M-20261210T050149Z-A
