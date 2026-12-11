@@ -1090,6 +1090,26 @@ if [[ "$FORCE" == true && -z "$wt_path" ]]; then
     # pr-merge-guarded writes platform_state: closed to the worktree before merge.
     # If that field is already present, issue-sync close is redundant — skip it.
     _wt_existing_platform_state="$(_fm_get "$issue_file" "platform_state")"
+
+    # raw-20261210T133540Z: the local frontmatter is a cache, not the truth.
+    # An absorb/adopt merge can leave a merged worktree at `open` while the
+    # platform raw is already closed. Reconcile against the platform before
+    # choosing a branch: when the platform proves there is no OPEN replica,
+    # treat the cached state as closed and let the existing verification path
+    # finish the closeout. rc=3 (OPEN replica) and rc=1 (unreadable) fall
+    # through unchanged and keep the fail-closed behaviour below.
+    # shellcheck source=docs/system/workspace/scripts/worktree/wt-close-platform-truth.sh
+    source "$PROJECT_ROOT/docs/system/workspace/scripts/worktree/wt-close-platform-truth.sh"
+    if [[ "$_wt_existing_platform_state" != "closed" ]]; then
+      _wt_replica_out=""
+      _wt_replica_rc=0
+      _wt_replica_out="$(_local_id_open_replicas "$issue_id" raw)" || _wt_replica_rc=$?
+      if wt_close_platform_truth_decision "$_wt_existing_platform_state" "$_wt_replica_rc"; then
+        echo "wt-close: platform verified closed (local cache stale), proceeding: ${_wt_replica_out:-no OPEN replica}"
+        _wt_existing_platform_state="closed"
+      fi
+    fi
+
     if [[ "$_wt_existing_platform_state" == "closed" ]]; then
       # The cache is not evidence (raw-20261125T071429Z): verify the raw itself
       # before trusting "closed". A stale cache here is how an OPEN raw issue
