@@ -483,6 +483,8 @@
   <text x="65" y="3673" fill="#333">external-issue-adoption</text>
   <rect id="story-b0-platform-issue-broad-search" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3673" fill="#333">b0-platform-issue-broad-search</text>
+  <rect id="story-issue-body-truncation-warning" x="55" y="3522" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3535" fill="#333">issue-body-truncation-warning</text>
   <rect id="story-github-rest-fallback" x="55" y="3510" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3523" fill="#333">github-rest-fallback</text>
   <rect id="story-github-adapter" x="55" y="3642" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>

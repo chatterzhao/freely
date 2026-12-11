@@ -1,3 +1,23 @@
+## M-20261210T102534Z-A
+- title: fix — 正文截断告警
+- status: active
+### candidate_issues
+1. `C-20261210T102534Z-A`
+- milestone: M-20261210T102534Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T102534Z-A`
+- promoted_issue_path: docs/B2-docs/platform/issue-body-truncation-warning/raw-20261210T102534Z/issues/I-20261210T102534Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T102534Z/candidates.md#C-20261210T102534Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T102534Z-A`
+- milestone: M-20261210T102534Z-A
+- status: completed
+- completed_at: '2026-12-11T18:35:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/issue-body-truncation-warning/raw-20261210T102534Z/issues/I-20261210T102534Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T102534Z/candidates.md#C-20261210T102534Z-A
+
 ## M-20261210T082656Z-A
 - title: fix — 远端 master 分支门禁提示修复
 - status: active
