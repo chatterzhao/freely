@@ -7505,7 +7505,13 @@
 - milestone: M-20261210T082641Z-A
 - status: promoted
 - promoted_issue_id: `I-20261210T082641Z-A`
-- promoted_issue_path: docs/B2-docs/runtime/init-bootstrap-materialize/raw-20261210T082641Z/issues/I-20261210T082641Z-A.md
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082641Z/issues/I-20261210T082641Z-A.md
 - source_candidate: docs/B1-docs/raw-20261210T082641Z/candidates.md#C-20261210T082641Z-A
 ### committed_issues
+1. `I-20261210T082641Z-A`
+- milestone: M-20261210T082641Z-A
+- status: completed
+- completed_at: '2026-12-11T17:20:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082641Z/issues/I-20261210T082641Z-A.md
 ### completed_issues

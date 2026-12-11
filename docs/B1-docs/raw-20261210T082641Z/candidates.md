@@ -33,6 +33,6 @@ milestone: M-20261210T082641Z-A
   - summary: B0 广搜确认无同 claim 重复；判定 bug；方案外抽符合行数门禁
   - verdict: pass
 - promoted_issue_id: I-20261210T082641Z-A
-- promoted_issue_path: docs/B2-docs/runtime/init-bootstrap-materialize/raw-20261210T082641Z/issues/I-20261210T082641Z-A.md
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082641Z/issues/I-20261210T082641Z-A.md
 - milestone: M-20261210T082641Z-A
 - session_refs: []
