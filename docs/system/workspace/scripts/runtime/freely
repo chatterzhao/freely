@@ -2591,7 +2591,7 @@ resolve_project_or_fail() {
   if [[ "$allow_uninitialized" != "1" ]]; then
     project_has_freely_config "$candidate" || {
       log_error "project is not initialized for freely: $candidate"
-      log_error "run: freely init --project $candidate --intent <abs_file> --constitution <abs_file> --ai <tool[:model][:mode]>"
+      log_error "run: freely init --project $candidate --intent <abs_file> --constitution <abs_file> --tool-adapter <name>"
       exit 1
     }
   fi
@@ -13285,7 +13285,6 @@ ensure_runtime_workcell_initialized_for_launch() {
     --project "$target_project" \
     --intent "$target_project/docs/PROJECT_INTENT.md" \
     --constitution "$target_project/docs/CONSTITUTION.md" \
-    --ai "${AGENT_AI_TOOL:-codex}:${AI_MODEL:-}:${AI_MODE:-auto}" \
     --accept-default-autonomy >/dev/null
   init_rc=$?
   (( init_rc == 0 )) || return "$init_rc"
@@ -21271,8 +21270,8 @@ REASON_GATE
 ╠══════════════════════════════════════════════════════════════╣
 ║                                                              ║
 ║  如需重置配置（自动备份当前文件后从模板重建）:                  ║
-║    freely init --reset --ai <tool:model:mode> ...              ║
-║    freely init --reset --auto --ai <tool:model:mode> ...       ║
+║    freely init --reset --tool-adapter <name> ...              ║
+║    freely init --reset --auto --tool-adapter <name> ...       ║
 ║                                                              ║
 ║  重置会自动备份:                                               ║
 ║    config.toml → config.toml.YYYYMMDDTHHMMSSZ.bak            ║

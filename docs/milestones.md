@@ -7144,6 +7144,17 @@
 - completed_at: '2026-12-11T08:40:00Z'
 - issue_path: docs/B2-docs/platform/github-adapter/raw-20261211T080409Z/issues/I-20261211T080409Z-A.md
 
+## M-20261210T080546Z-A
+- title: docs — 研究 docs/system/workspace 源码布局成因与迁出可行性
+- status: active
+### candidate_issues
+1. `C-20261210T080546Z-A`
+- milestone: M-20261210T080546Z-A
+- status: dropped
+- source_candidate: docs/B1-docs/raw-20261210T080546Z/candidates.md#C-20261210T080546Z-A
+- dropped_reason: 研究结论已落 brainstorms.md，目录/根路径决策 owner 为 raw-20261210T102417Z (GH #5292)；本 raw 不实现、无 I-* owner
+### committed_issues
+### completed_issues
 ## M-20261210T083230Z-A
 - title: fix — init --help 与缺参定向报错
 - status: active
@@ -7234,6 +7245,24 @@
 - milestone: M-20261210T082608Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/cli/feedback-platform-config/raw-20261210T082608Z/issues/I-20261210T082608Z-A.md
+## M-20261211T014924Z-A
+- title: fix — pr-merge-guarded push 前远端对齐
+- status: active
+### candidate_issues
+1. `C-20261211T014924Z-A`
+- milestone: M-20261211T014924Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T014924Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/merge-guard/raw-20261211T014924Z/issues/I-20261211T014924Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T014924Z/candidates.md#C-20261211T014924Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T014924Z-A`
+- milestone: M-20261211T014924Z-A
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-11T10:45:00Z'
+- issue_path: docs/B2-docs/git-worktree/merge-guard/raw-20261211T014924Z/issues/I-20261211T014924Z-A.md
 
 ## M-20261210T082846Z-A
 - title: fix — init DB daemon 失败门禁
@@ -7275,3 +7304,24 @@
 - status: completed
 - completed_at: '2026-12-11T16:30:00Z'
 - issue_path: docs/B2-docs/cli/platform-sync-batch/raw-20261211T155247Z/issues/I-20261211T155247Z-A.md
+## M-20261210T082712Z-A
+- title: fix — init 不再传递不存在的 --ai 参数
+- status: active
+### candidate_issues
+1. `C-20261210T082712Z-A`
+- milestone: M-20261210T082712Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082712Z-A`
+- promoted_issue_path: docs/B2-docs/cli/init-ai-param/raw-20261210T082712Z/issues/I-20261210T082712Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082712Z/candidates.md#C-20261210T082712Z-A
+### committed_issues
+1. `I-20261210T082712Z-A`
+- milestone: M-20261210T082712Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/cli/init-ai-param/raw-20261210T082712Z/issues/I-20261210T082712Z-A.md
+### completed_issues
+1. `I-20261210T082712Z-A`
+- milestone: M-20261210T082712Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/cli/init-ai-param/raw-20261210T082712Z/issues/I-20261210T082712Z-A.md
