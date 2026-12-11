@@ -3,7 +3,7 @@ schema_version: '1'
 local_id: raw-20261210T135849Z
 kind: raw
 phase_state: absorbed
-absorbed_into: 'I-20261210T135849Z-A'
+absorbed_into: I-20261210T135849Z-A
 platform_ids:
   github:
     issue_id: '5358'
@@ -18,12 +18,12 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T13:58:49Z'
-updated_at: '2026-12-11T06:40:17Z'
+updated_at: '2026-12-11T06:51:52Z'
 intake_id: ''
 author: platform
 channel: github
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children: []
 source_candidate: ''
 completed_at: '2026-12-11T06:50:00Z'
