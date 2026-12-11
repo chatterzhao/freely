@@ -1,0 +1,22 @@
+# acceptance-2 evidence — test-pre-merge verification
+
+Worktree: test-pre-merge-20261210T122017Z-issue-index-dispatch
+Synced commit: f8efe180b (dev fast-forward merge)
+
+## dispatch test (real CLI, minimal temp project)
+$ python3 docs/system/workspace/scripts/tests/test-issue-index-dispatch.py --project .
+[PASS] S1 bin/freely dispatches issue-index to bin/issue-index
+[PASS] S2 bin/issue-index forwards --project ROOT_DIR
+[PASS] E1 freely issue-index exit code 0
+[PASS] E2 output has no unknown command
+SUMMARY: 4 ok, 0 failed
+exit=0
+
+## bin projection check
+$ python3 bin/check-bin-projection
+ok (110 bin entries, 27 registered over 40 lines)
+exit=0
+
+## lifecycle script unchanged
+$ git diff develop..HEAD -- docs/system/workspace/scripts/lifecycle/issue-index
+(empty)

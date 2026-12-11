@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
-exec bash "$ROOT_DIR/docs/system/workspace/scripts/lifecycle/issue-index" "$@"
+exec bash "$ROOT_DIR/docs/system/workspace/scripts/lifecycle/issue-index" --project "$ROOT_DIR" "$@"
