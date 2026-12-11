@@ -87,39 +87,40 @@ def _reached_develop(root: Path, commit: str) -> bool:
     return False
 
 
+def _platform_pr_open(branch: str, root: Path = None):
+    """Platform-neutral open-PR lookup via platform-adapter.pr_open_check.
+
+    raw-20261211T142309Z: the old gh/github-only lookup made a lawful gitee PR
+    invisible to the closeout gate under FREELY_PRIMARY_PLATFORM=gitee. The
+    adapter checks every configured platform (primary first) and fails closed.
+    A transport/read failure stays unknown (None), never a confirmed absence.
+    """
+    try:
+        import importlib.util
+        adapter_path = _SCRIPTS / "sync" / "platform-adapter.py"
+        spec = importlib.util.spec_from_file_location("pa_prcheck", adapter_path)
+        pa = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(pa)
+        result = pa.pr_open_check(branch)
+        if not isinstance(result, dict):
+            return None
+        if result.get("error") and not result.get("found"):
+            return None  # unreadable -> unknown (debt), never absence
+        return bool(result.get("found"))
+    except Exception:
+        return None
+
+
 def _open_pr_to_develop(root: Path):
     """Tri-state: True=open PR, False=confirmed none, None=unknown (debt).
 
     raw-20261208T095542Z: a transport/read failure is NOT an observation of
-    absence. Returning False here used to make a lawful closeout (committed
-    artifact + real open PR) look illegal on a GitHub TLS blip.
+    absence. raw-20261211T142309Z: the lookup is platform-role neutral.
     """
     branch = _git(root, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
     if not branch or branch in ("develop", "main", "HEAD"):
         return False
-    try:
-        import importlib.util
-        adapter_path = _SCRIPTS / "sync" / "platform-adapter.py"
-        spec = importlib.util.spec_from_file_location("pa", adapter_path)
-        pa = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(pa)
-        plain_env = dict(os.environ)
-        plain_env.update({"NO_COLOR": "1", "CLICOLOR": "0",
-                          "CLICOLOR_FORCE": "0", "GH_FORCE_TTY": "0"})
-        r = pa.run_text(
-            ["gh", "pr", "list", "--head", branch, "--base", "develop",
-             "--state", "open", "--json", "number"],
-            capture_output=True, text=True, timeout=30, env=plain_env,
-        )
-        if r.returncode != 0:
-            return None  # unreadable -> unknown (debt), never absence
-        import json
-        try:
-            return bool(json.loads(r.stdout.strip() or "[]"))
-        except Exception:
-            return None  # malformed read -> unknown
-    except Exception:
-        return None
+    return _platform_pr_open(branch, root)
 
 
 def _replicas_declared_closed(metadata) -> bool:

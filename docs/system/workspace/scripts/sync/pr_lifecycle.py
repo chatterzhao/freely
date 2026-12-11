@@ -63,13 +63,28 @@ def plan_platform_updates(
     *,
     configured_platforms: Iterable[str],
     observations: Mapping[str, Mapping[str, Any]],
+    primary_platform: str | None = None,
+    intake_platforms: Iterable[str] = (),
 ) -> dict[str, Any]:
-    """Build an all-or-nothing execution plan before any platform mutation."""
+    """Build an all-or-nothing execution plan before any platform mutation.
+
+    raw-20261211T144856Z: role-based mode mirrors aggregate_results() — only
+    the primary code platform must reach equality + PR. Intake/non-code
+    platforms are observed for diagnostics but never gate or receive a push.
+    Without roles, legacy all-or-nothing behaviour is preserved byte-for-byte.
+    """
     platforms = _unique_platforms(configured_platforms)
+    intake = frozenset(intake_platforms or ())
+    if primary_platform:
+        required = [p for p in platforms if p == primary_platform]
+        optional = [p for p in platforms if p != primary_platform]
+    else:
+        required = list(platforms)
+        optional = []
     details: dict[str, dict[str, Any]] = {}
     blocked = False
 
-    for platform in platforms:
+    for platform in required:
         observation = observations.get(platform, {})
         state = observation.get("branch_state", "unknown")
         if state in BLOCKED_BRANCH_STATES:
@@ -88,15 +103,24 @@ def plan_platform_updates(
         if error:
             details[platform]["error"] = str(error)[:300]
 
+    # Intake/non-code platforms: record observation + role, never gate or push.
+    for platform in optional:
+        result = dict(observations.get(platform, {}))
+        result["action"] = "observe_only"
+        result["role"] = "intake" if platform in intake else "non_code"
+        details[platform] = result
+
     if blocked:
-        for detail in details.values():
-            if detail["action"] != "fail_closed":
-                detail["action"] = "blocked_by_aggregate"
+        # raw-20261211T144856Z: only code platforms are aggregated; an intake
+        # observation stays "observe_only" even when the primary is blocked.
+        for platform in required:
+            if details[platform]["action"] != "fail_closed":
+                details[platform]["action"] = "blocked_by_aggregate"
         actions: list[dict[str, str]] = []
     else:
         actions = [
             {"platform": platform, "action": details[platform]["action"]}
-            for platform in platforms
+            for platform in required
         ]
 
     return {
