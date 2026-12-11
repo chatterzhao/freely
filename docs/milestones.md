@@ -6052,3 +6052,20 @@
 - milestone: M-20261210T130754Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/git-worktree/wt-create/raw-20261210T130754Z/issues/I-20261210T130754Z-A.md
+
+## M-20261211T055438Z-A
+- title: fix — wt-adopt-pr 以 PR 为真源原名拉取并从 pr-review 接续
+- status: active
+### candidate_issues
+1. `C-20261211T055438Z-A`
+- milestone: M-20261211T055438Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T055438Z-A`
+- promoted_issue_path: docs/B2-docs/platform/pr-adoption/raw-20261211T055438Z/issues/I-20261211T055438Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T055438Z/candidates.md#C-20261211T055438Z-A
+### committed_issues
+1. `I-20261211T055438Z-A`
+- milestone: M-20261211T055438Z-A
+- phase_state: in_dev
+- issue_path: docs/B2-docs/platform/pr-adoption/raw-20261211T055438Z/issues/I-20261211T055438Z-A.md
+### completed_issues
