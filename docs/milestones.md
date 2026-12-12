@@ -8158,3 +8158,21 @@
 - completed_at: '2026-12-12T06:40:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083317Z/issues/I-20261210T083317Z-A.md
+## M-20261210T102417Z-A
+- title: refactor(scope-narrowed) — 自举 sync-tooling 同文件 cp 保护
+- status: active
+### candidate_issues
+1. `C-20261210T102417Z-A`
+- milestone: M-20261210T102417Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T102417Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T102417Z/issues/I-20261210T102417Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T102417Z/candidates.md#C-20261210T102417Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T102417Z-A`
+- milestone: M-20261210T102417Z-A
+- status: completed
+- completed_at: '2026-12-12T07:00:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T102417Z/issues/I-20261210T102417Z-A.md
