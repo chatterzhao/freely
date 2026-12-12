@@ -1379,6 +1379,17 @@ if __name__ == "__main__":
     else:
         print(json.dumps(result, indent=2, ensure_ascii=False))
 
+    # raw-20261211T163835Z: READ-ONLY merge of stable local doing labels.
+    # The scan snapshot is rewritten each run; local labels live in a separate
+    # state file and are merged onto batches so task selection can exclude
+    # labelled items without re-scanning.
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import doing_local_state as _dls
+        _dls.merge_into_scan(project, result)
+    except Exception as _e:
+        print(f"[scan] local doing merge skipped: {_e}", file=sys.stderr)
+
     # Also write to the standard location
     out_file = project / ".freely" / "run" / "manager-task-source-scan-latest.json"
     out_file.parent.mkdir(parents=True, exist_ok=True)
