@@ -2416,13 +2416,24 @@ def close_dropped(raw_key: str, platform_ids: dict = None, comment_body: str = "
     resolved: dict[str, dict] = {}
     failures: dict[str, dict] = {}
     debt: dict[str, dict] = {}
-    # raw-20261212T045433Z §B2/B3: required = primary; an existing intake mirror
-    # is closed best-effort so it is not orphaned, but its failure is debt, not
-    # a reason to keep the worktree alive.
-    required, optional = _issue_write_targets(platform_ids)
-    platforms = list(required) + list(optional)
+    # raw-20261212T045433Z §B2/B3: dropping a raw is replica-driven, not
+    # target-driven. Discovery has to look at the *mirror* set too, because an
+    # intake replica that already exists must be closed — an orphaned mirror is
+    # worse than none — while a mirror with no replica is simply absent, so this
+    # path still never creates a new intake write. The required/best-effort
+    # split itself stays with the single write-target resolver, fed by the refs
+    # discovery actually found (legacy: every configured platform, unchanged).
+    _reachable = configured_platforms()
+    _drop_roles = resolve_roles(_reachable, role_env_with_config())
+    if _drop_roles.primary:
+        platforms = [p for p in _reachable
+                     if p == _drop_roles.primary or p in _drop_roles.intake]
+    else:
+        platforms = list(_reachable)
     for platform in platforms:
-        best_effort = platform in optional
+        # Role-based: a mirror we cannot read/claim is debt, never a drop
+        # blocker — only the primary can veto the drop.
+        best_effort = bool(_drop_roles.primary) and platform in _drop_roles.intake
         handler = _handler_for(platform)
         if not handler:
             entry = {"status": "error", "error": _unavailable_error(platform)}
@@ -2461,16 +2472,17 @@ def close_dropped(raw_key: str, platform_ids: dict = None, comment_body: str = "
     )
     for platform, res in comment_results.items():
         if res.get("status") not in ("created", "skipped"):
-            if res.get("best_effort"):
-                # Intake mirror: record debt, never block the primary close.
-                debt[platform] = {**res, "best_effort": True}
-                continue
+            # Fail-atomic (#4653) covers every discovered replica, mirror
+            # included: aborting the drop while any replica still lacks its
+            # closing note is the only way the caller can keep the worktree.
             comment_results["_dropped"] = {
                 "status": "comment_failed",
                 "error": f"comment blocked on {platform}: {res.get('error', '')}",
             }
             return comment_results
-    # Step B: close every replica as not-planned.
+    # Step B: close every replica as not-planned. close_issue re-derives the
+    # required/best-effort split from these refs through the single
+    # write-target resolver, so the role policy is not duplicated here.
     close_results = close_issue(
         f"raw-{raw_key}", resolved, close_reason="not planned", comment_body=comment_body
     )

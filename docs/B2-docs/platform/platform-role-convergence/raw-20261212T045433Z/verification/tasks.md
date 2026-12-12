@@ -59,7 +59,7 @@
 
 ## 治理与收口（跨分片）
 
-- [ ] G1 B2 产物一致性自检：I-* phase_state、pre-tests.md adequacy v2、tasks.md、IDN、milestones.md committed_issues、epics-map.svg。
+- [x] G1 B2 产物一致性自检：I-* phase_state、pre-tests.md adequacy v2、tasks.md、IDN、milestones.md committed_issues、epics-map.svg（记录见 `verification/b2-consistency-selfcheck.md`）。
 - [ ] G2 每片 GREEN 后 `freely pr-create-guarded` → `freely pr-review-guarded` → `freely pr-merge-guarded develop <branch>`。
 - [ ] G3 absorbed 清单 13 条在 I-* 物化后由 `freely issue-sync promote-finalize` 逐个收口，不提前、不用 `wt-close --platform-only`。
 - [ ] G4 `freely wt-close --raw-key 20261212T045433Z` 收口 dev + test 工位。
