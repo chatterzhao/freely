@@ -130,7 +130,8 @@ def acp_session_connect(project: str, raw_key: str, role: str, agent_id: str,
     import sys
     raw_key = _canon(raw_key)
 
-    base_tool = slot.split("-")[0] if "-" in slot else slot
+    from harness_config import _registry, _tool
+    base_tool = _tool(slot, _registry(project))
     bridge_socket = _resolve_bridge_socket(project, base_tool)
 
     if force_new:
@@ -172,7 +173,8 @@ def acp_session_connect(project: str, raw_key: str, role: str, agent_id: str,
 
     mgr_row = agent_list_by_raw_key(project, "__manager__")
     mgr_slot = mgr_row.get("slot", "") if mgr_row else ""
-    mgr_base = mgr_slot.split("-")[0] if "-" in mgr_slot else ""
+    from harness_config import _registry, _tool
+    mgr_base = _tool(mgr_slot, _registry(project)) if mgr_slot else ""
     if base_tool == mgr_base or not mgr_base:
         try:
             mgr_sid = agent_get_session(project, "__manager__", "manager")

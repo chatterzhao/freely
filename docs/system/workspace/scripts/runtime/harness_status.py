@@ -185,7 +185,9 @@ def enrich_role(role: dict, registry: dict, config: dict, warnings: list[str]) -
     known = bool(entry)
     capabilities = capabilities_for(tool, entry) if known else {}
     binary, status = resolve_binary(tool, entry, config) if known else ("", "not_applicable")
-    if not known:
+    if "<ai cli tool>" in str(tool) or "|" in str(tool):
+        warnings.append(f"{role['role']} ({role['id']}) 尚未配置 AI slot（agent-table.toml 仍为占位符）")
+    elif not known:
         warnings.append(f"unknown adapter '{tool}' for {role['role']} ({role['id']}); capabilities unknown")
     elif status == "missing":
         warnings.append(f"ACP binary missing for {role['role']} ({role['id']}): {entry.get('acp', {}).get('binary', tool)}")

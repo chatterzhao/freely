@@ -21575,17 +21575,16 @@ SDK_HELP
   fi
 
   # ── Agent table template ──────────────────────────────────
-  # Always release agent-table.toml (not .example) — it is the
-  # active config file.  Slots use placeholder values pointing
-  # users to create matching ~/.ai-auth/ subfolders.
+  # raw-20261210T082932Z: placeholders are NOT a valid active config.
+  # Release as .example so doctor/harness-status report "unconfigured".
   local _at_src="$SELF_ROOT/templates/agent-table.toml.example"
-  local _at_dst="$project/.freely/agent-table.toml"
+  local _at_dst="$project/.freely/agent-table.toml.example"
   if [[ -f "$_at_src" ]]; then
     if [[ -f "$_at_dst" ]]; then
-      log_info "agent-table.toml already exists, skipping"
+      log_info "agent-table.toml.example already exists, skipping"
     else
       cp "$_at_src" "$_at_dst"
-      log_info "agent-table.toml created — edit slot values to match ~/.ai-auth/ subfolders"
+      log_info "agent-table.toml.example created — copy to agent-table.toml and edit slot values to match ~/.ai-auth/ subfolders"
     fi
   fi
 
