@@ -21702,6 +21702,9 @@ EOF
   if [[ "$SELF_ROOT" != "$project" ]]; then
     sync_project_tooling_from_source "$SELF_ROOT" "$project"
   fi
+  # raw-20261210T083317Z: register the freshly initialized project in the
+  # global ~/.freely/projects.tsv so commands without --project can resolve it.
+  register_project_in_registry "$project"
   log_info "init complete"
   echo ""
   echo "┌─ 下一步 ──────────────────────────────────────────────┐"

@@ -8140,3 +8140,21 @@
 - milestone: M-20261211T165154Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/platform/adapter-write-roles/raw-20261211T165154Z/issues/I-20261211T165154Z-A.md
+## M-20261210T083317Z-A
+- title: fix — init 登记项目到全局 projects.tsv
+- status: active
+### candidate_issues
+1. `C-20261210T083317Z-A`
+- milestone: M-20261210T083317Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083317Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083317Z/issues/I-20261210T083317Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083317Z/candidates.md#C-20261210T083317Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T083317Z-A`
+- milestone: M-20261210T083317Z-A
+- status: completed
+- completed_at: '2026-12-12T06:40:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083317Z/issues/I-20261210T083317Z-A.md
