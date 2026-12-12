@@ -67,3 +67,7 @@ B1 已完成（`C-20261212T045433Z-A`）：残留范围为「解析入口去重 
 
 请勿单独开分支实现；B2 产出 `I-20261212T045433Z-A` 后由 `freely issue-sync promote-finalize` 收口。
 
+#### resolution-20261212T074500Z
+- status: adopted
+- reason: 平台 comment 指明已并入 umbrella raw-20261212T045433Z §A；采纳该治理结论，本 raw dropped，不重复实现
+- resolved_by: dogfood-agent
