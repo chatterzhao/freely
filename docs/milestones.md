@@ -16,6 +16,146 @@
 - completed_at: '2026-12-11T08:05:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/platform/issue-parity/raw-20261210T050107Z/issues/I-20261210T050107Z-A.md
+## M-20261210T083121Z-A
+- title: fix — 占位直接写入产物
+- status: active
+### candidate_issues
+1. `C-20261210T083121Z-A`
+- milestone: M-20261210T083121Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083121Z-A`
+- promoted_issue_path: docs/B2-docs/packaging/package-output-only/raw-20261210T083121Z/issues/I-20261210T083121Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083121Z/candidates.md#C-20261210T083121Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T083121Z-A`
+- milestone: M-20261210T083121Z-A
+- status: completed
+- completed_at: '2026-12-11T19:07:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/packaging/package-output-only/raw-20261210T083121Z/issues/I-20261210T083121Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083121Z/candidates.md#C-20261210T083121Z-A
+
+## M-20261210T082916Z-A
+- title: fix — config upsert 保留注释
+- status: active
+### candidate_issues
+1. `C-20261210T082916Z-A`
+- milestone: M-20261210T082916Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082916Z-A`
+- promoted_issue_path: docs/B2-docs/config/config-upsert-preserve/raw-20261210T082916Z/issues/I-20261210T082916Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082916Z/candidates.md#C-20261210T082916Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T082916Z-A`
+- milestone: M-20261210T082916Z-A
+- status: completed
+- completed_at: '2026-12-11T18:52:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/config/config-upsert-preserve/raw-20261210T082916Z/issues/I-20261210T082916Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082916Z/candidates.md#C-20261210T082916Z-A
+
+## M-20261211T101019Z-A
+- title: fix — pr-create gate 基线切 origin ref
+- status: active
+### candidate_issues
+1. `C-20261211T101019Z-A`
+- milestone: M-20261211T101019Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T101019Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/pr-create-gate-base/raw-20261211T101019Z/issues/I-20261211T101019Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T101019Z/candidates.md#C-20261211T101019Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T101019Z-A`
+- milestone: M-20261211T101019Z-A
+- status: completed
+- completed_at: '2026-12-11T18:43:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/git-worktree/pr-create-gate-base/raw-20261211T101019Z/issues/I-20261211T101019Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T101019Z/candidates.md#C-20261211T101019Z-A
+
+## M-20261210T102534Z-A
+- title: fix — 正文截断告警
+- status: active
+### candidate_issues
+1. `C-20261210T102534Z-A`
+- milestone: M-20261210T102534Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T102534Z-A`
+- promoted_issue_path: docs/B2-docs/platform/issue-body-truncation-warning/raw-20261210T102534Z/issues/I-20261210T102534Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T102534Z/candidates.md#C-20261210T102534Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T102534Z-A`
+- milestone: M-20261210T102534Z-A
+- status: completed
+- completed_at: '2026-12-11T18:35:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/issue-body-truncation-warning/raw-20261210T102534Z/issues/I-20261210T102534Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T102534Z/candidates.md#C-20261210T102534Z-A
+
+## M-20261210T082656Z-A
+- title: fix — 远端 master 分支门禁提示修复
+- status: active
+### candidate_issues
+1. `C-20261210T082656Z-A`
+- milestone: M-20261210T082656Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082656Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/branch-gate-remote-master/raw-20261210T082656Z/issues/I-20261210T082656Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082656Z/candidates.md#C-20261210T082656Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T082656Z-A`
+- milestone: M-20261210T082656Z-A
+- status: completed
+- completed_at: '2026-12-11T18:26:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/git-worktree/branch-gate-remote-master/raw-20261210T082656Z/issues/I-20261210T082656Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082656Z/candidates.md#C-20261210T082656Z-A
+
+## M-20261211T151351Z-A
+- title: fix — pr-review 环境 fail-closed 自检
+- status: active
+### candidate_issues
+1. `C-20261211T151351Z-A`
+- milestone: M-20261211T151351Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T151351Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/pr-review-env-selfcheck/raw-20261211T151351Z/issues/I-20261211T151351Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T151351Z/candidates.md#C-20261211T151351Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T151351Z-A`
+- milestone: M-20261211T151351Z-A
+- status: completed
+- completed_at: '2026-12-11T18:10:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/git-worktree/pr-review-env-selfcheck/raw-20261211T151351Z/issues/I-20261211T151351Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T151351Z/candidates.md#C-20261211T151351Z-A
+
+## M-20261210T083034Z-A
+- title: fix — init 下一步提示按实际结果生成
+- status: active
+### candidate_issues
+1. `C-20261210T083034Z-A`
+- milestone: M-20261210T083034Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083034Z-A`
+- promoted_issue_path: docs/B2-docs/cli/init-next-steps/raw-20261210T083034Z/issues/I-20261210T083034Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083034Z/candidates.md#C-20261210T083034Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T083034Z-A`
+- milestone: M-20261210T083034Z-A
+- status: completed
+- completed_at: '2026-12-11T17:55:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/cli/init-next-steps/raw-20261210T083034Z/issues/I-20261210T083034Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083034Z/candidates.md#C-20261210T083034Z-A
+
 ## M-20261211T080723Z-A
 - title: fix — 适配层角色消费点接 config 真源
 - status: active
