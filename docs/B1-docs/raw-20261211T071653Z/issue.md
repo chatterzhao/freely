@@ -14,12 +14,12 @@ canonical_issue_path: docs/B2-docs/worktree/postmerge-tree-equivalence/raw-20261
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-11T07:16:53Z'
-updated_at: '2026-12-12T16:50:00Z'
+updated_at: '2026-12-12T08:59:14Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261211T071653Z-A
 source_candidate: ''
