@@ -841,6 +841,8 @@
 <rect id="epic-review" x="35" y="5680" width="730" height="40" fill="#e8eaf6" stroke="#283593" stroke-width="2" rx="4"/>
   <text x="50" y="5696" font-size="14" font-weight="bold" fill="#283593">review</text>
   <rect id="story-nonpass-trace" x="55" y="5700" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>
+  <rect id="story-helper-order" x="55" y="5714" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>
+  <text x="65" y="5727" fill="#333">helper-order</text>
   <rect id="story-fork-exit" x="55" y="5710" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>
   <text x="65" y="5723" fill="#333">fork-exit</text>
   <text x="65" y="5713" fill="#333">nonpass-trace</text>
