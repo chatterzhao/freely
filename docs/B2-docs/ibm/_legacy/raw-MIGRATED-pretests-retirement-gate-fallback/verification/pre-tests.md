@@ -10,7 +10,7 @@
 - required_evidence: Gate script does not crash on missing state file, falls back to scan correctly
 - test_command: bash docs/system/workspace/scripts/quality/pretests-retirement-gate --project <worktree> --worktree-path <worktree> 2>&1; echo "exit=$?"
 - expected_output: Output includes "[pretests_retirement_state_missing] missing worker state: ... falling back to worktree pre-tests scan" and exit code reflects pre-tests validity
-- actual_output: (由 skill:freely-test-GREEN-execution 执行后填写)
+- actual_output: (由 skill:freely-test-execution 执行后填写)
 - evidence_file: (执行后填写，指向 .freely/run/test-evidence/acceptance-1.log)
 - blocker: (失败时填写) evidence_plan_missing
 ^- status: passed
@@ -22,7 +22,7 @@
 - required_evidence: Fallback reports empty scan and exits 1
 - test_command: bash docs/system/workspace/scripts/quality/pretests-retirement-gate --project <worktree-without-pre-tests> --worktree-path <worktree-without-pre-tests> 2>&1; echo "exit=$?"
 - expected_output: Output includes "[pretests_retirement_fallback_empty] no pre-tests.md with matching owner issue found" and exit code 1
-- actual_output: (由 skill:freely-test-GREEN-execution 执行后填写)
+- actual_output: (由 skill:freely-test-execution 执行后填写)
 - evidence_file: (执行后填写)
 - blocker: (失败时填写) evidence_plan_missing
 ^- status: passed

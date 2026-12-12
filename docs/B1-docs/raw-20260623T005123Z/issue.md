@@ -32,7 +32,7 @@ platform_state: closed
 - 收口后有遗留优化也需要新 raw issue
 
 ### 2. test 步骤缺失
-`skill:freely-test-GREEN-execution` 已创建，但大部分流程引用没有这步：
+`skill:freely-test-execution` 已创建，但大部分流程引用没有这步：
 - dev-loop、B1_IBM、B2_IBM skill 的全链路行缺 test
 - feat-execution 对比表缺 test
 - fix-execution L15/L74-75/L95-96/L102 缺 test skill 引用
@@ -65,7 +65,7 @@ feat: ([命令] feedback) → [命令] wt-create → [skill] B1 → [skill] B2 �
      B1:   skill:freely-doc-B1_IBM-execution
      B2:   skill:freely-doc-B2_IBM-execution                              [本 skill 自此开始]
      dev:  skill:freely-dev-loop-execution
-     test: skill:freely-test-GREEN-execution
+     test: skill:freely-test-execution
      pr:   pr-create-guarded → pr-review-guarded → pr-merge-guarded
      收口: wt-close <branch>
 ```
@@ -95,7 +95,7 @@ fix 变体同理（dev→test→B1→B2 顺序不同）。
 | freely-dev-loop-execution/SKILL.md | 全链路加标记+test，完成判定加 test skill |
 | freely-doc-B1_IBM-execution/SKILL.md | 全链路加标记 |
 | freely-doc-B2_IBM-execution/SKILL.md | 全链路加标记+test，完成自检加 test skill |
-| freely-test-GREEN-execution/SKILL.md | 位置标记修正 |
+| freely-test-execution/SKILL.md | 位置标记修正 |
 | three-loop-capability-lifecycle.md | flow 表格加 test gate 引用 |
 | CONSTITUTION.md L111 | 流程加 test |
 | manager-agent.md | skill 表加 test-execution，可用命令更新 pr-create 描述 |

@@ -17,7 +17,7 @@
 - testing_layer: unit
 - target_environment: test-pre-merge worktree
 - required_evidence: grep 无匹配
-- test_command: grep -c "启动 daemon\|stop daemon" docs/system/workspace/skills/freely-test-GREEN-execution/SKILL.md
+- test_command: grep -c "启动 daemon\|stop daemon" docs/system/workspace/skills/freely-test-execution/SKILL.md
 - expected_output: "0"
 - actual_output: 
 - evidence_file: 

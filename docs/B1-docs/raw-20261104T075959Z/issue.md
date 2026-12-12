@@ -45,7 +45,7 @@ workflow_kind: feature
 - 重叠组：
   - 人类中断：`freely-human-interruption-direct-answer` / `-handling` / `-manager-triage`
   - Worktree 治理：`freely-worktree-hygiene-supervision` / `-maintenance-governance` / `freely-multi-worktree-supervision`
-  - 执行流程：`freely-dev-loop-execution` / `freely-test-GREEN-execution` / `freely-test-RED-execution`
+  - 执行流程：`freely-dev-loop-execution` / `freely-test-execution` / `freely-test-RED-execution`
 - 单个 SKILL.md 平均约 100 行，37 个合计约 3,833 行。
 
 ## 影响

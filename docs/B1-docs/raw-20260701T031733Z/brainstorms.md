@@ -61,7 +61,7 @@ created_at: 2026-07-01
 | `freely-doc-B1_IBM-execution` | candidates.md 模板加 `promoted_issue_path`；raw issue 模板加 `absorbed_into` |
 | `freely-doc-B2_IBM-execution` | pre-tests.md 模板去反引号、加 .log force-add 提醒、section 格式修正；完成自检清单加 epics-map.svg |
 | `freely-dev-loop-execution` | 提交代码后增加"merge 到 test"提醒 |
-| `freely-test-GREEN-execution` | "同步最新代码"步骤改为 merge 优先 |
+| `freely-test-execution` | "同步最新代码"步骤改为 merge 优先 |
 | `freely-workflow-guarded-execution` | 阶段 5 test-GREEN 前加 dev↔test 同步步骤 |
 
 ### 影响范围

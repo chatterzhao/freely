@@ -60,7 +60,7 @@
 ### AI-003: Error message provides clear instructions
 
 - id: AI-003
-- requirement: When gate fails, the error message must reference freely-test-GREEN-execution skill and pr-create-guarded
+- requirement: When gate fails, the error message must reference freely-test-execution skill and pr-create-guarded
 - evidence_level: mock
 ^- status: passed
 - artifact_ref: docs/B2-docs/pr-create-pretests-check/code-reviews/design-review-notes.txt

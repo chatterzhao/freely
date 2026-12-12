@@ -50,7 +50,7 @@
 - required_evidence: grep 输出
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/gate/governance/raw-20260701T031733Z33Z/verification/acceptance-3.log
-- test_command: grep -c "merge.*test\|merge.*测试" docs/system/workspace/skills/freely-dev-loop-execution/SKILL.md docs/system/workspace/skills/freely-test-GREEN-execution/SKILL.md
+- test_command: grep -c "merge.*test\|merge.*测试" docs/system/workspace/skills/freely-dev-loop-execution/SKILL.md docs/system/workspace/skills/freely-test-execution/SKILL.md
 - expected_output: 每个文件至少 1 处 merge 到 test 的提醒
 - expected_RED_output: dev-loop skill 无 merge 提醒 (修复前)
 - actual_RED_output: (RED 阶段执行后填写)

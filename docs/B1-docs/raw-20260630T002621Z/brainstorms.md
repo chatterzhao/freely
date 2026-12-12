@@ -1686,7 +1686,7 @@ supportedSkills = [
   "freely-doc-B2_IBM-execution",
   "freely-test-RED-execution",
   "freely-dev-loop-execution",
-  "freely-test-GREEN-execution"
+  "freely-test-execution"
 ]
 
 # 已有的保留:

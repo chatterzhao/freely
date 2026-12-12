@@ -74,13 +74,13 @@
 ### acceptance-5: test-execution skill fix 流程序列更新
 - id: AT-005
 - requirement: test-execution skill 的 fix 流程序列从 dev→test→B1→B2 改为 B1→B2→dev→test
-- acceptance_target: freely-test-GREEN-execution SKILL.md fix 行已更新
+- acceptance_target: freely-test-execution SKILL.md fix 行已更新
 - testing_layer: unit
 - target_environment: feature/raw-20260629T025659Z59Z-fix-flow-unify worktree
 - required_evidence: grep 确认 test skill fix 行已更新
 - evidence_level: mock
 - artifact_ref: docs/B2-docs/ibm/fix-flow/raw-20260629T025659Z59Z/verification/test-evidence/acceptance-5.log
-- test_command: grep "fix:.*B1.*B2.*dev.*test\|fix:.*wt-create.*B1.*B2" ~/.claude/skills/freely-test-GREEN-execution/SKILL.md && echo "PASS" || echo "FAIL"
+- test_command: grep "fix:.*B1.*B2.*dev.*test\|fix:.*wt-create.*B1.*B2" ~/.claude/skills/freely-test-execution/SKILL.md && echo "PASS" || echo "FAIL"
 - expected_output: PASS — test skill fix 行 B1→B2→dev→test
 - actual_output: PASS — test skill fix 行 B1→B2→dev→test
 - evidence_file: docs/B2-docs/ibm/fix-flow/raw-20260629T025659Z59Z/verification/test-evidence/acceptance-5.log

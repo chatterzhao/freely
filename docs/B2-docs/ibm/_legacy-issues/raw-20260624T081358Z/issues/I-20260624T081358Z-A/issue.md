@@ -25,6 +25,6 @@ updated_at: '2026-06-24T08:13:58Z'
 
 ## 改动
 - freely-fix-execution/SKILL.md: daemon → pre-tests.md 委托
-- freely-test-GREEN-execution/SKILL.md: daemon 步骤 → 通用环境准备
+- freely-test-execution/SKILL.md: daemon 步骤 → 通用环境准备
 - freely-feat-execution/SKILL.md: "启动项目测试" → "按 pre-tests.md 执行验证"
 - AGENTS.md: test-pre-merge 段标注为 Freely 自举示例

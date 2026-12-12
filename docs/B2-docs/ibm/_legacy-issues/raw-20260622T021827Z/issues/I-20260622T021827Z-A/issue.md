@@ -25,13 +25,13 @@ session_refs: []
 
 ## Scope
 
-- #3317: New skill:freely-test-GREEN-execution with hard/soft gates
+- #3317: New skill:freely-test-execution with hard/soft gates
 - #3317: pre-tests.md inline template in B2_IBM skill
 - #3316: dev-loop quality steps (tech stack review, architecture check, acceptance mapping)
 
 ## Tasks
 
-1. Create freely-test-GREEN-execution/SKILL.md ✅
+1. Create freely-test-execution/SKILL.md ✅
 2. Add pre-tests.md template to B2_IBM skill ✅
 3. Update dev-loop 情景D to reference B2 template ✅
 4. Add quality三步 to dev-loop 情景F ✅
