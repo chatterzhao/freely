@@ -16,4 +16,4 @@
 - AGENTS.md 中 hardcoded numbered steps（pre-init-runtime、freely-package、start daemon、verify Manager cycle、merge/fix）替换为 pre-tests.md 委托
 - Freely 自举上下文保留，标注为 "daemon 型项目参考"
 - `./bin/test-pre-merge-selfhost` 引用保留
-- 全项目搜索确认：三个 skill 文件（freely-fix-execution、freely-test-execution、freely-feat-execution）已指向 pre-tests.md，无残留 daemon-as-test 模式
+- 全项目搜索确认：三个 skill 文件（freely-fix-execution、freely-test-GREEN-execution、freely-feat-execution）已指向 pre-tests.md，无残留 daemon-as-test 模式

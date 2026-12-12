@@ -19,4 +19,4 @@
 ## Verification
 - `bash -n` syntax check: PASS
 - `pretests-retirement-gate --project <worktree> --worktree-path <worktree>`: exit 0 PASS
-- Error message contains `freely-test-execution` skill reference and `pr-create-guarded` command name: PASS
+- Error message contains `freely-test-GREEN-execution` skill reference and `pr-create-guarded` command name: PASS

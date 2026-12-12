@@ -115,24 +115,24 @@ STATION_ACTIONS = {
         "[worker] cd <wt> && skill:freely-dev-loop-execution → 推进 phase_state"
     ),
     "dev_phase_done": (
-        "[worker] cd <wt> && skill:freely-test-execution → freely pr-create-guarded → freely pr-review-guarded → freely pr-merge-guarded → freely wt-close"
+        "[worker] cd <wt> && skill:freely-test-GREEN-execution → freely pr-create-guarded → freely pr-review-guarded → freely pr-merge-guarded → freely wt-close"
     ),
     # ── Close / Sync phase ──
     "platform_create": (
         "[manager] wt-create --raw-key {key} --source platform --kind fix --slug sync\n"
-        "[worker] cd <wt> && freely issue-sync create → skill:freely-dev-loop-execution → skill:freely-test-execution → guarded PR lifecycle"
+        "[worker] cd <wt> && freely issue-sync create → skill:freely-dev-loop-execution → skill:freely-test-GREEN-execution → guarded PR lifecycle"
     ),
     "merged_develop": (
         "[manager] wt-create --raw-key {key} --source platform --kind fix --slug close\n"
-        "[worker] cd <wt> && freely issue-sync close → skill:freely-dev-loop-execution → skill:freely-test-execution → guarded PR lifecycle"
+        "[worker] cd <wt> && freely issue-sync close → skill:freely-dev-loop-execution → skill:freely-test-GREEN-execution → guarded PR lifecycle"
     ),
     "platform_close": (
         "[manager] freely feedback --title \"Close platform issue\" --body \"Sync close\" --kind fix\n  → wt-create --raw-key {{new_key}} --source platform --kind fix --slug close\n"
-        "[worker] cd <wt> && freely issue-sync close → skill:freely-dev-loop-execution → skill:freely-test-execution → guarded PR lifecycle"
+        "[worker] cd <wt> && freely issue-sync close → skill:freely-dev-loop-execution → skill:freely-test-GREEN-execution → guarded PR lifecycle"
     ),
     "branch_deleted": (
         "[manager] freely feedback --title \"Sync after delete\" --body \"Sync close\" --kind fix\n  → wt-create --raw-key {{new_key}} --source platform --kind fix --slug sync\n"
-        "[worker] cd <wt> && freely issue-sync close → skill:freely-dev-loop-execution → skill:freely-test-execution → guarded PR lifecycle"
+        "[worker] cd <wt> && freely issue-sync close → skill:freely-dev-loop-execution → skill:freely-test-GREEN-execution → guarded PR lifecycle"
     ),
     # ── Dead agent recovery ──
     "agent_dead": (
@@ -325,7 +325,7 @@ def _build_sync_batch(items: list[dict], project_path, ts: str, platforms: list[
             f"[manager] freely feedback --title \"Platform sync batch: sync {total_sync} items\" "
             f"--body \"Batch sync: close_platform={close_platform_count} close_local={close_local_count} merged={merged_count}\" --kind fix\n"
             f"  → wt-create --raw-key {{new_key}} --source platform --kind fix --slug platform-sync\n"
-            f"[worker] cd <wt> && freely issue-sync close → skill:freely-dev-loop-execution → skill:freely-test-execution → guarded PR lifecycle"
+            f"[worker] cd <wt> && freely issue-sync close → skill:freely-dev-loop-execution → skill:freely-test-GREEN-execution → guarded PR lifecycle"
         )
     else:
         batch_item["next_action"] = "noop — same batch already processed in previous scan"

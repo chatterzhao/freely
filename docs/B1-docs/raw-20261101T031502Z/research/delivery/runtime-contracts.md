@@ -235,7 +235,7 @@ Cache 日志：
 
 - `pretests-gate` 要求每个 Acceptance Item `red-green-status=green` 或合法 `not_applicable`。
 - 它检查 not_applicable reason/explanation/replacement_evidence，但不检查至少一个真实 test_command/pass，也不检查 actual_RED_output。
-- “全部 not_applicable 是糊弄”只写在 `freely-test-execution` skill；gate 没有硬拦截。
+- “全部 not_applicable 是糊弄”只写在 `freely-test-GREEN-execution` skill；gate 没有硬拦截。
 - 历史：431 份 pre-tests，327 份有 not_applicable，247 份无 test_command（含旧 schema/docs-only）。
 
 建议：按改动面分级：

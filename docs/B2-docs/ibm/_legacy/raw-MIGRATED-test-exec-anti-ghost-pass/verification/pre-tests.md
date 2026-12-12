@@ -8,7 +8,7 @@
 - testing_layer: unit
 - target_environment: test-pre-merge-20260625T084522Z-test-exec-anti-ghost-pass
 - required_evidence: grep 确认文本存在
-- test_command: grep -q "可执行性检查" docs/system/workspace/skills/freely-test-execution/SKILL.md && grep -q "ghost pass" docs/system/workspace/skills/freely-test-execution/SKILL.md && grep -q "占位符" docs/system/workspace/skills/freely-test-execution/SKILL.md && echo "PASS" || echo "FAIL"
+- test_command: grep -q "可执行性检查" docs/system/workspace/skills/freely-test-GREEN-execution/SKILL.md && grep -q "ghost pass" docs/system/workspace/skills/freely-test-GREEN-execution/SKILL.md && grep -q "占位符" docs/system/workspace/skills/freely-test-GREEN-execution/SKILL.md && echo "PASS" || echo "FAIL"
 - expected_output: PASS
 - actual_output: PASS
 - evidence_file: .freely/run/test-evidence/acceptance-1.log
@@ -20,7 +20,7 @@
 - testing_layer: unit
 - target_environment: test-pre-merge-20260625T084522Z-test-exec-anti-ghost-pass
 - required_evidence: grep 确认
-- test_command: grep -q "test_command 为占位符" docs/system/workspace/skills/freely-test-execution/SKILL.md && grep -q "expected_output 无具体断言" docs/system/workspace/skills/freely-test-execution/SKILL.md && echo "PASS" || echo "FAIL"
+- test_command: grep -q "test_command 为占位符" docs/system/workspace/skills/freely-test-GREEN-execution/SKILL.md && grep -q "expected_output 无具体断言" docs/system/workspace/skills/freely-test-GREEN-execution/SKILL.md && echo "PASS" || echo "FAIL"
 - expected_output: PASS
 - actual_output: PASS
 - evidence_file: .freely/run/test-evidence/acceptance-2.log

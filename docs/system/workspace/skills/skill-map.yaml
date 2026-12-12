@@ -365,7 +365,7 @@
         "test-RED-execution"
       ]
     },
-    "freely-test-execution": {
+    "freely-test-GREEN-execution": {
       "loop": "green",
       "owner": "worker",
       "inputs": [
@@ -484,7 +484,7 @@
       "id": "execution-flow",
       "members": [
         "freely-dev-loop-execution",
-        "freely-test-execution",
+        "freely-test-GREEN-execution",
         "freely-test-RED-execution"
       ],
       "decision": "keep_separate",
@@ -498,7 +498,7 @@
     "b2": "freely-doc-B2_IBM-execution",
     "red": "freely-test-RED-execution",
     "dev": "freely-dev-loop-execution",
-    "green": "freely-test-execution",
+    "green": "freely-test-GREEN-execution",
     "review": "freely-tdd-review",
     "merge": "freely-branch-management",
     "closeout": "freely-worktree-maintenance-governance",

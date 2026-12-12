@@ -46,7 +46,7 @@ fix 采用"Fix first, govern later"导致：
 ## 波及文件
 
 - `~/.claude/skills/freely-fix-execution/SKILL.md` — 重写
-- `~/.claude/skills/freely-test-execution/SKILL.md` — 流程序列
+- `~/.claude/skills/freely-test-GREEN-execution/SKILL.md` — 流程序列
 - `~/.claude/skills/freely-feature-execution/SKILL.md` — 分工表
 - `docs/system/workspace/three-loop-capability-lifecycle.md` — Fix 变体路径
 - `AGENTS.md` — 流程序列 + Bug修复章节

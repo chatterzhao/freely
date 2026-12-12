@@ -168,7 +168,7 @@ if [[ "$current_branch" == fix/raw-* || "$current_branch" == feature/raw-* ]]; t
     echo "Step 0c/4: dev↔test consistency..."
     freely_wt_assert_dev_test_consistent "$_raw_key_ts" || {
       echo ""
-      echo "  同步后重跑 test-GREEN（skill:freely-test-execution），全部 green 后重新 pr-create。"
+      echo "  同步后重跑 test-GREEN（skill:freely-test-GREEN-execution），全部 green 后重新 pr-create。"
       exit 1
     }
     echo "Step 0c/4: dev↔test consistent ✓"
@@ -460,7 +460,7 @@ elif [[ -x "$ROOT_DIR/bin/pretests-retirement-gate" ]]; then
 ║    方案应根据改动类型选择：AI 相关 md、测试脚本、端到端测试             ║
 ║                                                              ║
 ║  GREEN — 测试执行证据（test-execution 产物）:                     ║
-║    阅读 skill:freely-test-execution                             ║
+║    阅读 skill:freely-test-GREEN-execution                             ║
 ║    根据 pre-tests.md 设计的方案实际执行测试                         ║
 ║    不要改 status 字段假装通过——去跑测试，写回真实结果                 ║
 ║                                                              ║

@@ -52,7 +52,7 @@ platform_state: closed
    - `actual_output` ≠ 占位符（如 "(执行后填写)"）
    - `status` == "pass"
    - `evidence_file` 字段存在且路径可访问
-4. 缺失 GREEN 时明确报错指向 `skill:freely-test-execution`
+4. 缺失 GREEN 时明确报错指向 `skill:freely-test-GREEN-execution`
 
 ### Worker 是优化，不是依赖
 

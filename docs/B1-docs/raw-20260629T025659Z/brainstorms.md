@@ -86,7 +86,7 @@ fix 和 feature 的唯一合理差异：
 
 波及文件：
 1. `~/.claude/skills/freely-fix-execution/SKILL.md` — 重写流程顺序
-2. `~/.claude/skills/freely-test-execution/SKILL.md` — fix 流程序列
+2. `~/.claude/skills/freely-test-GREEN-execution/SKILL.md` — fix 流程序列
 3. `~/.claude/skills/freely-feature-execution/SKILL.md` — 分工表
 4. `docs/system/workspace/three-loop-capability-lifecycle.md` — Fix 变体路径
 5. `AGENTS.md` — 流程序列 + Bug修复章节

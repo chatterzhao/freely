@@ -58,4 +58,4 @@ platform_state: closed
 ### 3. dev↔test 同步提醒
 在以下 skill 中增加明确提醒：
 - freely-dev-loop-execution: 提交代码后提醒 merge 到 test
-- freely-test-execution: 执行测试前先 merge dev 到 test
+- freely-test-GREEN-execution: 执行测试前先 merge dev 到 test

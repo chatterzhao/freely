@@ -7,9 +7,9 @@
 - 更新"与 feature 的分工"对比表
 - 输出: ~/.claude/skills/freely-fix-execution/SKILL.md
 
-## T2: 更新 freely-test-execution SKILL.md
+## T2: 更新 freely-test-GREEN-execution SKILL.md
 - fix 流程序列: dev→test→B1→B2 → B1→B2→dev→test
-- 输出: ~/.claude/skills/freely-test-execution/SKILL.md
+- 输出: ~/.claude/skills/freely-test-GREEN-execution/SKILL.md
 
 ## T3: 更新 freely-feature-execution SKILL.md
 - 分工表: fix 的 IBM 顺序从"实现后治理"改为"治理后实现"

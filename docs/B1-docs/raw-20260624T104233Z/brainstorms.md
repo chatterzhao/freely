@@ -16,7 +16,7 @@ created_at: 2026-06-24
 - 当前问题：AGENTS.md 中仍保留硬编码的 numbered steps（pre-init-runtime、freely-package、start daemon、verify Manager cycle）
 
 ## Problem
-项目中多处仍写 "stop/start daemon" 作为测试方式，未指向 pre-tests.md。之前改了 SKILL.md（freely-fix-execution、freely-test-execution、freely-feat-execution）和 AGENTS.md，但 AGENTS.md 的 numbered list 仍有残留硬编码步骤。
+项目中多处仍写 "stop/start daemon" 作为测试方式，未指向 pre-tests.md。之前改了 SKILL.md（freely-fix-execution、freely-test-GREEN-execution、freely-feat-execution）和 AGENTS.md，但 AGENTS.md 的 numbered list 仍有残留硬编码步骤。
 
 Freely 面向任意类型项目（CLI 工具、库、配置项目等），测试方式应由 pre-tests.md 定义，不能由 AGENTS.md 硬编码。
 

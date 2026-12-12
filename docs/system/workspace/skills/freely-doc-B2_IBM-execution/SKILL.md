@@ -20,7 +20,7 @@ supersedes: []
 
 # skill `freely-doc-B2_IBM-execution`
 
-> 全链路: [skill] freely-workflow-guarded-execution → [cmd] freely feedback → [cmd] freely wt-create（创建工位后cd到工位进行工作） → [skill] freely-doc-B1_IBM-execution → [skill][here] freely-doc-B2_IBM-execution → [skill] freely-test-RED-execution → [skill] freely-dev-loop-execution → [skill] freely-test-execution → [cmd] freely pr-create-guarded → [cmd] freely pr-review-guarded → [cmd] freely pr-merge-guarded → [cmd] freely wt-close
+> 全链路: [skill] freely-workflow-guarded-execution → [cmd] freely feedback → [cmd] freely wt-create（创建工位后cd到工位进行工作） → [skill] freely-doc-B1_IBM-execution → [skill][here] freely-doc-B2_IBM-execution → [skill] freely-test-RED-execution → [skill] freely-dev-loop-execution → [skill] freely-test-GREEN-execution → [cmd] freely pr-create-guarded → [cmd] freely pr-review-guarded → [cmd] freely pr-merge-guarded → [cmd] freely wt-close
 >
 > **吸收收口**：B2 物化与构建 I-* 后，raw 的终态转换必须经 `freely issue-sync promote-finalize <raw_id>`；无平台凭证时显式记 sync-debt，不得只改 frontmatter（raw-20261206T064906Z）。
 
@@ -248,7 +248,7 @@ B2_IBM 阶段直接写入以下格式。AI 按模板填写，无需查看任何�
 - expected_output: <命令的预期输出（GREEN 时的输出），如：所有测试 PASSED>
 - expected_RED_output: <RED 阶段的预期输出——fix: 证明 bug 存在；feature: 证明功能未实现>
 - actual_RED_output: (RED 阶段执行后填写)
-- actual_output: (GREEN 阶段由 skill `freely-test-execution` 执行后填写)
+- actual_output: (GREEN 阶段由 skill `freely-test-GREEN-execution` 执行后填写)
 - evidence_file: (执行后填写。注意 .log 文件可能被 .gitignore 忽略，需 `git add -f` force-add)
 - red-green-status: pending | red | green
 > B2 写入 = pending。RED 确认后 = red（证明测试真的会失败）。dev 实现后跑 GREEN 通过 = green。

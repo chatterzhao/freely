@@ -39,7 +39,7 @@ supersedes: []
 
 # skill:freely-workflow-guarded-execution
 
-> 全链路: [skill][here] freely-workflow-guarded-execution → [cmd] freely feedback → [cmd] freely wt-create（创建工位后cd到工位进行工作） → [skill] freely-doc-B1_IBM-execution → [skill] freely-doc-B2_IBM-execution → [skill] freely-test-RED-execution → [skill] freely-dev-loop-execution → [skill] freely-test-execution → [cmd] freely pr-create-guarded → [cmd] freely pr-review-guarded → [cmd] freely pr-merge-guarded → [cmd] freely wt-close
+> 全链路: [skill][here] freely-workflow-guarded-execution → [cmd] freely feedback → [cmd] freely wt-create（创建工位后cd到工位进行工作） → [skill] freely-doc-B1_IBM-execution → [skill] freely-doc-B2_IBM-execution → [skill] freely-test-RED-execution → [skill] freely-dev-loop-execution → [skill] freely-test-GREEN-execution → [cmd] freely pr-create-guarded → [cmd] freely pr-review-guarded → [cmd] freely pr-merge-guarded → [cmd] freely wt-close
 >
 > **吸收收口**：B1/B2 判定 `absorbed` 后，必须执行 [cmd] `freely issue-sync promote-finalize <raw_id>` 关闭双平台 raw 副本；无平台凭证时显式记 sync-debt 并留下待办，**不得只改 frontmatter**（raw-20261206T064906Z）。
 >
@@ -54,7 +54,7 @@ supersedes: []
 > | B2 / B2 skill / B2_IBM | `freely-doc-B2_IBM-execution` | [skill] |
 > | RED / RED skill | `freely-test-RED-execution` | [skill] |
 > | dev / dev-loop | `freely-dev-loop-execution` | [skill] |
-> | test / test-GREEN / test skill | `freely-test-execution` | [skill] |
+> | test / test-GREEN / test skill | `freely-test-GREEN-execution` | [skill] |
 > | pr-create | `freely pr-create-guarded` | [cmd] |
 > | pr-review | `freely pr-review-guarded` | [cmd] |
 > | pr-merge | `freely pr-merge-guarded` | [cmd] |
@@ -110,7 +110,7 @@ hotfix/*          → main + develop
 
 | 原 feature 工位 | 做法 |
 |---|---|
-| **还在** | 直接在 feature 工位上走完整流程：`freely-doc-B1_IBM-execution` skill → `freely-doc-B2_IBM-execution` skill → `freely-test-RED-execution` skill → `freely-dev-loop-execution` skill → `freely-test-execution` skill |
+| **还在** | 直接在 feature 工位上走完整流程：`freely-doc-B1_IBM-execution` skill → `freely-doc-B2_IBM-execution` skill → `freely-test-RED-execution` skill → `freely-dev-loop-execution` skill → `freely-test-GREEN-execution` skill |
 | **已退役（已合并/已删）** | 用 `freely wt-create --raw-key <key> --source platform --kind fix --slug <slug>` 命令创建 fix 工位 |
 
 ### 再判严重程度
@@ -235,17 +235,17 @@ candidate 的验收条件必须能从 brainstorms 的 Decision 推导出来。pr
 
 详细步骤见 `skill:freely-dev-loop-execution`。
 
-### 阶段 5：`freely-test-execution` skill — 测试工位最终验证，全量 GREEN
+### 阶段 5：`freely-test-GREEN-execution` skill — 测试工位最终验证，全量 GREEN
 
 ```
-1. 加载 skill:freely-test-execution
+1. 加载 skill:freely-test-GREEN-execution
    → 在与开发工位 raw key 相同的 test-* 测试工位执行
    → 先 merge（首选）或 git cherry-pick 同步全部 dev 提交到测试工位，再跑全量测试
    → 全部 green → in_verification → 进入阶段 6
    → 不 green → 回阶段 4 用 `freely-dev-loop-execution` skill 修复 → 重新 merge（首选）或 cherry-pick 同步 → 重跑
 ```
 
-GREEN 判定标准和详细步骤见 `skill:freely-test-execution`。
+GREEN 判定标准和详细步骤见 `skill:freely-test-GREEN-execution`。
 
 ### 阶段 6：`freely pr-create-guarded` 命令提 PR
 
@@ -343,7 +343,7 @@ GREEN 判定标准和详细步骤见 `skill:freely-test-execution`。
 
 ## 硬性规则
 
-- **流程顺序不可变**。`freely-doc-B1_IBM-execution` → `freely-doc-B2_IBM-execution` → `freely-test-RED-execution` → `freely-dev-loop-execution` → `freely-test-execution` → `freely pr-create-guarded`，fix 和 feature 一致。
+- **流程顺序不可变**。`freely-doc-B1_IBM-execution` → `freely-doc-B2_IBM-execution` → `freely-test-RED-execution` → `freely-dev-loop-execution` → `freely-test-GREEN-execution` → `freely pr-create-guarded`，fix 和 feature 一致。
 - **不发明新分支名**。只用 `fix/*`、`feature/*`、`hotfix/*`、`test-pre-merge-*`。
 - **test-pre-merge-* 工位是纯验证沙箱**，禁止在上面直接开发（禁止手动 add+commit 原创）。代码在开发工位（fix/* 或 feature/*）写，用 merge（首选）或 `git cherry-pick` 同步到测试工位验证。
 - **`freely-doc-B1_IBM-execution` skill 必须有根因分析**，不修表面症状。

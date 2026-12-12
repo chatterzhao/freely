@@ -5,7 +5,7 @@
 - 3 处 daemon → pre-tests.md 委托
 - status: completed
 
-### T2: 修改 freely-test-execution/SKILL.md
+### T2: 修改 freely-test-GREEN-execution/SKILL.md
 - 执行步骤 + 步骤 3 详细说明
 - status: completed
 

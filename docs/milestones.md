@@ -8247,3 +8247,19 @@
 - completed_at: '2026-12-12T07:55:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/git-worktree/merge-guard/raw-20261210T124215Z/issues/I-20261210T124215Z-A.md
+## M-20261212T081731Z-A
+- title: fix — 重命名 skill freely-test-execution → freely-test-GREEN-execution
+- status: active
+### candidate_issues
+1. `C-20261212T081731Z-A`
+- milestone: M-20261212T081731Z-A
+- status: promoted
+- promoted_issue_id: `I-20261212T081731Z-A`
+- promoted_issue_path: docs/B2-docs/skills/test-green-rename/raw-20261212T081731Z/issues/I-20261212T081731Z-A.md
+- source_candidate: docs/B1-docs/raw-20261212T081731Z/candidates.md#C-20261212T081731Z-A
+### committed_issues
+1. `I-20261212T081731Z-A`
+- milestone: M-20261212T081731Z-A
+- status: committed
+- issue_path: docs/B2-docs/skills/test-green-rename/raw-20261212T081731Z/issues/I-20261212T081731Z-A.md
+### completed_issues

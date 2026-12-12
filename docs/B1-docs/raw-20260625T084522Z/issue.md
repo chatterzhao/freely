@@ -38,4 +38,4 @@ test-execution skill 当前只管执行 test_command、填 actual_output。但�
 
 ## 改动
 
-freely-test-execution SKILL.md
+freely-test-GREEN-execution SKILL.md

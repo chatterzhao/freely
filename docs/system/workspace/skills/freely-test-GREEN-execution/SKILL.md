@@ -1,5 +1,5 @@
 ---
-name: freely-test-execution
+name: freely-test-GREEN-execution
 description: >-
   TDD GREEN 阶段。在 test-pre-merge-* 测试工位逐条执行 pre-tests.md，
   先 merge（首选）或 `git cherry-pick` 同步全部 dev 提交，再跑全量测试。全部 GREEN
@@ -14,9 +14,9 @@ owner: worker
 supersedes: []
 ---
 
-# skill:freely-test-execution
+# skill:freely-test-GREEN-execution
 
-> 全链路: [skill] freely-workflow-guarded-execution → [cmd] freely feedback → [cmd] freely wt-create（创建工位后cd到工位进行工作） → [skill] freely-doc-B1_IBM-execution → [skill] freely-doc-B2_IBM-execution → [skill] freely-test-RED-execution → [skill] freely-dev-loop-execution → [skill][here] freely-test-execution → [cmd] freely pr-create-guarded → [cmd] freely pr-review-guarded → [cmd] freely pr-merge-guarded → [cmd] freely wt-close
+> 全链路: [skill] freely-workflow-guarded-execution → [cmd] freely feedback → [cmd] freely wt-create（创建工位后cd到工位进行工作） → [skill] freely-doc-B1_IBM-execution → [skill] freely-doc-B2_IBM-execution → [skill] freely-test-RED-execution → [skill] freely-dev-loop-execution → [skill][here] freely-test-GREEN-execution → [cmd] freely pr-create-guarded → [cmd] freely pr-review-guarded → [cmd] freely pr-merge-guarded → [cmd] freely wt-close
 
 ## 在流程中的位置
 

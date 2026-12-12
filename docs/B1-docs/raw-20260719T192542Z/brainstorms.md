@@ -110,7 +110,7 @@ Worker 应该被指引去 **读 skill 文档**，skill 文档里有每个步骤�
    - B2: skill:freely-doc-B2_IBM-execution
    - RED: skill:freely-test-RED-execution
    - dev: skill:freely-dev-loop-execution
-   - GREEN: skill:freely-test-execution
+   - GREEN: skill:freely-test-GREEN-execution
 4. 每个 sub-skill 内部有模板、示例、门禁常见坑速查——严格遵循
 ```
 

@@ -16,17 +16,17 @@ created_at: 2026-12-11
 
 | 关键词族 | 命中文件 | 判断 |
 |---|---|---|
-| `pr-merge-push-race run` | `bin/pr-merge-push-race`、`docs/system/workspace/skills/freely-test-execution/SKILL.md`、`docs/system/workspace/skills/freely-workflow-guarded-execution/SKILL.md` | 当前生效实现与权威流程 |
+| `pr-merge-push-race run` | `bin/pr-merge-push-race`、`docs/system/workspace/skills/freely-test-GREEN-execution/SKILL.md`、`docs/system/workspace/skills/freely-workflow-guarded-execution/SKILL.md` | 当前生效实现与权威流程 |
 | `-- <cmd...>` / `$*` | `bin/pr-merge-push-race:77` | argv 扁平化点，偏差所在 |
 | machine evidence | `docs/system/workspace/scripts/quality/test-evidence.py`、`freely pr-merge-push-race record` | 签名契约不可改 |
 | 相关 raw | `raw-20261211T014924Z`、平台 #5371 | 唯一 owner |
 
-分层：当前实现 `bin/pr-merge-push-race`；权威流程 `freely-test-execution`；签名契约 `test-evidence.py`。无过期第二份实现。
+分层：当前实现 `bin/pr-merge-push-race`；权威流程 `freely-test-GREEN-execution`；签名契约 `test-evidence.py`。无过期第二份实现。
 
 ### 外部锚点（原文）
 
 - CLI 帮助：`bin/pr-merge-push-race` 的 `Usage: freely pr-merge-push-race run --worktree <test worktree> --command <shell cmd> | -- <cmd...>`。
-- 流程真源：`freely-test-execution`「逐条执行 test_command，收集输出到 evidence_file」。
+- 流程真源：`freely-test-GREEN-execution`「逐条执行 test_command，收集输出到 evidence_file」。
 - 门禁源码：`test-evidence.py` 绑定 `TEST_COMMAND / TEST_EXIT_CODE / EVIDENCE_SHA256 / EVIDENCE_HEAD`，任何绕过都不可信。
 - raw issue：#5371「`--` 后命令应保留 argv 边界，或至少 fail-fast 提示改用 --command」。
 
