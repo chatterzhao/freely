@@ -1,3 +1,20 @@
+## M-20261212T071022Z-A
+- title: fix — wt-adopt-pr 同仓 PR 字段解析
+- status: active
+### candidate_issues
+1. `C-20261212T071022Z-A`
+- milestone: M-20261212T071022Z-A
+- status: promoted
+- promoted_issue_id: `I-20261212T071022Z-A`
+- promoted_issue_path: docs/B2-docs/worktree/wt-adopt-pr-empty-clone/raw-20261212T071022Z/issues/I-20261212T071022Z-A.md
+- source_candidate: docs/B1-docs/raw-20261212T071022Z/candidates.md#C-20261212T071022Z-A
+### committed_issues
+### completed_issues
+1. `I-20261212T071022Z-A`
+- milestone: M-20261212T071022Z-A
+- status: completed
+- issue_path: docs/B2-docs/worktree/wt-adopt-pr-empty-clone/raw-20261212T071022Z/issues/I-20261212T071022Z-A.md
+
 ## M-20261211T010338Z-A
 - title: fix — guarded 命令角色配置桥接
 - status: active

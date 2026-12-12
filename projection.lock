@@ -621,7 +621,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-adopt-pr",
       "target": "bin/wt-adopt-pr",
-      "sha256": "fd934274bbaa6dd34b1d22b00bd886f5aff4f3cbc104f01353e69c7f13b6c02b",
+      "sha256": "59dfe0b53abf93c0a63adf200cf861cc5bb27c217046058ed055032d482ded19",
       "mode": "delegate",
       "note": "exec projection"
     },
