@@ -15,66 +15,40 @@ platform_ids:
     synced_at: ''
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261211T173716Z/issues/I-20261211T173716Z-A.md
-last_synced_comment_at: {}
+last_synced_comment_at:
+  github: '2026-12-12T03:46:00Z'
+  gitee: '2026-12-12T03:46:00Z'
 hash: ''
-created_at: '2026-12-10T08:26:41Z'
-updated_at: '2026-12-11T17:29:32Z'
+created_at: '2026-12-11T17:37:16Z'
+updated_at: '2026-12-12T03:46:00Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: closed
-promoted_children: []
+platform_state: open
+promoted_children:
+- I-20261211T173716Z-A
 source_candidate: ''
-completed_at: '2026-12-11T17:25:00Z'
+completed_at: '2026-12-11T17:41:00Z'
 closeout_note: ''
 severity: P1
 ---
 
-# fix: init 校验先于模板落地，greenfield 项目无法 bootstrap（应支持 --auto 先 materialize 再校验）
+# fix: init-materialize-templates 缺执行位致 --auto 失败
 
-## 复盘说明
+## 根因
+raw-20261210T082641Z 把模板落地外抽到 bin/init-materialize-templates，cmd_init 以 "$SELF_ROOT/bin/init-materialize-templates" 直接调用；但该文件在 git 中模式是 100644。沙箱 core.fileMode=false 掩盖了问题。
 
-本 issue 初版未检索项目设计记录即提交，现已按 `docs/B1-docs`、`docs/B2-docs`、git 历史与 HEAD `99444fe81` 复核后重写。
+## 影响
+干净 clone（core.fileMode=true）下 freely init --auto 会以 126/Permission denied 失败，greenfield bootstrap 再次不可用。与 raw-20261210T132952Z（bin/commands 执行位）同类。
 
-## 硬约束：runtime 行数门禁已超预算
+## 修复方案
+git update-index --chmod=+x bin/init-materialize-templates 到 100755，或改 bash "$SELF_ROOT/bin/init-materialize-templates" 显式调用。验收：git ls-tree develop 显示 100755 且干净 clone 下 init --auto 不再 Permission denied。
 
-`bin/check-runtime-size` 在 HEAD 已是红的：`docs/system/workspace/scripts/runtime/freely` **27309 行 > 预算 27166**（`docs/system/workspace/scripts/runtime/.size-budget`）。门禁要求「extract a subcommand into bin/<cmd>; do not raise the budget」。因此任何修复若要改 `freely` 本体，必须**净减行**或把子步骤抽到 `bin/`、`scripts/runtime/*.py`；`freely_config.py` / `freely_user_env.py` 等独立文件不受此限。
+### comment-20261212T034559Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261211T173716Z-A"]
 
-## 结论（复盘后）
-
-**valid-bug，但应改写为「init 步骤顺序不可重排」而非「校验顺序 bug」。**
-
-## 现状证据（HEAD 99444fe81，行号复核无误）
-
-`cmd_init` 的存在性校验在 `freely:21303-21311`，而模板复制循环在 `freely:21694-21711`（`for tmpl in "$template_dir"/*.md.template` → `$project/docs/$target_name`）。校验**先于**任何模板落地。
-
-由于文件必须事先存在，init 随后又会跳过自己的模板：
-
-```
-[INFO] skip: <p>/docs/CONSTITUTION.md already exists (use --force to overwrite)
-[INFO] skip: <p>/docs/PROJECT_INTENT.md already exists (use --force to overwrite)
-[INFO] created: <p>/docs/LAWS.md from template      # 只有未被要求的 LAWS.md 真正落地
-```
-
-即 init 自带的 PROJECT_INTENT / CONSTITUTION 模板在 greenfield 场景下**永远不会被使用**。`README.md`「初始化一个项目」的示例只在仓库里已有这两份文档时成立。
-
-## 先例
-
-- `docs/B1-docs/raw-20260323T143500Z/candidates.md:11` —— init「缺少『目录接管 + 空仓 bootstrap + 逐项 skip/force …』这条统一语义」。
-- `docs/B1-docs/raw-20261208T160811Z/issue.md`（GH #5145）—— 「新项目 bootstrap」。
-- `raw-20260405T235800Z` 的 candidate「Fresh-project bootstrap and baseline scoping followthrough」（`status: promoted`）。
-
-## 修复方向
-
-让 init 的步骤可重排：`--auto`（或新增 `--scaffold`）在缺文件时**先**从 `templates/*.md.template` materialize `docs/PROJECT_INTENT.md` 与 `docs/CONSTITUTION.md`，**再**做校验与配置写入。注意 runtime 行数已超预算（见上），实现应外抽到 `bin/` 或 `scripts/runtime/*.py`。
-
-## 复现
-
-```
-mkdir newproj && cd newproj && git init
-freely init --project "$PWD" --intent "$PWD/docs/PROJECT_INTENT.md" --constitution "$PWD/docs/CONSTITUTION.md" --auto
-# [ERROR] intent file not found
-```
-
-> **Freely 治理**：这是 raw issue `raw-20261211T173716Z`。实现前请用 `wt-create --raw-key 20261211T173716Z` 创建专属工位，确保代码修改在包含此 raw-key 的分支上进行。
+拆解为以下任务:
+1. [I-20261211T173716Z-A](will-be-updated)
