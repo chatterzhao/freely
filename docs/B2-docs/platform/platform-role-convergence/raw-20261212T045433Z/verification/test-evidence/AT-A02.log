@@ -1,6 +1,8 @@
-# AT-A02 evidence
+# AT-A02 RED evidence
 
-- red-green-status: pending
-- status: pending
+- command: bash -c "! grep -nE 'toml2env|grep -E.*FREELY_PRIMARY_PLATFORM' docs/system/workspace/scripts/runtime/platform-roles.sh docs/system/workspace/scripts/worktree/pr-merge-guarded && grep -qF 'freely_platform_primary' docs/system/workspace/scripts/worktree/pr-merge-guarded"
+- exit_code: 1
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+## output
+docs/system/workspace/scripts/runtime/platform-roles.sh:24:    eval "$("$root/bin/toml2env" --file "$cfg" 2>/dev/null)" || exit 0
+docs/system/workspace/scripts/worktree/pr-merge-guarded:26:_PM_PRIMARY_PLATFORM="$(grep -E '^\s*FREELY_PRIMARY_PLATFORM\s*=' "$PROJECT_ROOT/.freely/config.toml" 2>/dev/null | sed 's/^[^=]*=\s*"\?//;s/"\s*$//' | head -1 || true)"

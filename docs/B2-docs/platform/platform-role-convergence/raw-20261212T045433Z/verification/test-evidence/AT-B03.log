@@ -1,6 +1,7 @@
-# AT-B03 evidence
+# AT-B03 RED evidence
 
-- red-green-status: pending
-- status: pending
+- command: for f in close_dropped _close_from_truth close_local_ids; do sed -n "/^def $f(/,/^def /p" docs/system/workspace/scripts/sync/platform-adapter.py | grep -qF 'best_effort' || exit 1; done; echo best-effort-ok
+- exit_code: 1
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+## output
+

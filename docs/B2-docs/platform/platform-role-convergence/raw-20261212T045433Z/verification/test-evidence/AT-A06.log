@@ -1,6 +1,7 @@
-# AT-A06 evidence
+# AT-A06 RED evidence
 
-- red-green-status: pending
-- status: pending
+- command: bash -c "grep -qE 'frontmatter.*(debt|conflict)|conflict.*primary_platform|primary_platform.*config' docs/system/workspace/scripts/lifecycle/raw-reconciliation-gate.py docs/system/workspace/scripts/lifecycle/raw_metadata_contract.py"
+- exit_code: 1
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+## output
+

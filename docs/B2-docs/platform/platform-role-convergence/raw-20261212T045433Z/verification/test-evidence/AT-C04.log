@@ -1,6 +1,13 @@
-# AT-C04 evidence
+# AT-C04 RED evidence
 
-- red-green-status: pending
-- status: pending
+- command: bash -c "! grep -nE 'gh issue (list|comment)|gh api|gh pr list' docs/system/workspace/scripts/runtime/freely docs/system/workspace/scripts/worktree/pr-merge-guarded docs/system/workspace/scripts/worktree/pr-review-guarded"
+- exit_code: 1
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+## output
+docs/system/workspace/scripts/runtime/freely:23259:        _existing_issue=$(gh issue list --repo "$FREELY_REPO_URL" --state open --search "$_crash_title" --limit 1 --json number --jq '.[0].number' 2>/dev/null || true)
+docs/system/workspace/scripts/runtime/freely:23262:          gh issue comment "$_existing_issue" --repo "$FREELY_REPO_URL" \
+docs/system/workspace/scripts/worktree/pr-merge-guarded:433:  if ! check_run_id=$(gh api "repos/{owner}/{repo}/commits/$head_sha/check-runs" \
+docs/system/workspace/scripts/worktree/pr-merge-guarded:445:  if ! gh api -X PATCH "repos/{owner}/{repo}/check-runs/$check_run_id" \
+docs/system/workspace/scripts/worktree/pr-merge-guarded:1021:      local gh_pr; gh_pr="$(gh pr list --head "$source_branch" --state OPEN --json number -q '.[0].number' 2>/dev/null || true)"
+docs/system/workspace/scripts/worktree/pr-merge-guarded:1132:    _pr_number="$(gh pr list --head "$source_branch" --state OPEN --json number -q '.[0].number' 2>/dev/null || true)"
+docs/system/workspace/scripts/worktree/pr-review-guarded:168:  pr_number=$(gh pr list --head "$review_branch" --state open --json number -q '.[0].number' 2>/dev/null || true)

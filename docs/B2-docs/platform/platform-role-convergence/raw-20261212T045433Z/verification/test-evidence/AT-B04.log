@@ -1,6 +1,10 @@
-# AT-B04 evidence
+# AT-B04 RED evidence
 
-- red-green-status: pending
-- status: pending
+- command: python3 -c "import pathlib; s=pathlib.Path('docs/system/workspace/scripts/sync/platform-adapter.py').read_text(encoding='utf-8'); d=int('preferred_platform: str = ""' in s); a=int('for plat, info in readable.items():' in s and 'check_and_claim_assignee(plat' in s); print('default_empty=',d,'assignee_all=',a); assert d==0 and a==0, 'read path not primary-first'"
+- exit_code: 1
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+## output
+default_empty= 1 assignee_all= 1
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AssertionError: read path not primary-first

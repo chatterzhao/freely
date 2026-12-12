@@ -1,6 +1,10 @@
-# AT-D01 evidence
+# AT-D01 RED evidence
 
-- red-green-status: pending
-- status: pending
+- command: python3 docs/system/workspace/scripts/tests/unit/test-ci-role-consumer-red.py
+- exit_code: 1
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+## output
+FAIL AT-001 adapter exposes ci consumer
+ok   AT-002 ci consumer calls list_ci_checks
+FAIL AT-003 ci consumer scoped to roles.ci
+SUMMARY: 1 ok, 2 failed

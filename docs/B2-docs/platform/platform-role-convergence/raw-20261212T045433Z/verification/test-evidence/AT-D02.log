@@ -1,6 +1,11 @@
-# AT-D02 evidence
+# AT-D02 RED evidence
 
-- red-green-status: pending
-- status: pending
+- command: python3 docs/system/workspace/scripts/tests/unit/test-ci-required-levels-red.py
+- exit_code: 1
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+## output
+FAIL AT-001 ci_required=0 evidence-only path
+FAIL AT-002 ci_required=1 bounded wait
+FAIL AT-003 ci_required=1 failure writes debt
+FAIL AT-004 pr-merge consumes ci_required
+SUMMARY: 0 ok, 4 failed

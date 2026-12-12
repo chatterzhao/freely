@@ -1,6 +1,11 @@
-# AT-D04 evidence
+# AT-D04 RED evidence
 
-- red-green-status: pending
-- status: pending
+- command: python3 docs/system/workspace/scripts/tests/unit/test-ci-config-keys-red.py
+- exit_code: 1
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+## output
+FAIL AT-001 init upserts FREELY_CI_PLATFORM
+FAIL AT-002 init upserts FREELY_CI_REQUIRED
+FAIL AT-003 shell exposes ci_required accessor
+FAIL AT-004 no CI keys keeps legacy
+SUMMARY: 0 ok, 4 failed

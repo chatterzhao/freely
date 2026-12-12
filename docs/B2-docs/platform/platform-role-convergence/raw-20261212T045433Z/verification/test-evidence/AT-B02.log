@@ -1,6 +1,10 @@
-# AT-B02 evidence
+# AT-B02 RED evidence
 
-- red-green-status: pending
-- status: pending
+- command: python3 -c "import pathlib; s=pathlib.Path('docs/system/workspace/scripts/sync/platform-adapter.py').read_text(encoding='utf-8'); b=s[s.index('issue-write-one'):s.index('pr-open-check')]; g=int(any(x in b for x in ('_issue_write_targets','resolve_roles','_claim_platforms'))); print('role_gate=',g); assert g==1, 'issue-write-one bypasses role filter'"
+- exit_code: 1
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+## output
+role_gate= 0
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AssertionError: issue-write-one bypasses role filter

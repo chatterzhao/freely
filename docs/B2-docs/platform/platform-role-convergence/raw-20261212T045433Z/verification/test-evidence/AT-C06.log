@@ -1,6 +1,7 @@
-# AT-C06 evidence
+# AT-C06 RED evidence
 
-- red-green-status: pending
-- status: pending
+- command: bash -c "! grep -qE '/opt/homebrew/bin/gh|/usr/bin/git' .githooks/bin/gh .githooks/bin/git && for p in 'issue create' 'issue comment' 'issue list' 'api' 'pr list'; do grep -qF "$p" .githooks/bin/gh || exit 1; done"
+- exit_code: 1
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+## output
+

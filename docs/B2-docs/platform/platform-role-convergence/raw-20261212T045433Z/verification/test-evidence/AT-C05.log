@@ -1,6 +1,7 @@
-# AT-C05 evidence
+# AT-C05 RED evidence
 
-- red-green-status: pending
-- status: pending
+- command: bash -c "grep -qF 'freely_platform_code_remotes' docs/system/workspace/scripts/worktree/wt-close && grep -qF 'freely_platform_primary' docs/system/workspace/scripts/worktree/wt-close"
+- exit_code: 1
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+## output
+

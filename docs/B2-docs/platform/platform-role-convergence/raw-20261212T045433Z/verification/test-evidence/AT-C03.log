@@ -1,6 +1,7 @@
-# AT-C03 evidence
+# AT-C03 RED evidence
 
-- red-green-status: pending
-- status: pending
+- command: bash -c "! grep -qF 'primary_platform: github' bin/issue-sync-batch.py && ! grep -qF 'gh issue create' bin/issue-sync-batch.py && ! grep -qF 'issue-write-one github delete' docs/system/workspace/scripts/sync/issue-sync-bootstrap && ! grep -qF 'gh repo view' docs/system/workspace/scripts/sync/issue-sync-bootstrap"
+- exit_code: 1
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+## output
+

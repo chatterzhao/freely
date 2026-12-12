@@ -1,6 +1,10 @@
-# AT-B05 evidence
+# AT-B05 RED evidence
 
-- red-green-status: pending
-- status: pending
+- command: python3 -c "import importlib.util,sys,os; sp=importlib.util.spec_from_file_location('pa','docs/system/workspace/scripts/sync/platform-adapter.py'); m=importlib.util.module_from_spec(sp); sys.modules['pa']=m; sp.loader.exec_module(m); os.environ['FREELY_PRIMARY_PLATFORM']='gitee'; os.environ['FREELY_INTAKE_PLATFORMS']='github'; l=lambda p:[{'head_ref':'b','state':'open','number':'7'}] if p=='github' else []; r=m.pr_open_check('b',platforms=['github','gitee'],lister=l); print('found=',r['found'],'matches=',[(x['platform'],x['number']) for x in r['matches']]); assert r['found'] is False, 'intake PR satisfied the gate'"
+- exit_code: 1
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+## output
+found= True matches= [('github', '7')]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AssertionError: intake PR satisfied the gate

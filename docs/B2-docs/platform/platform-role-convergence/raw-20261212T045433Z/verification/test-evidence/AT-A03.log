@@ -1,6 +1,21 @@
-# AT-A03 evidence
+# AT-A03 RED evidence
 
-- red-green-status: pending
-- status: pending
+- command: bash -c "! grep -nE '"github" in remotes|"gitee" in remotes|issue_id\.isdigit\(\) else "gitee"' docs/system/workspace/scripts/runtime/task-lifecycle-scan.py && ! grep -nE 'github|gitee' docs/system/workspace/scripts/runtime/lib/common.sh docs/system/workspace/scripts/sync/platform_credentials.py docs/system/workspace/scripts/lifecycle/issue-adopt.py docs/system/workspace/scripts/lifecycle/meta_scaffold.py docs/system/workspace/scripts/runtime/discussion_events.py && ! sed -n '1688,1703p' docs/system/workspace/scripts/sync/platform-adapter.py | grep -nE 'github|gitee' && ! grep -nF '[[ "$platform" == "github" ]]' docs/system/workspace/scripts/worktree/pr-merge-guarded"
+- exit_code: 1
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+## output
+docs/system/workspace/scripts/runtime/lib/common.sh:50:  grep -qiE 'github\.com' <<<"$urls" && detected="github"
+docs/system/workspace/scripts/runtime/lib/common.sh:51:  grep -qiE 'gitee\.com' <<<"$urls" && detected="${detected:+$detected,}gitee"
+docs/system/workspace/scripts/runtime/lib/common.sh:61:  if grep -qiE 'github[.]com' <<<"$url"; then
+docs/system/workspace/scripts/runtime/lib/common.sh:62:    primary="github"
+docs/system/workspace/scripts/runtime/lib/common.sh:63:  elif grep -qiE 'gitee[.]com' <<<"$url"; then
+docs/system/workspace/scripts/runtime/lib/common.sh:64:    primary="gitee"
+docs/system/workspace/scripts/sync/platform_credentials.py:20:    "gitee": ("GITEE_ACCESS_TOKEN", "GITEE_TOKEN"),
+docs/system/workspace/scripts/sync/platform_credentials.py:21:    "github": ("GITHUB_ACCESS_TOKEN", "GH_TOKEN"),
+docs/system/workspace/scripts/sync/platform_credentials.py:54:    if platform == "github":
+docs/system/workspace/scripts/sync/platform_credentials.py:67:        raw = os.environ.get("FREELY_REPO_PLATFORMS", "gitee,github")
+docs/system/workspace/scripts/lifecycle/issue-adopt.py:120:    p.add_argument("platform", help="github|gitee")
+docs/system/workspace/scripts/lifecycle/meta_scaffold.py:80:def scaffold_raw(*, key: str, title: str, primary: str = "github",
+docs/system/workspace/scripts/lifecycle/meta_scaffold.py:348:    s.add_argument("--primary", default="github")
+docs/system/workspace/scripts/runtime/discussion_events.py:60:    is_bot = bool(login.endswith("[bot]") or login.endswith("-bot") or login == "github-actions")
+docs/system/workspace/scripts/runtime/discussion_events.py:69:    return f"github:{repo}#{number}" if repo else f"github:#{number}"

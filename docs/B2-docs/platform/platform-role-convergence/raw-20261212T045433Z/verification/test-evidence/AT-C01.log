@@ -1,6 +1,13 @@
-# AT-C01 evidence
+# AT-C01 RED evidence
 
-- red-green-status: pending
-- status: pending
+- command: bash -c "! grep -nE 'gh issue (list|create|comment)|gh repo view|gitee-issue\.py' bin/issue-sync bin/issue-sync.d/*.sh"
+- exit_code: 1
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+## output
+bin/issue-sync.d/cmd-close.sh:78:    _found=$(gh issue list -R "$GH_REPO" --search "raw-${_search_key} in:title" --state open --json number --jq '.[0].number' 2>/dev/null || true)
+bin/issue-sync.d/cmd-close.sh:80:      _found=$(gh issue list -R "$GH_REPO" --search "${local_id} in:title" --state open --json number --jq '.[0].number' 2>/dev/null || true)
+bin/issue-sync.d/cmd-create.sh:80:  # Gitee. The token lives in gitee-issue.py (freely_user_env); gating here on a
+bin/issue-sync.d/lib-platform.sh:8:  gh repo view --json nameWithOwner -q '.nameWithOwner' 2>/dev/null || echo ""
+bin/issue-sync.d/lib-platform.sh:97:# (`gitee-issue.py --repo <repo> <subcommand> [flags]`). The previous helper passed
+bin/issue-sync.d/lib-platform.sh:104:  python3 "$ROOT_DIR/docs/system/workspace/scripts/runtime/gitee-issue.py" \
+bin/issue-sync.d/lib-platform.sh:228:    out=$(python3 "$ROOT_DIR/docs/system/workspace/scripts/runtime/gitee-issue.py" \

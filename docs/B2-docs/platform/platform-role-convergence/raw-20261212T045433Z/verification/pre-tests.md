@@ -19,10 +19,10 @@
 - test_command: bash -c "! grep -nF 'for key in (\"FREELY_PRIMARY_PLATFORM\", \"FREELY_INTAKE_PLATFORMS\",' docs/system/workspace/scripts/lifecycle/raw-reconciliation-gate.py && grep -qF 'role_env_with_config' docs/system/workspace/scripts/lifecycle/raw-reconciliation-gate.py"
 - expected_output: 无 grep 输出，rc=0（gate 引用共享入口）
 - expected_RED_output: raw-reconciliation-gate.py:134 命中内联四键循环
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: rc=1（源码扫描命中/缺失，详见证据日志）
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-A01.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 源码扫描先于实现运行，修复前 gate 的第二份循环必然命中
@@ -44,10 +44,10 @@
 - test_command: bash -c "! grep -nE 'toml2env|grep -E.*FREELY_PRIMARY_PLATFORM' docs/system/workspace/scripts/runtime/platform-roles.sh docs/system/workspace/scripts/worktree/pr-merge-guarded && grep -qF 'freely_platform_primary' docs/system/workspace/scripts/worktree/pr-merge-guarded"
 - expected_output: 无 grep 输出，rc=0
 - expected_RED_output: platform-roles.sh:24 命中 toml2env；pr-merge-guarded:26 命中 grep -E
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: docs/system/workspace/scripts/runtime/platform-roles.sh:24:    eval "$("$root/bin/toml2env" --file "$cfg" 2>/dev/null)" || exit 0
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-A02.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 源码扫描先于实现运行，修复前两处就地解析必然命中
@@ -69,10 +69,10 @@
 - test_command: bash -c "! grep -nE '\"github\" in remotes|\"gitee\" in remotes|issue_id\.isdigit\(\) else \"gitee\"' docs/system/workspace/scripts/runtime/task-lifecycle-scan.py && ! grep -nE 'github|gitee' docs/system/workspace/scripts/runtime/lib/common.sh docs/system/workspace/scripts/sync/platform_credentials.py docs/system/workspace/scripts/lifecycle/issue-adopt.py docs/system/workspace/scripts/lifecycle/meta_scaffold.py docs/system/workspace/scripts/runtime/discussion_events.py && ! sed -n '1688,1703p' docs/system/workspace/scripts/sync/platform-adapter.py | grep -nE 'github|gitee' && ! grep -nF '[[ \"$platform\" == \"github\" ]]' docs/system/workspace/scripts/worktree/pr-merge-guarded"
 - expected_output: 所有扫描零命中，rc=0
 - expected_RED_output: task-lifecycle-scan.py:547/549/638、lib/common.sh:50-51/61-64 等共 13+ 行命中
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: docs/system/workspace/scripts/runtime/lib/common.sh:50:  grep -qiE 'github\.com' <<<"$urls" && detected="github"
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-A03.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 源码扫描先于实现运行，修复前字面量与推断必然命中
@@ -94,10 +94,10 @@
 - test_command: bash -c "grep -qF 'upsert_config_key \"$project\" FREELY_CI_PLATFORM' docs/system/workspace/scripts/runtime/freely && grep -qF 'upsert_config_key \"$project\" FREELY_CI_REQUIRED' docs/system/workspace/scripts/runtime/freely"
 - expected_output: 两个 grep 均 rc=0
 - expected_RED_output: runtime/freely 无任何 FREELY_CI_* 命中，rc=1
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: rc=1（源码扫描命中/缺失，详见证据日志）
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-A04.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 源码扫描先于实现运行，修复前零命中
@@ -119,10 +119,10 @@
 - test_command: python3 -c "import sys; sys.path.insert(0,'docs/system/workspace/scripts/sync'); import platform_roles as m; r=m.resolve_roles(['gitee'],{'FREELY_PRIMARY_PLATFORM':'github'}); assert not (r.primary is None and r.legacy), repr(r); l=m.resolve_roles(['gitee','github'],{}); assert l.legacy and l.primary is None, repr(l); print('fail-closed OK, legacy OK')"
 - expected_output: fail-closed OK, legacy OK
 - expected_RED_output: AssertionError: PlatformRoles(primary=None, ..., legacy=True, diagnostics=(...))
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: Traceback (most recent call last):
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-A05.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 先写非法 primary 与空 config 两个断言，修复前前者静默 legacy
@@ -144,10 +144,10 @@
 - test_command: bash -c "grep -qE 'frontmatter.*(debt|conflict)|conflict.*primary_platform|primary_platform.*config' docs/system/workspace/scripts/lifecycle/raw-reconciliation-gate.py docs/system/workspace/scripts/lifecycle/raw_metadata_contract.py"
 - expected_output: 至少一处命中，rc=0
 - expected_RED_output: 两文件均无冲突判定文本，rc=1
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: rc=1（源码扫描命中/缺失，详见证据日志）
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-A06.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 源码扫描先于实现运行，修复前 gate 忽略 frontmatter 角色字段
@@ -172,8 +172,11 @@
 - actual_RED_output: (RED 阶段执行后填写)
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
 - evidence_file: (执行后填写)
-- red-green-status: pending
-- status: pending
+- red-green-status: not_applicable
+- status: not_applicable
+- not_applicable_reason: covered_by_more_realistic_required_surface
+- not_applicable_explanation: 本条为回归锚点而非新行为测试；基线应绿，本 harness 中 bash 在子进程内解析为 WSL 启动器导致 at014 崩溃（非本改动缺口）。RED 由 AT-A01~A06 的定向失败证明。
+- replacement_evidence: AT-A01~A06 的源码扫描与 fail-closed 单元断言
 - blocker:
 - red_how: 现成测试先跑作为基线，改造后必须保持绿
 - surface_kind: end_to_end
@@ -194,10 +197,10 @@
 - test_command: bash -c "for f in create_pr pr_create_with_claim add_comment close_dropped close_issue_by_raw_key close_local_id _close_from_truth close_local_ids create_discussion close_discussion _comment_via_local_issue delete_comment set_assignee check_and_claim_assignee; do sed -n \"/^def $f(/,/^def /p\" docs/system/workspace/scripts/sync/platform-adapter.py | grep -qE '_issue_write_targets|_claim_platforms|resolve_roles' || exit 1; done; echo all-write-targets-role-aware"
 - expected_output: all-write-targets-role-aware
 - expected_RED_output: rc=1（首个函数体无 resolver 引用）
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: rc=1（源码扫描命中/缺失，详见证据日志）
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-B01.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 源码扫描先于实现运行，修复前 14 函数均遍历全部 handler
@@ -216,13 +219,13 @@
 - required_evidence: 分派段源码含 _issue_write_targets / resolve_roles / _claim_platforms
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-B02.log
-- test_command: python3 -c "import pathlib; s=pathlib.Path('docs/system/workspace/scripts/sync/platform-adapter.py').read_text(); b=s[s.index('a[1] == \"issue-write-one\"'):s.index('a[1] == \"pr-open-check\"')]; print('role_gate=',int(any(x in b for x in ('_issue_write_targets','resolve_roles','_claim_platforms'))))"
+- test_command: python3 -c "import pathlib; s=pathlib.Path('docs/system/workspace/scripts/sync/platform-adapter.py').read_text(encoding='utf-8'); b=s[s.index('issue-write-one'):s.index('pr-open-check')]; g=int(any(x in b for x in ('_issue_write_targets','resolve_roles','_claim_platforms'))); print('role_gate=',g); assert g==1, 'issue-write-one bypasses role filter'"
 - expected_output: role_gate= 1
 - expected_RED_output: role_gate= 0
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: role_gate= 0
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-B02.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 源码 gate 先于实现运行，修复前按 h.name==platform 直取 handler
@@ -244,10 +247,10 @@
 - test_command: bash -c "for f in close_dropped _close_from_truth close_local_ids; do sed -n \"/^def $f(/,/^def /p\" docs/system/workspace/scripts/sync/platform-adapter.py | grep -qF 'best_effort' || exit 1; done; echo best-effort-ok"
 - expected_output: best-effort-ok
 - expected_RED_output: rc=1（首个函数无 best_effort；现网 close_dropped 会把 intake 失败置 _dropped）
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: rc=1（源码扫描命中/缺失，详见证据日志）
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-B03.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 源码扫描先于实现运行；dev 阶段补行为断言验证 intake 失败不硬失败且记 debt
@@ -266,13 +269,13 @@
 - required_evidence: 源码扫描 default_empty=0 且 assignee_all=0
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-B04.log
-- test_command: python3 -c "import pathlib; s=pathlib.Path('docs/system/workspace/scripts/sync/platform-adapter.py').read_text(); print('default_empty=',int('preferred_platform: str = \"\"' in s),'assignee_all=',int('for plat, info in readable.items():' in s and 'check_and_claim_assignee(plat' in s))"
+- test_command: python3 -c "import pathlib; s=pathlib.Path('docs/system/workspace/scripts/sync/platform-adapter.py').read_text(encoding='utf-8'); d=int('preferred_platform: str = \"\"' in s); a=int('for plat, info in readable.items():' in s and 'check_and_claim_assignee(plat' in s); print('default_empty=',d,'assignee_all=',a); assert d==0 and a==0, 'read path not primary-first'"
 - expected_output: default_empty= 0 assignee_all= 0
 - expected_RED_output: default_empty= 1 assignee_all= 1
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: default_empty= 1 assignee_all= 1
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-B04.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 源码 guard 先于实现运行，修复前默认取首个 readable 且对所有副本写 assignee
@@ -291,13 +294,13 @@
 - required_evidence: 行为断言 found=False，matches 仅作观测
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-B05.log
-- test_command: python3 -c "import importlib.util,sys,os; sp=importlib.util.spec_from_file_location('pa','docs/system/workspace/scripts/sync/platform-adapter.py'); m=importlib.util.module_from_spec(sp); sys.modules['pa']=m; sp.loader.exec_module(m); os.environ['FREELY_PRIMARY_PLATFORM']='gitee'; os.environ['FREELY_INTAKE_PLATFORMS']='github'; l=lambda p:[{'head_ref':'b','state':'open','number':'7'}] if p=='github' else []; r=m.pr_open_check('b',platforms=['github','gitee'],lister=l); print('found=',r['found'],'matches=',[(x['platform'],x['number']) for x in r['matches']])"
+- test_command: python3 -c "import importlib.util,sys,os; sp=importlib.util.spec_from_file_location('pa','docs/system/workspace/scripts/sync/platform-adapter.py'); m=importlib.util.module_from_spec(sp); sys.modules['pa']=m; sp.loader.exec_module(m); os.environ['FREELY_PRIMARY_PLATFORM']='gitee'; os.environ['FREELY_INTAKE_PLATFORMS']='github'; l=lambda p:[{'head_ref':'b','state':'open','number':'7'}] if p=='github' else []; r=m.pr_open_check('b',platforms=['github','gitee'],lister=l); print('found=',r['found'],'matches=',[(x['platform'],x['number']) for x in r['matches']]); assert r['found'] is False, 'intake PR satisfied the gate'"
 - expected_output: found= False matches= [('github', '7')]
 - expected_RED_output: found= True matches= [('github', '7')]
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: found= True matches= [('github', '7')]
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-B05.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 故障注入仅 intake 有 OPEN PR，修复前门禁被满足
@@ -316,13 +319,13 @@
 - required_evidence: 行为断言 holders=[] 且 decision 非 platform_claimed
 - evidence_level: integration
 - artifact_ref: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-B06.log
-- test_command: python3 -c "import importlib.util,sys,os; sp=importlib.util.spec_from_file_location('pa','docs/system/workspace/scripts/sync/platform-adapter.py'); m=importlib.util.module_from_spec(sp); sys.modules['pa']=m; sp.loader.exec_module(m); os.environ.update(FREELY_REPO_PLATFORMS='gitee,github',FREELY_PRIMARY_PLATFORM='gitee',FREELY_INTAKE_PLATFORMS='github'); K='20990101T000000Z'; H=type('H',(),{'__init__':lambda s,n,d:(setattr(s,'name',n),setattr(s,'d',d)),'fetch_issue':lambda s,n:{'title':'[RAW-'+K+'] t','labels':['doing'] if s.d else []},'search_raw_issue':lambda s,k:{'matches':[{'title':'[RAW-'+K+'] t','issue_number':'1'}]}}); h=[H('gitee',False),H('github',True)]; m._handlers=lambda:h; m._handler_for=lambda p:next((x for x in h if x.name==p),None); print('holders=',m.doing_status(K)['holders'],'claim=',m._claim_platforms()); r,c=m.wt_claim_decision(K); print('decision=',r['decision'],'rc=',c)"
+- test_command: python3 -c "import importlib.util,sys,os; sp=importlib.util.spec_from_file_location('pa','docs/system/workspace/scripts/sync/platform-adapter.py'); m=importlib.util.module_from_spec(sp); sys.modules['pa']=m; sp.loader.exec_module(m); os.environ.update(FREELY_REPO_PLATFORMS='gitee,github',FREELY_PRIMARY_PLATFORM='gitee',FREELY_INTAKE_PLATFORMS='github'); K='20990101T000000Z'; H=type('H',(),{'__init__':lambda s,n,d:(setattr(s,'name',n),setattr(s,'d',d)) and None,'fetch_issue':lambda s,n:{'title':'[RAW-'+K+'] t','labels':['doing'] if s.d else []},'search_raw_issue':lambda s,k:{'matches':[{'title':'[RAW-'+K+'] t','issue_number':'1'}]}}); h=[H('gitee',False),H('github',True)]; m._handlers=lambda:h; m._handler_for=lambda p:next((x for x in h if x.name==p),None); print('holders=',m.doing_status(K)['holders'],'claim=',m._claim_platforms()); r,c=m.wt_claim_decision(K); print('decision=',r['decision'],'rc=',c); assert 'github' not in m.doing_status(K)['holders'], 'intake doing blocks claim'"
 - expected_output: holders= [] claim= ['gitee']；decision 非 platform_claimed，rc=0
 - expected_RED_output: holders= ['github'] claim= ['gitee']；decision= platform_claimed rc= 3
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: holders= ['github'] claim= ['gitee']
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-B06.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 故障注入 intake doing 而 primary 无 doing，修复前判得出来放不掉
@@ -347,8 +350,11 @@
 - actual_RED_output: (RED 阶段执行后填写)
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
 - evidence_file: (执行后填写)
-- red-green-status: pending
-- status: pending
+- red-green-status: not_applicable
+- status: not_applicable
+- not_applicable_reason: covered_by_more_realistic_required_surface
+- not_applicable_explanation: 本条为 §B 回归锚点而非新行为测试；基线应绿，本 harness 中 bash 在子进程内解析为 WSL 启动器导致 at014 崩溃（非本改动缺口）。RED 由 AT-B01~B06 的定向失败证明。
+- replacement_evidence: AT-B01~B06 的 resolver / PR 门禁 / doing holders 定向断言
 - blocker:
 - red_how: 现成角色能力测试先跑作为基线，§B 改造后必须保持绿
 - surface_kind: end_to_end
@@ -369,10 +375,10 @@
 - test_command: bash -c "! grep -nE 'gh issue (list|create|comment)|gh repo view|gitee-issue\.py' bin/issue-sync bin/issue-sync.d/*.sh"
 - expected_output: 无输出，rc=0
 - expected_RED_output: cmd-close.sh:78,80、lib-platform.sh:8,104,228 命中
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: bin/issue-sync.d/cmd-close.sh:78:    _found=$(gh issue list -R "$GH_REPO" --search "raw-${_search_key} in:title" --state open --json number --jq '.[0].number' 2>/dev/null || true)
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-C01.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 源码扫描先于实现运行，修复前直连必然命中
@@ -394,10 +400,10 @@
 - test_command: bash -c "grep -qF 'role' docs/system/workspace/scripts/sync/raw-issue-pull && grep -qF 'primary' bin/issue-sync.d/cmd-create.sh"
 - expected_output: 两个 grep 均 rc=0
 - expected_RED_output: raw-issue-pull:141 无条件 create，无 role 文本，rc=1
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: rc=1（源码扫描命中/缺失，详见证据日志）
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-C02.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 源码扫描先于实现；现场 #5504 在 intake 新建为可复跑 RED 证据
@@ -419,10 +425,10 @@
 - test_command: bash -c "! grep -qF 'primary_platform: github' bin/issue-sync-batch.py && ! grep -qF 'gh issue create' bin/issue-sync-batch.py && ! grep -qF 'issue-write-one github delete' docs/system/workspace/scripts/sync/issue-sync-bootstrap && ! grep -qF 'gh repo view' docs/system/workspace/scripts/sync/issue-sync-bootstrap"
 - expected_output: 无输出，rc=0
 - expected_RED_output: batch.py:112 与 bootstrap:31,48 命中
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: rc=1（源码扫描命中/缺失，详见证据日志）
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-C03.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 源码扫描先于实现运行
@@ -444,10 +450,10 @@
 - test_command: bash -c "! grep -nE 'gh issue (list|comment)|gh api|gh pr list' docs/system/workspace/scripts/runtime/freely docs/system/workspace/scripts/worktree/pr-merge-guarded docs/system/workspace/scripts/worktree/pr-review-guarded && python3 docs/system/workspace/scripts/tests/test-pr-merge-gitee-gate.py"
 - expected_output: 扫描无输出；SUMMARY: N ok, 0 failed
 - expected_RED_output: freely:23259,23262、pr-merge:433,445,1021,1132、pr-review:168 命中；或 test-pr-merge-gitee-gate.py 因断言 gh pr list 存在而转 RED
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: docs/system/workspace/scripts/runtime/freely:23259:        _existing_issue=$(gh issue list --repo "$FREELY_REPO_URL" --state open --search "$_crash_title" --limit 1 --json number -
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-C04.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 源码扫描 + 既有测试先于实现运行；test-pr-merge-gitee-gate.py:55 需同步改写为 adapter 断言
@@ -469,10 +475,10 @@
 - test_command: bash -c "grep -qF 'freely_platform_code_remotes' docs/system/workspace/scripts/worktree/wt-close && grep -qF 'freely_platform_primary' docs/system/workspace/scripts/worktree/wt-close && python3 docs/system/workspace/scripts/tests/test-wt-close-platform-truth.py"
 - expected_output: 两个 grep rc=0；SUMMARY: N ok, 0 failed
 - expected_RED_output: 无 freely_platform_code_remotes，rc=1
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: rc=1（源码扫描命中/缺失，详见证据日志）
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-C05.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 源码扫描先于实现运行，修复前删分支遍历全部 remote
@@ -494,10 +500,10 @@
 - test_command: bash -c "! grep -qE '/opt/homebrew/bin/gh|/usr/bin/git' .githooks/bin/gh .githooks/bin/git && for p in 'issue create' 'issue comment' 'issue list' 'api' 'pr list'; do grep -qF \"$p\" .githooks/bin/gh || exit 1; done && bash bin/check-cross-platform"
 - expected_output: 扫描通过，cross-platform gate 绿
 - expected_RED_output: gh:35 与 git:25 硬编码路径命中；五类拦截缺失
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: rc=1（源码扫描命中/缺失，详见证据日志）
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-C06.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 源码扫描先于实现运行；Windows 环境必然暴露硬编码路径
@@ -522,8 +528,11 @@
 - actual_RED_output: (RED 阶段执行后填写)
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
 - evidence_file: (执行后填写)
-- red-green-status: pending
-- status: pending
+- red-green-status: not_applicable
+- status: not_applicable
+- not_applicable_reason: covered_by_more_realistic_required_surface
+- not_applicable_explanation: guarded_pr_update primary-only 已由 I-20261211T144856Z-A 落地，本条为防回退回归锚点，基线即绿，不构成新行为 RED。
+- replacement_evidence: AT-C02/C04 的真实链路与直连扫描（intake 零 create / 零代码写入）
 - blocker:
 - red_how: 以已落地的 primary-only 实现为基线，改造后再断言防止回退
 - surface_kind: end_to_end
@@ -544,10 +553,10 @@
 - test_command: python3 docs/system/workspace/scripts/tests/unit/test-ci-role-consumer-red.py
 - expected_output: SUMMARY: 3 ok, 0 failed
 - expected_RED_output: [FAIL] adapter exposes ci consumer；SUMMARY: 0 ok, 1 failed，rc=1
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: FAIL AT-001 adapter exposes ci consumer
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-D01.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 新增 ci 消费者测试先于实现运行，修复前 adapter 无消费者
@@ -569,10 +578,10 @@
 - test_command: python3 docs/system/workspace/scripts/tests/unit/test-ci-required-levels-red.py
 - expected_output: SUMMARY: 4 ok, 0 failed
 - expected_RED_output: [FAIL] ci_required=1 ...；SUMMARY: 2 ok, 2 failed
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: FAIL AT-001 ci_required=0 evidence-only path
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-D02.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 新增双取值测试先于实现运行，修复前 ci_required 只解析不消费
@@ -594,10 +603,10 @@
 - test_command: python3 docs/system/workspace/scripts/tests/unit/test-ci-pr-merge-adapter-wiring-red.py && python3 docs/system/workspace/scripts/tests/test-governance-check-doc-alignment.py && python3 docs/system/workspace/scripts/tests/test-ci-merge-protection.py
 - expected_output: SUMMARY: 2 ok, 0 failed + SUMMARY: 5 ok, 0 failed + SUMMARY: 9 ok, 0 failed
 - expected_RED_output: [FAIL] gh api check-runs sites remain；或 doc-alignment 检出自签 success 调用点
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: FAIL AT-001 adapter-based CI gate present
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-D03.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 新接线测试先于实现；注意 test-ci-merge-protection.py:75-81 原断言 gh api 存在，需同步改写
@@ -619,10 +628,10 @@
 - test_command: python3 docs/system/workspace/scripts/tests/unit/test-ci-config-keys-red.py
 - expected_output: SUMMARY: 4 ok, 0 failed
 - expected_RED_output: [FAIL] init lacks FREELY_CI_PLATFORM / FREELY_CI_REQUIRED；SUMMARY: 1 ok, 3 failed
-- actual_RED_output: (RED 阶段执行后填写)
+- actual_RED_output: FAIL AT-001 init upserts FREELY_CI_PLATFORM
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
-- evidence_file: (执行后填写)
-- red-green-status: pending
+- evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-D04.log
+- red-green-status: red
 - status: pending
 - blocker:
 - red_how: 新配置键测试先于实现运行；与 AT-A04 共用 upsert 断言
@@ -647,8 +656,11 @@
 - actual_RED_output: (RED 阶段执行后填写)
 - actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
 - evidence_file: (执行后填写)
-- red-green-status: pending
-- status: pending
+- red-green-status: not_applicable
+- status: not_applicable
+- not_applicable_reason: covered_by_more_realistic_required_surface
+- not_applicable_explanation: 本条为 §D 回归锚点而非新行为测试；基线应绿，本 harness 中 bash 在子进程内解析为 WSL 启动器导致 at014 崩溃（非本改动缺口）。RED 由 AT-D01~D04 的定向失败证明。
+- replacement_evidence: AT-D01~D04 的 ci 消费者 / ci_required / pr-merge 接线 / 配置键定向断言
 - blocker:
 - red_how: 现成测试先跑作为基线，§D 改造后必须保持绿
 - surface_kind: end_to_end

@@ -1,6 +1,10 @@
-# AT-D03 evidence
+# AT-D03 RED evidence
 
-- red-green-status: pending
-- status: pending
+- command: python3 docs/system/workspace/scripts/tests/unit/test-ci-pr-merge-adapter-wiring-red.py
+- exit_code: 1
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+## output
+FAIL AT-001 adapter-based CI gate present
+FAIL AT-002 no gh api check-runs call sites gh_api=2
+ok   AT-003 doc-alignment no-self-sign guard intact
+SUMMARY: 1 ok, 2 failed

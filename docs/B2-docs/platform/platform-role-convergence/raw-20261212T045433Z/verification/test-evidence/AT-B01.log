@@ -1,6 +1,7 @@
-# AT-B01 evidence
+# AT-B01 RED evidence
 
-- red-green-status: pending
-- status: pending
+- command: for f in create_pr pr_create_with_claim add_comment close_dropped close_issue_by_raw_key close_local_id _close_from_truth close_local_ids create_discussion close_discussion _comment_via_local_issue delete_comment set_assignee check_and_claim_assignee; do sed -n "/^def $f(/,/^def /p" docs/system/workspace/scripts/sync/platform-adapter.py | grep -qE '_issue_write_targets|_claim_platforms|resolve_roles' || exit 1; done; echo all-write-targets-role-aware
+- exit_code: 1
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+## output
+

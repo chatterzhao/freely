@@ -1,6 +1,11 @@
-# AT-B06 evidence
+# AT-B06 RED evidence
 
-- red-green-status: pending
-- status: pending
+- command: python3 -c "import importlib.util,sys,os; sp=importlib.util.spec_from_file_location('pa','docs/system/workspace/scripts/sync/platform-adapter.py'); m=importlib.util.module_from_spec(sp); sys.modules['pa']=m; sp.loader.exec_module(m); os.environ.update(FREELY_REPO_PLATFORMS='gitee,github',FREELY_PRIMARY_PLATFORM='gitee',FREELY_INTAKE_PLATFORMS='github'); K='20990101T000000Z'; H=type('H',(),{'__init__':lambda s,n,d:(setattr(s,'name',n),setattr(s,'d',d)) and None,'fetch_issue':lambda s,n:{'title':'[RAW-'+K+'] t','labels':['doing'] if s.d else []},'search_raw_issue':lambda s,k:{'matches':[{'title':'[RAW-'+K+'] t','issue_number':'1'}]}}); h=[H('gitee',False),H('github',True)]; m._handlers=lambda:h; m._handler_for=lambda p:next((x for x in h if x.name==p),None); print('holders=',m.doing_status(K)['holders'],'claim=',m._claim_platforms()); r,c=m.wt_claim_decision(K); print('decision=',r['decision'],'rc=',c); assert 'github' not in m.doing_status(K)['holders'], 'intake doing blocks claim'"
+- exit_code: 1
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+## output
+holders= ['github'] claim= ['gitee']
+decision= platform_claimed rc= 3
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AssertionError: intake doing blocks claim

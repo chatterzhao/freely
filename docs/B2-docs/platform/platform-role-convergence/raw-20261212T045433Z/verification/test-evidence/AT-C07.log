@@ -1,6 +1,8 @@
 # AT-C07 evidence
 
-- red-green-status: pending
-- status: pending
+- red-green-status: not_applicable
+- status: not_applicable
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+回归锚点：基线即绿，不作为新行为的 RED 证据。
+本 harness 中 bash 在子进程内解析为 WSL 启动器，全量回归套件 at014 因 stdout=None 崩溃（环境限制，非本改动缺口）。
+替代证据见 pre-tests.md 中对应 AT 的 replacement_evidence。

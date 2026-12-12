@@ -1,6 +1,7 @@
-# AT-A01 evidence
+# AT-A01 RED evidence
 
-- red-green-status: pending
-- status: pending
+- command: bash -c "! grep -nF 'for key in ("FREELY_PRIMARY_PLATFORM", "FREELY_INTAKE_PLATFORMS",' docs/system/workspace/scripts/lifecycle/raw-reconciliation-gate.py && grep -qF 'role_env_with_config' docs/system/workspace/scripts/lifecycle/raw-reconciliation-gate.py"
+- exit_code: 1
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+## output
+

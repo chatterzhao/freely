@@ -1,6 +1,9 @@
-# AT-A05 evidence
+# AT-A05 RED evidence
 
-- red-green-status: pending
-- status: pending
+- command: python3 -c "import sys; sys.path.insert(0,'docs/system/workspace/scripts/sync'); import platform_roles as m; r=m.resolve_roles(['gitee'],{'FREELY_PRIMARY_PLATFORM':'github'}); assert not (r.primary is None and r.legacy), repr(r); l=m.resolve_roles(['gitee','github'],{}); assert l.legacy and l.primary is None, repr(l); print('fail-closed OK, legacy OK')"
+- exit_code: 1
 
-RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
+## output
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AssertionError: PlatformRoles(primary=None, intake=(), ci=None, ci_required=False, legacy=True, diagnostics=("FREELY_PRIMARY_PLATFORM='github' is not in configured platforms",))
