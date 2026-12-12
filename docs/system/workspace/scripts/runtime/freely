@@ -8822,7 +8822,7 @@ EOF
 ### Skill 体系
 所有 skill 以 `freely-` 前缀命名:
 - `freely-workflow-guarded-execution` — 全链路权威（fix 与 feature 共用同一条门禁链）
-- `freely-test-RED-execution` / `freely-dev-loop-execution` / `freely-test-execution` — RED → 实现 → GREEN 三阶段
+- `freely-test-RED-execution` / `freely-dev-loop-execution` / `freely-test-GREEN-execution` — RED → 实现 → GREEN 三阶段
 - `freely-doc-B1_IBM-execution` / `freely-doc-B2_IBM-execution` — IBM 治理
 - `freely-branch-management` — 分支管理
 - `freely-auto-loop-orchestrator` — 自主循环编排

@@ -14,7 +14,7 @@
 | `skill:freely-doc-B2_IBM-execution` | B2 设计：PRD→pre-tests→tasks | B1 promote 后 |
 | `skill:freely-test-RED-execution` | RED 测试：确认功能未实现/ bug 可复现 | B2 完成后，写代码前 |
 | `skill:freely-dev-loop-execution` | 实现代码 + 测试验证 | RED 通过后 |
-| `skill:freely-test-execution` | GREEN 验证：在 test-pre-merge 逐条执行 pre-tests | dev 完成后 |
+| `skill:freely-test-GREEN-execution` | GREEN 验证：在 test-pre-merge 逐条执行 pre-tests | dev 完成后 |
 
 ### 门禁与收口
 | 工具 | 封装了什么 | 什么时候用 |

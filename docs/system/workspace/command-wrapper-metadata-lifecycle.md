@@ -12,7 +12,7 @@
 
 - 元数据 phase 与 issue 生命周期绑定：`proposed` → `absorbed`（raw）与 `in_b2_ibm` → `done_b2_ibm` → `in_dev` → `completed`（I-*）。
 - wrapper 产生的验证结果只允许写入与当前 phase 匹配的证据面（RED 证据在 RED 阶段、GREEN 证据在 dev/test 阶段）。
-- phase 流转由 `freely-doc-B1_IBM-execution` / `freely-doc-B2_IBM-execution` / `freely-test-RED-execution` / `freely-dev-loop-execution` / `freely-test-execution` 驱动。
+- phase 流转由 `freely-doc-B1_IBM-execution` / `freely-doc-B2_IBM-execution` / `freely-test-RED-execution` / `freely-dev-loop-execution` / `freely-test-GREEN-execution` 驱动。
 
 ## Freshness
 

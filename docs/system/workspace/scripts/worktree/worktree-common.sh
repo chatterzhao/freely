@@ -274,7 +274,7 @@ freely_wt_assert_dev_test_consistent() {
 ║    # 或 cherry-pick 特定 commit:                               ║
 ║    git cherry-pick \$(git -C $_test_wt log --format=%H --no-merges $_dev_branch..HEAD)
 ║                                                              ║
-║  同步后必须重跑 test-GREEN（skill:freely-test-execution）。     ║
+║  同步后必须重跑 test-GREEN（skill:freely-test-GREEN-execution）。     ║
 ║  开发与测试一致 + 全部 green 后才能继续。                       ║
 ╚══════════════════════════════════════════════════════════════╝
 FREELY_CONSISTENCY_ERR
