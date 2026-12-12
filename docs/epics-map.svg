@@ -855,4 +855,6 @@
   <text x="65" y="8275" fill="#333">postmerge-tree-equivalence</text>
   <rect id="story-platform-roles-config-bridge" x="55" y="6100" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="6113" fill="#333">platform-roles-config-bridge</text>
+  <rect id="story-wt-adopt-pr-empty-clone" x="55" y="8268" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="8280" fill="#333">wt-adopt-pr-empty-clone</text>
 </svg>
