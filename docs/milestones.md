@@ -8034,6 +8034,24 @@
 - completed_at: '2026-12-12T05:20:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/doctor-install-state/raw-20261210T083245Z/issues/I-20261210T083245Z-A.md
+## M-20261210T083301Z-A
+- title: fix — 凭据解析格式契约（注释行对齐 + export 前缀文档化）
+- status: active
+### candidate_issues
+1. `C-20261210T083301Z-A`
+- milestone: M-20261210T083301Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083301Z-A`
+- promoted_issue_path: docs/B2-docs/credentials-contract/raw-20261210T083301Z/issues/I-20261210T083301Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083301Z/candidates.md#C-20261210T083301Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T083301Z-A`
+- milestone: M-20261210T083301Z-A
+- status: completed
+- completed_at: '2026-12-12T05:28:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/credentials-contract/raw-20261210T083301Z/issues/I-20261210T083301Z-A.md
 
 ## M-20261212T054514Z-A
 - title: fix — gitee close 失败可操作诊断
