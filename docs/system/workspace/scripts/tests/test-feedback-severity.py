@@ -428,6 +428,12 @@ def adapter_checks() -> None:
 
     mod.configured_platforms = lambda: ["probe"]
     mod._handler_for = lambda platform: Probe()
+    # raw-20261212T045433Z §A: write targets come from capability roles, and a
+    # primary that is absent from `configured_platforms` is a fail-closed
+    # configuration conflict. This fixture only claims one synthetic platform,
+    # so it must declare the legacy (role-free) environment explicitly instead
+    # of inheriting the developer's real config.toml.
+    mod.role_env_with_config = lambda: {}
     # A develop baseline has create_issue(local_id, title, body) only; report
     # that as a normal RED failure instead of aborting the whole harness.
     try:

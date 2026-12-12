@@ -1853,6 +1853,13 @@ def _issue_write_targets(platform_ids: dict | None = None) -> tuple[list[str], t
     roles = resolve_roles(configured, role_env_with_config())
     if not roles.primary:
         return configured, ()
+    if roles.primary not in set(configured):
+        # §A fail-closed: a declared primary outside the configured list is a
+        # configuration conflict, not a licence to write to an unconfigured
+        # platform. Emit no required target; callers report the diagnostic
+        # (`_write_target_skip_reason`) instead of silently degrading to
+        # legacy all-platform mode.
+        return [], ()
     refs = platform_ids or {}
     optional = tuple(
         p for p in roles.intake
@@ -1875,12 +1882,27 @@ def create_issue(local_id: str, title: str, body: str, labels: str = "") -> dict
             _safe(handler.create_issue, title, body, labels)
             if labels else _safe(handler.create_issue, title, body)
         )
+    skip_reason = _write_target_skip_reason()
     for platform in configured_platforms():
         if platform not in results:
             # Explicit skip (LAWS 4f: no silent omission). Intake is an issue
             # entry point; migration creates its primary issue instead.
-            results[platform] = {"status": "skipped", "reason": "intake issue entry only; create goes to primary"}
+            results[platform] = {"status": "skipped", "reason": skip_reason}
     return results
+
+
+def _write_target_skip_reason() -> str:
+    """Why a configured platform received no create (never a bare omission).
+
+    A role/config conflict must not read like an intake skip: the intaking
+    mirror message would hide "your primary is not even configured".
+    """
+    configured = configured_platforms()
+    roles = resolve_roles(configured, role_env_with_config())
+    if roles.primary and roles.primary not in set(configured):
+        return (f"role config conflict: FREELY_PRIMARY_PLATFORM={roles.primary} "
+                "is not in configured platforms")
+    return "intake issue entry only; create goes to primary"
 
 DOING_LABEL = "doing"
 
