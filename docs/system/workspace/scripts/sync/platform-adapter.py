@@ -244,6 +244,16 @@ class PlatformHandler(ABC):
     # ok=False / error / partial=True so the aggregator can emit a degraded
     # marker instead of dropping the whole platform silently.
     read_health: dict = {"ok": True, "error": "", "partial": False}
+    # Registry-owned host hint used by detected_git_remote_platforms(). Adding
+    # a platform only requires a handler with this attribute — no logic-layer
+    # literal (raw-20261212T045433Z §A).
+    remote_host: str = ""
+    # Registry-owned credential identity. Token env keys and the optional CLI
+    # whose own login store may already hold a usable credential belong to the
+    # platform handler, never to a logic-layer table that has to be kept in
+    # sync by hand (raw-20261212T045433Z §A).
+    credential_env_keys: tuple = ()
+    credential_cli: str = ""
 
     @property
     @abstractmethod
@@ -475,6 +485,9 @@ def _plain_cli_env(base: dict | None = None) -> dict[str, str]:
 
 class GitHubHandler(PlatformHandler):
     name = "github"
+    remote_host = "github.com"
+    credential_env_keys = ("GITHUB_ACCESS_TOKEN", "GH_TOKEN", "GITHUB_TOKEN")
+    credential_cli = "gh"
 
     def detect(self) -> bool:
         return self.detect_reason()[0]
@@ -1152,6 +1165,8 @@ class GitHubHandler(PlatformHandler):
 
 class GiteeHandler(PlatformHandler):
     name = "gitee"
+    remote_host = "gitee.com"
+    credential_env_keys = ("GITEE_ACCESS_TOKEN", "GITEE_TOKEN")
 
     def detect(self) -> bool:
         return self.detect_reason()[0]
@@ -1685,21 +1700,52 @@ def role_env_with_config() -> dict:
     return env
 
 
-def detected_git_remote_platforms() -> list[str]:
-    """Platforms visible from `git remote -v` (github.com / gitee.com).
+def registry_remote_hosts() -> list[tuple[str, str]]:
+    """Registered ``(platform, remote_host)`` pairs — the single host mapping.
+
+    Identity comes from the registry, not from availability: a platform whose
+    CLI is missing must still be *detected* from its git remote so onboarding
+    can configure it. raw-20261212T045433Z §A: no logic layer may carry its own
+    platform→host table.
+    """
+    pairs: list[tuple[str, str]] = []
+    for handler in _registry:
+        host = str(getattr(handler, "remote_host", "") or "").strip().lower()
+        if host:
+            pairs.append((handler.name, host))
+    return pairs
+
+
+def platform_for_remote(url: str) -> str:
+    """Platform whose registered remote host matches ``url`` ('' when unknown)."""
+    text = str(url or "").strip().lower()
+    if not text:
+        return ""
+    for name, host in registry_remote_hosts():
+        if host in text:
+            return name
+    return ""
+
+
+def detected_git_remote_platforms(project: str = "") -> list[str]:
+    """Platforms visible from `git remote -v`, derived from the handler registry.
 
     Used to cross-check a possibly-stale worktree `FREELY_REPO_PLATFORMS`: a
     worktree config can lag behind the main clone after a platform onboarding
     (raw-20261201T055620Z). A remote platform that the config omits must never be
-    silently skipped.
+    silently skipped. raw-20261212T045433Z §A: the platform→host mapping lives
+    only on the registry, so this function has no platform literals.
     """
-    out = run_text(["git", "remote", "-v"], capture_output=True, text=True)
-    text = (out.stdout or "") if out.returncode == 0 else ""
+    args = ["git", "remote", "-v"] if not project else ["git", "-C", str(project), "remote", "-v"]
+    try:
+        out = run_text(args, capture_output=True, text=True)
+    except Exception:
+        return []
+    text = ((out.stdout or "") + (out.stderr or "")).lower() if out.returncode == 0 else ""
     found: list[str] = []
-    if "github.com" in text:
-        found.append("github")
-    if "gitee.com" in text:
-        found.append("gitee")
+    for name, host in registry_remote_hosts():
+        if host in text and name not in found:
+            found.append(name)
     return found
 
 

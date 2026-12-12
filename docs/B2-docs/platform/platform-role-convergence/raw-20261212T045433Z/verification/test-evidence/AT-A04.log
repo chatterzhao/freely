@@ -5,3 +5,13 @@
 
 ## output
 
+## GREEN (dev-loop, fix/raw-20261212T045433Z-platform-role-convergence)
+
+- command: bash -c "grep -qF 'upsert_config_key \"$project\" FREELY_CI_PLATFORM' docs/system/workspace/scripts/runtime/freely && grep -qF 'upsert_config_key \"$project\" FREELY_CI_REQUIRED' docs/system/workspace/scripts/runtime/freely"
+- exit_code: 0
+- note: 原 test_command 在外层 shell 会先展开 $project（变成空串），实测时以单引号保留字面量执行；语义与 pre-tests 一致（两键各至少一次 upsert）。
+
+## output (GREEN)
+
+docs/system/workspace/scripts/runtime/freely:21399:    upsert_config_key "$project" FREELY_CI_PLATFORM "$_ci_platform"
+docs/system/workspace/scripts/runtime/freely:21400:    upsert_config_key "$project" FREELY_CI_REQUIRED "${_ci_required:-0}"

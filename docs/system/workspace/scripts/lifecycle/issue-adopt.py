@@ -117,7 +117,7 @@ def adopt_external_issue(project: Path, platform: str, issue_id: str,
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="adopt an external platform issue into B1")
-    p.add_argument("platform", help="github|gitee")
+    p.add_argument("platform", help="registered platform name (adapter handler registry)")
     p.add_argument("issue_id", help="platform issue id/number")
     p.add_argument("--project", default="", help="project root")
     p.add_argument("--raw-key", default="", help="explicit raw key (default: mint now)")

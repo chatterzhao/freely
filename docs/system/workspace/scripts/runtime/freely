@@ -1871,6 +1871,18 @@ config_file() {
   echo "$(state_dir "$project")/config.toml"
 }
 
+# Single-key reader for the role/config keys init must keep complete.
+# Declared-order contract: the same file init writes via upsert_config_key, so
+# an upgrade path never has to re-derive values with a second parser.
+config_key_value() {
+  local project="$1" key="$2" cfg
+  [[ -n "$key" ]] || return 0
+  cfg="$(config_file "$project")"
+  [[ -f "$cfg" ]] || return 0
+  grep -E "^[[:space:]]*${key}[[:space:]]*=" "$cfg" 2>/dev/null | head -1 \
+    | sed 's/^[^=]*=[[:space:]]*//;s/[[:space:]]*$//;s/^"//;s/"$//' || true
+}
+
 project_codex_config_file() {
   local project="$1"
   echo "$project/.codex/config.toml"
@@ -21375,6 +21387,17 @@ CFG_EXISTS
   然后重新运行 freely init。
 PLATFORM_GATE
     exit 1
+  fi
+  # raw-20261212T045433Z §A3: the role contract is four keys. Complete the set
+  # on every init while preserving anything already declared; an absent CI
+  # platform keeps the advisory default, so init never silently upgrades a
+  # project to a mandatory check-run gate (§D2).
+  if [[ -f "$_cfg" ]]; then
+    local _ci_platform _ci_required
+    _ci_platform="$(config_key_value "$project" FREELY_CI_PLATFORM)"
+    _ci_required="$(config_key_value "$project" FREELY_CI_REQUIRED)"
+    upsert_config_key "$project" FREELY_CI_PLATFORM "$_ci_platform"
+    upsert_config_key "$project" FREELY_CI_REQUIRED "${_ci_required:-0}"
   fi
   IFS=',' read -ra _platform_arr <<< "$_platforms"
   for _p in "${_platform_arr[@]}"; do

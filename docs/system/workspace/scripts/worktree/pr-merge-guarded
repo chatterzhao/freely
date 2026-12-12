@@ -23,7 +23,7 @@ if [[ -f "$_roles_helper" ]]; then source "$_roles_helper"; else freely_platform
 # read verdicts or close PRs on the wrong platform.
 # freely_platform_primary() resolves to the git remote name; the adapter's
 # close-pr needs the *platform* name, read from the canonical config key.
-_PM_PRIMARY_PLATFORM="$(grep -E '^\s*FREELY_PRIMARY_PLATFORM\s*=' "$PROJECT_ROOT/.freely/config.toml" 2>/dev/null | sed 's/^[^=]*=\s*"\?//;s/"\s*$//' | head -1 || true)"
+_PM_PRIMARY_PLATFORM="$(freely_platform_primary_name "$PROJECT_ROOT" 2>/dev/null || true)"
 _PM_PRIMARY_REMOTE="$(freely_platform_primary "$PROJECT_ROOT" 2>/dev/null || true)"
 [[ -n "$_PM_PRIMARY_REMOTE" ]] || _PM_PRIMARY_REMOTE="$(freely_platform_code_remotes "$PROJECT_ROOT" 2>/dev/null | head -1 || true)"
 [[ -n "$_PM_PRIMARY_REMOTE" ]] || _PM_PRIMARY_REMOTE="github"

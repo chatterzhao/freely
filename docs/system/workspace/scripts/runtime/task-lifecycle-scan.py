@@ -538,23 +538,19 @@ def _detect_platforms(project: Path) -> list[str]:
             return platforms
     except Exception:
         pass
-    # Fallback: scan git remotes for known platform patterns
+    # Fallback: ask the adapter's handler registry which platforms are visible
+    # from git remotes. raw-20261212T045433Z §A removes the second, hardcoded
+    # remote-pattern scan so adding a platform only needs a handler registration.
     platforms = []
     try:
-        r = subprocess.run(["git", "-C", str(project), "remote", "-v"],
-                          capture_output=True, text=True, timeout=5)
-        remotes = r.stdout.lower()
-        if "github" in remotes:
-            platforms.append("github")
-        if "gitee" in remotes:
-            platforms.append("gitee")
+        platforms = [p for p in _get_pa(project).detected_git_remote_platforms() if p]
     except Exception:
         pass
     if not platforms:
         print("[SCAN] FATAL: no platforms configured.", file=sys.stderr)
         print("[SCAN] Configure platforms in .freely/config.toml:", file=sys.stderr)
-        print("[SCAN]   FREELY_REPO_PLATFORMS = \"github,gitee\"", file=sys.stderr)
-        print("[SCAN] Or add remotes to .git/config.", file=sys.stderr)
+        print("[SCAN]   FREELY_REPO_PLATFORMS = \"<platform-a>,<platform-b>\"", file=sys.stderr)
+        print("[SCAN] Or register a platform handler and add remotes to .git/config.", file=sys.stderr)
         sys.exit(1)
     return platforms
 
@@ -631,12 +627,13 @@ def _build_raw_key_index(platform_issues: dict[str, dict]) -> dict[str, dict[str
         if raw_key:
             if raw_key not in index:
                 index[raw_key] = {}
-            # Determine platform from issue_id format or info
-            pname = info.get("platform", "")
-            if not pname:
-                # Heuristic: numeric → github, alphanumeric-starting-with-letter → gitee
-                pname = "github" if issue_id.isdigit() else "gitee"
-            index[raw_key][pname] = issue_id
+            # raw-20261212T045433Z §A: never infer a platform from the issue-id
+            # shape (numeric vs alphanumeric). The adapter registry already
+            # keys records as ``{platform}:{issue_id}``, so take the platform
+            # from that canonical key or from an explicit record field.
+            pname = str(info.get("platform") or str(platform_issue_key).split(":", 1)[0] or "")
+            if pname:
+                index[raw_key][pname] = issue_id
     return index
 
 def get_all_platform_issue_states(project: Path, open_issues: dict[str, dict]) -> dict[str, str]:

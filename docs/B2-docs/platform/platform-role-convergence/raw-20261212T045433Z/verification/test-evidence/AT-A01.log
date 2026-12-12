@@ -5,3 +5,12 @@
 
 ## output
 
+## GREEN (dev-loop, fix/raw-20261212T045433Z-platform-role-convergence)
+
+- command: bash -c "! grep -nF 'for key in (\"FREELY_PRIMARY_PLATFORM\", \"FREELY_INTAKE_PLATFORMS\",' docs/system/workspace/scripts/lifecycle/raw-reconciliation-gate.py && grep -qF 'role_env_with_config' docs/system/workspace/scripts/lifecycle/raw-reconciliation-gate.py"
+- exit_code: 0
+- note: gate 已删除内联四键合并循环，改为消费 adapter.role_env_with_config()（唯一 config→roles 合并入口）。
+
+## output (GREEN)
+
+(no output)

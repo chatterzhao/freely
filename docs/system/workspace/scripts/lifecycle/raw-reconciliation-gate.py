@@ -15,7 +15,6 @@ SCRIPTS = HERE.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(SCRIPTS / "sync"))
 sys.path.insert(0, str(SCRIPTS / "runtime"))
-from freely_config import read_config
 from issue_create_contract import platform_body
 from platform_roles import resolve_roles
 from raw_metadata_contract import read_issue
@@ -93,6 +92,30 @@ def local_checks_enabled(require_local: bool, dropped_docs_only: bool,
     return bool(require_local and not dropped_docs_only and not absorbed_pending_close)
 
 
+def frontmatter_role_observation(metadata: dict, primary: str) -> dict | None:
+    """Config roles are the fact; a raw's frontmatter role copy is observation.
+
+    raw-20261212T045433Z §A9 (IL1YL4 residue): a document can carry a
+    ``primary_platform``/``channel`` pair from an earlier platform topology.
+    It must never override the configured role (that would be a second truth
+    source), but the divergence is real recordable debt, so it is surfaced
+    instead of being silently ignored. Non-blocking by design: the configured
+    primary still decides every write, read and gate fact.
+    """
+    declared = str(metadata.get("primary_platform") or "").strip()
+    if not primary or not declared or declared == primary:
+        return None
+    return {
+        "scope": "local",
+        "code": "frontmatter_primary_platform_conflict",
+        "detail": (f"frontmatter primary_platform={declared!r} disagrees with the "
+                   f"configured primary platform={primary!r}; config wins, the "
+                   f"frontmatter field is observation-only debt"),
+        "blocking": False,
+        "sync_debt": True,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--project", required=True)
@@ -130,13 +153,10 @@ def main() -> int:
     # subprocesses launched by wt-create do not inherit the runtime's sourced
     # config, so reading os.environ alone degrades to legacy all-platform mode
     # and a missing intake replica wrongly blocks the worktree (raw-...080723Z).
-    role_env = dict(os.environ)
-    for key in ("FREELY_PRIMARY_PLATFORM", "FREELY_INTAKE_PLATFORMS",
-                "FREELY_CI_PLATFORM", "FREELY_CI_REQUIRED"):
-        if not role_env.get(key):
-            value = read_config(str(project)).get(key)
-            if value:
-                role_env[key] = str(value)
+    # raw-20261212T045433Z §A: this was a second inline copy of the adapter's
+    # config→roles merge. Consume the single shared entry point instead so a
+    # new platform or a config change cannot drift between gate and adapter.
+    role_env = adapter.role_env_with_config()
     roles = resolve_roles(configured, role_env)
     receipt = reconcile(
         raw_key=args.raw_key,
@@ -202,6 +222,16 @@ def main() -> int:
             "detail": f"{local_path}: no H1 outside fenced code blocks; "
                       f"re-materialize with raw-issue-pull",
         })
+    if check_local and local is not None:
+        # Observation-only: the document's own role copy never overrides config.
+        _local_meta, _ = read_issue(local_path)
+        observation = frontmatter_role_observation(_local_meta, roles.primary)
+        if observation:
+            receipt["diagnostics"].append(observation)
+            receipt.setdefault("debt", []).append({
+                "kind": "frontmatter_role_copy",
+                "detail": observation["detail"],
+            })
     print(json.dumps(receipt, ensure_ascii=False, indent=2))
     return 0 if receipt["ok"] else 1
 

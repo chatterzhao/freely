@@ -14,18 +14,32 @@
 # Source this file; it defines functions only and has no top-level side effects.
 
 _freely_roles_read() {
-  local project="$1" cfg="$1/.freely/config.toml" root
+  local project="$1" root
   # docs/system/workspace/scripts/runtime/ -> project root is 5 levels up
   # (runtime -> scripts -> workspace -> system -> docs -> <project>).
   root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../../.." && pwd -P)"
-  (
-    unset FREELY_PRIMARY_PLATFORM FREELY_INTAKE_PLATFORMS FREELY_CI_PLATFORM FREELY_CI_REQUIRED
-    [[ -f "$cfg" ]] || exit 0
-    eval "$("$root/bin/toml2env" --file "$cfg" 2>/dev/null)" || exit 0
-    printf '%s\x1f%s\x1f%s\x1f%s\n' \
-      "${FREELY_PRIMARY_PLATFORM:-}" "${FREELY_INTAKE_PLATFORMS:-}" \
-      "${FREELY_CI_PLATFORM:-}" "${FREELY_CI_REQUIRED:-0}"
-  )
+  # raw-20261212T045433Z §A: shell must not parse config.toml itself. The
+  # adapter's role_env_with_config() is the single config→roles merge entry
+  # (env wins, config fills gaps); consume its result instead of a second
+  # config-reading implementation that drifts when platforms are added.
+  python3 - "$project" "$root" <<'PY'
+import importlib.util
+import os
+import sys
+from pathlib import Path
+
+project, root = sys.argv[1], sys.argv[2]
+os.environ["FREELY_PROJECT_ROOT"] = project
+adapter_path = Path(root) / "docs/system/workspace/scripts/sync/platform-adapter.py"
+spec = importlib.util.spec_from_file_location("platform_adapter", adapter_path)
+mod = importlib.util.module_from_spec(spec)
+sys.modules["platform_adapter"] = mod
+spec.loader.exec_module(mod)
+env = mod.role_env_with_config()
+keys = ("FREELY_PRIMARY_PLATFORM", "FREELY_INTAKE_PLATFORMS",
+        "FREELY_CI_PLATFORM", "FREELY_CI_REQUIRED")
+print("\x1f".join(str(env.get(key) or "") for key in keys))
+PY
 }
 
 # Resolve a platform name to the real git remote that maps to it.
@@ -75,6 +89,30 @@ freely_platform_ci() {
   IFS=$'\x1f' read -r _ _ ci _ <<<"$values"
   [[ -n "$ci" ]] || return 0
   _freely_platform_resolve_remote "$project" "$ci"
+}
+
+# Print the configured primary platform *name* (not the git remote name).
+# Consumers such as pr-merge-guarded need the platform identity to select the
+# adapter handler; the shared role entry is the only source of this value.
+freely_platform_primary_name() {
+  local project="${1:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}"
+  local values primary
+  values="$(_freely_roles_read "$project")"
+  IFS=$'\x1f' read -r primary _ _ _ <<<"$values"
+  printf '%s\n' "$primary"
+}
+
+# Print 1 when the CI capability is mandatory for merges, else 0.
+# Unconfigured CI keeps the legacy result: no mandatory check-run gate.
+freely_platform_ci_required() {
+  local project="${1:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}"
+  local values _ _ _ required
+  values="$(_freely_roles_read "$project")"
+  IFS=$'\x1f' read -r _ _ _ required <<<"$values"
+  case "${required:-0}" in
+    1|true|TRUE|yes|on) printf '1\n' ;;
+    *) printf '0\n' ;;
+  esac
 }
 
 # Print every remote that should receive authoritative code.

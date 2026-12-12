@@ -55,9 +55,14 @@ def _login(author: Any) -> str:
     return str(author or "")
 
 
+# Automation accounts that speak for a platform bot, by login suffix. A
+# platform name must never be spelled out here (raw-20261212T045433Z §A).
+_BOT_LOGIN_SUFFIXES = ("[bot]", "-bot", "-actions")
+
+
 def _actor(author: Any) -> dict:
     login = _login(author)
-    is_bot = bool(login.endswith("[bot]") or login.endswith("-bot") or login == "github-actions")
+    is_bot = bool(login) and any(login.endswith(suffix) for suffix in _BOT_LOGIN_SUFFIXES)
     association = ""
     if isinstance(author, dict):
         association = str(author.get("association") or author.get("author_association") or "")
@@ -65,17 +70,24 @@ def _actor(author: Any) -> dict:
             "association": association, "is_bot": is_bot}
 
 
-def _thread(repo: str, kind: str, number: Any) -> str:
-    return f"github:{repo}#{number}" if repo else f"github:#{number}"
+def _thread(platform: str, repo: str, kind: str, number: Any) -> str:
+    """Thread identity ``<platform>:<repo>#<number>``.
+
+    The platform comes from the caller (payload/origin), not from a literal:
+    the same event shape is ingested for every registered platform
+    (raw-20261212T045433Z §A).
+    """
+    ref = f"{repo}#{number}" if repo else f"#{number}"
+    return f"{platform}:{ref}" if platform else ref
 
 
-def normalize(source: str, raw: dict, repo: str = "") -> dict:
+def normalize(source: str, raw: dict, repo: str = "", platform: str = "") -> dict:
     if source not in SOURCES:
         raise ValueError(f"unsupported source: {source}")
     if source == "issue":
         number = raw.get("number") or raw.get("id")
         eid = f"issue:{raw.get('id') or number}"
-        thread = _thread(repo, "issue", number)
+        thread = _thread(platform, repo, "issue", number)
         subject = {"kind": "issue", "id": str(number), "raw_key": raw.get("raw_key", "")}
         kind = "issue.updated"
         body = raw.get("body") or ""
@@ -84,7 +96,7 @@ def normalize(source: str, raw: dict, repo: str = "") -> dict:
     elif source == "issue_comment":
         number = raw.get("issue_number") or raw.get("number") or raw.get("issue", {}).get("number")
         eid = f"issue_comment:{raw.get('id')}"
-        thread = _thread(repo, "issue", number)
+        thread = _thread(platform, repo, "issue", number)
         subject = {"kind": "issue", "id": str(number), "raw_key": raw.get("raw_key", "")}
         kind = "comment.created"
         body = raw.get("body") or ""
@@ -93,7 +105,7 @@ def normalize(source: str, raw: dict, repo: str = "") -> dict:
     elif source == "pr_review":
         number = raw.get("pr_number") or raw.get("number") or raw.get("pull_request", {}).get("number")
         eid = f"pr_review:{raw.get('id')}"
-        thread = _thread(repo, "pr", number)
+        thread = _thread(platform, repo, "pr", number)
         subject = {"kind": "pr", "id": str(number), "raw_key": raw.get("raw_key", "")}
         kind = f"review.{str(raw.get('state') or 'commented').lower()}"
         body = raw.get("body") or ""
@@ -102,7 +114,7 @@ def normalize(source: str, raw: dict, repo: str = "") -> dict:
     elif source == "pr_review_comment":
         number = raw.get("pr_number") or raw.get("number") or raw.get("pull_request", {}).get("number")
         eid = f"pr_review_comment:{raw.get('id')}"
-        thread = _thread(repo, "pr", number)
+        thread = _thread(platform, repo, "pr", number)
         subject = {"kind": "pr", "id": str(number), "raw_key": raw.get("raw_key", "")}
         kind = "comment.created"
         body = raw.get("body") or ""
@@ -111,7 +123,7 @@ def normalize(source: str, raw: dict, repo: str = "") -> dict:
     elif source == "ci":
         number = raw.get("pr_number") or raw.get("number")
         eid = f"ci:{raw.get('id')}"
-        thread = _thread(repo, "pr", number)
+        thread = _thread(platform, repo, "pr", number)
         subject = {"kind": "pr", "id": str(number), "raw_key": raw.get("raw_key", "")}
         kind = f"ci.{str(raw.get('conclusion') or 'unknown').lower()}"
         body = f"{raw.get('name', 'check')}: {raw.get('conclusion', 'unknown')}"
@@ -248,6 +260,7 @@ def collect(project: str | Path, raw_events: list[dict] | None = None) -> dict:
         source = item.get("source")
         raw = item.get("raw") or item.get("payload") or {}
         if source in SOURCES:
-            normalized.append(normalize(source, raw, repo=item.get("repo", "")))
+            normalized.append(normalize(source, raw, repo=item.get("repo", ""),
+                                         platform=str(item.get("platform", "") or "")))
     store.ingest(normalized)
     return store.summary()

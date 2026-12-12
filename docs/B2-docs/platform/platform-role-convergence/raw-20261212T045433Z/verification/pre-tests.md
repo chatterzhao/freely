@@ -20,10 +20,10 @@
 - expected_output: 无 grep 输出，rc=0（gate 引用共享入口）
 - expected_RED_output: raw-reconciliation-gate.py:134 命中内联四键循环
 - actual_RED_output: rc=1（源码扫描命中/缺失，详见证据日志）
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: rc=0，gate 无内联四键循环且引用 role_env_with_config（证据 AT-A01.log）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-A01.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 源码扫描先于实现运行，修复前 gate 的第二份循环必然命中
 - surface_kind: unit
@@ -45,10 +45,10 @@
 - expected_output: 无 grep 输出，rc=0
 - expected_RED_output: platform-roles.sh:24 命中 toml2env；pr-merge-guarded:26 命中 grep -E
 - actual_RED_output: docs/system/workspace/scripts/runtime/platform-roles.sh:24:    eval "$("$root/bin/toml2env" --file "$cfg" 2>/dev/null)" || exit 0
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: rc=0，platform-roles.sh 无 toml2env、pr-merge-guarded 无就地 grep（证据 AT-A02.log）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-A02.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 源码扫描先于实现运行，修复前两处就地解析必然命中
 - surface_kind: unit
@@ -70,10 +70,10 @@
 - expected_output: 所有扫描零命中，rc=0
 - expected_RED_output: task-lifecycle-scan.py:547/549/638、lib/common.sh:50-51/61-64 等共 13+ 行命中
 - actual_RED_output: docs/system/workspace/scripts/runtime/lib/common.sh:50:  grep -qiE 'github\.com' <<<"$urls" && detected="github"
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: rc=0，task-lifecycle-scan/lib/common.sh/platform_credentials/issue-adopt/meta_scaffold/discussion_events 零平台字面量命中（证据 AT-A03.log）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-A03.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 源码扫描先于实现运行，修复前字面量与推断必然命中
 - surface_kind: unit
@@ -95,10 +95,10 @@
 - expected_output: 两个 grep 均 rc=0
 - expected_RED_output: runtime/freely 无任何 FREELY_CI_* 命中，rc=1
 - actual_RED_output: rc=1（源码扫描命中/缺失，详见证据日志）
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: rc=0，freely init upsert FREELY_CI_PLATFORM / FREELY_CI_REQUIRED（证据 AT-A04.log；原命令外层会展开 $project，实测以字面量执行）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-A04.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 源码扫描先于实现运行，修复前零命中
 - surface_kind: unit
@@ -120,10 +120,10 @@
 - expected_output: fail-closed OK, legacy OK
 - expected_RED_output: AssertionError: PlatformRoles(primary=None, ..., legacy=True, diagnostics=(...))
 - actual_RED_output: Traceback (most recent call last):
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: fail-closed OK, legacy OK（证据 AT-A05.log）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-A05.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 先写非法 primary 与空 config 两个断言，修复前前者静默 legacy
 - surface_kind: unit
@@ -145,10 +145,10 @@
 - expected_output: 至少一处命中，rc=0
 - expected_RED_output: 两文件均无冲突判定文本，rc=1
 - actual_RED_output: rc=1（源码扫描命中/缺失，详见证据日志）
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: gate 新增 frontmatter_role_observation，冲突只记 debt 不改 decision（证据 AT-A06.log）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-A06.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 源码扫描先于实现运行，修复前 gate 忽略 frontmatter 角色字段
 - surface_kind: integration

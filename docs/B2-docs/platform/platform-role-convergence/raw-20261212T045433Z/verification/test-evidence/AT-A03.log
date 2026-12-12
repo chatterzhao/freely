@@ -19,3 +19,13 @@ docs/system/workspace/scripts/lifecycle/meta_scaffold.py:80:def scaffold_raw(*, 
 docs/system/workspace/scripts/lifecycle/meta_scaffold.py:348:    s.add_argument("--primary", default="github")
 docs/system/workspace/scripts/runtime/discussion_events.py:60:    is_bot = bool(login.endswith("[bot]") or login.endswith("-bot") or login == "github-actions")
 docs/system/workspace/scripts/runtime/discussion_events.py:69:    return f"github:{repo}#{number}" if repo else f"github:#{number}"
+
+## GREEN (dev-loop, fix/raw-20261212T045433Z-platform-role-convergence)
+
+- command: bash -c "! grep -nE '\"github\" in remotes|\"gitee\" in remotes|issue_id\\.isdigit\\(\\) else \"gitee\"' ...task-lifecycle-scan.py && ! grep -nE 'github|gitee' ...lib/common.sh ...platform_credentials.py ...issue-adopt.py ...meta_scaffold.py ...discussion_events.py && ! sed -n '1688,1703p' ...platform-adapter.py | grep -nE 'github|gitee' && ! grep -nF '[[ \"$platform\" == \"github\" ]]' ...pr-merge-guarded"
+- exit_code: 0
+- note: 平台↔host 与凭据键改由 handler 注册表提供（remote_host / credential_env_keys / credential_cli）；id 形状推断、远端字面量扫描、默认 primary 全部移除。
+
+## output (GREEN)
+
+(no output)

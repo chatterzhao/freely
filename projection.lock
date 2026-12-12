@@ -269,7 +269,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/lifecycle/issue-adopt.py",
       "target": "bin/issue-adopt",
-      "sha256": "cc68b98f681928bf2bfc7079c651703cefe908673be39f62e52dbcd2d3477c79",
+      "sha256": "f3a8e644b45f976b2e12964951f47603b9e5a09dd4918b1f20f95b7edeeaf36b",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -309,7 +309,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-merge-guarded",
       "target": "bin/pr-merge-guarded",
-      "sha256": "7fb240992100dd1854d9334bb73fa38a2098b75452a5c13b370573c126b2b981",
+      "sha256": "6dc8ba7815eb7b2c11f529096f8453056e2b0f5c5b5f1350871fdfd3d385c1a7",
       "mode": "delegate",
       "note": "exec projection"
     },

@@ -77,10 +77,43 @@ def projection_table(fm: dict) -> str:
     return "\n".join(lines)
 
 
-def scaffold_raw(*, key: str, title: str, primary: str = "github",
+def _configured_platforms() -> list[str]:
+    """Platforms from config/env, in declared order. No literal default.
+
+    raw-20261212T045433Z §A: scaffolding must not assume a specific platform;
+    the configured set (or the adapter registry's first entry) decides.
+    """
+    raw = os.environ.get("FREELY_REPO_PLATFORMS", "").strip()
+    if not raw:
+        cfg = Path(os.environ.get("FREELY_PROJECT_ROOT", "") or ".")
+        candidate = cfg / ".freely" / "config.toml"
+        if candidate.is_file():
+            for line in candidate.read_text(encoding="utf-8").splitlines():
+                if line.strip().startswith("FREELY_REPO_PLATFORMS"):
+                    raw = line.split("=", 1)[1].strip().strip('"').strip("'")
+                    break
+    platforms = [p.strip() for p in raw.split(",") if p.strip()]
+    return platforms
+
+
+def default_primary_platform() -> str:
+    """Configured primary, else the first configured platform; never a literal."""
+    primary = os.environ.get("FREELY_PRIMARY_PLATFORM", "").strip()
+    if primary:
+        return primary
+    platforms = _configured_platforms()
+    return platforms[0] if platforms else ""
+
+
+def scaffold_raw(*, key: str, title: str, primary: str = "",
                  platforms: dict | None = None, author: str = "platform",
                  channel: str = "manual") -> str:
     """Return a complete raw issue.md skeleton with gate-satisfying fields."""
+    primary = primary or default_primary_platform()
+    if not primary:
+        raise MetadataValidationError(
+            "no platform configured: set FREELY_REPO_PLATFORMS or pass --primary"
+        )
     # new_raw_metadata validates, so a placeholder platform ref must still be
     # structurally complete; AI replaces the id/url when feedback materializes.
     platforms = platforms or {
@@ -345,7 +378,8 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--key", default="")
     s.add_argument("--issue", default="")
     s.add_argument("--title", default="")
-    s.add_argument("--primary", default="github")
+    s.add_argument("--primary", default="",
+                   help="platform name; default: configured primary, else first configured")
     s.add_argument("--at-ids", default="AT-001")
     s.add_argument("--milestone", default="")
     s.add_argument("--source-candidate", default="")

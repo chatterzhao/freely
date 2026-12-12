@@ -5,3 +5,12 @@
 
 ## output
 
+## GREEN (dev-loop, fix/raw-20261212T045433Z-platform-role-convergence)
+
+- command: bash -c "grep -qE 'frontmatter.*(debt|conflict)|conflict.*primary_platform|primary_platform.*config' docs/system/workspace/scripts/lifecycle/raw-reconciliation-gate.py docs/system/workspace/scripts/lifecycle/raw_metadata_contract.py"
+- exit_code: 0
+- note: 新增 non-blocking 判定：配置角色为事实源，frontmatter primary_platform 冲突只作观测并记 debt（不改变 ok/decision）。
+
+## output (GREEN)
+
+docs/system/workspace/scripts/lifecycle/raw-reconciliation-gate.py:def frontmatter_role_observation(...) + code=frontmatter_primary_platform_conflict

@@ -41,15 +41,11 @@ check_python_yaml_or_warn() {
 }
 
 detect_repo_platforms() {
-  local project="$1" name url urls="" detected=""
-  while IFS= read -r name; do
-    [[ -n "$name" ]] || continue
-    url="$(git -C "$project" remote get-url "$name" 2>/dev/null || true)"
-    [[ -n "$url" ]] && urls+=$'\n'"$url"
-  done < <(git -C "$project" remote 2>/dev/null || true)
-  grep -qiE 'github\.com' <<<"$urls" && detected="github"
-  grep -qiE 'gitee\.com' <<<"$urls" && detected="${detected:+$detected,}gitee"
-  printf '%s\n' "$detected"
+  local project="$1"
+  # raw-20261212T045433Z §A: the platform↔remote-host mapping lives only in the
+  # adapter's handler registry. Shell used to carry its own case table here,
+  # which silently missed any newly registered platform.
+  _freely_registry_probe "$project" platforms
 }
 
 # Derive platform capability roles from the user-chosen `origin` remote
@@ -58,12 +54,36 @@ detect_repo_platforms() {
 detect_repo_platform_roles() {
   local project="$1" url="" primary=""
   url="$(git -C "$project" remote get-url origin 2>/dev/null || true)"
-  if grep -qiE 'github[.]com' <<<"$url"; then
-    primary="github"
-  elif grep -qiE 'gitee[.]com' <<<"$url"; then
-    primary="gitee"
-  fi
+  [[ -n "$url" ]] || return 0
+  primary="$(_freely_registry_probe "$project" platform-for-url "$url")"
   [[ -n "$primary" ]] || return 0
   printf 'primary=%s
 ' "$primary"
+}
+
+# Ask the adapter registry a platform-identity question.
+#   platforms        -> comma separated platforms visible from git remotes
+#   platform-for-url -> the platform whose registered host matches the URL
+# Read-only and registry-driven: callers never hold a second mapping.
+_freely_registry_probe() {
+  local project="$1" query="$2" arg="${3:-}" root
+  root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../../.." && pwd -P)"
+  python3 - "$root" "$project" "$query" "$arg" <<'PY'
+import importlib.util
+import os
+import sys
+from pathlib import Path
+
+root, project, query, arg = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+os.environ["FREELY_PROJECT_ROOT"] = project
+adapter_path = Path(root) / "docs/system/workspace/scripts/sync/platform-adapter.py"
+spec = importlib.util.spec_from_file_location("platform_adapter", adapter_path)
+mod = importlib.util.module_from_spec(spec)
+sys.modules["platform_adapter"] = mod
+spec.loader.exec_module(mod)
+if query == "platforms":
+    print(",".join(mod.detected_git_remote_platforms(project)))
+elif query == "platform-for-url":
+    print(mod.platform_for_remote(arg))
+PY
 }

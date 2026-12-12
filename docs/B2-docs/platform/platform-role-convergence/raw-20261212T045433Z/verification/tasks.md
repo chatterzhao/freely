@@ -7,17 +7,17 @@
 
 ## I-20261212T045433Z-A — §A 解析入口去重 + 平台清单配置化 + 配置键完整 + fail-closed
 
-- [ ] A1 RED：写源码级扫描测试（全仓唯一 config→roles 合并实现；逻辑层无 github/gitee 字面量），确认失败。
-- [ ] A2 RED：写 fail-closed 单元测试（声明 primary 但解析失败 / 不在 configured 集合时报错；未声明时 legacy 不变），确认失败。
-- [ ] A3 将 config→roles 合并收敛到单一 helper（`platform-adapter.role_env_with_config()` 或抽出的等价模块），`raw-reconciliation-gate.py` 不再内联第二份。
-- [ ] A4 shell 侧（`runtime/platform-roles.sh`、`worktree/pr-merge-guarded` 就地 grep）改为经同一入口取角色，不自行解析配置。
-- [ ] A5 删除 `task-lifecycle-scan.py` 的 issue id 形状平台推断与硬编码远端探测；平台探测改读 handler 注册表 / 配置。
-- [ ] A6 平台清单只在 handler 注册表实现：`detected_git_remote_platforms`、`lib/common.sh`、credentials 默认值、`issue-adopt`、`meta_scaffold` 默认 primary、`credentials-setup`、`discussion_events` 去字面量。
-- [ ] A7 `freely init` 角色 upsert 覆盖 `FREELY_CI_PLATFORM` / `FREELY_CI_REQUIRED`（现状只写 primary/intake）。
-- [ ] A8 实现 fail-closed 校验：配置声明 primary 但解析失败或不在 configured 集合时报错；未声明角色保持 legacy。
-- [ ] A9 定义 raw frontmatter `primary_platform` / `channel` 与配置角色冲突时的判定（IL1YL4 残留）。
-- [ ] A10 加源码级守卫测试并跑 GREEN；用不导出角色 env 的真实命令链路回归 legacy 行为不变。
-- [ ] A11 写 code-review + Implementation Decision Note，提交 dev 工位 commit。
+- [x] A1 RED：写源码级扫描测试（全仓唯一 config→roles 合并实现；逻辑层无 github/gitee 字面量），确认失败。
+- [x] A2 RED：写 fail-closed 单元测试（声明 primary 但解析失败 / 不在 configured 集合时报错；未声明时 legacy 不变），确认失败。
+- [x] A3 将 config→roles 合并收敛到单一 helper（`platform-adapter.role_env_with_config()` 或抽出的等价模块），`raw-reconciliation-gate.py` 不再内联第二份。
+- [x] A4 shell 侧（`runtime/platform-roles.sh`、`worktree/pr-merge-guarded` 就地 grep）改为经同一入口取角色，不自行解析配置。
+- [x] A5 删除 `task-lifecycle-scan.py` 的 issue id 形状平台推断与硬编码远端探测；平台探测改读 handler 注册表 / 配置。
+- [x] A6 平台清单只在 handler 注册表实现：`detected_git_remote_platforms`、`lib/common.sh`、credentials 默认值、`issue-adopt`、`meta_scaffold` 默认 primary、`credentials-setup`、`discussion_events` 去字面量。
+- [x] A7 `freely init` 角色 upsert 覆盖 `FREELY_CI_PLATFORM` / `FREELY_CI_REQUIRED`（现状只写 primary/intake）。
+- [x] A8 实现 fail-closed 校验：配置声明 primary 但解析失败或不在 configured 集合时报错；未声明角色保持 legacy。
+- [x] A9 定义 raw frontmatter `primary_platform` / `channel` 与配置角色冲突时的判定（IL1YL4 残留）。
+- [x] A10 加源码级守卫测试并跑 GREEN；用不导出角色 env 的真实命令链路回归 legacy 行为不变。
+- [x] A11 写 code-review + Implementation Decision Note，提交 dev 工位 commit。
 
 ## I-20261212T045433Z-B — §B adapter 写/读路径角色化 + claim 集合一致
 

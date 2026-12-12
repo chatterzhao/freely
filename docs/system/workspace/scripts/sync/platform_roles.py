@@ -70,10 +70,13 @@ def resolve_roles(
     diagnostics: list[str] = []
     if primary is not None and primary not in configured_set:
         diagnostics.append(f"FREELY_PRIMARY_PLATFORM={primary!r} is not in configured platforms")
-        # Fail safe: an unconfigured primary must not silently become a mirror
-        # of another platform. Keep role_based but let callers block on the
-        # diagnostic; the gate reports it as a configuration fact.
-        primary = None
+        # Fail closed (raw-20261212T045433Z §A): an unconfigured primary must
+        # never silently degrade to legacy all-platform mode or become a mirror
+        # of another platform. Keep it role-based with the declared value so
+        # every consumer either resolves the declared platform or blocks on the
+        # diagnostic; callers (raw-reconciliation-gate, guarded scripts) turn
+        # diagnostics into an explicit failure. Only an *absent* primary means
+        # legacy.
 
     explicit_intake = bool(str(env.get("FREELY_INTAKE_PLATFORMS") or "").strip())
     intake = _split(env.get("FREELY_INTAKE_PLATFORMS"))
