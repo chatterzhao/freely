@@ -7832,3 +7832,25 @@
 - completed_at: '2026-12-12T04:38:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083106Z/issues/I-20261210T083106Z-A.md
+
+## M-20261211T163835Z-A
+- title: fix — 稳定本地 doing 状态 + CLI + scan 合并
+- status: active
+### candidate_issues
+1. `C-20261211T163835Z-A`
+- milestone: M-20261211T163835Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T163835Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/doing-local-state/raw-20261211T163835Z/issues/I-20261211T163835Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T163835Z/candidates.md#C-20261211T163835Z-A
+### committed_issues
+1. `I-20261211T163835Z-A`
+- milestone: M-20261211T163835Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/tooling/doing-local-state/raw-20261211T163835Z/issues/I-20261211T163835Z-A.md
+### completed_issues
+1. `I-20261211T163835Z-A`
+- milestone: M-20261211T163835Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/tooling/doing-local-state/raw-20261211T163835Z/issues/I-20261211T163835Z-A.md
