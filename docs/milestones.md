@@ -7799,6 +7799,28 @@
 - completed_at: '2026-12-12T03:58:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082932Z/issues/I-20261210T082932Z-A.md
+
+## M-20261211T141643Z-A
+- title: fix — review verdict dropped 分岔 + 放弃收口命令
+- status: active
+### candidate_issues
+1. `C-20261211T141643Z-A`
+- milestone: M-20261211T141643Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T141643Z-A`
+- promoted_issue_path: docs/B2-docs/review/fork-exit/raw-20261211T141643Z/issues/I-20261211T141643Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T141643Z/candidates.md#C-20261211T141643Z-A
+### committed_issues
+1. `I-20261211T141643Z-A`
+- milestone: M-20261211T141643Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/review/fork-exit/raw-20261211T141643Z/issues/I-20261211T141643Z-A.md
+### completed_issues
+1. `I-20261211T141643Z-A`
+- milestone: M-20261211T141643Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/review/fork-exit/raw-20261211T141643Z/issues/I-20261211T141643Z-A.md
 ## M-20261210T082947Z-A
 - title: fix — 面向宿主项目的 AGENTS 模板与绝对路径清理
 - status: active
@@ -8030,3 +8052,91 @@
 - completed_at: '2026-12-12T05:28:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/credentials-contract/raw-20261210T083301Z/issues/I-20261210T083301Z-A.md
+
+## M-20261212T054514Z-A
+- title: fix — gitee close 失败可操作诊断
+- status: active
+### candidate_issues
+1. `C-20261212T054514Z-A`
+- milestone: M-20261212T054514Z-A
+- status: promoted
+- promoted_issue_id: `I-20261212T054514Z-A`
+- promoted_issue_path: docs/B2-docs/platform/gitee-close-guidance/raw-20261212T054514Z/issues/I-20261212T054514Z-A.md
+- source_candidate: docs/B1-docs/raw-20261212T054514Z/candidates.md#C-20261212T054514Z-A
+### committed_issues
+1. `I-20261212T054514Z-A`
+- milestone: M-20261212T054514Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/gitee-close-guidance/raw-20261212T054514Z/issues/I-20261212T054514Z-A.md
+### completed_issues
+1. `I-20261212T054514Z-A`
+- milestone: M-20261212T054514Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/gitee-close-guidance/raw-20261212T054514Z/issues/I-20261212T054514Z-A.md
+
+## M-20261212T055405Z-A
+- title: fix — 非 pass review helper 定义前置
+- status: active
+### candidate_issues
+1. `C-20261212T055405Z-A`
+- milestone: M-20261212T055405Z-A
+- status: promoted
+- promoted_issue_id: `I-20261212T055405Z-A`
+- promoted_issue_path: docs/B2-docs/review/helper-order/raw-20261212T055405Z/issues/I-20261212T055405Z-A.md
+- source_candidate: docs/B1-docs/raw-20261212T055405Z/candidates.md#C-20261212T055405Z-A
+### committed_issues
+1. `I-20261212T055405Z-A`
+- milestone: M-20261212T055405Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/review/helper-order/raw-20261212T055405Z/issues/I-20261212T055405Z-A.md
+### completed_issues
+1. `I-20261212T055405Z-A`
+- milestone: M-20261212T055405Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/review/helper-order/raw-20261212T055405Z/issues/I-20261212T055405Z-A.md
+
+## M-20261211T164925Z-A
+- title: fix — 角色单一真源守卫 + init-only
+- status: active
+### candidate_issues
+1. `C-20261211T164925Z-A`
+- milestone: M-20261211T164925Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T164925Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/role-single-source/raw-20261211T164925Z/issues/I-20261211T164925Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T164925Z/candidates.md#C-20261211T164925Z-A
+### committed_issues
+1. `I-20261211T164925Z-A`
+- milestone: M-20261211T164925Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/role-single-source/raw-20261211T164925Z/issues/I-20261211T164925Z-A.md
+### completed_issues
+1. `I-20261211T164925Z-A`
+- milestone: M-20261211T164925Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/role-single-source/raw-20261211T164925Z/issues/I-20261211T164925Z-A.md
+
+## M-20261211T165154Z-A
+- title: fix — create_pr 顶层 role-aware
+- status: active
+### candidate_issues
+1. `C-20261211T165154Z-A`
+- milestone: M-20261211T165154Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T165154Z-A`
+- promoted_issue_path: docs/B2-docs/platform/adapter-write-roles/raw-20261211T165154Z/issues/I-20261211T165154Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T165154Z/candidates.md#C-20261211T165154Z-A
+### committed_issues
+1. `I-20261211T165154Z-A`
+- milestone: M-20261211T165154Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/adapter-write-roles/raw-20261211T165154Z/issues/I-20261211T165154Z-A.md
+### completed_issues
+1. `I-20261211T165154Z-A`
+- milestone: M-20261211T165154Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/adapter-write-roles/raw-20261211T165154Z/issues/I-20261211T165154Z-A.md

@@ -71,6 +71,13 @@ def _report_platform_statuses(results: object) -> None:
         detail = item.get("error", "")
         suffix = f" ({detail})" if detail else ""
         print(f"[raw-lifecycle] close {platform}: {status}{suffix}", file=sys.stderr)
+        # raw-20261212T054514Z: surface the platform-aware diagnosis so an
+        # operator can tell "issue absent" from "already closed" without
+        # guessing (the bare gitee 404 was previously an empty string).
+        guidance = item.get("guidance", "")
+        if guidance:
+            for line in str(guidance).splitlines():
+                print(f"[raw-lifecycle]   {line}", file=sys.stderr)
 
 
 # The platform close reason is a property of the LOCAL terminal phase, not of

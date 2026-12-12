@@ -299,6 +299,14 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/worktree/pr-abandon.py",
+      "target": "bin/pr-abandon",
+      "sha256": "570d7ac7ce2418aebb876a46fd96b1b6c85d0de1233df17db66e4e3730e10200",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-create-guarded",
       "target": "bin/pr-create-guarded",
       "sha256": "3a2bc4581b854d26f424f56da46b183dcc54fda3ec1ab509f7e03a9889cb172f",
@@ -317,7 +325,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-review-guarded",
       "target": "bin/pr-review-guarded",
-      "sha256": "87af6f18e381ab4be7997b9f3046e513e56da862371d3120efeeb691522c61e4",
+      "sha256": "53991f3914040e4ae7003d259d53e705e435a4649d5484b3d576317b7ca45a50",
       "mode": "delegate",
       "note": "exec projection"
     },

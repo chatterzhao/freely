@@ -1202,7 +1202,15 @@ class GiteeHandler(PlatformHandler):
         if comment_body:
             args += ["--comment", comment_body]
         r = self._run(*args)
-        return {"status": "closed" if r.returncode == 0 else "error"}
+        if r.returncode == 0:
+            return {"status": "closed"}
+        # raw-20261212T054514Z: never drop the raw CLI error (HTTP 404 etc).
+        # gitee 404 is ambiguous (absent vs already closed) -> give an
+        # executable all-states probe so the operator can tell which.
+        raw_error = (r.stderr or r.stdout or "").strip()[:200]
+        result = {"status": "error", "error": raw_error or "gitee close failed"}
+        result["guidance"] = gitee_close_guidance(str(issue_number), raw_error)
+        return result
 
     def add_comment(self, issue_number, comment_body):
         r = self._run("comment", issue_number, "--body", comment_body)
@@ -2108,6 +2116,27 @@ def release_doing(raw_key: str, *, human_authorized: bool = False, reason: str =
             "reason": str(reason)}
 
 
+def gitee_close_guidance(issue_number: str, error: str = "") -> str:
+    """raw-20261212T054514Z: actionable diagnosis for a failed gitee close.
+
+    Gitee `PATCH /issues/{n}` returns 404 both when the issue does not exist
+    and when it is already closed/removed; the bare 404 is not actionable.
+    Gitee v5 `list` WITHOUT --state returns issues of ALL states, so it is the
+    right probe for "absent vs already closed". Keep the probe commands here
+    (single source) so CLI and issue-sync never drift.
+    """
+    repo = os.environ.get("GITEE_REPO", "zhaoquan/freely")
+    lines = [
+        f"gitee 副本 {issue_number} 关闭失败：{error or '(无原始错误)'}",
+        "请用以下命令自查（不传 state 会返回 open+closed 全部状态）：",
+        f"  python3 docs/system/workspace/scripts/runtime/gitee-issue.py --repo {repo} list --state '' --per-page 100 --page 1 | grep {issue_number}",
+        f"  python3 docs/system/workspace/scripts/runtime/gitee-issue.py --repo {repo} get {issue_number}",
+        "- 查无此 issue：平台副本已被删除/迁移 → 同步本地 platform_ids 到真实副本后重试 issue-sync。",
+        "- state=closed：平台已是关闭态 → 同步本地 platform_state=closed 后重试。",
+    ]
+    return "\n".join(lines)
+
+
 def close_issue(local_id: str, platform_ids: dict = None, close_reason: str = "", comment_body: str = "") -> dict[str, dict]:
     required, optional = _issue_write_targets(platform_ids)
     results = {}
@@ -2849,7 +2878,18 @@ def fetch_pr(platform: str, pr_number: str) -> dict:
 
 
 def create_pr(branch: str, base: str = "develop", title: str = "", body: str = "") -> dict:
-    return {h.name: _safe(h.create_pr, branch, base, title, body) for h in _handlers()}
+    # raw-20261211T165154Z: PR creation is a primary-only code action. With
+    # capability roles, never open a PR on the intake platform (API writes are
+    # not gated by git pushurl). Legacy (no primary) keeps all-platform behaviour.
+    configured = configured_platforms()
+    roles = resolve_roles(configured, role_env_with_config())
+    handlers = _handlers()
+    if roles.primary:
+        targets = [h for h in handlers if h.name == roles.primary]
+        if not targets:
+            return {"status": "error", "error": f"primary platform {roles.primary} has no handler"}
+        handlers = targets
+    return {h.name: _safe(h.create_pr, branch, base, title, body) for h in handlers}
 
 
 def pr_create_with_claim(raw_key: str, branch: str, base: str, title: str, body: str,

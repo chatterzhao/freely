@@ -1,0 +1,23 @@
+# Candidates — raw-20261212T054514Z
+## C-20261212T054514Z-A: 保留 gitee close 原始错误 + 全状态排查引导
+- candidate_format_version: v2
+- title: gitee primary 时 close 失败保留 HTTP 404 并打印 list --state '' 自查命令
+- status: promoted
+- decision_reason: 空错误无法区分 nonexistent vs already-closed，反复阻塞合并。
+- next_action: B2 → 测试 → pr-create
+- revisit_trigger: 无
+- acceptance_criteria:
+  - GiteeHandler.close_issue 失败保留 r.stderr（HTTP 404）于 error 字段，附加 guidance 字段
+  - gitee_close_guidance 含 list --state '' --per-page 100 + get + 不存在/已closed 说明
+  - _report_platform_statuses 打印 guidance 行
+  - test-gitee-close-guidance 11 ok + 真实 close IL28LJ 端到端
+- promotion_gate: B1 判定继续；不放宽 fail-closed。
+- open_questions: []
+- design_verdict: 诊断缺口
+- anchor_refs:
+  - docs/system/workspace/scripts/sync/platform-adapter.py:1200
+  - docs/system/workspace/scripts/lifecycle/raw_lifecycle_effects.py
+- promoted_issue_id: I-20261212T054514Z-A
+- promoted_issue_path: docs/B2-docs/platform/gitee-close-guidance/raw-20261212T054514Z/issues/I-20261212T054514Z-A.md
+- milestone: M-20261212T054514Z-A
+- session_refs: []

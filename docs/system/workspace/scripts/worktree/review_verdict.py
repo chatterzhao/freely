@@ -23,12 +23,21 @@ import re
 import sys
 from pathlib import Path
 
-VALID = {"pass", "fail", "needs_changes"}
+VALID = {"pass", "fail", "needs_changes", "dropped"}
+
+# raw-20261211T141643Z: only `pass` authorizes merge. `dropped` is a
+# non-blocking fork (abandon path), never a merge authorization.
+def is_passing(verdict: str) -> bool:
+    return verdict == "pass"
+
+
+def is_abandoned(verdict: str) -> bool:
+    return verdict == "dropped"
 VERDICT_LINE = re.compile(r"^\s*[-*+]?\s*verdict\s*:\s*(.+?)\s*$", re.IGNORECASE)
 
 
 def parse_verdict(text: str) -> str:
-    """Return pass / fail / needs_changes / unknown (first declaration wins)."""
+    """Return pass / fail / needs_changes / dropped / unknown (first wins)."""
     for line in text.splitlines():
         match = VERDICT_LINE.match(line)
         if not match:
