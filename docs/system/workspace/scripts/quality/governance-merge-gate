@@ -509,6 +509,31 @@ def _fail_no_common_ancestor(base: str, head: str) -> None:
     sys.exit(1)
 
 
+def _normalize_range(rng: str) -> str:
+    """raw-20261211T174336Z: normalize a two-dot `A..B` range to
+    `merge-base(A,B)..B`.
+
+    `git diff A..B` compares the two trees; when B (the fix branch) lags
+    behind A (develop), files upstream EDITED appear in the diff as reverse
+    changes and get mis-attributed to this branch (e.g. 'dropped but contains
+    code'). Using the merge-base as the diff left side makes the gate see
+    only commits introduced on B. Three-dot `A...B` is left untouched (git
+    already treats it as merge-base). Fail-open to the original range if a
+    merge-base cannot be computed; changed_paths_from_args has its own
+    no-common-ancestor fallback.
+    """
+    if not rng or "..." in rng:
+        return rng
+    parts = rng.split("..", 1)
+    if len(parts) != 2 or not parts[0] or not parts[1]:
+        return rng
+    try:
+        mb = git("merge-base", parts[0].strip(), parts[1].strip()).strip()
+    except subprocess.CalledProcessError:
+        return rng
+    return f"{mb}..{parts[1].strip()}" if mb else rng
+
+
 def changed_paths_from_args(args: argparse.Namespace) -> List[str]:
     if args.staged:
         output = git("diff", "--cached", "--name-only", "--diff-filter=ACMR")
@@ -1240,6 +1265,9 @@ def main() -> int:
         args.skip_ibm_gate = True
     USE_STAGED_VIEW = bool(args.staged)
     if args.range:
+        # raw-20261211T174336Z: gate diff must reflect only this branch's
+        # changes, never upstream edits reverse-diffed from a lagging HEAD.
+        args.range = _normalize_range(args.range)
         USE_RANGE_VIEW = True
         RANGE_SOURCE_REF = args.range.split("...")[-1].split("..")[-1]
 
