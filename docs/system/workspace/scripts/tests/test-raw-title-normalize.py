@@ -150,9 +150,9 @@ def test_linked_issue_is_never_normalised(module):
         "# I-20260101T000000Z-C: 讨论入口\n"
     )
     records = {
-        "42": {"platform": "github", "title": "[I-20260101T000000Z-C] 讨论入口",
+        "42": {"platform": "github", "title": "[I-20260101T000000Z-C]: 讨论入口",
                "body": body, "state": "OPEN"},
-        "IKV9ZK": {"platform": "gitee", "title": "[I-20260101T000000Z-C] 讨论入口",
+        "IKV9ZK": {"platform": "gitee", "title": "[I-20260101T000000Z-C]: 讨论入口",
                    "body": body, "state": "OPEN"},
     }
     fake = FakeAdapter(records)

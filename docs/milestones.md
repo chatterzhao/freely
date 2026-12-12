@@ -1,3 +1,21 @@
+## M-20261210T050107Z-A
+- title: fix — linked I-* 平台标题统一为 `[I-*]: <纯标题>`
+- status: active
+### candidate_issues
+1. `C-20261210T050107Z-A`
+- milestone: M-20261210T050107Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T050107Z-A`
+- promoted_issue_path: docs/B2-docs/platform/issue-parity/raw-20261210T050107Z/issues/I-20261210T050107Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T050107Z/candidates.md#C-20261210T050107Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T050107Z-A`
+- milestone: M-20261210T050107Z-A
+- status: completed
+- completed_at: '2026-12-11T08:05:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/issue-parity/raw-20261210T050107Z/issues/I-20261210T050107Z-A.md
 ## M-20261210T083121Z-A
 - title: fix — 占位直接写入产物
 - status: active
