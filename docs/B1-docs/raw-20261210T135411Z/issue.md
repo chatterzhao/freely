@@ -14,12 +14,12 @@ canonical_issue_path: docs/B2-docs/platform/pr-gate-intake-unreachable/raw-20261
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T13:54:11Z'
-updated_at: '2026-12-12T17:50:00Z'
+updated_at: '2026-12-12T09:40:47Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261210T135411Z-A
 source_candidate: ''
