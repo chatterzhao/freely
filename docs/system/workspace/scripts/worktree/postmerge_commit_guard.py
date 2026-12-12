@@ -86,6 +86,17 @@ def classify(root: str, branch: str, target: str) -> dict:
             continue
         cherry_map[line[2:].strip()] = line[0] == "-"
 
+    # raw-20261211T071653Z: tree-level equivalence fallback. A branch left
+    # behind by a parallel/cross-device merge can carry merge commits whose
+    # tree is IDENTICAL to the target's (git diff target..branch is empty).
+    # `git cherry` cannot see merge commits, so patch-id comparison marks them
+    # NOT-EQUIV and wt-close refuses a zero-loss discard forever. When the two
+    # trees match there is no content to lose: treat every appended commit as
+    # equivalent and record the tree hashes as evidence.
+    target_tree = out(root, "rev-parse", f"{target}^{{tree}}")
+    branch_tree = out(root, "rev-parse", f"{branch}^{{tree}}")
+    tree_equivalent = bool(target_tree) and target_tree == branch_tree
+
     commits = []
     shas = out(root, "rev-list", f"{target}..{branch}").splitlines()
     for sha in shas:
@@ -95,17 +106,19 @@ def classify(root: str, branch: str, target: str) -> dict:
         is_merge = len(parents.split()) >= 2
         subject = out(root, "show", "-s", "--format=%s", sha)
         # Merge commits and empty commits are absent from `git cherry`; treat
-        # them conservatively as NOT equivalent so a discard can never lose
-        # conflict resolutions or other unique content.
-        equivalent = (not is_merge) and cherry_map.get(sha, False)
+        # them conservatively as NOT equivalent UNLESS the whole tree matches
+        # the target (zero content loss).
+        equivalent = tree_equivalent or ((not is_merge) and cherry_map.get(sha, False))
         commits.append({
             "sha": sha,
             "subject": subject,
             "is_merge": is_merge,
             "equivalent_in_develop": equivalent,
+            "equivalence_basis": "tree_identical" if tree_equivalent else "patch_id",
         })
 
-    all_equivalent = all(c["equivalent_in_develop"] for c in commits) if commits else True
+    all_equivalent = (tree_equivalent or
+                      (all(c["equivalent_in_develop"] for c in commits) if commits else True))
     scenario = ("post_merge_additions" if has_merge else
                 "superseded_by_foreign_merge" if foreign_merge else "never_merged")
 
@@ -125,6 +138,9 @@ def classify(root: str, branch: str, target: str) -> dict:
         "scenario": scenario,
         "commits": commits,
         "all_equivalent": all_equivalent,
+        "target_tree": target_tree,
+        "branch_tree": branch_tree,
+        "tree_equivalent": tree_equivalent,
         "allow_discard": allow_discard,
     }
 
