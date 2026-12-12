@@ -1,0 +1,5 @@
+  ok   linked title uses colon and no inner ID (got '[I-20260101T000000Z-A]: plain title')
+  ok   legacy inner ID is stripped (got '[I-20260101T000000Z-A]: plain title')
+  ok   raw branch contract unchanged (got '[RAW-20260101T000000Z] plain title')
+  ok   scaffold_linked frontmatter declares issue_title: <plain title>
+SUMMARY: 4 ok, 0 failed

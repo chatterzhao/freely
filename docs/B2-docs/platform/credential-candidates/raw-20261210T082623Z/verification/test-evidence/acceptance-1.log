@@ -1,0 +1,7 @@
+[RED] python3 docs/system/workspace/scripts/tests/unit/test-platform-credentials-windows-candidates.py --root .
+FAIL: Windows APPDATA credential discovered (GITEE_ACCESS_TOKEN present=False)
+rc=1
+
+[GREEN] python3 docs/system/workspace/scripts/tests/unit/test-platform-credentials-windows-candidates.py --root .
+ok: Windows APPDATA credential discovered (GITEE_ACCESS_TOKEN present=True)
+rc=0

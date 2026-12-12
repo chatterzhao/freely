@@ -1305,9 +1305,17 @@ validate_project_branch_names() {
     log_error "freely 支持: fix/raw-{ts}-{slug}  feature/raw-{ts}-{slug}  hotfix/*  test-pre-merge-*  develop  main"
     log_error ""
     if grep -qx "master" <<< "$bad_branches"; then
-      log_error "检测到 git 默认分支 master：freely 主仓只支持 main。最简修复（在终端执行）:"
-      log_error "  git -C "$repo_root" branch -m master main"
-      log_error "确认无影响后再重新运行 freely init。"
+      # raw-20261210T082656Z: a remote-only master (e.g. Gitee default branch)
+      # cannot be renamed locally; do not print a command that is guaranteed
+      # to fail. Gate strength is unchanged — we only fix the hint.
+      if git -C "$repo_root" show-ref --verify --quiet refs/heads/master; then
+        log_error "检测到本地 git 默认分支 master：freely 主仓只支持 main。最简修复（在终端执行）:"
+        log_error "  git -C \"$repo_root\" branch -m master main"
+        log_error "确认无影响后再重新运行 freely init。"
+      else
+        log_error "master 仅存在于远端（如 remotes/gitee/master），本地无此分支，无法用 git branch -m 重命名。"
+        log_error "请在平台侧把默认分支改为 main，或在本地创建 main 并重新 init；门禁强度不变。"
+      fi
       log_error ""
     fi
     log_error "修复步骤（将旧分支转为合规工位）:"
@@ -21234,6 +21242,12 @@ REASON_GATE
   project="$(resolve_project_or_fail "$project" 1)"
   check_python_yaml_or_warn
   [[ -d "$project" ]] || { log_error "project not found: $project"; exit 1; }
+  # raw-20261210T082641Z: in --auto mode materialize templates BEFORE the
+  # existence check so a greenfield project can bootstrap. Helper lives in
+  # bin/ to keep the runtime line budget (net line reduction).
+  if [[ "$auto_mode" == "true" ]]; then
+    "$SELF_ROOT/bin/init-materialize-templates" "$SELF_ROOT" "$project" "$intent" "$constitution" "$force" "true"
+  fi
   [[ -f "$intent" ]] || { log_error "intent file not found: $intent"; exit 1; }
   [[ -f "$constitution" ]] || { log_error "constitution file not found: $constitution"; exit 1; }
   validate_project_branch_names "$project"
@@ -21561,17 +21575,16 @@ SDK_HELP
   fi
 
   # ── Agent table template ──────────────────────────────────
-  # Always release agent-table.toml (not .example) — it is the
-  # active config file.  Slots use placeholder values pointing
-  # users to create matching ~/.ai-auth/ subfolders.
+  # raw-20261210T082932Z: placeholders are NOT a valid active config.
+  # Release as .example so doctor/harness-status report "unconfigured".
   local _at_src="$SELF_ROOT/templates/agent-table.toml.example"
-  local _at_dst="$project/.freely/agent-table.toml"
+  local _at_dst="$project/.freely/agent-table.toml.example"
   if [[ -f "$_at_src" ]]; then
     if [[ -f "$_at_dst" ]]; then
-      log_info "agent-table.toml already exists, skipping"
+      log_info "agent-table.toml.example already exists, skipping"
     else
       cp "$_at_src" "$_at_dst"
-      log_info "agent-table.toml created — edit slot values to match ~/.ai-auth/ subfolders"
+      log_info "agent-table.toml.example created — copy to agent-table.toml and edit slot values to match ~/.ai-auth/ subfolders"
     fi
   fi
 
@@ -21648,23 +21661,10 @@ EOF
     log_info ".gitignore: .freely/ appended to existing file"
   fi
 
-  # ── Copy project templates to docs/ ──
-  local template_dir="$SELF_ROOT/templates"
-  if [[ -d "$template_dir" ]]; then
-    for tmpl in "$template_dir"/*.md.template; do
-      [[ -f "$tmpl" ]] || continue
-      base_name="${tmpl##*/}"
-      target_name="${base_name%.template}"
-      target_file="$project/docs/$target_name"
-      if [[ -f "$target_file" && "$force" != "true" ]]; then
-        log_info "skip: $target_file already exists (use --force to overwrite)"
-      else
-        cp "$tmpl" "$target_file"
-        project_dir_name="$(basename "$project")"
-        sed -i.bak "s/\$(project_name)/$project_dir_name/g" "$target_file"; rm -f "$target_file.bak"
-        log_info "created: $target_file from template"
-      fi
-    done
+  # raw-20261210T082641Z: template materialization is in bin/. In --auto mode
+  # it already ran before validation; otherwise run it here as before.
+  if [[ "$auto_mode" != "true" ]]; then
+    "$SELF_ROOT/bin/init-materialize-templates" "$SELF_ROOT" "$project" "$intent" "$constitution" "$force" "false"
   fi
 
   # Initialize freely.db via daemon (handles all tables including a2a_tasks)
@@ -21699,9 +21699,8 @@ EOF
   echo "┌─ 下一步 ──────────────────────────────────────────────┐"
   echo "│  config.toml 已就绪（含自动填入的项目路径）              │"
   echo "│                                                        │"
-  echo "│  1. 请编辑 .freely/config.toml，检查并补充必要配置:      │"
-  echo "│    vim .freely/config.toml"
-  echo "│    至少需确认: FREELY_REPO_PLATFORMS"
+  echo "│  1. 路径与平台已自动填入 .freely/config.toml；如需调整:  │"
+  echo "│    vim .freely/config.toml  (模板见 .freely/config.toml.example)"
   echo "│                                                        │"
   echo "│  2. AI 工具通过 agent-table.toml 配置（非 config.toml):  │"
   echo "│    编辑 .freely/agent-table.toml 设置各 role 的 slot:     │"

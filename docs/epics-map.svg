@@ -86,6 +86,8 @@
   <rect id="epic-config" x="35" y="618" width="730" height="116" fill="#f5f5f5" stroke="#616161" stroke-width="2" rx="4"/>
   <rect id="story-platform-roles" x="55" y="726" width="690" height="18" fill="#fff" stroke="#616161" stroke-width="1" rx="2"/>
   <text x="65" y="739" fill="#333">platform-roles</text>
+  <rect id="story-config-upsert-preserve" x="55" y="708" width="690" height="18" fill="#fff" stroke="#616161" stroke-width="1" rx="2"/>
+  <text x="65" y="721" fill="#333">config-upsert-preserve</text>
   <text x="50" y="634" font-size="14" font-weight="bold" fill="#616161">config</text>
   <rect id="story-agent-working-correct-slot" x="55" y="644" width="690" height="18" fill="#fff" stroke="#616161" stroke-width="1" rx="2"/>
   <text x="65" y="657" fill="#333">agent-working-correct-slot</text>
@@ -179,6 +181,12 @@
   <text x="50" y="1256" font-size="14" font-weight="bold" fill="#1565c0">git-worktree</text>
   <rect id="story-branch-pr" x="55" y="1266" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
   <text x="65" y="1279" fill="#333">branch-pr</text>
+  <rect id="story-pr-review-env-selfcheck" x="55" y="1275" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
+  <text x="65" y="1288" fill="#333">pr-review-env-selfcheck</text>
+  <rect id="story-branch-gate-remote-master" x="55" y="1269" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
+  <text x="65" y="1282" fill="#333">branch-gate-remote-master</text>
+  <rect id="story-pr-create-gate-base" x="55" y="1272" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
+  <text x="65" y="1285" fill="#333">pr-create-gate-base</text>
   <rect id="story-closeout" x="55" y="1284" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
   <text x="65" y="1297" fill="#333">closeout</text>
   <rect id="story-worktree-exclusive-ownership-and-promotion-lease-governance" x="55" y="1302" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
@@ -464,6 +472,8 @@
   <rect id="story-issue-lifecycle-disposition-guidance" x="55" y="3468" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>
   <text x="65" y="3481" fill="#333">issue-lifecycle-disposition-guidance</text>
   <rect id="epic-platform" x="35" y="3484" width="730" height="188" fill="#e1f5fe" stroke="#0277bd" stroke-width="2" rx="4"/>
+  <rect id="story-gitee-pr-close" y="3670" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3683" fill="#333">gitee-pr-close</text>
   <rect id="story-gitee-search-fallback" y="3668" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3681" fill="#333">gitee-search-fallback</text>
   <rect id="story-doing-claims" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
@@ -477,6 +487,8 @@
   <text x="65" y="3673" fill="#333">external-issue-adoption</text>
   <rect id="story-b0-platform-issue-broad-search" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3673" fill="#333">b0-platform-issue-broad-search</text>
+  <rect id="story-issue-body-truncation-warning" x="55" y="3522" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3535" fill="#333">issue-body-truncation-warning</text>
   <rect id="story-github-rest-fallback" x="55" y="3510" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3523" fill="#333">github-rest-fallback</text>
   <rect id="story-github-adapter" x="55" y="3642" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
@@ -507,6 +519,8 @@
   <text x="65" y="3671" fill="#333">platform-roles-remote-resolution</text>
   <rect id="story-platform-roles" x="55" y="3658" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3671" fill="#333">platform-roles</text>
+  <rect id="story-adapter-roles-config-env" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3673" fill="#333">adapter-roles-config-env</text>
   <rect id="story-pr-adoption" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3673" fill="#333">pr-adoption</text>
   <rect id="story-pr-claim-doing" x="55" y="3672" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
@@ -764,6 +778,8 @@
   <text x="65" y="5461" fill="#333">doctor-db-rpc-diagnosis</text>
   <rect id="story-init-fresh-project-no-rawkey" x="55" y="5450" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>
   <text x="65" y="5463" fill="#333">init-fresh-project-no-rawkey</text>
+  <rect id="story-init-next-steps" x="55" y="5452" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>
+  <text x="65" y="5465" fill="#333">init-next-steps</text>
   <rect id="story-init-acp-binary-detect" x="55" y="5452" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>
   <text x="65" y="5465" fill="#333">init-acp-binary-detect</text>
   <text x="50" y="5416" font-size="14" font-weight="bold" fill="#455a64">cli</text>
@@ -795,6 +811,8 @@
   <text x="65" y="5335" fill="#333">meta-scaffold</text>
   <rect id="story-pr-lifecycle-roles" x="55" y="3660" width="690" height="18" fill="#fff" stroke="#ad1457" stroke-width="1" rx="2"/>
   <text x="65" y="3673" fill="#333">pr-lifecycle-roles</text>
+  <rect id="story-commands-exec-bit" x="55" y="5344" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
+  <text x="65" y="5357" fill="#333">commands-exec-bit</text>
   <rect id="story-gitee-primary-merge-gates" x="55" y="4473" width="690" height="18" fill="#fff" stroke="#00695c" stroke-width="1" rx="2"/>
   <text x="65" y="4486" fill="#333">gitee-primary-merge-gates</text>
 <rect id="epic-governance" x="35" y="5500" width="730" height="60" fill="#e8eaf6" stroke="#283593" stroke-width="2" rx="4"/>
@@ -804,4 +822,10 @@
 
   <rect id="story-platform-sync-batch" x="55" y="5456" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="5469" fill="#333">platform-sync-batch</text>
+  <rect id="story-credential-candidates" x="55" y="3665" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="3678" fill="#333">credential-candidates</text>
+  <rect id="epic-packaging" x="35" y="5600" width="730" height="60" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" rx="4"/>
+  <text x="50" y="5616" font-size="14" font-weight="bold" fill="#1565c0">packaging</text>
+  <rect id="story-package-output-only" x="55" y="5626" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
+  <text x="65" y="5639" fill="#333">package-output-only</text>
 </svg>
