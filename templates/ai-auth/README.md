@@ -22,20 +22,24 @@ The slot directory name, `.zshrc` alias, and `config.toml` agent-table slot name
 | Claude (claude-code) | `apikey` | `claude-apikey-personal` |
 | Codex | `account` | `codex-account-work` |
 | OpenCode | `apikey` | `opencode-apikey-default` |
+| Cline | `apikey` | `cline-apikey-default` |
 
 ### 2. Copy & Customize
 
 ```bash
 # Claude API key example
 cp -r templates/ai-auth/claude-apikey-EXAMPLE ~/.ai-auth/claude-apikey-personal
+mv ~/.ai-auth/claude-apikey-personal/settings.json.example ~/.ai-auth/claude-apikey-personal/settings.json
 # Edit settings.json, replace your-apikey with your real key
 
 # Codex account example
 cp -r templates/ai-auth/codex-account-EXAMPLE ~/.ai-auth/codex-account-work
+mv ~/.ai-auth/codex-account-work/config.toml.example ~/.ai-auth/codex-account-work/config.toml
 # Edit config.toml, replace your-apikey
 
 # OpenCode example
 cp -r templates/ai-auth/opencode-apikey-EXAMPLE ~/.ai-auth/opencode-apikey-default
+mv ~/.ai-auth/opencode-apikey-default/settings.json.example ~/.ai-auth/opencode-apikey-default/settings.json
 # Set OPENCODE_API_KEY in your environment
 ```
 

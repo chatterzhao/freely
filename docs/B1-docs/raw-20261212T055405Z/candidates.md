@@ -1,0 +1,21 @@
+# Candidates — raw-20261212T055405Z
+## C-20261212T055405Z-A: helper 定义移到调用之前
+- candidate_format_version: v2
+- title: 把 _write_nonpass_review_doc 定义移到 manual_required/fail 调用点之前
+- status: promoted
+- decision_reason: bash 必须先定义后调用，否则 ACP 回退路径必崩。
+- next_action: B2 → 测试 → full 流程
+- revisit_trigger: 无
+- acceptance_criteria:
+  - 定义行号 < 两调用行号
+  - 动态 source helper 调用 rc=0、无 command not found、写出 verdict=manual_required 文档
+  - test-review-nonpass-helper-order 7 ok；manual-review-round-budget 回归过
+- promotion_gate: B1 判定继续；不改门禁。
+- open_questions: []
+- design_verdict: 实现顺序 bug
+- anchor_refs:
+  - docs/system/workspace/scripts/worktree/pr-review-guarded
+- promoted_issue_id: I-20261212T055405Z-A
+- promoted_issue_path: docs/B2-docs/review/helper-order/raw-20261212T055405Z/issues/I-20261212T055405Z-A.md
+- milestone: M-20261212T055405Z-A
+- session_refs: []

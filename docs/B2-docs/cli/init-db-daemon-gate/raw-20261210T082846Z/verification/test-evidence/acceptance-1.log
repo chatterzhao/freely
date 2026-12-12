@@ -1,0 +1,12 @@
+# Test evidence: I-20261210T082846Z-A
+- test_command: python3 docs/system/workspace/scripts/tests/unit/test-init-db-daemon-gate-01.py
+
+## RED (baseline HEAD)
+[FAIL] AT-001-db-gate: no failure branch after polling
+[FAIL] AT-002-no-unconditional-complete: gate precedes init complete
+SUMMARY: 0 ok, 2 failed
+
+## GREEN (after fix)
+[ok] AT-001-db-gate: DB daemon readiness gate present
+[ok] AT-002-no-unconditional-complete: gate precedes init complete
+SUMMARY: 2 ok, 0 failed

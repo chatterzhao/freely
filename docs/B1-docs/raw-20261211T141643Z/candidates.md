@@ -1,0 +1,24 @@
+# Candidates — raw-20261211T141643Z
+## C-20261211T141643Z-A: verdict 加 dropped 分岔 + 放弃收口命令
+- candidate_format_version: v2
+- title: dropped verdict + pr-abandon 命令（关 PR + 归档 + 置 dropped + 删分支）
+- status: promoted
+- decision_reason: 放弃只能人工 force，未合并 tip 不可恢复；PR 长期 open，scan/人无法判状态。
+- next_action: B2 → 测试 → pr-create
+- revisit_trigger: 无
+- acceptance_criteria:
+  - review_verdict.py VALID 含 dropped，is_passing 仅 pass
+  - pr-abandon.py：--reason 必填、dry-run、关闭 PR fail-closed、先归档后删分支
+  - raw/I-* 置 dropped + closeout_note（含 reason + archived ref）
+  - dispatch 注册；test-pr-abandon 11 ok；test-verdict-contract 13 ok（727 文档全解析）
+- promotion_gate: B1 判定继续；不放宽 pass-only 门禁。
+- open_questions: []
+- design_verdict: 能力缺口
+- anchor_refs:
+  - docs/system/workspace/scripts/worktree/review_verdict.py
+  - docs/system/workspace/scripts/worktree/pr-abandon.py
+  - docs/system/workspace/scripts/sync/platform-adapter.py (close-pr, 141830Z)
+- promoted_issue_id: I-20261211T141643Z-A
+- promoted_issue_path: docs/B2-docs/review/fork-exit/raw-20261211T141643Z/issues/I-20261211T141643Z-A.md
+- milestone: M-20261211T141643Z-A
+- session_refs: []

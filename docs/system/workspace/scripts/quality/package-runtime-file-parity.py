@@ -78,6 +78,30 @@ def _tracked_top_level_files(root: Path) -> list[str]:
     )
 
 
+def _tracked_workspace_subdir_files(root: Path, subdir: Path) -> list[str]:
+    """Tracked files inside a workspace SUBDIRECTORY (e.g. tools/).
+
+    `_tracked_top_level_files` deliberately ignores directories; runtime code
+    may nevertheless reference a literal path inside one (paths.sh ->
+    docs/system/workspace/tools/tool-registry.toml). Such files must also be
+    covered by the allowlist or a clean install loses them silently
+    (raw-20261210T081913Z). Falls back to the filesystem in installed state.
+    """
+    try:
+        result = subprocess.run(
+            ["git", "ls-files", str(subdir)],
+            cwd=str(root), capture_output=True, text=True, timeout=15,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        result = None
+    if result is not None and result.returncode == 0 and result.stdout.strip():
+        return sorted(p for p in result.stdout.splitlines() if p.startswith(str(subdir) + "/"))
+    directory = root / subdir
+    if not directory.is_dir():
+        return []
+    return sorted(f"{subdir}/{p.name}" for p in directory.iterdir() if p.is_file())
+
+
 def _runtime_text(root: Path, self_path: Path) -> str:
     chunks: list[str] = []
     for rel in RUNTIME_DIRS:
@@ -129,6 +153,16 @@ def check(root: Path) -> tuple[list[str], list[str], list[str]]:
             referenced.append(rel)
             if rel not in allow:
                 undeclared.append(rel)
+
+    # Subdirectory files referenced by literal runtime paths must likewise be
+    # covered — but by either an explicit file entry or a directory entry.
+    subdir_files = _tracked_workspace_subdir_files(root, WORKSPACE / "tools")
+    for rel in subdir_files:
+        if Path(rel).name not in text and rel not in text:
+            continue
+        referenced.append(rel)
+        if not any(rel == entry or rel.startswith(entry + "/") for entry in allow):
+            undeclared.append(rel)
     return referenced, undeclared, top_files
 
 

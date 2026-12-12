@@ -1,0 +1,14 @@
+=== 054514Z gitee close guidance ===
+  [ok] guidance keeps raw error
+  [ok] guidance has all-states list probe
+  [ok] guidance has get probe
+  [ok] guidance explains absent case
+  [ok] guidance explains closed case
+  [ok] close_issue status=error
+  [ok] close_issue keeps raw error
+  [ok] close_issue attaches guidance
+  [ok] success returns closed
+  [ok] success has no guidance
+  [ok] lifecycle prints guidance
+
+RESULT: 11 ok / 0 failed

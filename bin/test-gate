@@ -50,6 +50,20 @@ EOF
   behind="$(git -C "$wt" rev-list --count "HEAD..$remote/$base" 2>/dev/null || echo 0)"
   ahead="$(git -C "$wt" rev-list --count "$remote/$base..HEAD" 2>/dev/null || echo 0)"
   if [[ "$behind" -gt 0 ]]; then
+    # raw-20261211T171340Z: under parallel pushing, $remote/$base is a moving
+    # target. If the only delta between our HEAD and upstream is docs/ (治理
+    # 文档 / milestones), the TESTED CODE is unchanged — binding evidence to
+    # the current HEAD stays truthful. Fail-closed is preserved: ANY upstream
+    # change to code (non-docs path) still requires an explicit re-align.
+    # We never fabricate a newer EVIDENCE_HEAD; we only tolerate a docs-only
+    # moving target so wt-close/pretests-retirement is not permanently blocked.
+    local _non_docs_delta
+    _non_docs_delta="$(git -C "$wt" diff --name-only "HEAD..$remote/$base" 2>/dev/null \
+      | grep -vE '^docs/' | grep -vE '^$' | head -20 || true)"
+    if [[ -z "$_non_docs_delta" ]]; then
+      echo "[test-gate] UPSTREAM ALIGNMENT: behind=$behind but upstream delta is docs-only (tested code unchanged); evidence bound to current HEAD." >&2
+      return 0
+    fi
     cat >&2 <<EOF
 [test-gate] UPSTREAM ALIGNMENT GATE FAILED — test worktree is $behind commit(s) behind $remote/$base (ahead=$ahead)
 禁止在过期代码上跑测试并产生证据。按 LAWS.md:75 二选一对齐:
@@ -74,7 +88,7 @@ cmd_run() {
     case "$1" in
       --worktree|--project) target="${2:-}"; shift 2 || true ;;
       --command) command="${2:-}"; shift 2 || true ;;
-      --) shift; command="$*"; break ;;
+      --) shift; command="$(printf '%q ' "$@")" ; break ;;
       -h|--help)
         printf '%s\n' "Usage: freely test-gate run --worktree <test worktree> --command <shell cmd> | -- <cmd...>"
         return 0

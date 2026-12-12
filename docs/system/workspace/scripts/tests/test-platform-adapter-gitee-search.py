@@ -50,9 +50,13 @@ class GiteeServerSideSearchTests(unittest.TestCase):
         matches = (found or {}).get("matches") or []
         self.assertEqual(len(matches), 1, f"expected one match, got {matches}")
         self.assertEqual(matches[0]["issue_number"], "IK1ATI")
-        self.assertEqual(len(self.calls), 2, "open + closed server-side reads, not 20 pages")
+        # raw-20261211T141947Z: a single state-less read covers open+closed;
+        # do NOT split into two open/closed reads (doubled cost on 403 fallback).
+        self.assertEqual(len(self.calls), 1, "single state-less server search, not open+closed")
         self.assertTrue(all(c[0] == "search" for c in self.calls))
         self.assertIn(f"raw-{TARGET_KEY}", self.calls[0])
+        self.assertIn("--state", self.calls[0])
+        self.assertEqual(self.calls[0][self.calls[0].index("--state") + 1], "")
 
     def test_no_full_enumeration_under_any_result_size(self):
         self.handler._run = self._run

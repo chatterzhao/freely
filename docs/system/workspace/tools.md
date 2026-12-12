@@ -80,7 +80,7 @@
   - `opencode` 走 `opencode acp`，并通过 `OPENCODE_CONFIG` 等 slot/materialization truth 注入项目边界
 - 新 worktree 不依赖 Git 复制 ignored / untracked local files：
   - 标准入口 `wt-create` 和 protected-branch auto-worktree hook 会调用 `freely sync-tooling --source-project <root> --project <worktree>`
-  - `sync-tooling` 先复制最小 `.freely/config.env`，再在目标 worktree 重新 materialize 各工具本地边界
+  - `sync-tooling` 先复制最小 `.freely/config.toml`，再在目标 worktree 重新 materialize 各工具本地边界
 
 ## Available Tools
 

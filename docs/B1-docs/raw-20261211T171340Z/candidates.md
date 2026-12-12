@@ -1,0 +1,22 @@
+# Candidates — raw-20261211T171340Z
+## C-20261211T171340Z-A: docs-only 上游 delta 容忍
+- candidate_format_version: v2
+- title: behind>0 且 delta 仅 docs/ 时容忍，证据绑当前 HEAD；代码 delta 仍 fail-closed
+- status: promoted
+- decision_reason: 并行推送下严格相等使 wt-close 永久阻塞；docs-only delta 不改被测代码。
+- next_action: B2 → 测试 → pr-create
+- revisit_trigger: 若上游 delta 触及代码路径仍须对齐（已 fail-closed）
+- acceptance_criteria:
+  - _assert_upstream_aligned behind>0 时过滤 docs/ delta，空则放行并打印 docs-only
+  - 代码 delta 仍 FAILED（fail-closed）
+  - test-test-gate-upstream-alignment 3 ok；test-gate-fail-closed 33 ok（既存 2 failed 与本改动无关）
+- promotion_gate: B1 判定继续；不放宽证据真实性。
+- open_questions: []
+- design_verdict: 对齐策略过严
+- anchor_refs:
+  - bin/test-gate:38-70
+  - docs/LAWS.md:75
+- promoted_issue_id: I-20261211T171340Z-A
+- promoted_issue_path: docs/B2-docs/worktree/test-gate-moving-target/raw-20261211T171340Z/issues/I-20261211T171340Z-A.md
+- milestone: M-20261211T171340Z-A
+- session_refs: []

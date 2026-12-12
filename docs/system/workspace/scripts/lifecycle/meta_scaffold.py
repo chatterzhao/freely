@@ -145,6 +145,7 @@ def scaffold_linked(*, issue_id: str, title: str, milestone: str, raw_key: str,
         "issue_id": issue_id,
         "local_id": issue_id,
         "kind": "linked",
+        "issue_title": title,
         "phase_state": phase_state,
         "milestone": milestone,
         "source_candidate": source_candidate,
@@ -352,6 +353,8 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--verification-dir", default="")
     s.add_argument("--tasks-path", default="")
     s.add_argument("--phase", default="in_b2_ibm")
+    s.add_argument("--output", default="",
+                   help="write the scaffold directly to this file (no stdout redirect needed)")
 
     c = sub.add_parser("check", help="detect metadata drift (offline)")
     c.add_argument("--project", default=".")
@@ -364,20 +367,29 @@ def main(argv: list[str] | None = None) -> int:
 
     args = ap.parse_args(argv)
     if args.action == "scaffold":
+        # raw-20261210T135902Z: writing the scaffold straight to a file keeps
+        # CLI banners/diagnostics off the document and avoids fragile shell
+        # redirection (which used to capture a stray banner into frontmatter).
+        def emit(text: str) -> None:
+            if args.output:
+                Path(args.output).write_text(text.rstrip("\n") + "\n", encoding="utf-8")
+            else:
+                print(text)
+
         if args.kind == "raw":
             if not args.key or not args.title:
                 print("--key and --title are required for raw", file=sys.stderr)
                 return 2
-            print(scaffold_raw(key=args.key, title=args.title, primary=args.primary))
+            emit(scaffold_raw(key=args.key, title=args.title, primary=args.primary))
         elif args.kind == "idn":
-            print(scaffold_idn(args.issue or "I-<key>-A"))
+            emit(scaffold_idn(args.issue or "I-<key>-A"))
         elif args.kind == "review":
-            print(scaffold_pr_review(args.key or "<key>", args.issue or "I-<key>-A"))
+            emit(scaffold_pr_review(args.key or "<key>", args.issue or "I-<key>-A"))
         elif args.kind == "linked":
             if not args.issue or not args.title or not args.milestone or not args.key:
                 print("--issue, --title, --milestone and --key are required for linked", file=sys.stderr)
                 return 2
-            print(scaffold_linked(
+            emit(scaffold_linked(
                 issue_id=args.issue,
                 title=args.title,
                 milestone=args.milestone,
@@ -389,7 +401,7 @@ def main(argv: list[str] | None = None) -> int:
                 phase_state=args.phase,
             ))
         else:
-            print(scaffold_pretests(args.issue or "I-<key>-A", args.at_ids.split(",")))
+            emit(scaffold_pretests(args.issue or "I-<key>-A", args.at_ids.split(",")))
         return 0
 
     if args.action == "sync":

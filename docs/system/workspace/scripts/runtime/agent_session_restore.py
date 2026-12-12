@@ -9,6 +9,7 @@ from typing import Callable
 
 from agent_identity_value import parse_agent_entries
 from agent_working import _acp_bridge_call, _db_rpc
+from harness_config import _registry, _tool
 
 
 def _slot_for_agent(project: str, agent_id: str) -> str:
@@ -42,7 +43,7 @@ def resume_persisted_sessions(
                 if not session_id:
                     continue
                 slot = slot_resolver(project, agent_id)
-                base_tool = slot.split("-", 1)[0] if slot else ""
+                base_tool = _tool(slot, _registry(project)) if slot else ""
                 outcome = {
                     "raw_key": raw_key,
                     "role": role,

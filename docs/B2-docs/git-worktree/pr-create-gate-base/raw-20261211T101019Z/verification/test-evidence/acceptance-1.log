@@ -1,0 +1,4 @@
+[ok] gate base variable declared
+[ok] dirty path switches gate base to origin
+[ok] gate range uses gate base
+SUMMARY: 3 ok, 0 failed

@@ -52,6 +52,19 @@ def is_identity_title(title: object, raw_key: str) -> bool:
     return bool(pattern.match(str(title or "")))
 
 
+def _identity_key_matches_title(title: object, needle: str) -> bool:
+    """raw-20261211T141947Z: list-fallback must match by identity title only.
+
+    ``needle`` is the search keyword (``raw-{key}``). Extract the canonical
+    key and delegate to is_identity_title so body mentions never count as
+    replicas (same contract as the GitHub/gitee server-side search path).
+    """
+    m = re.search(r"(?:raw|i)-(\d{8}T\d{6}Z)", str(needle or ""), re.IGNORECASE)
+    if not m:
+        return False
+    return is_identity_title(title, m.group(1))
+
+
 def issue_label_names(raw_labels) -> list[str]:
     """Normalize GitHub label objects / Gitee label names to lowercase names.
 
@@ -1189,7 +1202,15 @@ class GiteeHandler(PlatformHandler):
         if comment_body:
             args += ["--comment", comment_body]
         r = self._run(*args)
-        return {"status": "closed" if r.returncode == 0 else "error"}
+        if r.returncode == 0:
+            return {"status": "closed"}
+        # raw-20261212T054514Z: never drop the raw CLI error (HTTP 404 etc).
+        # gitee 404 is ambiguous (absent vs already closed) -> give an
+        # executable all-states probe so the operator can tell which.
+        raw_error = (r.stderr or r.stdout or "").strip()[:200]
+        result = {"status": "error", "error": raw_error or "gitee close failed"}
+        result["guidance"] = gitee_close_guidance(str(issue_number), raw_error)
+        return result
 
     def add_comment(self, issue_number, comment_body):
         r = self._run("comment", issue_number, "--body", comment_body)
@@ -1220,10 +1241,18 @@ class GiteeHandler(PlatformHandler):
         return {"status": "labelled"}
 
     def remove_label(self, issue_number, label):
-        """Atomic DELETE /issues/{n}/labels/{name} (raw-20261208T061941Z)."""
+        """Atomic DELETE /issues/{n}/labels/{name} (raw-20261208T061941Z).
+
+        raw-20261210T050149Z: Gitee returns 404 `Labels not found` when the
+        label is already absent. That means "already released", not failure.
+        """
         r = self._run("label", "remove", str(issue_number), "--labels", label)
         if r.returncode != 0:
-            return {"status": "error", "error": r.stderr.strip()[:200]}
+            err = r.stderr.strip()[:200]
+            low = err.lower()
+            if "404" in err or "labels not found" in low:
+                return {"status": "unlabelled", "already_absent": True}
+            return {"status": "error", "error": err}
         return {"status": "unlabelled"}
 
     def get_issue_state(self, issue_number):
@@ -1254,6 +1283,19 @@ class GiteeHandler(PlatformHandler):
             state = ""
         r = self._run("search", "--q", keywords, "--state", state)
         if r.returncode != 0 or not r.stdout.strip():
+            # raw-20261211T141602Z: a repo-scoped Gitee token has no
+            # /search/issues permission (HTTP 403) but list/get/create work.
+            # Fall back to the available paginated `list` read and filter
+            # locally by keywords. This is NOT silent degradation: the
+            # fallback is announced and only triggers on an explicit 403,
+            # never on a generic transport failure (which stays None =
+            # unknown, per raw-20261207T055200Z).
+            out = (r.stdout or "") + (r.stderr or "")
+            if r.returncode != 0 and ("403" in out or "无权" in out or "permission" in out.lower()):
+                print(f"[gitee-search] 403 on /search/issues; falling back to "
+                      f"paginated list for keywords={keywords!r} (raw-20261211T141602Z)",
+                      file=sys.stderr)
+                return self._search_issues_via_list(keywords, state)
             return None
         try:
             payload = json.loads(r.stdout)
@@ -1278,18 +1320,90 @@ class GiteeHandler(PlatformHandler):
             })
         return results
 
+    def _search_issues_via_list(self, keywords, state="open"):
+        """raw-20261211T141602Z: filter the available `list` read locally.
+
+        Used only when /search/issues is denied (403). Keeps the same
+        normalized entry shape as search_issues so callers (search_raw_issue,
+        discover_raw_replicas) are unchanged.
+
+        raw-20261211T141947Z: use the CORRECT Gitee list contract — a single
+        `list --state ''` read covers open+closed (Gitee v5; --state '' is not
+        the illegal --state all). Stop paging as soon as the identity match is
+        found instead of enumerating all 20 pages (that was the #4976-style
+        stall this fallback was meant to avoid). A read failure returns None
+        (unknown, never a false "no hit").
+        """
+        repo = self._repo()
+        if not repo:
+            return None
+        needle = str(keywords or "").lower()
+        if not needle:
+            return None
+        results = []
+        seen = set()
+        # One read covers open+closed; --state all is rejected by Gitee v5.
+        for page in range(1, 21):
+            try:
+                r = self._run("list", "--state", "", "--per-page", "100",
+                              "--page", str(page))
+            except Exception:
+                return None
+            if r.returncode != 0 or not r.stdout.strip():
+                # A non-last empty page is a read failure (unknown), not absence.
+                return None
+            try:
+                batch = json.loads(r.stdout)
+            except Exception:
+                return None
+            if not isinstance(batch, list):
+                return None
+            if not batch:
+                break
+            exhausted = len(batch) < 100
+            for issue in batch:
+                if not isinstance(issue, dict):
+                    continue
+                number = str(issue.get("number", issue.get("id", "")) or "")
+                if not number or number in seen:
+                    continue
+                title = str(issue.get("title", "") or "")
+                # raw-20261211T141947Z: match ONLY the identity title prefix
+                # [RAW-{key}]. Body keyword matching wrongly returned issues
+                # that merely *mention* the key in their description (the
+                # #4743 contract: body references are not replicas).
+                if not _identity_key_matches_title(title, needle):
+                    continue
+                seen.add(number)
+                item_repo = issue.get("repo") or issue.get("repository") or repo
+                if isinstance(item_repo, dict):
+                    item_repo = item_repo.get("full_name", "")
+                results.append({
+                    "number": number,
+                    "title": title,
+                    "url": str(issue.get("html_url", issue.get("url", "")) or ""),
+                    "state": str(issue.get("state", "") or "").upper(),
+                    "repo": str(item_repo),
+                })
+            # Found the identity match — stop paging (no full enumeration).
+            if results and not exhausted:
+                break
+            if exhausted:
+                break
+        return results
+
     def search_raw_issue(self, raw_key):
         # raw-20261208T060346Z: server-side keyword search replaces the former
         # 20-page full enumeration (#4976 root cause).
-        # raw-20261208T105104Z: Gitee v5 GET /search/issues rejects state=all
-        # (HTTP 400). Use two legal reads (open + closed) to keep historical
-        # replica coverage. A read failure is unknown (None), never absence.
-        issues = []
-        for state in ("open", "closed"):
-            batch = self.search_issues(f"raw-{raw_key}", state=state)
-            if batch is None:
-                return None  # read failure != confirmed no-hit
-            issues.extend(batch)
+        # raw-20261211T141947Z: a single state-less read covers open+closed.
+        # Gitee v5 /search/issues with repository-scoped tokens returns 403
+        # regardless of state; search_issues then falls back to ONE
+        # `list --state ''` read (all states). Do NOT split into open+closed —
+        # that doubled the fallback cost. A read failure stays None (unknown).
+        batch = self.search_issues(f"raw-{raw_key}", state="")
+        if batch is None:
+            return None  # read failure != confirmed no-hit
+        issues = batch
         matches = {}
         for issue in issues:
             title = issue.get("title", "")
@@ -1439,9 +1553,31 @@ class GiteeHandler(PlatformHandler):
             return {"status": "error", "error": str(exc)[:300]}
 
     def merge_pr(self, pr_number):
-        return {"status": "skipped", "error": "gitee PR merge via API not yet implemented"}
+        # raw-20261211T141830Z: gitee PR merge via v5 API (was silent skipped).
+        # GiteeHandler has NO _write (that's GitHubHandler) — use _api, the
+        # unified PR-only transport (token in Bearer header, not URL).
+        # REALLY verified: PUT /repos/{o}/{r}/pulls/{n}/merge with repo-scoped
+        # token returns 404 "Pull Request not found" on an unknown PR, not 403.
+        try:
+            status, result = self._api(
+                "PUT", f"/pulls/{pr_number}/merge", {"merge_method": "squash"})
+            return {"status": "merged", "platform": self.name,
+                    "number": str(pr_number), "http_status": status,
+                    "result": result}
+        except Exception as exc:
+            return {"status": "error", "error": str(exc)[:300]}
+
     def close_pr(self, pr_number):
-        return {"status": "skipped", "error": "gitee PR close via API not yet implemented"}
+        # raw-20261211T141830Z: gitee PR close via v5 API (was silent skipped).
+        # Gitee v5 PATCH /repos/{o}/{r}/pulls/{n} {"state":"closed"} via _api.
+        try:
+            status, result = self._api(
+                "PATCH", f"/pulls/{pr_number}", {"state": "closed"})
+            return {"status": "closed", "platform": self.name,
+                    "number": str(pr_number), "http_status": status,
+                    "result": result}
+        except Exception as exc:
+            return {"status": "error", "error": str(exc)[:300]}
 
     def get_assignees(self, issue_number):
         try:
@@ -1534,6 +1670,29 @@ def configured_platforms() -> list[str]:
     return list(dict.fromkeys(p.strip() for p in configured.split(",") if p.strip()))
 
 
+def role_env_with_config() -> dict:
+    """raw-20261211T144856Z: env wins, otherwise read roles from config.toml.
+
+    The shell wrappers export roles via platform-roles.sh, but Python callers
+    (e.g. guarded_pr_update) were invoked without those exports and silently
+    fell back to legacy all-platform behaviour — blocking a gitee-primary /
+    github-intake repository. Config is the same truth configured_platforms()
+    already uses for FREELY_REPO_PLATFORMS.
+    """
+    env = dict(os.environ)
+    project = env.get("FREELY_PROJECT_ROOT", "").strip()
+    if not project:
+        resolved = run_text(["git", "rev-parse", "--show-toplevel"],
+                            capture_output=True, text=True)
+        project = resolved.stdout.strip() if resolved.returncode == 0 else os.getcwd()
+    config = read_config(project)
+    for key in ("FREELY_PRIMARY_PLATFORM", "FREELY_INTAKE_PLATFORMS",
+                "FREELY_CI_PLATFORM", "FREELY_CI_REQUIRED"):
+        if not env.get(key) and config.get(key):
+            env[key] = str(config[key])
+    return env
+
+
 def detected_git_remote_platforms() -> list[str]:
     """Platforms visible from `git remote -v` (github.com / gitee.com).
 
@@ -1561,7 +1720,7 @@ def _issue_write_targets(platform_ids: dict | None = None) -> tuple[list[str], t
     Without roles, every configured platform stays required (legacy).
     """
     configured = configured_platforms()
-    roles = resolve_roles(configured, os.environ)
+    roles = resolve_roles(configured, role_env_with_config())
     if not roles.primary:
         return configured, ()
     refs = platform_ids or {}
@@ -1607,7 +1766,7 @@ def _claim_platforms() -> list[str]:
     "every configured platform" behaviour is preserved.
     """
     configured = configured_platforms()
-    roles = resolve_roles(configured, os.environ)
+    roles = resolve_roles(configured, role_env_with_config())
     return [roles.primary] if roles.primary else configured
 
 
@@ -1912,20 +2071,29 @@ def wt_claim_decision(raw_key: str) -> tuple[dict, int]:
             "message": "claim incomplete (degraded); proceeding with sync-debt"}, 1
 
 
-def release_doing(raw_key: str, *, human_authorized: bool = False, reason: str = "") -> dict:
+def release_doing(raw_key: str, *, human_authorized: bool = False, reason: str = "",
+                  for_close: bool = False) -> dict:
     """Remove the `doing` label from the authoritative claim set (wt-close / dropped).
 
     Mirrors ``claim_doing``: with roles configured, only the primary ever
-    carries the label, so release must only touch the primary. Ownership is
-    checked first (raw-20261209T104357Z): a claim that is not demonstrably
+    carries the label, so release normally touches only the primary. Ownership
+    is checked first (raw-20261209T104357Z): a claim that is not demonstrably
     ours may only be released with explicit human authorization.
+
+    raw-20261210T050149Z: on a successful CLOSE the close action itself is
+    authorization, so ``for_close=True`` treats a missing local claim as self
+    and sweeps every configured platform (to clear historical residue on
+    intake mirrors). An explicit ``other_session`` claim still needs human
+    authorization.
     """
     is_self, ownership_reason = claim_ownership_decision(raw_key)
+    if for_close and ownership_reason == "no_local_claim":
+        is_self, ownership_reason = True, "close_action_self"
     if not is_self and not human_authorized:
         return {"released": [], "blocked": True, "ownership": ownership_reason,
                 "reason": "not_owner; pass --human-authorized --reason '<original words>' to override",
                 "failures": {"ownership": "unauthorized_release"}}
-    platforms = _claim_platforms()
+    platforms = configured_platforms() if for_close else _claim_platforms()
     released: list[str] = []
     degraded: list[str] = []
     failures: dict[str, object] = {}
@@ -1948,6 +2116,27 @@ def release_doing(raw_key: str, *, human_authorized: bool = False, reason: str =
             "reason": str(reason)}
 
 
+def gitee_close_guidance(issue_number: str, error: str = "") -> str:
+    """raw-20261212T054514Z: actionable diagnosis for a failed gitee close.
+
+    Gitee `PATCH /issues/{n}` returns 404 both when the issue does not exist
+    and when it is already closed/removed; the bare 404 is not actionable.
+    Gitee v5 `list` WITHOUT --state returns issues of ALL states, so it is the
+    right probe for "absent vs already closed". Keep the probe commands here
+    (single source) so CLI and issue-sync never drift.
+    """
+    repo = os.environ.get("GITEE_REPO", "zhaoquan/freely")
+    lines = [
+        f"gitee 副本 {issue_number} 关闭失败：{error or '(无原始错误)'}",
+        "请用以下命令自查（不传 state 会返回 open+closed 全部状态）：",
+        f"  python3 docs/system/workspace/scripts/runtime/gitee-issue.py --repo {repo} list --state '' --per-page 100 --page 1 | grep {issue_number}",
+        f"  python3 docs/system/workspace/scripts/runtime/gitee-issue.py --repo {repo} get {issue_number}",
+        "- 查无此 issue：平台副本已被删除/迁移 → 同步本地 platform_ids 到真实副本后重试 issue-sync。",
+        "- state=closed：平台已是关闭态 → 同步本地 platform_state=closed 后重试。",
+    ]
+    return "\n".join(lines)
+
+
 def close_issue(local_id: str, platform_ids: dict = None, close_reason: str = "", comment_body: str = "") -> dict[str, dict]:
     required, optional = _issue_write_targets(platform_ids)
     results = {}
@@ -1966,6 +2155,13 @@ def close_issue(local_id: str, platform_ids: dict = None, close_reason: str = ""
             continue
         result = _safe(h.close_issue, issue_id, close_reason, comment_body)
         results[platform] = {**result, "best_effort": True} if best_effort else result
+    # raw-20261210T050149Z: closing authorizes doing release. Keep it inside
+    # the successful close path so every entry point (including lifecycle
+    # close-platforms / close-linked / close-multi) frees the label.
+    try:
+        release_doing(local_id, for_close=True, reason=close_reason or "closed")
+    except Exception as exc:  # noqa: BLE001 - release is best-effort after close
+        pass
     return results
 
 
@@ -2682,7 +2878,18 @@ def fetch_pr(platform: str, pr_number: str) -> dict:
 
 
 def create_pr(branch: str, base: str = "develop", title: str = "", body: str = "") -> dict:
-    return {h.name: _safe(h.create_pr, branch, base, title, body) for h in _handlers()}
+    # raw-20261211T165154Z: PR creation is a primary-only code action. With
+    # capability roles, never open a PR on the intake platform (API writes are
+    # not gated by git pushurl). Legacy (no primary) keeps all-platform behaviour.
+    configured = configured_platforms()
+    roles = resolve_roles(configured, role_env_with_config())
+    handlers = _handlers()
+    if roles.primary:
+        targets = [h for h in handlers if h.name == roles.primary]
+        if not targets:
+            return {"status": "error", "error": f"primary platform {roles.primary} has no handler"}
+        handlers = targets
+    return {h.name: _safe(h.create_pr, branch, base, title, body) for h in handlers}
 
 
 def pr_create_with_claim(raw_key: str, branch: str, base: str, title: str, body: str,
@@ -2819,7 +3026,9 @@ def find_prs_by_raw_key(raw_key: str, platforms=None):
             health[platform] = {"ok": True, "error": ""}
             for pr in prs:
                 if needle in (pr.get("head_ref") or ""):
-                    matches.append(pr)
+                    # raw-20261211T141830Z: tag the match with its platform so
+                    # callers (pr-merge close-pr) can pick the right PR number.
+                    matches.append({**pr, "platform": platform})
         except Exception as exc:
             health[platform] = {"ok": False, "error": str(exc)[:300]}
             errors.append("%s: %s" % (platform, str(exc)[:200]))
@@ -2837,7 +3046,7 @@ def pr_open_check(branch: str, platforms=None, lister=None) -> dict:
     in ``health``/``error`` and is never reported as "no PR" (fail-closed).
     """
     plats = platforms if platforms is not None else configured_platforms()
-    roles = resolve_roles(plats, os.environ)
+    roles = resolve_roles(plats, role_env_with_config())
     ordered: list[str] = []
     if roles.primary:
         ordered.append(roles.primary)
@@ -2923,7 +3132,7 @@ def guarded_pr_update(
                               plan_platform_updates, recovery_for_plan)
 
     all_configured = configured_platforms()
-    roles = resolve_roles(all_configured, os.environ)
+    roles = resolve_roles(all_configured, role_env_with_config())
     platforms = [roles.primary] if roles.primary else all_configured
     detected = detected_git_remote_platforms()
     # A known intake/CI platform may exist as a git remote without receiving
@@ -2999,7 +3208,10 @@ def guarded_pr_update(
             }
 
     plan = plan_platform_updates(
-        configured_platforms=platforms, observations=observations
+        configured_platforms=platforms, observations=observations,
+        # raw-20261211T144856Z: intake platforms (e.g. read-only github) are
+        # observation-only; only the primary code platform may gate or be pushed.
+        primary_platform=roles.primary, intake_platforms=roles.intake,
     )
     if not plan["safe_to_execute"]:
         # Check B (raw-20261209T023737Z): when a same-key foreign PR exists, the
