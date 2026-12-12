@@ -1,0 +1,4 @@
+[ok] branch existence guard
+[ok] worktree fallback guard
+[ok] empty diff guard
+SUMMARY: 3 ok, 0 failed

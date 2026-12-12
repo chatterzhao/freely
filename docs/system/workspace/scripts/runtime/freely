@@ -1305,9 +1305,17 @@ validate_project_branch_names() {
     log_error "freely 支持: fix/raw-{ts}-{slug}  feature/raw-{ts}-{slug}  hotfix/*  test-pre-merge-*  develop  main"
     log_error ""
     if grep -qx "master" <<< "$bad_branches"; then
-      log_error "检测到 git 默认分支 master：freely 主仓只支持 main。最简修复（在终端执行）:"
-      log_error "  git -C "$repo_root" branch -m master main"
-      log_error "确认无影响后再重新运行 freely init。"
+      # raw-20261210T082656Z: a remote-only master (e.g. Gitee default branch)
+      # cannot be renamed locally; do not print a command that is guaranteed
+      # to fail. Gate strength is unchanged — we only fix the hint.
+      if git -C "$repo_root" show-ref --verify --quiet refs/heads/master; then
+        log_error "检测到本地 git 默认分支 master：freely 主仓只支持 main。最简修复（在终端执行）:"
+        log_error "  git -C \"$repo_root\" branch -m master main"
+        log_error "确认无影响后再重新运行 freely init。"
+      else
+        log_error "master 仅存在于远端（如 remotes/gitee/master），本地无此分支，无法用 git branch -m 重命名。"
+        log_error "请在平台侧把默认分支改为 main，或在本地创建 main 并重新 init；门禁强度不变。"
+      fi
       log_error ""
     fi
     log_error "修复步骤（将旧分支转为合规工位）:"
@@ -21692,9 +21700,8 @@ EOF
   echo "┌─ 下一步 ──────────────────────────────────────────────┐"
   echo "│  config.toml 已就绪（含自动填入的项目路径）              │"
   echo "│                                                        │"
-  echo "│  1. 请编辑 .freely/config.toml，检查并补充必要配置:      │"
-  echo "│    vim .freely/config.toml"
-  echo "│    至少需确认: FREELY_REPO_PLATFORMS"
+  echo "│  1. 路径与平台已自动填入 .freely/config.toml；如需调整:  │"
+  echo "│    vim .freely/config.toml  (模板见 .freely/config.toml.example)"
   echo "│                                                        │"
   echo "│  2. AI 工具通过 agent-table.toml 配置（非 config.toml):  │"
   echo "│    编辑 .freely/agent-table.toml 设置各 role 的 slot:     │"

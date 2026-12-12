@@ -86,3 +86,5 @@
 ## Real-Environment
 - real_environment_status: pass
 - real_environment_reason: 真实 token 下 PR API 返回 404(非403)证明路径与权限，非模拟
+
+<!-- 增量修复：GiteeHandler 无 _write，PR merge/close 必须用 _api；已实测 close-pr 398 返回 200 closed。 -->
