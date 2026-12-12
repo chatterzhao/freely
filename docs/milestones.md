@@ -8432,20 +8432,20 @@
 - promoted_issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-D.md
 - source_candidate: docs/B1-docs/raw-20261212T045433Z/candidates.md#C-20261212T045433Z-D
 ### committed_issues
+### completed_issues
 1. `I-20261212T045433Z-A`
 - milestone: M-20261212T045433Z-A
-- phase_state: completed
+- status: completed
 - issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-A.md
 2. `I-20261212T045433Z-B`
 - milestone: M-20261212T045433Z-A
-- phase_state: completed
+- status: completed
 - issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-B.md
 3. `I-20261212T045433Z-C`
 - milestone: M-20261212T045433Z-A
-- phase_state: completed
+- status: completed
 - issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-C.md
 4. `I-20261212T045433Z-D`
 - milestone: M-20261212T045433Z-A
-- phase_state: completed
+- status: completed
 - issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-D.md
-### completed_issues
