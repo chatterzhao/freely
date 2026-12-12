@@ -71,6 +71,23 @@ _freely_platform_resolve_remote() {
   return 0
 }
 
+# raw-20261211T010338Z: export role variables from .freely/config.toml into
+# the environment so Python-side resolve_roles() (which reads env only) and
+# shell callers see the SAME config. Explicit environment values win; the
+# config is only a fallback, preserving the opt-in/legacy behaviour.
+freely_export_platform_roles() {
+  local project="${1:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}"
+  local values primary intake ci required
+  values="$(_freely_roles_read "$project" 2>/dev/null || true)"
+  [[ -n "$values" ]] || return 0
+  IFS=$'\x1f' read -r primary intake ci required <<<"$values"
+  [[ -n "$primary" && -z "${FREELY_PRIMARY_PLATFORM:-}" ]] && export FREELY_PRIMARY_PLATFORM="$primary"
+  [[ -n "$intake" && -z "${FREELY_INTAKE_PLATFORMS:-}" ]] && export FREELY_INTAKE_PLATFORMS="$intake"
+  [[ -n "$ci" && -z "${FREELY_CI_PLATFORM:-}" ]] && export FREELY_CI_PLATFORM="$ci"
+  [[ -n "$required" && -z "${FREELY_CI_REQUIRED:-}" ]] && export FREELY_CI_REQUIRED="$required"
+  return 0
+}
+
 # Print the authoritative real git remote name, or empty when roles are not configured.
 freely_platform_primary() {
   local project="${1:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}"

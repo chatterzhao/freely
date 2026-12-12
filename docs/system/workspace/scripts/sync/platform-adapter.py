@@ -1290,7 +1290,15 @@ class GiteeHandler(PlatformHandler):
         if comment_body:
             args += ["--comment", comment_body]
         r = self._run(*args)
-        return {"status": "closed" if r.returncode == 0 else "error"}
+        if r.returncode == 0:
+            return {"status": "closed"}
+        # raw-20261212T054514Z: never drop the raw CLI error (HTTP 404 etc).
+        # gitee 404 is ambiguous (absent vs already closed) -> give an
+        # executable all-states probe so the operator can tell which.
+        raw_error = (r.stderr or r.stdout or "").strip()[:200]
+        result = {"status": "error", "error": raw_error or "gitee close failed"}
+        result["guidance"] = gitee_close_guidance(str(issue_number), raw_error)
+        return result
 
     def add_comment(self, issue_number, comment_body):
         r = self._run("comment", issue_number, "--body", comment_body)
@@ -2365,6 +2373,27 @@ def release_doing(raw_key: str, *, human_authorized: bool = False, reason: str =
     return {"released": released, "failures": failures, "degraded": degraded,
             "ownership": ownership_reason, "human_authorized": bool(human_authorized),
             "reason": str(reason)}
+
+
+def gitee_close_guidance(issue_number: str, error: str = "") -> str:
+    """raw-20261212T054514Z: actionable diagnosis for a failed gitee close.
+
+    Gitee `PATCH /issues/{n}` returns 404 both when the issue does not exist
+    and when it is already closed/removed; the bare 404 is not actionable.
+    Gitee v5 `list` WITHOUT --state returns issues of ALL states, so it is the
+    right probe for "absent vs already closed". Keep the probe commands here
+    (single source) so CLI and issue-sync never drift.
+    """
+    repo = os.environ.get("GITEE_REPO", "zhaoquan/freely")
+    lines = [
+        f"gitee 副本 {issue_number} 关闭失败：{error or '(无原始错误)'}",
+        "请用以下命令自查（不传 state 会返回 open+closed 全部状态）：",
+        f"  python3 docs/system/workspace/scripts/runtime/gitee-issue.py --repo {repo} list --state '' --per-page 100 --page 1 | grep {issue_number}",
+        f"  python3 docs/system/workspace/scripts/runtime/gitee-issue.py --repo {repo} get {issue_number}",
+        "- 查无此 issue：平台副本已被删除/迁移 → 同步本地 platform_ids 到真实副本后重试 issue-sync。",
+        "- state=closed：平台已是关闭态 → 同步本地 platform_state=closed 后重试。",
+    ]
+    return "\n".join(lines)
 
 
 def close_issue(local_id: str, platform_ids: dict = None, close_reason: str = "", comment_body: str = "") -> dict[str, dict]:
@@ -4322,6 +4351,105 @@ def _close_reason_arg(value: str) -> str:
     return reason
 
 
+def _doing_cli_reader(platform: str, target: str, number: str) -> dict:
+    """CLI-only label-event reader. Transport failures are returned, never raised."""
+    handler = _handler_for(platform)
+    if handler is None:
+        return {"ok": False, "error": "no_handler"}
+    if platform == "gitee":
+        suffix = f"/pulls/{number}/operate_logs" if target == "pr" else f"/issues/{number}/operate_logs"
+        try:
+            _, data = handler._api("GET", suffix)
+            return {"ok": True, "events": data if isinstance(data, list) else []}
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)[:200]}
+    # github: timeline events via gh CLI (token never enters our logs)
+    import subprocess as _sp
+    repo = "chatterzhao/freely"
+    suffix = f"pulls/{number}/timelines" if target == "pr" else f"issues/{number}/timelines"
+    try:
+        proc = _sp.run(["gh", "api", f"repos/{repo}/{suffix}", "--paginate"],
+                       capture_output=True, text=True, timeout=90)
+        if proc.returncode != 0:
+            return {"ok": False, "error": (proc.stderr or "gh api failed").strip()[:200]}
+        text = proc.stdout.strip()
+        if not text:
+            return {"ok": True, "events": []}
+        # --paginate emits one JSON array per page
+        events = []
+        for chunk in text.splitlines():
+            if not chunk.strip():
+                continue
+            try:
+                part = json.loads(chunk)
+            except Exception:
+                continue
+            events.extend(part if isinstance(part, list) else [])
+        return {"ok": True, "events": events}
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)[:200]}
+
+
+def doing_api_cli(argv: list[str]) -> dict:
+    """`doing-api <action> --platform <p> --target <issue|pr> --number <n> [--raw-key <k>] [--reason <text>]`."""
+    import importlib.util as _ilu
+    mod_path = Path(__file__).resolve().parent / "doing_label_api.py"
+    spec = _ilu.spec_from_file_location("doing_label_api", mod_path)
+    mod = _ilu.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    action = argv[0] if argv else ""
+    def _flag(name: str, default: str = "") -> str:
+        return argv[argv.index(name) + 1] if name in argv and argv.index(name) + 1 < len(argv) else default
+    platform = _flag("--platform", "gitee")
+    target = _flag("--target", "issue")
+    number = _flag("--number", "")
+    raw_key = _flag("--raw-key", "")
+    reason = _flag("--reason", "")
+    if action == "read":
+        return mod.read_doing_time(platform, number, target=target, reader=_doing_cli_reader)
+    if action in ("claim", "release", "takeover"):
+        handler = _handler_for(platform)
+        if handler is None:
+            return {"ok": False, "error": "no_handler", "platform": platform}
+        before = mod.read_doing_time(platform, number, target=target, reader=_doing_cli_reader)
+        if action == "release":
+            result = _safe(handler.remove_label, number, mod.DOING_LABEL)
+        elif action == "claim":
+            result = _safe(handler.add_label, number, mod.DOING_LABEL)
+        else:
+            plan = mod.takeover_plan(before)
+            _safe(handler.remove_label, number, mod.DOING_LABEL)
+            result = _safe(handler.add_label, number, mod.DOING_LABEL)
+            if raw_key:
+                audit = mod.audit_takeover(raw_key, {"platform": platform, "target": target,
+                                                     "number": number, "reason": reason,
+                                                     "before": before, "plan": plan})
+                result = {**result, "audit": str(audit)}
+        after = mod.read_doing_time(platform, number, target=target, reader=_doing_cli_reader)
+        return {"ok": True, "action": action, "platform": platform, "target": target,
+                "number": number, "before": before, "after": after, "result": result}
+    return {"ok": False, "error": f"unknown action: {action}"}
+
+
+def doing_since_cli(raw_key: str) -> dict:
+    """Produce `doing_since` for merge_lane.classify_pr."""
+    import importlib.util as _ilu
+    mod_path = Path(__file__).resolve().parent / "doing_label_api.py"
+    spec = _ilu.spec_from_file_location("doing_label_api", mod_path)
+    mod = _ilu.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    status = doing_status(raw_key)
+    times = {}
+    for platform, observation in (status.get("platforms") or {}).items():
+        if not observation.get("doing"):
+            continue
+        times[platform] = mod.read_doing_time(platform, observation.get("issue_id", ""),
+                                              reader=_doing_cli_reader)
+    since = mod.doing_since(status, times)
+    return {"raw_key": raw_key, "doing_since": since,
+            "degraded": status.get("degraded", []), "times": times}
+
+
 if __name__ == "__main__":
     configure_stdio()
     a = sys.argv
@@ -4470,6 +4598,12 @@ if __name__ == "__main__":
         result, code = wt_claim_decision(a[2] if len(a) > 2 else "")
         print(json.dumps(result, indent=2, ensure_ascii=False))
         raise SystemExit(code)
+    elif len(a) > 1 and a[1] == "doing-api":
+        print(json.dumps(doing_api_cli(a[2:]), indent=2, ensure_ascii=False))
+        raise SystemExit(0)
+    elif len(a) > 1 and a[1] == "doing-since":
+        print(json.dumps(doing_since_cli(a[2] if len(a) > 2 else ""), indent=2, ensure_ascii=False))
+        raise SystemExit(0)
     elif len(a) > 1 and a[1] == "doing-status":
         result = doing_status(a[2] if len(a) > 2 else "")
         print(json.dumps(result, indent=2, ensure_ascii=False))

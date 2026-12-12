@@ -1,0 +1,14 @@
+=== 141643Z abandon fork ===
+  [ok] archive ref namespaced by raw key
+  [ok] archive ref unique per timestamp
+  [ok] error status rejected (fail-closed)
+  [ok] raw marked dropped
+  [ok] I-* marked dropped
+  [ok] closeout_note carries reason
+  [ok] closeout_note carries archived ref
+  [ok] both docs changed
+  [ok] dropped is a valid verdict
+  [ok] dropped never authorizes merge
+  [ok] pass still authorizes merge
+
+RESULT: 11 ok / 0 failed

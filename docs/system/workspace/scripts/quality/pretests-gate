@@ -819,7 +819,7 @@ if failures:
         for f in b2_errors: print(f"  - {f}", file=sys.stderr)
         print(file=sys.stderr)
     if test_errors:
-        print(f"── 请按 skill `freely-test-execution` §GREEN 判定标准与执行步骤 检查 ({len(test_errors)} 项) ──", file=sys.stderr)
+        print(f"── 请按 skill `freely-test-GREEN-execution` §GREEN 判定标准与执行步骤 检查 ({len(test_errors)} 项) ──", file=sys.stderr)
         for f in test_errors: print(f"  - {f}", file=sys.stderr)
         print(file=sys.stderr)
     if other_errors:

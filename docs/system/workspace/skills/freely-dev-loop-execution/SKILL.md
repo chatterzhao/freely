@@ -15,7 +15,7 @@ supersedes: []
 
 # skill:freely-dev-loop-execution
 
-> 全链路: [skill] freely-workflow-guarded-execution → [cmd] freely feedback → [cmd] freely wt-create（创建工位后cd到工位进行工作） → [skill] freely-doc-B1_IBM-execution → [skill] freely-doc-B2_IBM-execution → [skill] freely-test-RED-execution → [skill][here] freely-dev-loop-execution → [skill] freely-test-execution → [cmd] freely pr-create-guarded → [cmd] freely pr-review-guarded → [cmd] freely pr-merge-guarded → [cmd] freely wt-close
+> 全链路: [skill] freely-workflow-guarded-execution → [cmd] freely feedback → [cmd] freely wt-create（创建工位后cd到工位进行工作） → [skill] freely-doc-B1_IBM-execution → [skill] freely-doc-B2_IBM-execution → [skill] freely-test-RED-execution → [skill][here] freely-dev-loop-execution → [skill] freely-test-GREEN-execution → [cmd] freely pr-create-guarded → [cmd] freely pr-review-guarded → [cmd] freely pr-merge-guarded → [cmd] freely wt-close
 
 ## 职责
 
@@ -84,7 +84,7 @@ supersedes: []
 
 > pre-tests.md 完整模板由 `skill:freely-doc-B2_IBM-execution` 内置提供。
 > `freely-doc-B2_IBM-execution` skill 阶段写好 `test_command` + `expected_output`，dev-loop 阶段先 RED 后 GREEN。
-> 正式执行验证由 `skill:freely-test-execution` 负责——逐条执行并收集 evidence。
+> 正式执行验证由 `skill:freely-test-GREEN-execution` 负责——逐条执行并收集 evidence。
 
 dev-loop 阶段的职责：
 - 读取 B2 写好的 pre-tests.md
@@ -198,7 +198,7 @@ dev-loop 阶段的职责：
 
 dev-loop 完成后（代码已提交、RED-GREEN 通过、质量三步完成）：
 
-→ 进入 `skill:freely-test-execution` — 在 test-pre-merge 工位中逐条执行 pre-tests
+→ 进入 `skill:freely-test-GREEN-execution` — 在 test-pre-merge 工位中逐条执行 pre-tests
 
 ```
 dev-loop 完成 → test skill（全绿）→ pr-create-guarded

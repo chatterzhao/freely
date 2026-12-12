@@ -87,11 +87,18 @@ d=json.load(sys.stdin)
 def val(k):
     x = d.get(k, "")
     if isinstance(x, bool): return "true" if x else "false"
-    return str(x or "")
+    s = str(x or "")
+    # raw-20261212T071022Z: bash `read` collapses consecutive tabs, so an
+    # empty field (head_clone_url on same-repo PRs) shifts later fields left.
+    return s if s else "__FREELY_EMPTY__"
 print("\t".join(val(k) for k in (
  "state","head_ref","head_sha","head_repo","head_clone_url","head_fork",
  "base_ref","base_repo","title")))
 ')"
+for _field in PR_STATE HEAD_REF HEAD_SHA HEAD_REPO HEAD_CLONE HEAD_FORK BASE_REF BASE_REPO PR_TITLE; do
+  if [[ "${!_field}" == "__FREELY_EMPTY__" ]]; then printf -v "$_field" '%s' ''; fi
+done
+unset _field
 [[ "$PR_STATE" == "open" ]] || fail "PR #${PR_NUMBER} is ${PR_STATE}, not open"
 [[ -n "$HEAD_REF" && -n "$HEAD_SHA" ]] || fail "PR #${PR_NUMBER} has no head ref/sha"
 git check-ref-format --branch "$HEAD_REF" >/dev/null 2>&1 || fail "PR head ref is not a valid branch name: $HEAD_REF"

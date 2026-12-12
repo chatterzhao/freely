@@ -1090,18 +1090,41 @@ do_initial_merge() {
     _local_head=$(git rev-parse "$source_branch" 2>/dev/null || true)
     _remote_head=$(git rev-parse "refs/remotes/$_PM_PRIMARY_REMOTE/$source_branch" 2>/dev/null || true)
     if [[ -n "$_local_head" && -n "$_remote_head" && "$_local_head" != "$_remote_head" ]]; then
+      # raw-20261210T124215Z: classify the leading commits read-only. Never
+      # auto-reset / auto-force-push; only produce SAFE, wrapped guidance.
+      local _ahead_paths _unsafe_paths="" _p
+      _ahead_paths="$(git -C "$PROJECT_ROOT" diff --name-only "$_remote_head..$_local_head" 2>/dev/null || true)"
+      while IFS= read -r _p; do
+        [[ -z "$_p" ]] && continue
+        case "$_p" in
+          docs/B1-docs/*|docs/B2-docs/*/issues/*|docs/B2-docs/*/progress/*|docs/milestones.md|.freely/*) ;;
+          *) _unsafe_paths="$_unsafe_paths $_p" ;;
+        esac
+      done <<< "$_ahead_paths"
+      if [[ -n "$_unsafe_paths" ]]; then
+        cat >&2 <<LOCAL_REMOTE_UNSAFE
+╔══════════════════════════════════════════════════════════════╗
+║  ⚠️  PR 分支与本地不一致 — 领先提交含非 bookkeeping 改动      ║
+╠══════════════════════════════════════════════════════════════╣
+║  本地 $source_branch: $_local_head / PR: $_remote_head
+║  未进 PR 的改动涉及:$_unsafe_paths
+║  这些改动未经 review，禁止自动丢弃/强推（fail-closed）。       ║
+║  请人工评审后用封装命令重新推进:                              ║
+║    freely pr-create-guarded                                  ║
+╚══════════════════════════════════════════════════════════════╝
+LOCAL_REMOTE_UNSAFE
+        exit 1
+      fi
       cat >&2 <<LOCAL_REMOTE_SYNC
 ╔══════════════════════════════════════════════════════════════╗
-║  ⚠️  PR 分支与本地不一致 — 本地有未推送的提交                ║
+║  ⚠️  PR 分支与本地不一致 — 领先提交仅为可重建 bookkeeping    ║
 ╠══════════════════════════════════════════════════════════════╣
-║  本地 $source_branch: $_local_head
-║  PR 远程 ($_PM_PRIMARY_REMOTE): $_remote_head
-║                                                              ║
-║  PR 中的代码 ≠ 你要合并的代码。以下提交未在 PR 中:             ║
-║  \$(git log --oneline $_remote_head..$_local_head 2>/dev/null)
-║                                                              ║
-║  请推送到权威代码远端后再合并:                                ║
-║    git push $_PM_PRIMARY_REMOTE $source_branch               ║
+║  本地 $source_branch: $_local_head / PR: $_remote_head
+║  领先提交仅触及 issue-sync 元数据，无代码/测试改动。          ║
+║  安全续跑（首选）: freely pr-create-guarded 重推并更新 PR。   ║
+║  备选（可回退）: 备份 branch+stash → reset 回 PR head →      ║
+║    freely pr-merge-guarded develop $source_branch            ║
+║  本门禁不自动 reset / 强推，零代码丢失。                      ║
 ╚══════════════════════════════════════════════════════════════╝
 LOCAL_REMOTE_SYNC
       exit 1
@@ -1127,7 +1150,7 @@ LOCAL_REMOTE_SYNC
     if [[ -n "$_raw_key" ]]; then
       freely_wt_assert_dev_test_consistent "$_raw_key" || {
         echo ""
-        echo "  同步后重跑 test-GREEN（skill:freely-test-execution），全部 green 后重新 pr-merge。"
+        echo "  同步后重跑 test-GREEN（skill:freely-test-GREEN-execution），全部 green 后重新 pr-merge。"
         exit 1
       }
       freely_wt_assert_raw_reconciled_readonly "$_raw_key" "$_src_wt" || {

@@ -804,6 +804,21 @@ _consistency_check() {
 
   echo "wt-close: checking consistency between dev and test worktrees..."
 
+  # raw-20261210T113625Z: after a guarded merge, pr-merge appends an
+  # issue-sync commit to dev that is patch-equivalent to one in test. The
+  # hash-based checks below then ping-pong forever. If BOTH branches are
+  # fully contained in develop, every commit has already landed — there is
+  # nothing to sync, so treat the pair as consistent.
+  local _dev_ahead _test_branch _test_ahead
+  _dev_ahead="$(git -C "$PROJECT_ROOT" rev-list --count "develop..$_dev_branch" 2>/dev/null || true)"
+  _test_branch="$(git -C "$_test_wt" rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+  _test_ahead=""
+  [[ -n "$_test_branch" ]] && _test_ahead="$(git -C "$PROJECT_ROOT" rev-list --count "develop..$_test_branch" 2>/dev/null || true)"
+  if [[ "${_dev_ahead:-1}" == "0" && "${_test_ahead:-1}" == "0" ]]; then
+    echo "wt-close: consistency check passed ✓ (both branches fully merged to develop)"
+    return 0
+  fi
+
   # Check 1: dev worktree clean
   if git -C "$_dev_wt" status --short 2>/dev/null | grep -q .; then
     cat >&2 <<DIRTY_DEV

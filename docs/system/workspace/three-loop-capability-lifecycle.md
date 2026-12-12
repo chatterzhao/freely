@@ -164,7 +164,7 @@ auto-loop 是唯一的调度中枢。doc-loop 和 dev-loop 不自行启动，始
 test 只作用于 dev-loop。它验证代码是否满足 pre-tests.md（B2_IBM 产物）定义的验收标准：
 
 - **RED 阶段**（`freely-test-RED-execution`）：dev-loop 入口——确认测试当前全部失败（证明 bug 存在 / 功能缺失）
-- **GREEN 阶段**（`freely-test-execution`）：dev-loop 出口——在 `test-pre-merge-*` 工位执行全部测试，全部 GREEN 才算通过
+- **GREEN 阶段**（`freely-test-GREEN-execution`）：dev-loop 出口——在 `test-pre-merge-*` 工位执行全部测试，全部 GREEN 才算通过
 - **test 不通过** → 回到 dev-loop 实现阶段修正，修改后重新验证
 - **test 不凑**：不能为了通过而修改 pre-tests.md 或降低验收标准
 
@@ -324,7 +324,7 @@ auto-loop dispatch gate 触发
 触发命令:
 - RED: `skill:freely-test-RED-execution`
 - 实现: `skill:freely-dev-loop-execution`
-- test: `skill:freely-test-execution`
+- test: `skill:freely-test-GREEN-execution`
 - review: Reviewer Agent 通过 A2A SSE（`input-required: needs-review:dev`）触发，执行 `skill:freely-tdd-review`
 
 ## 完整管线（feedback → wt-close）在三 loop 中的流转
@@ -366,7 +366,7 @@ dev:             │           └── RED→实现 ──→ test-GREEN ─�
 
 ### Fix 修复（治理先行，与 feature 完全一致）
 ```
-[cmd] freely feedback → [skill] freely-workflow-guarded-execution → [cmd] freely wt-create → [skill] freely-doc-B1_IBM-execution → [skill] freely-doc-B2_IBM-execution → [skill] freely-test-RED-execution → [skill] freely-dev-loop-execution → [skill] freely-test-execution → [cmd] freely pr-create-guarded → [cmd] freely pr-review-guarded → [cmd] freely pr-merge-guarded → [cmd] freely wt-close
+[cmd] freely feedback → [skill] freely-workflow-guarded-execution → [cmd] freely wt-create → [skill] freely-doc-B1_IBM-execution → [skill] freely-doc-B2_IBM-execution → [skill] freely-test-RED-execution → [skill] freely-dev-loop-execution → [skill] freely-test-GREEN-execution → [cmd] freely pr-create-guarded → [cmd] freely pr-review-guarded → [cmd] freely pr-merge-guarded → [cmd] freely wt-close
 ```
 
 ### Hotfix 紧急修复

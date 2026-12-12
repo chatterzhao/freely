@@ -26,7 +26,11 @@ sync_project_tooling_from_source() {
   fi
 
 	  mkdir -p "$(dirname "$target_cfg")"
-	  cp "$source_cfg" "$target_cfg"
+	  # raw-20261210T102417Z: self-hosting (freely_root == dev_project_root)
+	  # must not cp a file onto itself — cp exits 1 under set -euo pipefail.
+	  if [[ "$source_cfg" != "$target_cfg" ]]; then
+	    cp "$source_cfg" "$target_cfg"
+	  fi
 	  rewrite_synced_project_config_for_target "$source_project" "$target_project"
 	  # raw-20261208T160811Z: a fresh project needs the runtime tool dirs.
 	  # Identity resolution imports agent_working from the project-local
@@ -52,7 +56,7 @@ sync_project_tooling_from_source() {
 	  # non-compliant AgentCard. Sync it with the rest of the tooling.
 	  local _roles_src="$source_project/docs/system/workspace/agents/agent-roles.toml"
 	  local _roles_dst="$target_project/docs/system/workspace/agents/agent-roles.toml"
-	  if [[ -f "$_roles_src" ]]; then
+	  if [[ -f "$_roles_src" && "$_roles_src" != "$_roles_dst" ]]; then
 	    mkdir -p "$(dirname "$_roles_dst")"
 	    cp "$_roles_src" "$_roles_dst"
 	  fi

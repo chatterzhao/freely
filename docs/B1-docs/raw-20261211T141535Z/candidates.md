@@ -1,0 +1,23 @@
+# Candidates — raw-20261211T141535Z
+## C-20261211T141535Z-A: 非 pass review verdict 持久化
+- candidate_format_version: v2
+- title: 所有 review verdict 写机器可读文档（非 pass 亦留痕）
+- status: promoted
+- decision_reason: pass-only 写文档导致"没审"与"审了不通过"同形，跨设备不可见。
+- next_action: B2 → 测试 → pr-create
+- revisit_trigger: 无
+- acceptance_criteria:
+  - _write_nonpass_review_doc helper 在 manual_required/FAILED 分支调用
+  - 文档含 verdict/rounds/base_sha/issue_id
+  - 非 pass verdict 仍拒合并（review-verdict.sh 只 pass）
+  - 5 新测试 + round-budget 回归过
+- promotion_gate: B1 判定继续；不放宽门禁。
+- open_questions: []
+- design_verdict: 实现缺口
+- anchor_refs:
+  - docs/system/workspace/scripts/worktree/pr-review-guarded:704,810,828
+  - docs/system/workspace/scripts/worktree/review-verdict.sh
+- promoted_issue_id: I-20261211T141535Z-A
+- promoted_issue_path: docs/B2-docs/review/nonpass-trace/raw-20261211T141535Z/issues/I-20261211T141535Z-A.md
+- milestone: M-20261211T141535Z-A
+- session_refs: []

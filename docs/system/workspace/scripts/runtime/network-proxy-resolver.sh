@@ -16,8 +16,14 @@ freely_network_proxy_read_config_values() {
     unset FREELY_NETWORK_PROXY_MODE FREELY_NETWORK_PROXY_URL FREELY_ALL_PROXY FREELY_HTTP_PROXY FREELY_HTTPS_PROXY FREELY_NO_PROXY
     [[ -f "$cfg" ]] || exit 0
     local freely_root
-    freely_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd -P)"
-    eval "$("$freely_root/bin/toml2env" --file "$cfg" 2>/dev/null)" || exit 0
+    # raw-20261210T102458Z: runtime/ is 5 levels below the repo root, not 4.
+    freely_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../../.." && pwd -P)"
+    [[ -x "$freely_root/bin/toml2env" ]] || {
+      printf '[network-proxy] toml2env missing at %s/bin/toml2env
+' "$freely_root" >&2
+      exit 1
+    }
+    eval "$("$freely_root/bin/toml2env" --file "$cfg" 2>/dev/null)" || exit 1
     printf '%s\x1f%s\x1f%s\x1f%s\x1f%s\x1f%s\n' \
       "${FREELY_NETWORK_PROXY_MODE:-}" \
       "${FREELY_NETWORK_PROXY_URL:-}" \

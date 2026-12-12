@@ -61,9 +61,12 @@ def parse_env_file(path: Path) -> dict[str, str]:
     if not path.is_file():
         return values
     for line in path.read_text(encoding="utf-8").splitlines():
-        if "=" not in line:
+        # raw-20261210T083301Z: match credentials-setup.sh:value_in_file —
+        # ignore comment lines (after leading whitespace); later keys win.
+        stripped = line.lstrip()
+        if not stripped or stripped.startswith("#") or "=" not in stripped:
             continue
-        key, raw = line.split("=", 1)
+        key, raw = stripped.split("=", 1)
         values[key.strip()] = shell_value(raw)
     return values
 

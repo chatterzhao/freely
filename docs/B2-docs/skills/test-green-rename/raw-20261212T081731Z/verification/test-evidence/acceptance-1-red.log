@@ -1,0 +1,27 @@
+FAIL_NEW_DIR_MISSING
+FAIL_OLD_DIR_PRESENT
+FAIL_FRONTMATTER
+FAIL_SKILLMAP
+FAIL_OLD_REF_LEFT
+AGENTS.md:29:[skill] freely-workflow-guarded-execution → [cmd] freely feedback → [cmd] freely wt-create（创建工位后cd到工位进行工作） → [skill] freely-doc-B1_IBM-execution → [skill] freely-doc-B2_IBM-execution → [skill] freely-test-RED-execution → [skill] freely-dev-loop-execution → [skill] freely-test-execution → [cmd] freely pr-create-guarded → [cmd] freely pr-review-guarded → [cmd] freely pr-merge-guarded → [cmd] freely wt-close
+AGENTS.md:155:阶段5: [skill] skill:freely-test-execution（test-pre-merge 工位逐条执行 pre-tests → 全绿）
+AGENTS.md:170:| 5. Test 验证 | test-pre-merge 工位逐条执行 pre-tests → 全绿 | [skill] skill:freely-test-execution | Worker |
+docs/B1-docs/raw-20260623T005123Z/issue.md:35:`skill:freely-test-execution` 已创建，但大部分流程引用没有这步：
+docs/B1-docs/raw-20260623T005123Z/issue.md:68:     test: skill:freely-test-execution
+docs/B1-docs/raw-20260623T005123Z/issue.md:98:| freely-test-execution/SKILL.md | 位置标记修正 |
+docs/B1-docs/raw-20260624T081358Z/brainstorms.md:4:`docs/B1-docs/raw-20260624T081358Z58Z/issue.md`：freely-fix-execution、freely-test-execution、freely-feat-execution 和 AGENTS.md 中测试步骤写成 "stop/start daemon → 验证"，假设所有项目都是 daemon 型。Freely 面向任意类型项目，测试方式应由 pre-tests.md 定义。
+docs/B1-docs/raw-20260624T081358Z/issue.md:25:freely-fix-execution、freely-test-execution、freely-feat-execution 和 AGENTS.md 中，测试步骤写成了 "stop/start daemon → 验证"，假设所有项目都是 daemon 型应用。
+docs/B1-docs/raw-20260624T081358Z/issue.md:31:- freely-test-execution/SKILL.md: L31, L37, L65-70 — "启动 daemon" 步骤
+docs/B1-docs/raw-20260624T104233Z/brainstorms.md:19:项目中多处仍写 "stop/start daemon" 作为测试方式，未指向 pre-tests.md。之前改了 SKILL.md（freely-fix-execution、freely-test-execution、freely-feat-execution）和 AGENTS.md，但 AGENTS.md 的 numbered list 仍有残留硬编码步骤。
+docs/B1-docs/raw-20260624T152500Z/candidates.md:12:  - Error message clearly instructs user to run skill:freely-test-execution
+docs/B1-docs/raw-20260624T235907Z/issue.md:55:4. 缺失 GREEN 时明确报错指向 `skill:freely-test-execution`
+docs/B1-docs/raw-20260625T084522Z/issue.md:41:freely-test-execution SKILL.md
+docs/B1-docs/raw-20260629T025659Z/brainstorms.md:89:2. `~/.claude/skills/freely-test-execution/SKILL.md` — fix 流程序列
+docs/B1-docs/raw-20260629T025659Z/issue.md:49:- `~/.claude/skills/freely-test-execution/SKILL.md` — 流程序列
+docs/B1-docs/raw-20260630T002621Z/brainstorms.md:1689:  "freely-test-execution"
+docs/B1-docs/raw-20260701T031733Z/brainstorms.md:64:| `freely-test-execution` | "同步最新代码"步骤改为 merge 优先 |
+docs/B1-docs/raw-20260701T031733Z/issue.md:61:- freely-test-execution: 执行测试前先 merge dev 到 test
+docs/B1-docs/raw-20260719T192542Z/brainstorms.md:113:   - GREEN: skill:freely-test-execution
+docs/B1-docs/raw-20261101T031502Z/research/delivery/runtime-contracts.md:238:- “全部 not_applicable 是糊弄”只写在 `freely-test-execution` skill；gate 没有硬拦截。
+OK_FRONTMATTER_GATE
+SOME_FAIL

@@ -51,6 +51,13 @@ detect_repo_platforms() {
 # Derive platform capability roles from the user-chosen `origin` remote
 # (raw-20261209T065642Z). origin is the network-reachable authoritative repo;
 # other configured platforms become intake mirrors. CI stays explicit.
+#
+# raw-20261211T164925Z: this is an INIT-ONLY bootstrap for a fresh repo whose
+# config has no roles yet. It is NOT a runtime role source — runtime commands
+# must resolve roles via platform_roles.py / role_env_with_config (config.toml
+# is the single truth). The caller only upserts when no explicit primary is
+# configured, so this never overrides user config. Do not call it from
+# pr-create / pr-review / pr-merge / wt-create / wt-close.
 detect_repo_platform_roles() {
   local project="$1" url="" primary=""
   url="$(git -C "$project" remote get-url origin 2>/dev/null || true)"

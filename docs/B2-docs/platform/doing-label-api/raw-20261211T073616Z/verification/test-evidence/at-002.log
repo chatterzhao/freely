@@ -1,0 +1,4 @@
+=== AT-02 fail-closed and target parity ===
+python3 docs/system/workspace/scripts/tests/test-doing-label-api.py
+Ran 4 tests in 0.004s
+OK
