@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/platform/doing-label-api/raw-20261211T073616Z
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-11T07:36:18Z'
-updated_at: '2026-12-11T17:20:00Z'
+updated_at: '2026-12-12T07:22:56Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261211T073616Z-A
 source_candidate: ''
