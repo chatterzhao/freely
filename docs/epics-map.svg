@@ -836,4 +836,8 @@
   <text x="50" y="5616" font-size="14" font-weight="bold" fill="#1565c0">packaging</text>
   <rect id="story-package-output-only" x="55" y="5626" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
   <text x="65" y="5639" fill="#333">package-output-only</text>
+<rect id="epic-review" x="35" y="5680" width="730" height="40" fill="#e8eaf6" stroke="#283593" stroke-width="2" rx="4"/>
+  <text x="50" y="5696" font-size="14" font-weight="bold" fill="#283593">review</text>
+  <rect id="story-nonpass-trace" x="55" y="5700" width="690" height="18" fill="#fff" stroke="#283593" stroke-width="1" rx="2"/>
+  <text x="65" y="5713" fill="#333">nonpass-trace</text>
 </svg>
