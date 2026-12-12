@@ -1,0 +1,4 @@
+  ▸ freely [dev]
+D:\code\my-freely\freely-worktrees\fix-raw-20261210T050107Z-b1\docs\system\workspace\scripts\quality\cross-platform-gate.py:35: SyntaxWarning: invalid escape sequence '\ '
+  "CP-008": "Windows >260-char paths need the \\?\ extended prefix; use util/longpath_io instead of Path.read_text/write_text/exists (contract: docs/CROSS_PLATFORM_CONTRACT.md)",
+[cross-platform-gate] ok: no known cross-platform anti-pattern found

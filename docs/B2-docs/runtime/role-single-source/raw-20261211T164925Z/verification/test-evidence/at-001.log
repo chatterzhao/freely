@@ -1,0 +1,12 @@
+=== 164925Z role single-source guard ===
+  [ok] no origin derivation in pr-create-guarded
+  [ok] no origin derivation in pr-review-guarded
+  [ok] no origin derivation in pr-merge-guarded
+  [ok] no origin derivation in wt-create
+  [ok] no origin derivation in wt-close
+  [ok] platform_roles.py is single truth
+  [ok] adapter uses config-aware role env
+  [ok] origin derivation marked init-only
+  [ok] init respects explicit primary
+
+RESULT: 9 ok / 0 failed

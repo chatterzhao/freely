@@ -12,5 +12,6 @@ case "$sub" in
   abandon) exec python3 "$ADAPTER" doing-abandon "$@" ;;
   api) exec python3 "$ADAPTER" doing-api "$@" ;;
   since) exec python3 "$ADAPTER" doing-since "$@" ;;
-  *) echo "usage: freely doing-{status|handoff|abandon|api|since} <raw_key|action>" >&2; exit 2 ;;
+  mark|unmark|get|stale) exec python3 "$ROOT/docs/system/workspace/scripts/runtime/doing_local_state.py" "$sub" "$@" ;;
+  *) echo "usage: freely doing-{status|handoff|abandon|api|since|mark|unmark|get|stale} <raw_key|action>" >&2; exit 2 ;;
 esac

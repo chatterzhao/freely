@@ -205,7 +205,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/runtime/gitee-issue.py",
       "target": "bin/gitee-issue",
-      "sha256": "0590ac90a44e13db74f267aaca5ab6423a413cb9ca017ceeeac812cccb28e358",
+      "sha256": "48d2502992feffb406fbdd52053173b0a45954afdcb2ab0cfba2105f27a446ee",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -229,7 +229,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/governance-merge-gate",
       "target": "bin/governance-merge-gate",
-      "sha256": "c65b938de222bd4a2a91d36931d22b875ae9cfc3f9f3230ced45895fe65d31f9",
+      "sha256": "00ad9159bff09df70f8b0587967b27c36971dbfa2f58ac5e87c5eaf12ad59da6",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -253,7 +253,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/runtime/harness_status.py",
       "target": "bin/harness-status",
-      "sha256": "2c6424bdc3973b2ba25d37c75f39d8692da6295660edecab22b8d7dc9ec41c49",
+      "sha256": "e1eb01a31290da4547a17695b9f2deeb8e4c87d3e2fdc3ed3270ec5bc5023398",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -299,9 +299,17 @@
     },
     {
       "kind": "bin",
+      "source": "docs/system/workspace/scripts/worktree/pr-abandon.py",
+      "target": "bin/pr-abandon",
+      "sha256": "570d7ac7ce2418aebb876a46fd96b1b6c85d0de1233df17db66e4e3730e10200",
+      "mode": "delegate",
+      "note": "exec projection"
+    },
+    {
+      "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-create-guarded",
       "target": "bin/pr-create-guarded",
-      "sha256": "7251d6bbfdbe9000acc8b6adc37ca9f724fc85c628e7273097af59ed80cc9c53",
+      "sha256": "3a2bc4581b854d26f424f56da46b183dcc54fda3ec1ab509f7e03a9889cb172f",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -309,7 +317,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-merge-guarded",
       "target": "bin/pr-merge-guarded",
-      "sha256": "73775152030fef3579bc7cc7534874f5b5fa725aba9743621c36efa38d469395",
+      "sha256": "7fb240992100dd1854d9334bb73fa38a2098b75452a5c13b370573c126b2b981",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -317,7 +325,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-review-guarded",
       "target": "bin/pr-review-guarded",
-      "sha256": "a2dddcf45cdf9f0e3b4e219ad87e1fc6db297c54cfc7da7a2ba43118b6fe5f6f",
+      "sha256": "53991f3914040e4ae7003d259d53e705e435a4649d5484b3d576317b7ca45a50",
       "mode": "delegate",
       "note": "exec projection"
     },

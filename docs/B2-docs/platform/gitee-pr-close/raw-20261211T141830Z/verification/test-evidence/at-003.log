@@ -1,0 +1,1 @@
+pr close/merge 99999 -> HTTP 404 Pull Request not found (非403，路径与权限OK)

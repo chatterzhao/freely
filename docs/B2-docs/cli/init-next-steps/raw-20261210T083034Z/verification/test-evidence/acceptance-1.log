@@ -1,0 +1,4 @@
+[ok] next-steps block present
+[ok] does not ask to confirm FREELY_REPO_PLATFORMS
+[ok] points to config.toml.example template
+SUMMARY: 3 ok, 0 failed

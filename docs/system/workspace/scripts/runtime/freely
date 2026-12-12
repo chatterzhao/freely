@@ -1305,9 +1305,17 @@ validate_project_branch_names() {
     log_error "freely 支持: fix/raw-{ts}-{slug}  feature/raw-{ts}-{slug}  hotfix/*  test-pre-merge-*  develop  main"
     log_error ""
     if grep -qx "master" <<< "$bad_branches"; then
-      log_error "检测到 git 默认分支 master：freely 主仓只支持 main。最简修复（在终端执行）:"
-      log_error "  git -C "$repo_root" branch -m master main"
-      log_error "确认无影响后再重新运行 freely init。"
+      # raw-20261210T082656Z: a remote-only master (e.g. Gitee default branch)
+      # cannot be renamed locally; do not print a command that is guaranteed
+      # to fail. Gate strength is unchanged — we only fix the hint.
+      if git -C "$repo_root" show-ref --verify --quiet refs/heads/master; then
+        log_error "检测到本地 git 默认分支 master：freely 主仓只支持 main。最简修复（在终端执行）:"
+        log_error "  git -C \"$repo_root\" branch -m master main"
+        log_error "确认无影响后再重新运行 freely init。"
+      else
+        log_error "master 仅存在于远端（如 remotes/gitee/master），本地无此分支，无法用 git branch -m 重命名。"
+        log_error "请在平台侧把默认分支改为 main，或在本地创建 main 并重新 init；门禁强度不变。"
+      fi
       log_error ""
     fi
     log_error "修复步骤（将旧分支转为合规工位）:"
@@ -1392,6 +1400,12 @@ parse_ai_spec() {
 global_state_dir() {
   local requested project fallback_dir
   requested="${FREELY_HOME:-$HOME/.freely}"
+  # raw-20261210T083136Z: legacy configs wrote FREELY_HOME=<install root>,
+  # which points global state into a version directory (lost on upgrade).
+  if [[ "$requested" == */versions/*-nightly || "$requested" == */versions/20[0-9][0-9]* ]]; then
+    log_warn "FREELY_HOME points to a version directory ($requested); using ~/.freely for global state"
+    requested="$HOME/.freely"
+  fi
   if [[ -n "${FREELY_HOME:-}" ]] || path_is_writable_or_creatable "$requested"; then
     echo "$requested"
     return 0
@@ -4663,7 +4677,7 @@ write_config() {
     --value "PROJECT_ROOT=$project" \
     --value "INTENT_FILE=$intent" \
     --value "CONSTITUTION_FILE=$constitution" \
-    --value "FREELY_HOME=$SELF_ROOT" \
+    --value "FREELY_INSTALL_ROOT=$SELF_ROOT" \
     --value "AI_MODEL=$model" \
     --value "AI_MODE=$mode" \
     --value "AI_REASONING_EFFORT=$reasoning_effort" \
@@ -5014,26 +5028,16 @@ print_autonomy_posture_summary() {
   echo "project: $project"
 }
 
-record_default_autonomy_contract() {
-  local project="$1" mode="$2" consent_status="$3" consent_recorded_at="$4" consent_recorded_via="$5"
-  upsert_config_key "$project" "FREELY_AUTONOMY_PROFILE" "$(freely_autonomy_profile_for_mode "$mode")"
-  upsert_config_key "$project" "FREELY_INTERACTION_POSTURE" "$(freely_interaction_posture_for_mode "$mode")"
-  upsert_config_key "$project" "FREELY_APPROVAL_POSTURE" "$(freely_approval_posture_for_mode "$mode")"
-  upsert_config_key "$project" "FREELY_ACTIVATION_CONSENT_REQUIRED" "$(freely_activation_consent_required_for_mode "$mode")"
-  upsert_config_key "$project" "FREELY_ACTIVATION_CONSENT_STATUS" "$consent_status"
-  upsert_config_key "$project" "FREELY_ACTIVATION_CONSENT_RECORDED_AT" "$consent_recorded_at"
-  upsert_config_key "$project" "FREELY_ACTIVATION_CONSENT_RECORDED_VIA" "$consent_recorded_via"
-  upsert_config_key "$project" "FREELY_SAFEGUARD_GUIDANCE_POSTURE" "recommended-nonblocking"
-  upsert_config_key "$project" "FREELY_RUNTIME_DECISION_POSTURE" "internal-ai-escalation-before-stop"
-  upsert_config_key "$project" "FREELY_MINIMAL_RISK_POSTURE" "last-resort-safe-stop"
-}
-
 require_default_autonomy_activation_consent() {
   local project="$1" accept_flag="${2:-false}"
   local phrase="I UNDERSTAND FREELY DEFAULT AUTONOMY"
   local first second recorded_at
 
-  if [[ "${AI_MODE:-}" != "auto" ]]; then
+  # raw-20261210T083153Z: init never loads config, so ${AI_MODE} is always
+  # empty here and the gate short-circuits. Read the real configured mode.
+  local _configured_mode
+  _configured_mode="$( ( unset AI_MODE; source_config "$project" >/dev/null 2>&1; printf '%s' "${AI_MODE:-}" ) )"
+  if [[ "${_configured_mode:-${AI_MODE:-}}" != "auto" ]]; then
     FREELY_INIT_CONSENT_STATUS="not-required"
     FREELY_INIT_CONSENT_RECORDED_AT="unavailable"
     FREELY_INIT_CONSENT_RECORDED_VIA="not-required"
@@ -8775,7 +8779,7 @@ ensure_project_agents_md() {
   local project="$1"
   local agents_file="$project/AGENTS.md"
   local claude_file="$project/CLAUDE.md"
-  local template="$SELF_ROOT/docs/system/workspace/AGENTS.md.example"
+  local template="$SELF_ROOT/templates/AGENTS.project.md.template"
 
   # Generate CLAUDE.md for Claude Code compatibility.
   # Claude Code reads CLAUDE.md from project root; codex and opencode read AGENTS.md.
@@ -21234,6 +21238,12 @@ REASON_GATE
   project="$(resolve_project_or_fail "$project" 1)"
   check_python_yaml_or_warn
   [[ -d "$project" ]] || { log_error "project not found: $project"; exit 1; }
+  # raw-20261210T082641Z: in --auto mode materialize templates BEFORE the
+  # existence check so a greenfield project can bootstrap. Helper lives in
+  # bin/ to keep the runtime line budget (net line reduction).
+  if [[ "$auto_mode" == "true" ]]; then
+    "$SELF_ROOT/bin/init-materialize-templates" "$SELF_ROOT" "$project" "$intent" "$constitution" "$force" "true"
+  fi
   [[ -f "$intent" ]] || { log_error "intent file not found: $intent"; exit 1; }
   [[ -f "$constitution" ]] || { log_error "constitution file not found: $constitution"; exit 1; }
   validate_project_branch_names "$project"
@@ -21309,9 +21319,13 @@ CFG_EXISTS
   if [[ -f "$_cfg" ]]; then
     local _project_root; _project_root="$(git -C "$project" rev-parse --show-toplevel 2>/dev/null || echo "$project")"
     upsert_config_key "$project" "PROJECT_ROOT" "$_project_root"
-    upsert_config_key "$project" "FREELY_HOME" "$SELF_ROOT"
-    [[ -f "$project/docs/PROJECT_INTENT.md" ]] && upsert_config_key "$project" "INTENT_FILE" "$project/docs/PROJECT_INTENT.md"
-    [[ -f "$project/docs/CONSTITUTION.md" ]] && upsert_config_key "$project" "CONSTITUTION_FILE" "$project/docs/CONSTITUTION.md"
+    # raw-20261210T083136Z: FREELY_HOME is the global control-plane namespace,
+    # not the install root. Record the install root under a distinct key.
+    upsert_config_key "$project" "FREELY_INSTALL_ROOT" "$SELF_ROOT"
+    # raw-20261210T083210Z: honour the explicit --intent/--constitution args;
+    # the old hardcoded docs/ paths silently discarded caller values.
+    [[ -n "$intent" ]] && upsert_config_key "$project" "INTENT_FILE" "$intent"
+    [[ -n "$constitution" ]] && upsert_config_key "$project" "CONSTITUTION_FILE" "$constitution"
   fi
 
   # Platform configuration gate (#3336)
@@ -21547,6 +21561,14 @@ SDK_HELP
   _init_acp_tool_setup "$auto_mode" "$reset_mode"
 
   require_default_autonomy_activation_consent "$project" "$accept_default_autonomy"
+  # raw-20261210T083153Z: persist the decision; the old shell-local variables
+  # were never written back, so live-status reported the shipped template
+  # default "accepted" even though nobody consented.
+  if [[ -n "${FREELY_INIT_CONSENT_STATUS:-}" ]]; then
+    upsert_config_key "$project" "FREELY_ACTIVATION_CONSENT_STATUS" "$FREELY_INIT_CONSENT_STATUS"
+    upsert_config_key "$project" "FREELY_ACTIVATION_CONSENT_RECORDED_AT" "${FREELY_INIT_CONSENT_RECORDED_AT:-}"
+    upsert_config_key "$project" "FREELY_ACTIVATION_CONSENT_RECORDED_VIA" "${FREELY_INIT_CONSENT_RECORDED_VIA:-}"
+  fi
 
   ensure_project_agents_md "$project"
   ensure_install_lifecycle_allowlist_file "$project"
@@ -21561,17 +21583,16 @@ SDK_HELP
   fi
 
   # ── Agent table template ──────────────────────────────────
-  # Always release agent-table.toml (not .example) — it is the
-  # active config file.  Slots use placeholder values pointing
-  # users to create matching ~/.ai-auth/ subfolders.
+  # raw-20261210T082932Z: placeholders are NOT a valid active config.
+  # Release as .example so doctor/harness-status report "unconfigured".
   local _at_src="$SELF_ROOT/templates/agent-table.toml.example"
-  local _at_dst="$project/.freely/agent-table.toml"
+  local _at_dst="$project/.freely/agent-table.toml.example"
   if [[ -f "$_at_src" ]]; then
     if [[ -f "$_at_dst" ]]; then
-      log_info "agent-table.toml already exists, skipping"
+      log_info "agent-table.toml.example already exists, skipping"
     else
       cp "$_at_src" "$_at_dst"
-      log_info "agent-table.toml created — edit slot values to match ~/.ai-auth/ subfolders"
+      log_info "agent-table.toml.example created — copy to agent-table.toml and edit slot values to match ~/.ai-auth/ subfolders"
     fi
   fi
 
@@ -21648,23 +21669,10 @@ EOF
     log_info ".gitignore: .freely/ appended to existing file"
   fi
 
-  # ── Copy project templates to docs/ ──
-  local template_dir="$SELF_ROOT/templates"
-  if [[ -d "$template_dir" ]]; then
-    for tmpl in "$template_dir"/*.md.template; do
-      [[ -f "$tmpl" ]] || continue
-      base_name="${tmpl##*/}"
-      target_name="${base_name%.template}"
-      target_file="$project/docs/$target_name"
-      if [[ -f "$target_file" && "$force" != "true" ]]; then
-        log_info "skip: $target_file already exists (use --force to overwrite)"
-      else
-        cp "$tmpl" "$target_file"
-        project_dir_name="$(basename "$project")"
-        sed -i.bak "s/\$(project_name)/$project_dir_name/g" "$target_file"; rm -f "$target_file.bak"
-        log_info "created: $target_file from template"
-      fi
-    done
+  # raw-20261210T082641Z: template materialization is in bin/. In --auto mode
+  # it already ran before validation; otherwise run it here as before.
+  if [[ "$auto_mode" != "true" ]]; then
+    "$SELF_ROOT/bin/init-materialize-templates" "$SELF_ROOT" "$project" "$intent" "$constitution" "$force" "false"
   fi
 
   # Initialize freely.db via daemon (handles all tables including a2a_tasks)
@@ -21694,14 +21702,16 @@ EOF
   if [[ "$SELF_ROOT" != "$project" ]]; then
     sync_project_tooling_from_source "$SELF_ROOT" "$project"
   fi
+  # raw-20261210T083317Z: register the freshly initialized project in the
+  # global ~/.freely/projects.tsv so commands without --project can resolve it.
+  register_project_in_registry "$project"
   log_info "init complete"
   echo ""
   echo "┌─ 下一步 ──────────────────────────────────────────────┐"
   echo "│  config.toml 已就绪（含自动填入的项目路径）              │"
   echo "│                                                        │"
-  echo "│  1. 请编辑 .freely/config.toml，检查并补充必要配置:      │"
-  echo "│    vim .freely/config.toml"
-  echo "│    至少需确认: FREELY_REPO_PLATFORMS"
+  echo "│  1. 路径与平台已自动填入 .freely/config.toml；如需调整:  │"
+  echo "│    vim .freely/config.toml  (模板见 .freely/config.toml.example)"
   echo "│                                                        │"
   echo "│  2. AI 工具通过 agent-table.toml 配置（非 config.toml):  │"
   echo "│    编辑 .freely/agent-table.toml 设置各 role 的 slot:     │"
@@ -24909,13 +24919,13 @@ DOCTOR_HELP
   # A diagnosed project must also say whether the freely command it runs is
   # actually built from this source tree. Never fail silently: print the full
   # diagnosis and the repair command.
-  local _isc="$project/docs/system/workspace/scripts/quality/install-state-check.py"
+  local _isc="$SELF_ROOT/docs/system/workspace/scripts/quality/install-state-check.py"
   if [[ -f "$_isc" ]]; then
     local _isc_out _isc_rc=0
-    _isc_out="$(python3 "$_isc" --project "$project" --json 2>&1)" || _isc_rc=$?
+    _isc_out="$(python3 "$_isc" --project "$SELF_ROOT" --json 2>&1)" || _isc_rc=$?
     if [[ "$_isc_rc" -eq 0 ]]; then
       echo "install_state: ok"
-    elif git -C "$ROOT_DIR" rev-parse --git-dir >/dev/null 2>&1; then
+    elif git -C "$SELF_ROOT" rev-parse --git-dir >/dev/null 2>&1; then
       # raw-20261208T161439Z: source checkout has no packaged activation by design.
       echo "install_state: not_applicable (source checkout)"
       echo "  dev 模式无需 install_state；如需验证安装版，运行 freely-package --version auto --activate"
@@ -24924,6 +24934,9 @@ DOCTOR_HELP
       printf '%s\n' "$_isc_out"
       log_error "install state is out of sync; run: freely-package --version auto --activate"
     fi
+  else
+    # raw-20261210T083245Z: never silently omit the install_state diagnosis.
+    echo "install_state: unavailable (checker script missing at $_isc)"
   fi
 }
 
@@ -27174,6 +27187,10 @@ cmd_pr_review_guarded() {
   exec bash "$SELF_ROOT/bin/pr-review-guarded" "$@"
 }
 
+cmd_pr_abandon() {
+  exec bash "$SELF_ROOT/bin/pr-abandon" "$@"
+}
+
 cmd_cycle() {
   exec bash "$SELF_ROOT/bin/freely-cycle" "$@"
 }
@@ -27290,6 +27307,10 @@ main() {
     task-source-scan) cmd_task_source_scan "$@" ;;
     issue-sync) cmd_issue_sync "$@" ;;
     doing-status) exec "$SELF_ROOT/bin/freely-doing" status "$@" ;;
+    doing-mark) exec "$SELF_ROOT/bin/freely-doing" mark "$@" ;;
+    doing-unmark) exec "$SELF_ROOT/bin/freely-doing" unmark "$@" ;;
+    doing-get) exec "$SELF_ROOT/bin/freely-doing" get "$@" ;;
+    doing-stale) exec "$SELF_ROOT/bin/freely-doing" stale "$@" ;;
     doing-handoff) exec "$SELF_ROOT/bin/freely-doing" handoff "$@" ;;
     doing-abandon) exec "$SELF_ROOT/bin/freely-doing" abandon "$@" ;;
     raw-issue-pull) cmd_raw_issue_pull "$@" ;;
@@ -27307,9 +27328,11 @@ main() {
     pr-merge-guarded) cmd_pr_merge_guarded "$@" ;;
     wt-close) cmd_wt_close "$@" ;;
     pr-review-guarded) cmd_pr_review_guarded "$@" ;;
+    pr-abandon) cmd_pr_abandon "$@" ;;
     cycle) cmd_cycle "$@" ;;
     watchdog) cmd_watchdog "$@" ;;
     deploy-skills) cmd_deploy_skills "$@" ;;
+    release-ai-auth-templates) exec "$SELF_ROOT/bin/release-ai-auth-templates" "$@" ;;
     governance-check) cmd_governance_check "$@" ;;
     checkpoint-guard) cmd_checkpoint_guard "$@" ;;
     test-gate)
