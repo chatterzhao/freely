@@ -7933,3 +7933,21 @@
 - completed_at: '2026-12-12T05:00:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083210Z/issues/I-20261210T083210Z-A.md
+## M-20261212T045433Z-A
+- title: fix — 仓库平台角色落地收敛 umbrella（§A 解析 / §B adapter / §C I/O 收敛 / §D CI）
+- status: active
+### candidate_issues
+1. `C-20261212T045433Z-A`
+- milestone: M-20261212T045433Z-A
+- status: proposed
+2. `C-20261212T045433Z-B`
+- milestone: M-20261212T045433Z-A
+- status: proposed
+3. `C-20261212T045433Z-C`
+- milestone: M-20261212T045433Z-A
+- status: proposed
+4. `C-20261212T045433Z-D`
+- milestone: M-20261212T045433Z-A
+- status: proposed
+### committed_issues
+### completed_issues
