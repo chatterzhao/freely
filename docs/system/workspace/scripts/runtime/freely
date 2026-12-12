@@ -24916,13 +24916,13 @@ DOCTOR_HELP
   # A diagnosed project must also say whether the freely command it runs is
   # actually built from this source tree. Never fail silently: print the full
   # diagnosis and the repair command.
-  local _isc="$project/docs/system/workspace/scripts/quality/install-state-check.py"
+  local _isc="$SELF_ROOT/docs/system/workspace/scripts/quality/install-state-check.py"
   if [[ -f "$_isc" ]]; then
     local _isc_out _isc_rc=0
-    _isc_out="$(python3 "$_isc" --project "$project" --json 2>&1)" || _isc_rc=$?
+    _isc_out="$(python3 "$_isc" --project "$SELF_ROOT" --json 2>&1)" || _isc_rc=$?
     if [[ "$_isc_rc" -eq 0 ]]; then
       echo "install_state: ok"
-    elif git -C "$ROOT_DIR" rev-parse --git-dir >/dev/null 2>&1; then
+    elif git -C "$SELF_ROOT" rev-parse --git-dir >/dev/null 2>&1; then
       # raw-20261208T161439Z: source checkout has no packaged activation by design.
       echo "install_state: not_applicable (source checkout)"
       echo "  dev 模式无需 install_state；如需验证安装版，运行 freely-package --version auto --activate"
@@ -24931,6 +24931,9 @@ DOCTOR_HELP
       printf '%s\n' "$_isc_out"
       log_error "install state is out of sync; run: freely-package --version auto --activate"
     fi
+  else
+    # raw-20261210T083245Z: never silently omit the install_state diagnosis.
+    echo "install_state: unavailable (checker script missing at $_isc)"
   fi
 }
 
