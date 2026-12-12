@@ -847,4 +847,6 @@
   <text x="65" y="8523" fill="#333">wt-create-develop-sync</text>
   <rect id="story-wt-create-resume-test-worktree" x="55" y="8528" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="8541" fill="#333">wt-create-resume-test-worktree</text>
+  <rect id="story-doing-label-api" x="55" y="6094" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="6107" fill="#333">doing-label-api</text>
 </svg>
