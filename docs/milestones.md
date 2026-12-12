@@ -7937,3 +7937,21 @@
 - completed_at: '2026-12-12T04:50:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083136Z/issues/I-20261210T083136Z-A.md
+## M-20261210T083210Z-A
+- title: fix — init 使用显式 --intent/--constitution 参数
+- status: active
+### candidate_issues
+1. `C-20261210T083210Z-A`
+- milestone: M-20261210T083210Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083210Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083210Z/issues/I-20261210T083210Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083210Z/candidates.md#C-20261210T083210Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T083210Z-A`
+- milestone: M-20261210T083210Z-A
+- status: completed
+- completed_at: '2026-12-12T05:00:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083210Z/issues/I-20261210T083210Z-A.md
