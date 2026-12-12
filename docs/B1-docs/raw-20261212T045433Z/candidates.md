@@ -30,6 +30,7 @@
   - summary: 依据 HEAD 3a772daac 复核，§A 从「接 config 真源」重定界为「入口去重 + 平台清单配置化」
   - verdict: pass
 - promoted_issue_id: I-20261212T045433Z-A
+- promoted_issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-A.md
 - session_refs: []
 
 ## C-20261212T045433Z-B: §B adapter 全路径角色化（写 + 读 + claim 集合一致）
@@ -62,6 +63,7 @@
   - summary: 逐条核对 HEAD 3a772daac 的写/读路径行号，剔除已被 I-20261211T080723Z-A/I-20261211T144856Z-A 覆盖的项
   - verdict: pass
 - promoted_issue_id: I-20261212T045433Z-B
+- promoted_issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-B.md
 - session_refs: []
 
 ## C-20261212T045433Z-C: §C 平台 I/O 收敛到 adapter + 角色接线
@@ -93,6 +95,7 @@
   - summary: 复核 HEAD 3a772daac 的直连点清单，并用本会话 intake 新建 #5504 作为可复跑证据
   - verdict: pass
 - promoted_issue_id: I-20261212T045433Z-C
+- promoted_issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-C.md
 - session_refs: []
 
 ## C-20261212T045433Z-D: §D CI 角色行为
@@ -121,4 +124,5 @@
   - summary: 确认 CI 角色当前只有 shell 消费者、adapter 侧无接线，pr-merge 判定硬编码 GitHub
   - verdict: pass
 - promoted_issue_id: I-20261212T045433Z-D
+- promoted_issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-D.md
 - session_refs: []
