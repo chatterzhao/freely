@@ -186,6 +186,11 @@ B1 产物：`docs/B1-docs/raw-20261212T045433Z/brainstorms.md`、`candidates.md`
 
 **B1 产物**：`docs/B1-docs/raw-20261212T045433Z/brainstorms.md`、`candidates.md`（`C-20261212T045433Z-A/B/C/D`，`design_verdict: 设计不完整`）、`docs/milestones.md` 的 `M-20261212T045433Z-A`（status: active）。
 
+#### resolution-20261212T110500Z
+- status: adopted
+- reason: 该复核结论已逐条落地——§A 按「解析入口去重 + 平台清单去硬编码 + 配置键完整 + fail-closed」重定界（`role_env_with_config` 为唯一 config→roles 合并入口、`registry_remote_hosts` 去平台字面量、`resolve_roles` 保留声明值并出 diagnostics）；IL1YL4 并入 §A、IL292B/IL1ZCB/IL259A/IL28NH 并入 §B/§C 并已在 I-20261212T045433Z-{A,B,C,D} 实现；「PR 门禁事实只取 primary」按契约执行（`pr_open_check` / `find_prs_by_key` 的 intake 结果降级为观测）。
+- resolved_by: workbuddy-agent
+
 ### comment-20261212T110203Z
 - source: system
 - event: promote_finalized
