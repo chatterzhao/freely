@@ -8229,3 +8229,21 @@
 - completed_at: '2026-12-12T07:35:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/git-worktree/merge-guard/raw-20261210T113625Z/issues/I-20261210T113625Z-A.md
+## M-20261210T124215Z-A
+- title: fix — pr-merge 本地领先提交安全分类与续跑指引
+- status: active
+### candidate_issues
+1. `C-20261210T124215Z-A`
+- milestone: M-20261210T124215Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T124215Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/merge-guard/raw-20261210T124215Z/issues/I-20261210T124215Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T124215Z/candidates.md#C-20261210T124215Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T124215Z-A`
+- milestone: M-20261210T124215Z-A
+- status: completed
+- completed_at: '2026-12-12T07:55:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/git-worktree/merge-guard/raw-20261210T124215Z/issues/I-20261210T124215Z-A.md
