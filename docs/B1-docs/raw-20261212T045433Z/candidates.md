@@ -4,12 +4,12 @@
 
 - candidate_format_version: v2
 - title: 角色解析入口去重 + 平台清单去硬编码 + 配置键完整 + fail-closed
-- status: proposed
+- status: promoted
 - design_verdict: 设计不完整
 - milestone: M-20261212T045433Z-A
 - anchor_refs: sync/platform_roles.py 角色语义原文；scripts/tests/test-platform-capability-roles.py AT-002/AT-003/AT-005；platform-adapter.py:1665 role_env_with_config；raw-reconciliation-gate.py:129-140
 - decision_reason: 角色模型与 config 真源接线已由 I-20261211T080723Z-A 落地；剩余缺口是同一职责的多份实现与平台字面量，会让新增平台与配置错误静默失效
-- next_action: B2 物化 I-20261212T045433Z-A（epic/story 待 B2 判定），再走 RED→DEV→GREEN
+- next_action: 已物化为 I-20261212T045433Z-A 并完成 RED→DEV→GREEN；等待 pr-review / pr-merge 收口
 - revisit_trigger: 若 platform-roles.sh 或 gate 改为统一调用 adapter 的角色入口，或配置新增第三个平台，则复核本 candidate 的验收范围
 - acceptance_criteria:
   - 全仓只有一处 config→roles 合并实现（adapter role_env_with_config 或等价单一 helper），raw-reconciliation-gate 不再内联第二份
@@ -36,12 +36,12 @@
 
 - candidate_format_version: v2
 - title: 写路径单一 target resolver、读路径 primary-first、claim/status/release 同一集合
-- status: proposed
+- status: promoted
 - design_verdict: 设计不完整
 - milestone: M-20261212T045433Z-A
 - anchor_refs: sync/platform_roles.py「intake - issue entry only: read + best-effort write, NEVER a fact source」；test-platform-capability-roles.py AT-002/AT-003；platform-adapter.py:1706/1750/1938/2024/2967/2999
 - decision_reason: adapter 是唯一平台 I/O 实现，其内部路径必须与 reconcile() 的 role-based 语义一致；否则 intake 仍会被写入、被当作事实源、被当作阻塞源
-- next_action: B2 物化 I-20261212T045433Z-B；与 §C 并行，§A 先落
+- next_action: 已物化为 I-20261212T045433Z-B 并完成 RED→DEV→GREEN；等待 pr-review / pr-merge 收口
 - revisit_trigger: 若 IL2577（PR doing 生命周期）或 IL256Y（doing label API）先落地并改变 claim 集合语义，则复核本 candidate 的 claim 部分
 - acceptance_criteria:
   - 写路径全部经单一 target resolver：create_pr(:2851)、pr_create_with_claim(:2855)、add_comment(:2291)、close_dropped(:2145)、close_issue_by_raw_key(:2259)、close_local_id/_close_from_truth(:2722)、close_local_ids(:2794)、create_discussion(:3235)、close_discussion(:3257)、_comment_via_local_issue(:3268)、delete_comment(:3292)、set_assignee/check_and_claim_assignee(:2828/:2832)
@@ -68,12 +68,12 @@
 
 - candidate_format_version: v2
 - title: issue-sync 家族与 guarded 脚本停止直连平台，代码分发与远端分支删除按角色
-- status: proposed
+- status: promoted
 - design_verdict: 设计不完整
 - milestone: M-20261212T045433Z-A
 - anchor_refs: platform-adapter.py:3818-3819「so no shell script calls `gh`/`gitee-issue.py` for a write」；raw-issue-pull:132-141；bin/issue-sync.d/cmd-create.sh；worktree/wt-close:1405-1448
 - decision_reason: 平台 I/O 多通道使角色与门禁都可被绕过；本会话已实测 pull 阶段在 intake 新建 issue #5504
-- next_action: B2 物化 I-20261212T045433Z-C；与 §B 并行
+- next_action: 已物化为 I-20261212T045433Z-C 并完成 RED→DEV→GREEN；等待 pr-review / pr-merge 收口
 - revisit_trigger: 若 issue-sync 家族被整体重写（issue-sync-entrypoint / issue-sync-modules），则复核本 candidate 的落点
 - acceptance_criteria:
   - bin/issue-sync 家族不再直连平台：cmd-close.sh:78,80（gh issue list）、lib-platform.sh:8（gh repo view）、lib-platform.sh:104,228（gitee-issue.py）、bin/issue-sync:170-171 仓库判定改读配置角色
@@ -99,12 +99,12 @@
 
 - candidate_format_version: v2
 - title: adapter 增加 ci 角色消费者，ci_required 真实生效，pr-merge CI 判定走 adapter
-- status: proposed
+- status: promoted
 - design_verdict: 设计不完整
 - milestone: M-20261212T045433Z-A
 - anchor_refs: sync/platform_roles.py「ci - capability role: receives branch pushes to trigger Actions」；platform-roles.sh freely_ci_branch_push_best_effort；I-20261207T072749Z-A verification/tasks.md A10b
 - decision_reason: CI 角色只有 shell 侧一个消费者，ci_required 未接线，pr-merge 的 CI 判定硬编码 GitHub，使角色配置无法生效
-- next_action: B2 物化 I-20261212T045433Z-D；依赖 §A 的配置键与 §C 的 adapter 通道
+- next_action: 已物化为 I-20261212T045433Z-D 并完成 RED→DEV→GREEN；等待 pr-review / pr-merge 收口
 - revisit_trigger: 若 §A 的配置键 upsert 或 §C 的 pr-merge 改造改变落点，则复核本 candidate
 - acceptance_criteria:
   - adapter 提供 ci 角色消费者，可按配置平台查询 check-run（现状 list_ci_checks 无角色接线）

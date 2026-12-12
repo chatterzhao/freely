@@ -7964,18 +7964,18 @@
 ### committed_issues
 1. `I-20261212T045433Z-A`
 - milestone: M-20261212T045433Z-A
-- phase_state: done_b2_ibm
+- phase_state: in_dev
 - issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-A.md
 2. `I-20261212T045433Z-B`
 - milestone: M-20261212T045433Z-A
-- phase_state: done_b2_ibm
+- phase_state: in_dev
 - issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-B.md
 3. `I-20261212T045433Z-C`
 - milestone: M-20261212T045433Z-A
-- phase_state: done_b2_ibm
+- phase_state: in_dev
 - issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-C.md
 4. `I-20261212T045433Z-D`
 - milestone: M-20261212T045433Z-A
-- phase_state: done_b2_ibm
+- phase_state: in_dev
 - issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-D.md
 ### completed_issues
