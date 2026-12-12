@@ -7584,3 +7584,21 @@
 - milestone: M-20261211T141830Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/platform/gitee-pr-close/raw-20261211T141830Z/issues/I-20261211T141830Z-A.md
+## M-20261211T173716Z-A
+- title: fix — init-materialize-templates 执行位（100755）
+- status: active
+### candidate_issues
+1. `C-20261211T173716Z-A`
+- milestone: M-20261211T173716Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T173716Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261211T173716Z/issues/I-20261211T173716Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T173716Z/candidates.md#C-20261211T173716Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T173716Z-A`
+- milestone: M-20261211T173716Z-A
+- status: completed
+- completed_at: '2026-12-11T17:40:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261211T173716Z/issues/I-20261211T173716Z-A.md
