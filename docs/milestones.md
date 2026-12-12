@@ -1,3 +1,20 @@
+## M-20261211T010338Z-A
+- title: fix — guarded 命令角色配置桥接
+- status: active
+### candidate_issues
+1. `C-20261211T010338Z-A`
+- milestone: M-20261211T010338Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T010338Z-A`
+- promoted_issue_path: docs/B2-docs/platform/platform-roles-config-bridge/raw-20261211T010338Z/issues/I-20261211T010338Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T010338Z/candidates.md#C-20261211T010338Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T010338Z-A`
+- milestone: M-20261211T010338Z-A
+- status: completed
+- issue_path: docs/B2-docs/platform/platform-roles-config-bridge/raw-20261211T010338Z/issues/I-20261211T010338Z-A.md
+
 ## M-20261211T071653Z-A
 - title: fix — wt-close tree 等价追加提交判定
 - status: active

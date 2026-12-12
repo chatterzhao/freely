@@ -27171,19 +27171,34 @@ cmd_wt_create() {
   exec bash "$SELF_ROOT/bin/wt-create" "$@"
 }
 
+# raw-20261211T010338Z: every guarded lifecycle entrypoint must see the same
+# platform roles. Python-side resolve_roles() reads env only, so bridge
+# .freely/config.toml into env before exec (explicit env still wins).
+_freely_guarded_roles_env() {
+  local helper="$SELF_ROOT/docs/system/workspace/scripts/runtime/platform-roles.sh"
+  [[ -f "$helper" ]] || return 0
+  # shellcheck source=/dev/null
+  source "$helper"
+  freely_export_platform_roles "${PROJECT_ROOT:-$(pwd)}" || true
+}
+
 cmd_pr_create_guarded() {
+  _freely_guarded_roles_env
   exec bash "$SELF_ROOT/bin/pr-create-guarded" "$@"
 }
 
 cmd_pr_merge_guarded() {
+  _freely_guarded_roles_env
   exec bash "$SELF_ROOT/bin/pr-merge-guarded" "$@"
 }
 
 cmd_wt_close() {
+  _freely_guarded_roles_env
   exec bash "$SELF_ROOT/bin/wt-close" "$@"
 }
 
 cmd_pr_review_guarded() {
+  _freely_guarded_roles_env
   exec bash "$SELF_ROOT/bin/pr-review-guarded" "$@"
 }
 

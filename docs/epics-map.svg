@@ -853,4 +853,6 @@
   <text x="65" y="6107" fill="#333">doing-label-api</text>
   <rect id="story-postmerge-tree-equivalence" x="55" y="8262" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="8275" fill="#333">postmerge-tree-equivalence</text>
+  <rect id="story-platform-roles-config-bridge" x="55" y="6100" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="6113" fill="#333">platform-roles-config-bridge</text>
 </svg>
