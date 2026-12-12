@@ -8078,3 +8078,25 @@
 - milestone: M-20261212T055405Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/review/helper-order/raw-20261212T055405Z/issues/I-20261212T055405Z-A.md
+
+## M-20261211T164925Z-A
+- title: fix — 角色单一真源守卫 + init-only
+- status: active
+### candidate_issues
+1. `C-20261211T164925Z-A`
+- milestone: M-20261211T164925Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T164925Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/role-single-source/raw-20261211T164925Z/issues/I-20261211T164925Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T164925Z/candidates.md#C-20261211T164925Z-A
+### committed_issues
+1. `I-20261211T164925Z-A`
+- milestone: M-20261211T164925Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/role-single-source/raw-20261211T164925Z/issues/I-20261211T164925Z-A.md
+### completed_issues
+1. `I-20261211T164925Z-A`
+- milestone: M-20261211T164925Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/role-single-source/raw-20261211T164925Z/issues/I-20261211T164925Z-A.md

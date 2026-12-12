@@ -1,0 +1,23 @@
+# Candidates — raw-20261211T164925Z
+## C-20261211T164925Z-A: 角色单一真源守卫 + init-only 语义
+- candidate_format_version: v2
+- title: 源码级守卫固化运行时单一角色真源 + 标注 origin 推导为 init-only
+- status: promoted
+- decision_reason: 运行时真源已由 144856Z 统一，但缺守卫防回归；origin 推导的 init-only 语义未明示易被误用。
+- next_action: B2 → 测试 → full
+- revisit_trigger: 若新增运行时命令调用 origin 推导，守卫 RED
+- acceptance_criteria:
+  - 运行时命令（pr-create/review/merge、wt-create/close）不调用 detect_repo_platform_roles
+  - platform_roles.py resolve_roles + adapter role_env_with_config 为真源
+  - common.sh 标注 INIT-ONLY bootstrap
+  - init 不覆盖显式 primary；test-role-single-source-guard 9 ok + 回归 62 ok
+- promotion_gate: B1 判定继续；不改门禁。
+- open_questions: []
+- design_verdict: 守卫缺口
+- anchor_refs:
+  - docs/system/workspace/scripts/runtime/lib/common.sh:58
+  - docs/system/workspace/scripts/sync/platform_roles.py
+- promoted_issue_id: I-20261211T164925Z-A
+- promoted_issue_path: docs/B2-docs/runtime/role-single-source/raw-20261211T164925Z/issues/I-20261211T164925Z-A.md
+- milestone: M-20261211T164925Z-A
+- session_refs: []
