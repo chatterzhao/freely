@@ -1,0 +1,1 @@
+PASS AT-001: comment-only commands.md not in undeclared; real runtime-needed.txt still detected

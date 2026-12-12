@@ -1,3 +1,27 @@
+## M-20261211T072052Z-A
+- title: fix — package-runtime-file-parity 忽略整行注释
+- status: active
+### candidate_issues
+1. `C-20261211T072052Z-A`
+- milestone: M-20261211T072052Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T072052Z-A`
+- promoted_issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261211T072052Z/issues/I-20261211T072052Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T072052Z/candidates.md#C-20261211T072052Z-A
+### committed_issues
+1. `I-20261211T072052Z-A`
+- milestone: M-20261211T072052Z-A
+- status: completed
+- completed_at: '2026-12-11T07:42:00Z'
+- issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261211T072052Z/issues/I-20261211T072052Z-A.md
+### completed_issues
+1. `I-20261211T072052Z-A`
+- milestone: M-20261211T072052Z-A
+- phase_state: completed
+- status: completed
+- completed_at: '2026-12-11T07:42:00Z'
+- issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261211T072052Z/issues/I-20261211T072052Z-A.md
+
 ## M-20261210T050107Z-A
 - title: fix — linked I-* 平台标题统一为 `[I-*]: <纯标题>`
 - status: active
@@ -7340,6 +7364,32 @@
 1. `I-20261210T142020Z-A`
 - milestone: M-20261210T142020Z-A
 - status: completed
+- completed_at: '2026-12-11T08:45:00Z'
+- issue_path: docs/B2-docs/runtime/command-dispatch/raw-20261210T142020Z/issues/I-20261210T142020Z-A.md
+
+## M-20261210T124043Z-A
+- title: fix — scan in-progress I-* 忽略父 RAW 状态
+- status: active
+### candidate_issues
+1. `C-20261210T124043Z-A`
+- milestone: M-20261210T124043Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T124043Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/scan/raw-20261210T124043Z/issues/I-20261210T124043Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T124043Z/candidates.md#C-20261210T124043Z-A
+### committed_issues
+1. `I-20261210T124043Z-A`
+- milestone: M-20261210T124043Z-A
+- status: completed
+- phase_state: completed
+- completed_at: '2026-12-11T08:50:00Z'
+- issue_path: docs/B2-docs/runtime/scan/raw-20261210T124043Z/issues/I-20261210T124043Z-A.md
+### completed_issues
+1. `I-20261210T124043Z-A`
+- milestone: M-20261210T124043Z-A
+- status: completed
+- completed_at: '2026-12-11T08:50:00Z'
+- issue_path: docs/B2-docs/runtime/scan/raw-20261210T124043Z/issues/I-20261210T124043Z-A.md
 - phase_state: completed
 
 1. `I-20261210T142020Z-A`
@@ -7369,6 +7419,9 @@
 1. `I-20261211T080419Z-A`
 - milestone: M-20261211T080419Z-A
 - status: completed
+- completed_at: '2026-12-11T08:50:00Z'
+- issue_path: docs/B2-docs/platform/platform-roles/raw-20261211T080419Z/issues/I-20261211T080419Z-A.md
+
 - phase_state: completed
 
 1. `I-20261211T080419Z-A`
