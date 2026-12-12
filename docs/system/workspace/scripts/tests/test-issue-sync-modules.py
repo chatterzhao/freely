@@ -142,8 +142,13 @@ def static_bootstrap() -> None:
     adapter = read(ADAPTER)
     expect("gh issue delete" not in bootstrap,
            "issue-sync-bootstrap does not call gh issue delete")
-    expect("issue-write-one" in bootstrap and "delete" in bootstrap,
-           "issue-sync-bootstrap deletes through the adapter (role-resolved platform)")
+    # Assert the delete call itself, not merely the co-occurrence of two tokens:
+    # the old form pinned the hard-coded platform (`issue-write-one github
+    # delete`), the §C fix resolves it from roles, so pin the call shape instead
+    # of downgrading to a substring test that any `create` + unrelated `delete`
+    # would satisfy.
+    expect('issue-write-one "$PRIMARY_PLATFORM" delete' in bootstrap,
+           "issue-sync-bootstrap deletes through the adapter on the role-resolved platform")
     expect("def delete_issue" in adapter, "adapter exposes delete_issue")
     expect('action == "delete"' in adapter, "adapter dispatches the delete action")
 
