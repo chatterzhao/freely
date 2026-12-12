@@ -5,6 +5,7 @@
 projection_precheck_root() {
   local target="$1" source_branch="$2" src root="$PROJECT_ROOT"
   src="$(git worktree list --porcelain 2>/dev/null | awk -v br="refs/heads/$source_branch" '
+    { sub(/\r$/, "") }  # Windows git writes CRLF; an exact match would fail
     $1=="worktree" { wt=$2 }
     $1=="branch" && $2==br { print wt; exit }
   ')"

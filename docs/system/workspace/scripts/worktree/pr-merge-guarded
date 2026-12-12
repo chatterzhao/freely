@@ -736,6 +736,7 @@ _freely_assert_merge_worktrees() {
   [[ -n "$raw_key" ]] || return 0
   wt_list="$(git worktree list --porcelain 2>/dev/null || true)"
   dev_wt="$(printf '%s\n' "$wt_list" | awk -v br="refs/heads/$branch" '
+    { sub(/\r$/, "") }  # Windows git writes CRLF; an exact match would fail
     $1=="worktree" { wt=$2 }
     $1=="branch" && $2==br { print wt; exit }
   ')"
@@ -1159,6 +1160,7 @@ LOCAL_REMOTE_SYNC
   # This avoids the chicken-egg problem: the worktree has the latest scripts.
   local _src_wt
   _src_wt=$(git worktree list --porcelain 2>/dev/null | awk -v br="refs/heads/$source_branch" '
+    { sub(/\r$/, "") }  # Windows git writes CRLF; an exact match would fail
     $1=="worktree" { wt=$2 }
     $1=="branch" && $2==br { print wt; exit }
   ')

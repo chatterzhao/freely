@@ -127,6 +127,7 @@ freely_wt_existing_for_branch() {
   local branch="$1" _wt_raw
   _wt_raw="$(git worktree list --porcelain 2>/dev/null || true)"
   printf '%s\n' "$_wt_raw" | awk -v b="refs/heads/$branch" '
+    { sub(/\r$/, "") }  # Windows git writes CRLF; an exact match would fail
     $1=="worktree" {wt=$2}
     $1=="branch" && $2==b {print wt; exit}
   '

@@ -196,6 +196,7 @@ _raw_key=$(echo "$review_branch" | grep -oE '[0-9]{8}T[0-9]{6}Z' | head -1 || tr
 
 # Resolve fix worktree path FIRST (needed for path search even when run from develop)
 _wt_path=$(git worktree list --porcelain 2>/dev/null | awk -v br="refs/heads/$review_branch" '
+  { sub(/\r$/, "") }  # Windows git writes CRLF; an exact match would fail
   $1=="worktree" { wt=$2 }
   $1=="branch" && $2==br { print wt; exit }
 ')
