@@ -7973,3 +7973,21 @@
 - completed_at: '2026-12-12T05:12:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083153Z/issues/I-20261210T083153Z-A.md
+## M-20261210T083245Z-A
+- title: fix — doctor install_state 用 freely root 且无静默省略
+- status: active
+### candidate_issues
+1. `C-20261210T083245Z-A`
+- milestone: M-20261210T083245Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083245Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/doctor-install-state/raw-20261210T083245Z/issues/I-20261210T083245Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083245Z/candidates.md#C-20261210T083245Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T083245Z-A`
+- milestone: M-20261210T083245Z-A
+- status: completed
+- completed_at: '2026-12-12T05:20:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/doctor-install-state/raw-20261210T083245Z/issues/I-20261210T083245Z-A.md
