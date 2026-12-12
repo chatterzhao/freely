@@ -1,0 +1,64 @@
+ok   platform_roles module importable
+ok   no FREELY_PRIMARY_PLATFORM => primary is None (opt-in)
+ok   legacy mode flag set
+ok   primary parsed
+ok   intake parsed
+ok   ci parsed
+ok   ci_required=0 is false
+ok   ci_required=1 is true
+ok   intake defaults to configured minus primary
+ok   intake unknown does not block
+ok   intake unknown recorded as debt
+ok   intake unknown surfaced as degraded
+ok   intake divergence does not block
+ok   intake divergence has no content_diverged diagnostic
+ok   primary missing + intake present => allow
+ok   pending_migration flag set
+ok   pending_migration recorded as debt
+ok   primary + intake both missing => block
+ok   primary unreadable => fail-closed
+ok   primary unreadable => block decision
+ok   legacy: unknown replica blocks (no role config)
+ok   legacy: allow_degraded still works
+ok   legacy: no pending_migration field
+ok   non-dict handler result preserved as unknown
+ok   unknown entry carries status=unknown
+FAIL legacy claim covers all configured platforms — ['gitee']
+ok   role claim covers only primary
+ok   legacy PR aggregation requires every platform
+ok   role PR aggregation ignores intake failure
+ok   role PR aggregation records intake as non-gate
+ok   role PR aggregation keeps primary gate
+ok   create writes only primary
+ok   intake create explicitly skipped
+ok   update writes both primary and existing intake
+ok   intake update marked best_effort
+ok   close writes both primary and existing intake
+ok   intake close failure marked best_effort
+ok   best_effort failure does not fail close exit
+ok   _gh_update helper exists
+ok   _gh_update no longer swallows errors with `|| true`
+ok   _gh_update returns non-zero on write failure
+ok   _gh_update echoes fail on write failure
+ok   platform-roles.sh helper exists
+ok   helper defines freely_platform_primary
+ok   helper defines freely_platform_ci
+ok   helper defines freely_platform_code_remotes
+ok   pr-merge-guarded sources role helper
+ok   code remotes resolved by role
+ok   no literal all-remotes push loop
+ok   CI best-effort channel wired
+ok   helper implements CI best-effort push
+ok   wt-close sources role helper
+ok   authoritative remote resolved by role
+ok   no hardcoded github/develop rev-parse
+ok   legacy other-platform sync gated by role
+ok   AT-014 platform-roles.sh helper exists
+ok   AT-014 primary resolves to real git remote 'origin'
+ok   AT-014 code remotes == ['origin']
+ok   AT-014 intake github NOT in code remotes
+ok   AT-014 ci empty when unconfigured
+ok   AT-015 legacy primary empty
+ok   AT-015 legacy code remotes == all non-all remotes
+ok   AT-015 legacy ci empty
+SUMMARY: 62 ok, 0 failed

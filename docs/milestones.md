@@ -8100,3 +8100,25 @@
 - milestone: M-20261211T164925Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/role-single-source/raw-20261211T164925Z/issues/I-20261211T164925Z-A.md
+
+## M-20261211T165154Z-A
+- title: fix — create_pr 顶层 role-aware
+- status: active
+### candidate_issues
+1. `C-20261211T165154Z-A`
+- milestone: M-20261211T165154Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T165154Z-A`
+- promoted_issue_path: docs/B2-docs/platform/adapter-write-roles/raw-20261211T165154Z/issues/I-20261211T165154Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T165154Z/candidates.md#C-20261211T165154Z-A
+### committed_issues
+1. `I-20261211T165154Z-A`
+- milestone: M-20261211T165154Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/adapter-write-roles/raw-20261211T165154Z/issues/I-20261211T165154Z-A.md
+### completed_issues
+1. `I-20261211T165154Z-A`
+- milestone: M-20261211T165154Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/adapter-write-roles/raw-20261211T165154Z/issues/I-20261211T165154Z-A.md

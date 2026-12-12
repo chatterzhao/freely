@@ -2878,7 +2878,18 @@ def fetch_pr(platform: str, pr_number: str) -> dict:
 
 
 def create_pr(branch: str, base: str = "develop", title: str = "", body: str = "") -> dict:
-    return {h.name: _safe(h.create_pr, branch, base, title, body) for h in _handlers()}
+    # raw-20261211T165154Z: PR creation is a primary-only code action. With
+    # capability roles, never open a PR on the intake platform (API writes are
+    # not gated by git pushurl). Legacy (no primary) keeps all-platform behaviour.
+    configured = configured_platforms()
+    roles = resolve_roles(configured, role_env_with_config())
+    handlers = _handlers()
+    if roles.primary:
+        targets = [h for h in handlers if h.name == roles.primary]
+        if not targets:
+            return {"status": "error", "error": f"primary platform {roles.primary} has no handler"}
+        handlers = targets
+    return {h.name: _safe(h.create_pr, branch, base, title, body) for h in handlers}
 
 
 def pr_create_with_claim(raw_key: str, branch: str, base: str, title: str, body: str,
