@@ -19,6 +19,7 @@
 - test_command: python3 docs/system/workspace/scripts/tests/test-platform-roles-config-bridge.py PlatformRolesConfigBridgeTest.test_01_read_config_roles
 - expected_output: ok
 - expected_RED_output: 修复前无 read_config_roles
+- actual_RED_output: AttributeError/无 config 回退——resolve_roles 在只有 config.toml 时仍返回 legacy（实测）。
 - actual_output: ok
 - evidence_file: docs/B2-docs/platform/platform-roles-config-bridge/raw-20261211T010338Z/verification/test-evidence/at-001.log
 - red-green-status: green
@@ -40,6 +41,7 @@
 - test_command: python3 docs/system/workspace/scripts/tests/test-platform-roles-config-bridge.py PlatformRolesConfigBridgeTest.test_02_resolve_from_config_and_env_precedence
 - expected_output: ok
 - expected_RED_output: 修复前 config 被忽略
+- actual_RED_output: 修复前 role_based=False、primary=None（config 被忽略）。
 - actual_output: ok
 - evidence_file: docs/B2-docs/platform/platform-roles-config-bridge/raw-20261211T010338Z/verification/test-evidence/at-002.log
 - red-green-status: green
@@ -61,6 +63,7 @@
 - test_command: python3 docs/system/workspace/scripts/tests/test-platform-roles-config-bridge.py PlatformRolesConfigBridgeTest.test_03_shell_bridge_exports_roles
 - expected_output: ok
 - expected_RED_output: 修复前函数不存在
+- actual_RED_output: 修复前 freely_export_platform_roles: command not found。
 - actual_output: ok
 - evidence_file: docs/B2-docs/platform/platform-roles-config-bridge/raw-20261211T010338Z/verification/test-evidence/at-003.log
 - red-green-status: green
