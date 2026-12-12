@@ -18,16 +18,17 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T11:36:38Z'
-updated_at: '2026-12-12T15:44:57+08:00'
+updated_at: '2026-12-12T07:49:06Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children: []
 source_candidate: ''
 completed_at: '2026-12-12T07:45:00Z'
-closeout_note: 'absorbed into umbrella raw-20261212T045433Z §A (IL2ALB/#5504); config.toml source wiring already landed in I-20261211T080723Z-A'
+closeout_note: absorbed into umbrella raw-20261212T045433Z §A (IL2ALB/#5504); config.toml
+  source wiring already landed in I-20261211T080723Z-A
 severity: P1
 ---
 
