@@ -123,9 +123,18 @@ def _runtime_text(root: Path, self_path: Path) -> str:
             except OSError:
                 pass
             try:
-                chunks.append(path.read_text(encoding="utf-8", errors="replace"))
+                text = path.read_text(encoding="utf-8", errors="replace")
             except OSError:
                 continue
+            # Full-line comments (`#`) are documentation, not runtime code. A
+            # doc-only workspace file merely mentioned in a comment must not
+            # be mistaken for a runtime dependency (raw-20261211T072052Z):
+            # commands.md is explicitly reviewed as NOT packaged, yet a
+            # comment in pr-create-guarded made this checker abort packaging.
+            chunks.append("\n".join(
+                line for line in text.splitlines()
+                if not line.lstrip().startswith("#")
+            ))
     return "\n".join(chunks)
 
 
