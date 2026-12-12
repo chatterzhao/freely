@@ -7814,3 +7814,21 @@
 - completed_at: '2026-12-12T04:15:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083019Z/issues/I-20261210T083019Z-A.md
+## M-20261210T083106Z-A
+- title: fix — sync-tooling 源缺配置 fail-closed 与文档漂移
+- status: active
+### candidate_issues
+1. `C-20261210T083106Z-A`
+- milestone: M-20261210T083106Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083106Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083106Z/issues/I-20261210T083106Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083106Z/candidates.md#C-20261210T083106Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T083106Z-A`
+- milestone: M-20261210T083106Z-A
+- status: completed
+- completed_at: '2026-12-12T04:38:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083106Z/issues/I-20261210T083106Z-A.md
