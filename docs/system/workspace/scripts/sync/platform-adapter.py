@@ -445,7 +445,18 @@ def _primary_handlers() -> list[PlatformHandler]:
 
 
 def _handler_for(platform: str) -> Optional[PlatformHandler]:
-    return _probe_handler(platform)
+    """Resolve one handler from the *available* set, not the raw registry.
+
+    Availability is `_handlers()`'s job (probe + cache). Walking `_registry`
+    here instead made `_handler_for` bypass every injected handler list, so a
+    caller that supplies its own handlers (tests, embedders) silently got real
+    network clients — the write paths then reported live API errors instead of
+    the injected results (raw-20261212T045433Z, adapter-write-roles harness).
+    """
+    for handler in _handlers():
+        if handler.name == platform:
+            return handler
+    return None
 
 
 def _ensure_handler(platform: str):
