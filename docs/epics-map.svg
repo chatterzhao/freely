@@ -857,4 +857,6 @@
   <text x="65" y="6113" fill="#333">platform-roles-config-bridge</text>
   <rect id="story-wt-adopt-pr-empty-clone" x="55" y="8268" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="8280" fill="#333">wt-adopt-pr-empty-clone</text>
+  <rect id="story-pr-gate-intake-unreachable" x="55" y="6100" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="6112" fill="#333">pr-gate-intake-unreachable</text>
 </svg>
