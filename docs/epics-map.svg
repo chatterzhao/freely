@@ -836,6 +836,8 @@
   <text x="50" y="5616" font-size="14" font-weight="bold" fill="#1565c0">packaging</text>
   <rect id="story-package-output-only" x="55" y="5626" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
   <text x="65" y="5639" fill="#333">package-output-only</text>
-  <rect id="epic-credentials-contract" x="35" y="5680" width="730" height="60" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2" rx="4"/>
+  <rect id="epic-credentials-contract" x="35" y="5680" width="730" height="90" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2" rx="4"/>
   <text x="50" y="5696" font-size="14" font-weight="bold" fill="#2e7d32">credentials-contract</text>
+  <rect id="story-raw-20261210T083301Z" x="55" y="5706" width="690" height="18" fill="#fff" stroke="#2e7d32" stroke-width="1" rx="2"/>
+  <text x="65" y="5719" fill="#333">raw-20261210T083301Z</text>
 </svg>
