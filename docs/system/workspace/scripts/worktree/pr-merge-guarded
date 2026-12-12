@@ -1025,15 +1025,33 @@ do_initial_merge() {
     echo "[MERGE-GUARD] allowed: $source_branch -> $target"
   fi
   if [[ "$target" == "develop" && "$dry_run" != "1" ]]; then
-    local pr_found=0 adapter_pr="" adapter_rc=0
+    local pr_found=0 adapter_pr="" adapter_rc=0 decision="" pr_matches=0
     local adapter_bin="$PROJECT_ROOT/docs/system/workspace/scripts/sync/platform-adapter.py"
+    local decision_bin="$PROJECT_ROOT/docs/system/workspace/scripts/worktree/pr_gate_decision.py"
     if [[ -f "$adapter_bin" ]]; then
       adapter_pr="$(python3 "$adapter_bin" pr-open-check "$source_branch" 2>/dev/null)" && adapter_rc=0 || adapter_rc=$?
-      if [[ "$adapter_rc" == "0" ]]; then
+      pr_matches="$(printf '%s\n' "$adapter_pr" | python3 -c 'import json,sys; print(1 if (json.load(sys.stdin).get("matches") or []) else 0)' 2>/dev/null || echo 0)"
+      if [[ "$adapter_rc" == "0" && "$pr_matches" == "1" ]]; then
         local adapter_pr_line
         adapter_pr_line="$(printf '%s\n' "$adapter_pr" | python3 -c 'import json,sys; d=json.load(sys.stdin); m=(d.get("matches") or [{}])[0]; print(m.get("platform",""), m.get("number",""))' 2>/dev/null || true)"
         [[ -n "$adapter_pr_line" ]] && echo "[MERGE-GUARD] PR gate: ${adapter_pr_line%% *} PR #${adapter_pr_line##* } exists"
         pr_found=1
+      elif [[ -f "$decision_bin" ]]; then
+        # raw-20261210T135411Z: a platform read failure is UNKNOWN, never
+        # "no PR". Record sync debt and continue instead of blocking a fully
+        # verified merge because an intake platform is temporarily unreachable.
+        local _decision_args=(--exit "$adapter_rc")
+        [[ "$pr_matches" == "1" ]] && _decision_args+=(--found)
+        decision="$(python3 "$decision_bin" "${_decision_args[@]}" 2>/dev/null || true)"
+        if [[ "$decision" == "debt_continue" ]]; then
+          local _gate_key
+          _gate_key="$(printf '%s' "$source_branch" | grep -oE '[0-9]{8}T[0-9]{6}Z' | head -1 || true)"
+          python3 "$PROJECT_ROOT/docs/system/workspace/scripts/lifecycle/sync-debt.py" \
+            --root "$PROJECT_ROOT" record --raw-key "$_gate_key" --platform pr-gate \
+            --reason "pr-open-check unreadable; PR existence unknown, not absent" >/dev/null 2>&1 || true
+          echo "[MERGE-GUARD] PR gate: platform read failed (exit=$adapter_rc) — sync-debt recorded, continuing" >&2
+          pr_found=1
+        fi
       fi
     fi
     # raw-20261212T045433Z §C: the legacy direct-PR-list fallback is gone. It

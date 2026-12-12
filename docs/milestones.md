@@ -1,3 +1,20 @@
+## M-20261210T135411Z-A
+- title: fix — PR gate unknown 按债务处理
+- status: active
+### candidate_issues
+1. `C-20261210T135411Z-A`
+- milestone: M-20261210T135411Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T135411Z-A`
+- promoted_issue_path: docs/B2-docs/platform/pr-gate-intake-unreachable/raw-20261210T135411Z/issues/I-20261210T135411Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T135411Z/candidates.md#C-20261210T135411Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T135411Z-A`
+- milestone: M-20261210T135411Z-A
+- status: completed
+- issue_path: docs/B2-docs/platform/pr-gate-intake-unreachable/raw-20261210T135411Z/issues/I-20261210T135411Z-A.md
+
 ## M-20261212T071022Z-A
 - title: fix — wt-adopt-pr 同仓 PR 字段解析
 - status: active

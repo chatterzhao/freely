@@ -855,8 +855,10 @@
   <text x="65" y="8293" fill="#333">postmerge-tree-equivalence</text>
   <rect id="story-platform-roles-config-bridge" x="55" y="6100" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="6113" fill="#333">platform-roles-config-bridge</text>
-  <rect id="story-platform-role-convergence" x="55" y="6118" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
-  <text x="65" y="6131" fill="#333">platform-role-convergence</text>
   <rect id="story-wt-adopt-pr-empty-clone" x="55" y="8286" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="8298" fill="#333">wt-adopt-pr-empty-clone</text>
+  <rect id="story-pr-gate-intake-unreachable" x="55" y="6100" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="6112" fill="#333">pr-gate-intake-unreachable</text>
+  <rect id="story-platform-role-convergence" x="55" y="6118" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
+  <text x="65" y="6131" fill="#333">platform-role-convergence</text>
 </svg>
