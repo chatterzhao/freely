@@ -7799,6 +7799,28 @@
 - completed_at: '2026-12-12T03:58:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T082932Z/issues/I-20261210T082932Z-A.md
+
+## M-20261211T141643Z-A
+- title: fix — review verdict dropped 分岔 + 放弃收口命令
+- status: active
+### candidate_issues
+1. `C-20261211T141643Z-A`
+- milestone: M-20261211T141643Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T141643Z-A`
+- promoted_issue_path: docs/B2-docs/review/fork-exit/raw-20261211T141643Z/issues/I-20261211T141643Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T141643Z/candidates.md#C-20261211T141643Z-A
+### committed_issues
+1. `I-20261211T141643Z-A`
+- milestone: M-20261211T141643Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/review/fork-exit/raw-20261211T141643Z/issues/I-20261211T141643Z-A.md
+### completed_issues
+1. `I-20261211T141643Z-A`
+- milestone: M-20261211T141643Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/review/fork-exit/raw-20261211T141643Z/issues/I-20261211T141643Z-A.md
 ## M-20261210T082947Z-A
 - title: fix — 面向宿主项目的 AGENTS 模板与绝对路径清理
 - status: active
