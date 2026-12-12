@@ -3,8 +3,9 @@
 set -euo pipefail
 
 PROJECT="${1:-$PWD}"
+TARGET="${2:-}"
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)/templates/ai-auth"
-DST="$PROJECT/.freely/ai-auth"
+DST="${TARGET:-$PROJECT/.freely/ai-auth}"
 
 [[ -d "$SRC" ]] || { echo "ERROR: templates/ai-auth/ not found at $SRC"; exit 1; }
 
