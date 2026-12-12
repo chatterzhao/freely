@@ -8211,3 +8211,21 @@
 - completed_at: '2026-12-12T07:15:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T102458Z/issues/I-20261210T102458Z-A.md
+## M-20261210T113625Z-A
+- title: fix — wt-close 对已合并分支跳过字面一致性检查
+- status: active
+### candidate_issues
+1. `C-20261210T113625Z-A`
+- milestone: M-20261210T113625Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T113625Z-A`
+- promoted_issue_path: docs/B2-docs/git-worktree/merge-guard/raw-20261210T113625Z/issues/I-20261210T113625Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T113625Z/candidates.md#C-20261210T113625Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T113625Z-A`
+- milestone: M-20261210T113625Z-A
+- status: completed
+- completed_at: '2026-12-12T07:35:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/git-worktree/merge-guard/raw-20261210T113625Z/issues/I-20261210T113625Z-A.md
