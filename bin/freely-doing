@@ -10,5 +10,7 @@ case "$sub" in
   status) exec python3 "$ADAPTER" doing-status "$@" ;;
   handoff) exec python3 "$ADAPTER" doing-handoff "$@" ;;
   abandon) exec python3 "$ADAPTER" doing-abandon "$@" ;;
-  *) echo "usage: freely doing-{status|handoff|abandon} <raw_key>" >&2; exit 2 ;;
+  api) exec python3 "$ADAPTER" doing-api "$@" ;;
+  since) exec python3 "$ADAPTER" doing-since "$@" ;;
+  *) echo "usage: freely doing-{status|handoff|abandon|api|since} <raw_key|action>" >&2; exit 2 ;;
 esac

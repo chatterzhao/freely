@@ -1,3 +1,20 @@
+## M-20261211T073616Z-A
+- title: feat — doing 标签 API 与时间可观测
+- status: active
+### candidate_issues
+1. `C-20261211T073616Z-A`
+- milestone: M-20261211T073616Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T073616Z-A`
+- promoted_issue_path: docs/B2-docs/platform/doing-label-api/raw-20261211T073616Z/issues/I-20261211T073616Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T073616Z/candidates.md#C-20261211T073616Z-A
+### committed_issues
+### completed_issues
+1. `I-20261211T073616Z-A`
+- milestone: M-20261211T073616Z-A
+- status: completed
+- issue_path: docs/B2-docs/platform/doing-label-api/raw-20261211T073616Z/issues/I-20261211T073616Z-A.md
+
 ## M-20261210T132952Z-A
 - title: fix — bin/commands 执行位
 - status: active
