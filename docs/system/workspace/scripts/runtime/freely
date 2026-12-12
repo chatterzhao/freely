@@ -27309,6 +27309,7 @@ main() {
     cycle) cmd_cycle "$@" ;;
     watchdog) cmd_watchdog "$@" ;;
     deploy-skills) cmd_deploy_skills "$@" ;;
+    release-ai-auth-templates) exec "$SELF_ROOT/bin/release-ai-auth-templates" "$@" ;;
     governance-check) cmd_governance_check "$@" ;;
     checkpoint-guard) cmd_checkpoint_guard "$@" ;;
     test-gate)

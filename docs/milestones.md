@@ -7796,3 +7796,21 @@
 - completed_at: '2026-12-12T04:10:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/docs/entry-doc/raw-20261210T082947Z/issues/I-20261210T082947Z-A.md
+## M-20261210T083019Z-A
+- title: fix — ai-auth 模板 cp 指引与 cline 模板、release 派发
+- status: active
+### candidate_issues
+1. `C-20261210T083019Z-A`
+- milestone: M-20261210T083019Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083019Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083019Z/issues/I-20261210T083019Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083019Z/candidates.md#C-20261210T083019Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T083019Z-A`
+- milestone: M-20261210T083019Z-A
+- status: completed
+- completed_at: '2026-12-12T04:15:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083019Z/issues/I-20261210T083019Z-A.md
