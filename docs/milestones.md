@@ -8176,3 +8176,21 @@
 - completed_at: '2026-12-12T07:00:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T102417Z/issues/I-20261210T102417Z-A.md
+## M-20261210T102458Z-A
+- title: fix — network-proxy-resolver 根路径 5 层与显式失败
+- status: active
+### candidate_issues
+1. `C-20261210T102458Z-A`
+- milestone: M-20261210T102458Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T102458Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T102458Z/issues/I-20261210T102458Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T102458Z/candidates.md#C-20261210T102458Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T102458Z-A`
+- milestone: M-20261210T102458Z-A
+- status: completed
+- completed_at: '2026-12-12T07:15:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T102458Z/issues/I-20261210T102458Z-A.md
