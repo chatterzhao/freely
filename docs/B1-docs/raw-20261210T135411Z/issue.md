@@ -5,10 +5,6 @@ kind: raw
 phase_state: absorbed
 absorbed_into: I-20261210T135411Z-A
 platform_ids:
-  gitee:
-    issue_id: IL1Z1D
-    url: https://gitee.com/zhaoquan/freely/issues/IL1Z1D
-    synced_at: '2026-12-12T17:50:00Z'
   github:
     issue_id: '5352'
     url: https://github.com/chatterzhao/freely/issues/5352
