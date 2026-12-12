@@ -7833,6 +7833,27 @@
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083106Z/issues/I-20261210T083106Z-A.md
 
+## M-20261211T163827Z-A
+- title: fix — doing TOCTOU 缓解 + 稳定本地缓存
+- status: active
+### candidate_issues
+1. `C-20261211T163827Z-A`
+- milestone: M-20261211T163827Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T163827Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/doing-toctou/raw-20261211T163827Z/issues/I-20261211T163827Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T163827Z/candidates.md#C-20261211T163827Z-A
+### committed_issues
+1. `I-20261211T163827Z-A`
+- milestone: M-20261211T163827Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/tooling/doing-toctou/raw-20261211T163827Z/issues/I-20261211T163827Z-A.md
+### completed_issues
+1. `I-20261211T163827Z-A`
+- milestone: M-20261211T163827Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/tooling/doing-toctou/raw-20261211T163827Z/issues/I-20261211T163827Z-A.md
 ## M-20261211T163835Z-A
 - title: fix — 稳定本地 doing 状态 + CLI + scan 合并
 - status: active
