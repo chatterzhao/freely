@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261212T081731Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261212T081731Z-A
 platform_ids:
   gitee:
     issue_id: IL2BHB
@@ -26,7 +26,7 @@ session_refs: []
 platform_state: open
 promoted_children: []
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-12T08:26:00Z'
 closeout_note: ''
 severity: P2
 ---
