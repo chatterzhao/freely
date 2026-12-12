@@ -7875,3 +7875,21 @@
 - milestone: M-20261211T163835Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/tooling/doing-local-state/raw-20261211T163835Z/issues/I-20261211T163835Z-A.md
+## M-20261210T083136Z-A
+- title: fix — FREELY_HOME 全局命名空间语义收敛
+- status: active
+### candidate_issues
+1. `C-20261210T083136Z-A`
+- milestone: M-20261210T083136Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083136Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083136Z/issues/I-20261210T083136Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083136Z/candidates.md#C-20261210T083136Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T083136Z-A`
+- milestone: M-20261210T083136Z-A
+- status: completed
+- completed_at: '2026-12-12T04:50:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083136Z/issues/I-20261210T083136Z-A.md
