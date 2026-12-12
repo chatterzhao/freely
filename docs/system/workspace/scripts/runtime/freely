@@ -1305,9 +1305,17 @@ validate_project_branch_names() {
     log_error "freely 支持: fix/raw-{ts}-{slug}  feature/raw-{ts}-{slug}  hotfix/*  test-pre-merge-*  develop  main"
     log_error ""
     if grep -qx "master" <<< "$bad_branches"; then
-      log_error "检测到 git 默认分支 master：freely 主仓只支持 main。最简修复（在终端执行）:"
-      log_error "  git -C "$repo_root" branch -m master main"
-      log_error "确认无影响后再重新运行 freely init。"
+      # raw-20261210T082656Z: a remote-only master (e.g. Gitee default branch)
+      # cannot be renamed locally; do not print a command that is guaranteed
+      # to fail. Gate strength is unchanged — we only fix the hint.
+      if git -C "$repo_root" show-ref --verify --quiet refs/heads/master; then
+        log_error "检测到本地 git 默认分支 master：freely 主仓只支持 main。最简修复（在终端执行）:"
+        log_error "  git -C \"$repo_root\" branch -m master main"
+        log_error "确认无影响后再重新运行 freely init。"
+      else
+        log_error "master 仅存在于远端（如 remotes/gitee/master），本地无此分支，无法用 git branch -m 重命名。"
+        log_error "请在平台侧把默认分支改为 main，或在本地创建 main 并重新 init；门禁强度不变。"
+      fi
       log_error ""
     fi
     log_error "修复步骤（将旧分支转为合规工位）:"
@@ -1392,6 +1400,12 @@ parse_ai_spec() {
 global_state_dir() {
   local requested project fallback_dir
   requested="${FREELY_HOME:-$HOME/.freely}"
+  # raw-20261210T083136Z: legacy configs wrote FREELY_HOME=<install root>,
+  # which points global state into a version directory (lost on upgrade).
+  if [[ "$requested" == */versions/*-nightly || "$requested" == */versions/20[0-9][0-9]* ]]; then
+    log_warn "FREELY_HOME points to a version directory ($requested); using ~/.freely for global state"
+    requested="$HOME/.freely"
+  fi
   if [[ -n "${FREELY_HOME:-}" ]] || path_is_writable_or_creatable "$requested"; then
     echo "$requested"
     return 0
@@ -4663,7 +4677,7 @@ write_config() {
     --value "PROJECT_ROOT=$project" \
     --value "INTENT_FILE=$intent" \
     --value "CONSTITUTION_FILE=$constitution" \
-    --value "FREELY_HOME=$SELF_ROOT" \
+    --value "FREELY_INSTALL_ROOT=$SELF_ROOT" \
     --value "AI_MODEL=$model" \
     --value "AI_MODE=$mode" \
     --value "AI_REASONING_EFFORT=$reasoning_effort" \
@@ -8775,7 +8789,7 @@ ensure_project_agents_md() {
   local project="$1"
   local agents_file="$project/AGENTS.md"
   local claude_file="$project/CLAUDE.md"
-  local template="$SELF_ROOT/docs/system/workspace/AGENTS.md.example"
+  local template="$SELF_ROOT/templates/AGENTS.project.md.template"
 
   # Generate CLAUDE.md for Claude Code compatibility.
   # Claude Code reads CLAUDE.md from project root; codex and opencode read AGENTS.md.
@@ -21315,9 +21329,13 @@ CFG_EXISTS
   if [[ -f "$_cfg" ]]; then
     local _project_root; _project_root="$(git -C "$project" rev-parse --show-toplevel 2>/dev/null || echo "$project")"
     upsert_config_key "$project" "PROJECT_ROOT" "$_project_root"
-    upsert_config_key "$project" "FREELY_HOME" "$SELF_ROOT"
-    [[ -f "$project/docs/PROJECT_INTENT.md" ]] && upsert_config_key "$project" "INTENT_FILE" "$project/docs/PROJECT_INTENT.md"
-    [[ -f "$project/docs/CONSTITUTION.md" ]] && upsert_config_key "$project" "CONSTITUTION_FILE" "$project/docs/CONSTITUTION.md"
+    # raw-20261210T083136Z: FREELY_HOME is the global control-plane namespace,
+    # not the install root. Record the install root under a distinct key.
+    upsert_config_key "$project" "FREELY_INSTALL_ROOT" "$SELF_ROOT"
+    # raw-20261210T083210Z: honour the explicit --intent/--constitution args;
+    # the old hardcoded docs/ paths silently discarded caller values.
+    [[ -n "$intent" ]] && upsert_config_key "$project" "INTENT_FILE" "$intent"
+    [[ -n "$constitution" ]] && upsert_config_key "$project" "CONSTITUTION_FILE" "$constitution"
   fi
 
   # Platform configuration gate (#3336)
@@ -21567,17 +21585,16 @@ SDK_HELP
   fi
 
   # ── Agent table template ──────────────────────────────────
-  # Always release agent-table.toml (not .example) — it is the
-  # active config file.  Slots use placeholder values pointing
-  # users to create matching ~/.ai-auth/ subfolders.
+  # raw-20261210T082932Z: placeholders are NOT a valid active config.
+  # Release as .example so doctor/harness-status report "unconfigured".
   local _at_src="$SELF_ROOT/templates/agent-table.toml.example"
-  local _at_dst="$project/.freely/agent-table.toml"
+  local _at_dst="$project/.freely/agent-table.toml.example"
   if [[ -f "$_at_src" ]]; then
     if [[ -f "$_at_dst" ]]; then
-      log_info "agent-table.toml already exists, skipping"
+      log_info "agent-table.toml.example already exists, skipping"
     else
       cp "$_at_src" "$_at_dst"
-      log_info "agent-table.toml created — edit slot values to match ~/.ai-auth/ subfolders"
+      log_info "agent-table.toml.example created — copy to agent-table.toml and edit slot values to match ~/.ai-auth/ subfolders"
     fi
   fi
 
@@ -21692,9 +21709,8 @@ EOF
   echo "┌─ 下一步 ──────────────────────────────────────────────┐"
   echo "│  config.toml 已就绪（含自动填入的项目路径）              │"
   echo "│                                                        │"
-  echo "│  1. 请编辑 .freely/config.toml，检查并补充必要配置:      │"
-  echo "│    vim .freely/config.toml"
-  echo "│    至少需确认: FREELY_REPO_PLATFORMS"
+  echo "│  1. 路径与平台已自动填入 .freely/config.toml；如需调整:  │"
+  echo "│    vim .freely/config.toml  (模板见 .freely/config.toml.example)"
   echo "│                                                        │"
   echo "│  2. AI 工具通过 agent-table.toml 配置（非 config.toml):  │"
   echo "│    编辑 .freely/agent-table.toml 设置各 role 的 slot:     │"
@@ -27283,6 +27299,10 @@ main() {
     task-source-scan) cmd_task_source_scan "$@" ;;
     issue-sync) cmd_issue_sync "$@" ;;
     doing-status) exec "$SELF_ROOT/bin/freely-doing" status "$@" ;;
+    doing-mark) exec "$SELF_ROOT/bin/freely-doing" mark "$@" ;;
+    doing-unmark) exec "$SELF_ROOT/bin/freely-doing" unmark "$@" ;;
+    doing-get) exec "$SELF_ROOT/bin/freely-doing" get "$@" ;;
+    doing-stale) exec "$SELF_ROOT/bin/freely-doing" stale "$@" ;;
     doing-handoff) exec "$SELF_ROOT/bin/freely-doing" handoff "$@" ;;
     doing-abandon) exec "$SELF_ROOT/bin/freely-doing" abandon "$@" ;;
     raw-issue-pull) cmd_raw_issue_pull "$@" ;;
@@ -27303,6 +27323,7 @@ main() {
     cycle) cmd_cycle "$@" ;;
     watchdog) cmd_watchdog "$@" ;;
     deploy-skills) cmd_deploy_skills "$@" ;;
+    release-ai-auth-templates) exec "$SELF_ROOT/bin/release-ai-auth-templates" "$@" ;;
     governance-check) cmd_governance_check "$@" ;;
     checkpoint-guard) cmd_checkpoint_guard "$@" ;;
     test-gate)

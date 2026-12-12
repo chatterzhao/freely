@@ -310,11 +310,10 @@ _strip_env_prefix() {
 # Supports recursive aliases (alias → another alias → binary).
 _resolve_tool_family() {
   local tool="$1"
-  # Strip slot suffix: codex-apikey-xxx → codex, claude-account-xxx → claude
-  case "$tool" in
-    *-apikey-*) tool="${tool%%-apikey-*}" ;;
-    *-account-*) tool="${tool%%-account-*}" ;;
-  esac
+  # raw-20261210T082932Z: strip slot suffix via the shared registry resolver.
+  local _family
+  _family="$(python3 "$TOOL_REGISTRY_QUERY" "$TOOL_REGISTRY" --base-tool "$tool" 2>/dev/null || true)"
+  [[ -n "$_family" ]] && tool="$_family"
   case "$tool" in
     *) ;;
   esac
@@ -394,7 +393,7 @@ _apply_tool_alias_settings() {
 
   # ── Resolve base tool for registry-driven permission field names ──
   local _base_tool _perm_field _perm_fallback
-  _base_tool="${tool%%-*}"  # opencode-apikey-xxx → opencode
+  _base_tool="$(python3 "$TOOL_REGISTRY_QUERY" "$TOOL_REGISTRY" --base-tool "$tool" 2>/dev/null || true)"  # registry-driven
   _perm_field="$(_tool_config_field "$_base_tool" "permission_bypass" 2>/dev/null || true)"
   _perm_fallback="$(_tool_config_field_fallback "$_base_tool" "permission_bypass" 2>/dev/null || true)"
   # Fallback to hardcoded defaults if registry unavailable
@@ -446,11 +445,11 @@ _load_slot_env_vars() {
   local tool="$1"
   [[ -n "$tool" ]] || return 1
 
-  local base_tool="${tool%%-*}"
-  case "$tool" in
-    *-apikey-*) base_tool="${tool%%-apikey-*}" ;;
-    *-account-*) base_tool="${tool%%-account-*}" ;;
-  esac
+  # raw-20261210T082932Z: registry-driven longest-prefix resolution (shared
+  # with harness_config) instead of ad-hoc ${tool%%-*} parsing.
+  local base_tool
+  base_tool="$(python3 "$TOOL_REGISTRY_QUERY" "$TOOL_REGISTRY" --base-tool "$tool" 2>/dev/null || true)"
+  [[ -n "$base_tool" ]] || base_tool="${tool%%-*}"
 
   local cfg_file; cfg_file="$(_tool_registry_get "$base_tool" "slot.config_file" 2>/dev/null || true)"
   local is_dir; is_dir="$(_tool_registry_get "$base_tool" "slot.is_dir" 2>/dev/null || echo "false")"

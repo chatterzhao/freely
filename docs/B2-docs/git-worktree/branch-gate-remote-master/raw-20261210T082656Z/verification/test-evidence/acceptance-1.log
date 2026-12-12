@@ -1,0 +1,4 @@
+[ok] master hint block present
+[ok] checks local master before suggesting rename
+[ok] explains remote-only master
+SUMMARY: 3 ok, 0 failed

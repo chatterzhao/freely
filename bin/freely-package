@@ -287,13 +287,15 @@ while IFS= read -r line; do
         # runtime-managed generated file: materialise an explicit placeholder so
         # packaging / install-state refresh is not blocked, and tell the operator
         # how to produce the real content. Never silent.
+        # raw-20261210T083121Z: write the placeholder straight into the
+        # OUTPUT tree. Writing to $src polluted the source tree with a
+        # .gitignore'd machine-specific file (including absolute paths).
         _wt_root="$(dirname "$ROOT_DIR")/$(basename "$ROOT_DIR")-worktrees"
-        _write_generated_placeholder "$src" "$ROOT_DIR" "$_wt_root"
-        echo "[package] WARNING: generated placeholder for missing runtime-managed file: $line"
-        echo "[package] WARNING: run 'freely set-tool' (or 'freely init') to materialise real tooling content"
         dst="$OUTPUT/$line"
         mkdir -p "$(dirname "$dst")"
-        cp "$src" "$dst"
+        _write_generated_placeholder "$dst" "$ROOT_DIR" "$_wt_root"
+        echo "[package] WARNING: generated placeholder for missing runtime-managed file: $line"
+        echo "[package] WARNING: run 'freely set-tool' (or 'freely init') to materialise real tooling content"
         copied=$((copied + 1))
       else
         echo "  [ERROR] missing file: $line" >&2

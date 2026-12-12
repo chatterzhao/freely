@@ -1,0 +1,5 @@
+[ok] allowlist branch present
+[ok] placeholder written to OUTPUT
+[ok] no placeholder written to src in allowlist branch
+[ok] no cp from src in allowlist branch
+SUMMARY: 4 ok, 0 failed

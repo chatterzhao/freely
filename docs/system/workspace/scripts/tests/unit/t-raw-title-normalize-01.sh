@@ -21,7 +21,7 @@ spec = importlib.util.spec_from_file_location("rtn", sys.argv[1])
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 key = "20260101T000000Z"
 linked = "---\nissue_id: I-20260101T000000Z-C\nkind: linked\npromoted_from: raw-20260101T000000Z\n---\n"
-assert m._is_raw_identity("[I-20260101T000000Z-C] 讨论入口", linked, key) is False
+assert m._is_raw_identity("[I-20260101T000000Z-C]: 讨论入口", linked, key) is False
 raw_body = "| local_id | `raw-20260101T000000Z` |\n| kind | `raw` |\n"
 assert m._is_raw_identity("fix: 缺前缀", raw_body, key) is True
 assert m._is_raw_identity("[RAW-20260101T000000Z] fix: ok", "", key) is True

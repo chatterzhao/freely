@@ -191,6 +191,20 @@ _wt_path=$(git worktree list --porcelain 2>/dev/null | awk -v br="refs/heads/$re
   $1=="branch" && $2==br { print wt; exit }
 ')
 _wt_path="${_wt_path:-$ROOT_DIR}"
+
+# raw-20261211T151351Z: fail closed on a missing review environment. Silent
+# fallback to ROOT_DIR used to let review run against the wrong tree (or an
+# empty diff) on another device, yielding misleading verdicts.
+if ! git show-ref --verify --quiet "refs/heads/$review_branch"; then
+  echo "[PR-REVIEW] 目标分支不存在: $review_branch" >&2
+  echo "  请先还原工位（freely restore-work --project <project>），再重试 review。" >&2
+  exit 1
+fi
+if [[ "$_wt_path" == "$ROOT_DIR" ]]; then
+  echo "[PR-REVIEW] 未找到分支 $review_branch 的工位；拒绝用主仓代替工位继续 review。" >&2
+  echo "  请先还原工位（freely restore-work --project <project>），再重试 review。" >&2
+  exit 1
+fi
 if [[ -n "$_raw_key" ]]; then
   freely_wt_assert_raw_reconciled_readonly "$_raw_key" "$_wt_path" || {
     echo "[PR-REVIEW] raw replicas are inconsistent; resolve explicitly, then retry." >&2
@@ -510,6 +524,11 @@ done
 
 _diff_file="$REVIEW_STATE_DIR/review-diff.txt"
 git diff "$base..$review_branch" > "$_diff_file" 2>/dev/null || true
+if [[ ! -s "$_diff_file" ]]; then
+  echo "[PR-REVIEW] review diff 为空（$base..$review_branch）；拒绝出结论。" >&2
+  echo "  请确认分支已还原且相对 base 有改动，再重试 review。" >&2
+  exit 1
+fi
 
 _issue_file=""
 for _sr in "$_wt_path" "$ROOT_DIR"; do

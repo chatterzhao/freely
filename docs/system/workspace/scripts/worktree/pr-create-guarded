@@ -181,6 +181,9 @@ fi
 # (raw-20261208T050226Z). Fast-forward the LOCAL ref to the just-fetched
 # origin ref under the same principle as pr-merge-guarded. This is a controlled
 # sync of the protected ref, not a rewrite: only fast-forward is allowed.
+# raw-20261211T101019Z: the governance gate baseline may need to differ from
+# the local ref when that ref cannot be synced (dirty primary worktree).
+_gate_base="$base"
 echo "Step 1b/4: syncing local $base ref to origin/$base..."
 if git fetch origin "$base" 2>/dev/null; then
   _origin_ref="refs/remotes/origin/$base"
@@ -199,10 +202,16 @@ if git fetch origin "$base" 2>/dev/null; then
       if [[ "$_checked_out" == "$base" ]]; then
         if ! git -C "$_primary_wt" diff --quiet HEAD -- 2>/dev/null || ! git -C "$_primary_wt" diff --cached --quiet 2>/dev/null; then
           echo "  warning: $base checked out in primary worktree but dirty; keeping local ref" >&2
+          # Use the just-fetched origin ref as the gate baseline so other
+          # sessions' merges are not misreported as foreign raw in this PR.
+          _gate_base="$_origin_ref"
+          echo "  governance gate baseline: $_gate_base (dirty local ref skipped)" >&2
         elif git -C "$_primary_wt" merge --ff-only "$_origin_head" >/dev/null 2>&1; then
           _base_synced=1
         else
           echo "  warning: cannot fast-forward checked-out $base; keeping local ref" >&2
+          _gate_base="$_origin_ref"
+          echo "  governance gate baseline: $_gate_base (ff failed)" >&2
         fi
       else
         git update-ref "refs/heads/$base" "$_origin_head" && _base_synced=1
@@ -262,19 +271,19 @@ if [[ -x "$ROOT_DIR/bin/governance-merge-gate" ]]; then
     if echo "${FREELY_SKIP_IBM_GATE}" | grep -q "^违规绕过门禁中，理由充分，是："; then
       echo "[pr-create-guarded] FREELY_SKIP_IBM_GATE — validating governance-only paths"
       set +e
-      gate_output="$("$ROOT_DIR/bin/governance-merge-gate" --range "$base..HEAD" --skip-ibm-gate 2>&1)"
+      gate_output="$("$ROOT_DIR/bin/governance-merge-gate" --range "$_gate_base..HEAD" --skip-ibm-gate 2>&1)"
       gate_rc=$?
       set -e
     else
       echo "[pr-create-guarded] FREELY_SKIP_IBM_GATE format invalid — running full gate"
       set +e
-      gate_output="$("$ROOT_DIR/bin/governance-merge-gate" --range "$base..HEAD" 2>&1)"
+      gate_output="$("$ROOT_DIR/bin/governance-merge-gate" --range "$_gate_base..HEAD" 2>&1)"
       gate_rc=$?
       set -e
     fi
   else
     set +e
-    gate_output="$("$ROOT_DIR/bin/governance-merge-gate" --range "$base..HEAD" 2>&1)"
+    gate_output="$("$ROOT_DIR/bin/governance-merge-gate" --range "$_gate_base..HEAD" 2>&1)"
     gate_rc=$?
     set -e
   fi

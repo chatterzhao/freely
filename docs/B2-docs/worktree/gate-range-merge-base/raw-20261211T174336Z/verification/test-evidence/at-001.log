@@ -1,0 +1,9 @@
+=== 174336Z gate range merge-base ===
+  [ok] _normalize_range helper present
+  [ok] main normalizes args.range
+  [ok] normalizer uses merge-base
+  [ok] own.py present (branch's real change)
+  [ok] shared.py absent (upstream edit not mis-attributed)
+  [ok] range source ref = HEAD
+
+RESULT: 6 ok / 0 failed

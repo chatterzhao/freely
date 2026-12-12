@@ -1,0 +1,19 @@
+=== 163827/163835 doing local state ===
+  [ok] mark stores raw_key
+  [ok] mark stores marked_at
+  [ok] mark stores holder
+  [ok] mark stores reason
+  [ok] mark stores source
+  [ok] stable state path
+  [ok] labelled batch annotated
+  [ok] unlabelled batch untouched
+  [ok] batches not removed
+  [ok] summary preserved
+  [ok] merge is read-only on state
+  [ok] fresh label not stale
+  [ok] 2h-old label stale
+  [ok] missing label not stale
+  [ok] unmark removes
+  [ok] unmark absent is safe
+
+RESULT: 16 ok / 0 failed
