@@ -15,8 +15,8 @@ sync_project_tooling_from_source() {
     return 1
   }
   [[ -f "$source_cfg" ]] || {
-    log_warn "skip tooling sync: source config missing at $(config_file "$source_project")"
-    return 0
+    log_error "tooling sync aborted: source config missing at $(config_file "$source_project")"
+    return 1
   }
   if [[ "$target_project" != "$source_project" ]] && project_path_is_under_worktrees_root "$source_project" "$target_project"; then
     if ! project_has_authoritative_worktree_path "$source_project" "$target_project"; then

@@ -700,7 +700,11 @@
   <text x="65" y="4743" fill="#333">implementation-in-bin</text>
   <rect id="story-merge-lane" x="55" y="4732" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
   <text x="65" y="4745" fill="#333">merge-lane</text>
+  <rect id="story-doing-toctou" x="55" y="4770" width="690" height="18" fill="#fff" stroke="#6a1b9a" stroke-width="1" rx="2"/>
+  <text x="65" y="4783" fill="#333">doing-toctou</text>
   <rect id="epic-tooling" x="35" y="4734" width="730" height="80" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2" rx="4"/>
+  <rect id="story-doing-local-state" x="55" y="4760" width="690" height="18" fill="#fff" stroke="#6a1b9a" stroke-width="1" rx="2"/>
+  <text x="65" y="4773" fill="#333">doing-local-state</text>
   <text x="50" y="4750" font-size="14" font-weight="bold" fill="#6a1b9a">tooling</text>
   <rect id="story-stale-artifact-cleanup" x="55" y="4776" width="690" height="18" fill="#fff" stroke="#6a1b9a" stroke-width="1" rx="2"/>
   <text x="65" y="4789" fill="#333">stale-artifact-cleanup</text>
@@ -750,8 +754,8 @@
   <rect id="story-entry-doc" x="55" y="5020" width="690" height="18" fill="#fff" stroke="#3949ab" stroke-width="1" rx="2"/>
   <text x="65" y="5033" fill="#333">entry-doc</text>
   <rect id="epic-worktree" x="35" y="5070" width="730" height="60" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" rx="4"/>
-  <rect id="story-test-gate-moving-target" x="55" y="5128" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
-  <text x="65" y="5141" fill="#333">test-gate-moving-target</text>
+  <rect id="story-gate-range-merge-base" x="55" y="5096" width="690" height="18" fill="#fff" stroke="#1565c0" stroke-width="1" rx="2"/>
+  <text x="65" y="5109" fill="#333">gate-range-merge-base</text>
   <text x="50" y="5086" font-size="14" font-weight="bold" fill="#1565c0">worktree</text>
   <rect id="story-package-allowlist" x="55" y="5110" width="690" height="18" fill="#fff" stroke="#455a64" stroke-width="1" rx="2"/>
   <text x="65" y="5123" fill="#333">package-allowlist</text>

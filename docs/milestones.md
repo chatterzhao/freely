@@ -7836,3 +7836,104 @@
 - completed_at: '2026-12-12T04:15:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083019Z/issues/I-20261210T083019Z-A.md
+
+## M-20261211T174336Z-A
+- title: fix — gate range 用 merge-base 避免并发反向-diff 误判
+- status: active
+### candidate_issues
+1. `C-20261211T174336Z-A`
+- milestone: M-20261211T174336Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T174336Z-A`
+- promoted_issue_path: docs/B2-docs/worktree/gate-range-merge-base/raw-20261211T174336Z/issues/I-20261211T174336Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T174336Z/candidates.md#C-20261211T174336Z-A
+### committed_issues
+1. `I-20261211T174336Z-A`
+- milestone: M-20261211T174336Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/worktree/gate-range-merge-base/raw-20261211T174336Z/issues/I-20261211T174336Z-A.md
+### completed_issues
+1. `I-20261211T174336Z-A`
+- milestone: M-20261211T174336Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/worktree/gate-range-merge-base/raw-20261211T174336Z/issues/I-20261211T174336Z-A.md
+## M-20261210T083106Z-A
+- title: fix — sync-tooling 源缺配置 fail-closed 与文档漂移
+- status: active
+### candidate_issues
+1. `C-20261210T083106Z-A`
+- milestone: M-20261210T083106Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083106Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083106Z/issues/I-20261210T083106Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083106Z/candidates.md#C-20261210T083106Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T083106Z-A`
+- milestone: M-20261210T083106Z-A
+- status: completed
+- completed_at: '2026-12-12T04:38:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083106Z/issues/I-20261210T083106Z-A.md
+
+## M-20261211T163827Z-A
+- title: fix — doing TOCTOU 缓解 + 稳定本地缓存
+- status: active
+### candidate_issues
+1. `C-20261211T163827Z-A`
+- milestone: M-20261211T163827Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T163827Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/doing-toctou/raw-20261211T163827Z/issues/I-20261211T163827Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T163827Z/candidates.md#C-20261211T163827Z-A
+### committed_issues
+1. `I-20261211T163827Z-A`
+- milestone: M-20261211T163827Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/tooling/doing-toctou/raw-20261211T163827Z/issues/I-20261211T163827Z-A.md
+### completed_issues
+1. `I-20261211T163827Z-A`
+- milestone: M-20261211T163827Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/tooling/doing-toctou/raw-20261211T163827Z/issues/I-20261211T163827Z-A.md
+## M-20261211T163835Z-A
+- title: fix — 稳定本地 doing 状态 + CLI + scan 合并
+- status: active
+### candidate_issues
+1. `C-20261211T163835Z-A`
+- milestone: M-20261211T163835Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T163835Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/doing-local-state/raw-20261211T163835Z/issues/I-20261211T163835Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T163835Z/candidates.md#C-20261211T163835Z-A
+### committed_issues
+1. `I-20261211T163835Z-A`
+- milestone: M-20261211T163835Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/tooling/doing-local-state/raw-20261211T163835Z/issues/I-20261211T163835Z-A.md
+### completed_issues
+1. `I-20261211T163835Z-A`
+- milestone: M-20261211T163835Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/tooling/doing-local-state/raw-20261211T163835Z/issues/I-20261211T163835Z-A.md
+## M-20261210T083136Z-A
+- title: fix — FREELY_HOME 全局命名空间语义收敛
+- status: active
+### candidate_issues
+1. `C-20261210T083136Z-A`
+- milestone: M-20261210T083136Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083136Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083136Z/issues/I-20261210T083136Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083136Z/candidates.md#C-20261210T083136Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T083136Z-A`
+- milestone: M-20261210T083136Z-A
+- status: completed
+- completed_at: '2026-12-12T04:50:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083136Z/issues/I-20261210T083136Z-A.md

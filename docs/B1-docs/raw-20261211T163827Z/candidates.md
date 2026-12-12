@@ -1,0 +1,22 @@
+# Candidates — raw-20261211T163827Z
+## C-20261211T163827Z-A: 本地 doing 缓存缓解 TOCTOU + CAS guidance
+- candidate_format_version: v2
+- title: 复用稳定本地 doing 缓存（mark/get/stale）+ scan 合并；CAS 不可用时给出重试 guidance
+- status: promoted
+- decision_reason: 平台 check+claim 非原子；稳定本地缓存（带 marked_at）让 agent 可先打标占住、按 1h 判断抢单，缩小窗口。
+- next_action: B2 → 测试 → pr-create
+- revisit_trigger: 平台若支持 CAS 可再做 compare-and-set（当前不支持，记 guidance）
+- acceptance_criteria:
+  - 复用 doing_local_state（mark/get/stale 16 ok）
+  - scan 只读合并本地标记
+  - B2 记录 CAS 平台限制与 clone-conflict-retry guidance
+- promotion_gate: B1 判定继续。
+- open_questions: []
+- design_verdict: 竞态+缓存缺口
+- anchor_refs:
+  - docs/system/workspace/scripts/runtime/doing_local_state.py
+  - raw-20261211T163835Z（共享实现）
+- promoted_issue_id: I-20261211T163827Z-A
+- promoted_issue_path: docs/B2-docs/tooling/doing-toctou/raw-20261211T163827Z/issues/I-20261211T163827Z-A.md
+- milestone: M-20261211T163827Z-A
+- session_refs: []
