@@ -21332,8 +21332,10 @@ CFG_EXISTS
     # raw-20261210T083136Z: FREELY_HOME is the global control-plane namespace,
     # not the install root. Record the install root under a distinct key.
     upsert_config_key "$project" "FREELY_INSTALL_ROOT" "$SELF_ROOT"
-    [[ -f "$project/docs/PROJECT_INTENT.md" ]] && upsert_config_key "$project" "INTENT_FILE" "$project/docs/PROJECT_INTENT.md"
-    [[ -f "$project/docs/CONSTITUTION.md" ]] && upsert_config_key "$project" "CONSTITUTION_FILE" "$project/docs/CONSTITUTION.md"
+    # raw-20261210T083210Z: honour the explicit --intent/--constitution args;
+    # the old hardcoded docs/ paths silently discarded caller values.
+    [[ -n "$intent" ]] && upsert_config_key "$project" "INTENT_FILE" "$intent"
+    [[ -n "$constitution" ]] && upsert_config_key "$project" "CONSTITUTION_FILE" "$constitution"
   fi
 
   # Platform configuration gate (#3336)
