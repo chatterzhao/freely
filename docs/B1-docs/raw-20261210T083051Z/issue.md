@@ -18,16 +18,17 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T08:30:52Z'
-updated_at: '2026-12-12T12:21:24+08:00'
+updated_at: '2026-12-12T04:28:17Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children: []
 source_candidate: ''
 completed_at: '2026-12-12T04:25:00Z'
-closeout_note: 'duplicate-of Gitee IL037W / IL067X（均 OPEN，见 dry-run.json）；本工位不重复实现，证据已留 brainstorms.md §0 与双平台 comment'
+closeout_note: duplicate-of Gitee IL037W / IL067X（均 OPEN，见 dry-run.json）；本工位不重复实现，证据已留
+  brainstorms.md §0 与双平台 comment
 severity: P2
 ---
 
