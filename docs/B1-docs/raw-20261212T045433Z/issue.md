@@ -2,8 +2,8 @@
 schema_version: '1'
 local_id: raw-20261212T045433Z
 kind: raw
-phase_state: proposed
-absorbed_into: ''
+phase_state: absorbed
+absorbed_into: I-20261212T045433Z-A
 platform_ids:
   gitee:
     issue_id: IL2ALB
@@ -14,21 +14,25 @@ platform_ids:
     url: https://github.com/chatterzhao/freely/issues/5504
     synced_at: '2026-12-12T05:06:57Z'
 primary_platform: gitee
-canonical_issue_path: ''
+canonical_issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-A.md
 last_synced_comment_at:
   github: '2026-12-12T05:27:58Z'
   gitee: '2026-12-12T05:27:58Z'
 hash: ''
 created_at: '2026-12-12T04:54:35Z'
-updated_at: '2026-12-12T05:27:58Z'
+updated_at: '2026-12-12T11:02:00Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
 platform_state: open
-promoted_children: []
+promoted_children:
+- I-20261212T045433Z-A
+- I-20261212T045433Z-B
+- I-20261212T045433Z-C
+- I-20261212T045433Z-D
 source_candidate: ''
-completed_at: ''
+completed_at: '2026-12-12T11:02:00Z'
 closeout_note: ''
 severity: P0
 ---
@@ -181,3 +185,14 @@ B1 产物：`docs/B1-docs/raw-20261212T045433Z/brainstorms.md`、`candidates.md`
 **现场复现证据（可复跑）**：`wt-create` 的 pull 阶段在 **intake（github）新建 issue #5504**（`raw-issue-pull:132-141` 无条件 `issue-sync create` + `cmd-create.sh` 硬编码 github+gitee）；`search-all` 报 `github: ok` 却对已知 OPEN 的 `#5504` 零命中 → intake 搜索的 ok ≠ 命中。
 
 **B1 产物**：`docs/B1-docs/raw-20261212T045433Z/brainstorms.md`、`candidates.md`（`C-20261212T045433Z-A/B/C/D`，`design_verdict: 设计不完整`）、`docs/milestones.md` 的 `M-20261212T045433Z-A`（status: active）。
+
+### comment-20261212T110203Z
+- source: system
+- event: promote_finalized
+- children: ["I-20261212T045433Z-A", "I-20261212T045433Z-B", "I-20261212T045433Z-C", "I-20261212T045433Z-D"]
+
+拆解为以下任务:
+1. [I-20261212T045433Z-A](will-be-updated)
+2. [I-20261212T045433Z-B](will-be-updated)
+3. [I-20261212T045433Z-C](will-be-updated)
+4. [I-20261212T045433Z-D](will-be-updated)

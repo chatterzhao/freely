@@ -14,12 +14,14 @@ _platform_adapter_py() {
 }
 
 _platform_roles_json() {
-  python3 "$(_platform_adapter_py)" roles 2>/dev/null || true
+  python3 "$(_platform_adapter_py)" roles 2>/dev/null | tr -d '\r' || true
 }
 
 # Print one field of the role snapshot, one list item per line.
 # Returns non-zero when the snapshot cannot be read so callers keep the legacy
 # (all-configured-platform) behaviour instead of guessing a role.
+# CR is stripped for the same reason as repo detection: a value like "gitee\r"
+# would make every role comparison fail open.
 _roles_field() {
   local field="$1"
   FIELD="$field" python3 -c 'import json, os, sys
@@ -31,18 +33,19 @@ except Exception:
 value = payload.get(field)
 if isinstance(value, list):
     for item in value:
-        print(item)
+        sys.stdout.write(str(item) + "\n")
 elif isinstance(value, bool):
-    print("1" if value else "0")
+    sys.stdout.write("1\n" if value else "0\n")
 elif value is not None:
-    print(value)
-'
+    sys.stdout.write(str(value) + "\n")
+' | tr -d '\r'
 }
 
 _platform_configured() {
-  local configured
+  local configured parsed=""
   configured="$(python3 "$(_platform_adapter_py)" configured-platforms 2>/dev/null || true)"
-  if [[ -n "$configured" ]] && printf '%s' "$configured" | python3 -c 'import json, sys
+  if [[ -n "$configured" ]]; then
+    parsed="$(printf '%s' "$configured" | python3 -c 'import json, sys
 try:
     data = json.load(sys.stdin)
 except Exception:
@@ -51,12 +54,16 @@ if not isinstance(data, list):
     raise SystemExit(1)
 for item in data:
     print(item)
-' 2>/dev/null; then
-    return 0
+' 2>/dev/null)" || parsed=""
+    parsed="${parsed//$'\r'/}"
+    if [[ -n "$parsed" ]]; then
+      printf '%s\n' "$parsed"
+      return 0
+    fi
   fi
   # Adapter unavailable or answering a shape we do not understand: fall back to
   # the environment, which is where the configured set comes from anyway.
-  printf '%s' "${FREELY_REPO_PLATFORMS:-}" | tr ',' '\n' | sed '/^[[:space:]]*$/d'
+  printf '%s' "${FREELY_REPO_PLATFORMS:-}" | tr ',' '\n' | sed '/^[[:space:]]*$/d' | tr -d '\r'
 }
 
 # Repo detection belongs to the handler: `detect-repo <platform>` asks the
@@ -64,7 +71,11 @@ for item in data:
 _platform_detect_repo() {
   local platform="$1"
   [[ -f "$(_platform_adapter_py)" ]] || return 0
-  python3 "$(_platform_adapter_py)" detect-repo "$platform" 2>/dev/null || true
+  # NB: strip CR. Native Windows Python writes "\r\n"; a value read back into a
+  # shell variable would otherwise carry a trailing CR and fail every string
+  # compare (`_platform_repo_for "gitee\r"` matched nothing, so every create
+  # reported "repo unknown on this checkout").
+  python3 "$(_platform_adapter_py)" detect-repo "$platform" 2>/dev/null | tr -d '\r' || true
 }
 
 _gh_repo() { _platform_detect_repo github; }
@@ -111,7 +122,7 @@ item = payload.get(platform) or {}
 print("\t".join([str(item.get("status") or "error"),
                  str(item.get("issue_id") or ""),
                  str(item.get("url") or "")]))
-'
+' | tr -d '\r'
 }
 
 # 0 = the platform accepted the write, non-zero = it did not. The adapter
