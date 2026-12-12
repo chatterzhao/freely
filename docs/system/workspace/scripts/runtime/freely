@@ -27173,6 +27173,10 @@ cmd_pr_review_guarded() {
   exec bash "$SELF_ROOT/bin/pr-review-guarded" "$@"
 }
 
+cmd_pr_abandon() {
+  exec bash "$SELF_ROOT/bin/pr-abandon" "$@"
+}
+
 cmd_cycle() {
   exec bash "$SELF_ROOT/bin/freely-cycle" "$@"
 }
@@ -27306,6 +27310,7 @@ main() {
     pr-merge-guarded) cmd_pr_merge_guarded "$@" ;;
     wt-close) cmd_wt_close "$@" ;;
     pr-review-guarded) cmd_pr_review_guarded "$@" ;;
+    pr-abandon) cmd_pr_abandon "$@" ;;
     cycle) cmd_cycle "$@" ;;
     watchdog) cmd_watchdog "$@" ;;
     deploy-skills) cmd_deploy_skills "$@" ;;
