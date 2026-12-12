@@ -17,6 +17,7 @@
 - test_command: python3 docs/system/workspace/scripts/tests/test-pr-abandon.py
 - expected_output: OK
 - actual_output: 11 ok/0 failed
+- actual_RED_output: 修复前 review_verdict.VALID 仅 {pass,fail,needs_changes}（无 dropped），且 scripts/worktree/pr-abandon.py 与 bin/pr-abandon 不存在；test-pr-abandon.py 在 import pr_abandon 阶段 ModuleNotFoundError 失败（FAILED），parse_verdict('verdict: dropped') 返回 unknown。
 - evidence_file: docs/B2-docs/review/fork-exit/raw-20261211T141643Z/verification/test-evidence/at-001.log
 - red-green-status: green
 - status: passed
