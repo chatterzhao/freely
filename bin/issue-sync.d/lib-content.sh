@@ -98,7 +98,7 @@ _platform_title() {
   title=$(_issue_title "$file" "$local_id")
   # Single source of truth shared with platform-adapter.pull_raw_issue() and
   # `freely feedback edit --title` (see sync/raw_title_contract.py).
-  # linked/other kinds keep their historical projection unchanged.
+  # linked/other kinds project as "[{local_id}]: <title>" (raw-20261210T050107Z).
   python3 - "$ROOT_DIR/docs/system/workspace/scripts/sync" "$local_id" "$kind" "$title" <<'PY'
 import sys
 sys.path.insert(0, sys.argv[1])
