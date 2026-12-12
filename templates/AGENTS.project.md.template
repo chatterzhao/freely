@@ -9,7 +9,7 @@ do not edit generated sections by hand.
 ### Skills
 All skills use the `freely-` prefix:
 - `freely-workflow-guarded-execution` — canonical full development lifecycle
-- `freely-test-RED-execution` / `freely-dev-loop-execution` / `freely-test-execution` — RED → implement → GREEN
+- `freely-test-RED-execution` / `freely-dev-loop-execution` / `freely-test-GREEN-execution` — RED → implement → GREEN
 - `freely-doc-B1_IBM-execution` / `freely-doc-B2_IBM-execution` — IBM governance
 - `freely-branch-management` — branch and worktree rules
 

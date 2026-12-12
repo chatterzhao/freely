@@ -309,7 +309,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-create-guarded",
       "target": "bin/pr-create-guarded",
-      "sha256": "3a2bc4581b854d26f424f56da46b183dcc54fda3ec1ab509f7e03a9889cb172f",
+      "sha256": "050a58a78abb1f81f20162021ae8a857a6017ed88a365b0021bcd3d23f52b2ae",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -317,7 +317,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-merge-guarded",
       "target": "bin/pr-merge-guarded",
-      "sha256": "3809b700501b2891af534b60a8e27aa1aedcff0066999a63d5f86ad185d51e3e",
+      "sha256": "f0c9551c73c5e2d71efdc852631d219dd9cfefff0e65ab6e33bd7d69588b2b29",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -325,7 +325,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-review-guarded",
       "target": "bin/pr-review-guarded",
-      "sha256": "53991f3914040e4ae7003d259d53e705e435a4649d5484b3d576317b7ca45a50",
+      "sha256": "720c8915d19fd8bb3a7c0b6dcc823f02ea44aba26bb2bd63f1b403318b98b7b9",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -341,7 +341,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/pretests-gate",
       "target": "bin/pretests-gate",
-      "sha256": "033e035189ac91849bfc8320a05e9974e637a0351900d58e2e4201f7d77e7b2b",
+      "sha256": "70f2ffd62ac9ea5c17f60f0b304cf3d2a0a15159a918ee500f1fc1963c517150",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -349,7 +349,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/pretests-retirement-gate",
       "target": "bin/pretests-retirement-gate",
-      "sha256": "0b001391e2ff48af91ea2aa6df19d970f7048110fa6f2bcdc41615954faa4edb",
+      "sha256": "5f10a76b3b8781a51f994ac46aa0fec588554f2626589d8d43b5885839727b82",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -661,7 +661,7 @@
       "kind": "agents",
       "source": "docs/system/workspace/skills",
       "target": "docs/system/workspace/AGENTS.md.example",
-      "sha256": "810acdbcf552b7a61a4a3d718511d48b49983460a88b052f2d047f83801ddef8",
+      "sha256": "987a406d60a663a84329de5128ac610109738c46a95613db24f9557b33b3559d",
       "mode": "copy",
       "note": "quoted skill names must exist"
     },
@@ -669,7 +669,7 @@
       "kind": "agents",
       "source": "docs/system/workspace/skills",
       "target": "docs/system/workspace/scripts/runtime/freely",
-      "sha256": "810acdbcf552b7a61a4a3d718511d48b49983460a88b052f2d047f83801ddef8",
+      "sha256": "987a406d60a663a84329de5128ac610109738c46a95613db24f9557b33b3559d",
       "mode": "copy",
       "note": "generated AGENTS section quotes skill names"
     }

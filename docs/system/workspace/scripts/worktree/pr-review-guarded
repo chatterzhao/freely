@@ -177,7 +177,7 @@ _raw_key=$(echo "$review_branch" | grep -oE '[0-9]{8}T[0-9]{6}Z' | head -1 || tr
 if [[ -n "$_raw_key" ]]; then
   freely_wt_assert_dev_test_consistent "$_raw_key" || {
     echo ""
-    echo "  同步后重跑 test-GREEN（skill:freely-test-execution），全部 green 后重新 pr-review。"
+    echo "  同步后重跑 test-GREEN（skill:freely-test-GREEN-execution），全部 green 后重新 pr-review。"
     exit 1
   }
 fi

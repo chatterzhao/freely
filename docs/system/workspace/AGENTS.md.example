@@ -26,7 +26,7 @@ MUST 强制在任何工作开始前遵守`freely-workflow-guarded-execution`这�
 
 这个 skill 它内部要求的强制开发流程（详情请阅读其 skill）:
 ```
-[skill] freely-workflow-guarded-execution → [cmd] freely feedback → [cmd] freely wt-create（创建工位后cd到工位进行工作） → [skill] freely-doc-B1_IBM-execution → [skill] freely-doc-B2_IBM-execution → [skill] freely-test-RED-execution → [skill] freely-dev-loop-execution → [skill] freely-test-execution → [cmd] freely pr-create-guarded → [cmd] freely pr-review-guarded → [cmd] freely pr-merge-guarded → [cmd] freely wt-close
+[skill] freely-workflow-guarded-execution → [cmd] freely feedback → [cmd] freely wt-create（创建工位后cd到工位进行工作） → [skill] freely-doc-B1_IBM-execution → [skill] freely-doc-B2_IBM-execution → [skill] freely-test-RED-execution → [skill] freely-dev-loop-execution → [skill] freely-test-GREEN-execution → [cmd] freely pr-create-guarded → [cmd] freely pr-review-guarded → [cmd] freely pr-merge-guarded → [cmd] freely wt-close
 ```
 
 > **`[cmd]`** = bin 脚本，在 shell 中直接执行，如`freely feedback ...`。**`[skill]`** = xxx skill，由 AI agent 通过 Skill 工具加载。
@@ -152,7 +152,7 @@ Freely 开发 Freely 时，默认先问四件事：
 阶段3: [skill] skill:freely-doc-B2_IBM-execution（物化 I-* issue + prd/pre-tests/tasks/code-reviews）
 阶段4: [skill] skill:freely-dev-loop-execution（写代码 → RED-GREEN 验证 → commit）
 > commit 时 checkpoint-guard 输出 scope 诊断（不阻塞）。一个逻辑修改即使 50 个文件也合理，不相关逻辑混在一起即使 1 个文件也违规。按逻辑完整性判，不按文件数判。
-阶段5: [skill] skill:freely-test-execution（test-pre-merge 工位逐条执行 pre-tests → 全绿）
+阶段5: [skill] skill:freely-test-GREEN-execution（test-pre-merge 工位逐条执行 pre-tests → 全绿）
 阶段6: [命令] freely pr-create-guarded → pull develop → 冲突处理 → dry-run gate → push → platform-adapter
 阶段7: [命令] freely pr-review-guarded → 6 维 review → verdict 文档
 阶段8: CI check → Approval
@@ -167,7 +167,7 @@ Freely 开发 Freely 时，默认先问四件事：
 | 2. B1_IBM 预研 | B1:IBM（brainstorm→candidate→milestone） | [skill] skill:freely-doc-B1_IBM-execution | Worker |
 | 3. B2_IBM 设计 | B2:IBM（物化 I-* issue + prd/pre-tests/tasks/code-reviews） | [skill] skill:freely-doc-B2_IBM-execution | Worker |
 | 4. Dev 实现 | dev-loop-execution → 写代码 → RED-GREEN → commit | [skill] skill:freely-dev-loop-execution | Worker |
-| 5. Test 验证 | test-pre-merge 工位逐条执行 pre-tests → 全绿 | [skill] skill:freely-test-execution | Worker |
+| 5. Test 验证 | test-pre-merge 工位逐条执行 pre-tests → 全绿 | [skill] skill:freely-test-GREEN-execution | Worker |
 | 6. 提 PR | `freely pr-create-guarded` → pull develop → 冲突处理 → dry-run gate → push → platform-adapter | [命令] | Worker/Manager |
 | 7. PR review + CI | CI check → Approval | [命令] freely pr-review-guarded | Manager |
 | 8. 门禁合并 | `freely pr-merge-guarded develop <pr-branch>` → PR gate → promotion gate → merge → platform-adapter | [命令] | Worker/Manager |
