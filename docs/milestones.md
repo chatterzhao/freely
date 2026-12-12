@@ -22,6 +22,23 @@
 - completed_at: '2026-12-11T07:42:00Z'
 - issue_path: docs/B2-docs/command-wrapper/install-command-parity/raw-20261211T072052Z/issues/I-20261211T072052Z-A.md
 
+## M-20261210T133518Z-A
+- title: fix — command manifest 覆盖率恢复 100%
+- status: active
+### candidate_issues
+1. `C-20261210T133518Z-A`
+- milestone: M-20261210T133518Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T133518Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/command-manifest/raw-20261210T133518Z/issues/I-20261210T133518Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T133518Z/candidates.md#C-20261210T133518Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T133518Z-A`
+- milestone: M-20261210T133518Z-A
+- status: completed
+- issue_path: docs/B2-docs/tooling/command-manifest/raw-20261210T133518Z/issues/I-20261210T133518Z-A.md
+
 ## M-20261210T050107Z-A
 - title: fix — linked I-* 平台标题统一为 `[I-*]: <纯标题>`
 - status: active
