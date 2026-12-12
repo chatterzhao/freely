@@ -325,7 +325,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-review-guarded",
       "target": "bin/pr-review-guarded",
-      "sha256": "87af6f18e381ab4be7997b9f3046e513e56da862371d3120efeeb691522c61e4",
+      "sha256": "53991f3914040e4ae7003d259d53e705e435a4649d5484b3d576317b7ca45a50",
       "mode": "delegate",
       "note": "exec projection"
     },

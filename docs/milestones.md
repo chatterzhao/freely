@@ -8056,3 +8056,25 @@
 - milestone: M-20261212T054514Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/platform/gitee-close-guidance/raw-20261212T054514Z/issues/I-20261212T054514Z-A.md
+
+## M-20261212T055405Z-A
+- title: fix — 非 pass review helper 定义前置
+- status: active
+### candidate_issues
+1. `C-20261212T055405Z-A`
+- milestone: M-20261212T055405Z-A
+- status: promoted
+- promoted_issue_id: `I-20261212T055405Z-A`
+- promoted_issue_path: docs/B2-docs/review/helper-order/raw-20261212T055405Z/issues/I-20261212T055405Z-A.md
+- source_candidate: docs/B1-docs/raw-20261212T055405Z/candidates.md#C-20261212T055405Z-A
+### committed_issues
+1. `I-20261212T055405Z-A`
+- milestone: M-20261212T055405Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/review/helper-order/raw-20261212T055405Z/issues/I-20261212T055405Z-A.md
+### completed_issues
+1. `I-20261212T055405Z-A`
+- milestone: M-20261212T055405Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/review/helper-order/raw-20261212T055405Z/issues/I-20261212T055405Z-A.md

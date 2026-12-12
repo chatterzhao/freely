@@ -1,0 +1,10 @@
+=== 055405Z review helper order ===
+  [ok] helper defined
+  [ok] manual branch calls helper
+  [ok] fail branch calls helper
+  [ok] definition before all calls
+  [ok] helper call exits 0
+  [ok] no command not found
+  [ok] non-pass verdict doc written
+
+RESULT: 7 ok / 0 failed
