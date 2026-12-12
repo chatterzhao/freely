@@ -295,7 +295,7 @@ FREELY_MINIMAL_RISK_POSTURE = "last-resort-safe-stop"
 FREELY_ACTIVATION_CONSENT_REQUIRED = "true"
 
 # [init代填] 同意状态: accepted(已同意) | pending(待同意) | not-required(不需要)
-FREELY_ACTIVATION_CONSENT_STATUS = "accepted"
+FREELY_ACTIVATION_CONSENT_STATUS = "not_recorded"
 
 # [init代填] 激活同意记录时间 (ISO 8601 UTC, init 时自动填入)
 FREELY_ACTIVATION_CONSENT_RECORDED_AT = ""
