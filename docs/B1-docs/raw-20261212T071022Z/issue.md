@@ -18,12 +18,12 @@ canonical_issue_path: docs/B2-docs/worktree/wt-adopt-pr-empty-clone/raw-20261212
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-12T07:10:22Z'
-updated_at: '2026-12-12T17:30:00Z'
+updated_at: '2026-12-12T09:23:41Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children:
 - I-20261212T071022Z-A
 source_candidate: ''
