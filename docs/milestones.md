@@ -7703,6 +7703,27 @@
 - phase_state: completed
 - issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141947Z/issues/I-20261211T141947Z-A.md
 
+## M-20261211T141535Z-A
+- title: fix — 非 pass review verdict 留痕
+- status: active
+### candidate_issues
+1. `C-20261211T141535Z-A`
+- milestone: M-20261211T141535Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T141535Z-A`
+- promoted_issue_path: docs/B2-docs/review/nonpass-trace/raw-20261211T141535Z/issues/I-20261211T141535Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T141535Z/candidates.md#C-20261211T141535Z-A
+### committed_issues
+1. `I-20261211T141535Z-A`
+- milestone: M-20261211T141535Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/review/nonpass-trace/raw-20261211T141535Z/issues/I-20261211T141535Z-A.md
+### completed_issues
+1. `I-20261211T141535Z-A`
+- milestone: M-20261211T141535Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/review/nonpass-trace/raw-20261211T141535Z/issues/I-20261211T141535Z-A.md
 ## M-20261210T082641Z-A
 - title: fix — init --auto 先 materialize 再校验（greenfield bootstrap）
 - status: active
@@ -7818,3 +7839,198 @@
 - completed_at: '2026-12-12T04:10:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/docs/entry-doc/raw-20261210T082947Z/issues/I-20261210T082947Z-A.md
+
+## M-20261211T171340Z-A
+- title: fix — test-gate docs-only 上游 delta 容忍
+- status: active
+### candidate_issues
+1. `C-20261211T171340Z-A`
+- milestone: M-20261211T171340Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T171340Z-A`
+- promoted_issue_path: docs/B2-docs/worktree/test-gate-moving-target/raw-20261211T171340Z/issues/I-20261211T171340Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T171340Z/candidates.md#C-20261211T171340Z-A
+### committed_issues
+1. `I-20261211T171340Z-A`
+- milestone: M-20261211T171340Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/worktree/test-gate-moving-target/raw-20261211T171340Z/issues/I-20261211T171340Z-A.md
+### completed_issues
+1. `I-20261211T171340Z-A`
+- milestone: M-20261211T171340Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/worktree/test-gate-moving-target/raw-20261211T171340Z/issues/I-20261211T171340Z-A.md
+## M-20261210T083019Z-A
+- title: fix — ai-auth 模板 cp 指引与 cline 模板、release 派发
+- status: active
+### candidate_issues
+1. `C-20261210T083019Z-A`
+- milestone: M-20261210T083019Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083019Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083019Z/issues/I-20261210T083019Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083019Z/candidates.md#C-20261210T083019Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T083019Z-A`
+- milestone: M-20261210T083019Z-A
+- status: completed
+- completed_at: '2026-12-12T04:15:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083019Z/issues/I-20261210T083019Z-A.md
+
+## M-20261211T174336Z-A
+- title: fix — gate range 用 merge-base 避免并发反向-diff 误判
+- status: active
+### candidate_issues
+1. `C-20261211T174336Z-A`
+- milestone: M-20261211T174336Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T174336Z-A`
+- promoted_issue_path: docs/B2-docs/worktree/gate-range-merge-base/raw-20261211T174336Z/issues/I-20261211T174336Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T174336Z/candidates.md#C-20261211T174336Z-A
+### committed_issues
+1. `I-20261211T174336Z-A`
+- milestone: M-20261211T174336Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/worktree/gate-range-merge-base/raw-20261211T174336Z/issues/I-20261211T174336Z-A.md
+### completed_issues
+1. `I-20261211T174336Z-A`
+- milestone: M-20261211T174336Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/worktree/gate-range-merge-base/raw-20261211T174336Z/issues/I-20261211T174336Z-A.md
+## M-20261210T083106Z-A
+- title: fix — sync-tooling 源缺配置 fail-closed 与文档漂移
+- status: active
+### candidate_issues
+1. `C-20261210T083106Z-A`
+- milestone: M-20261210T083106Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083106Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083106Z/issues/I-20261210T083106Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083106Z/candidates.md#C-20261210T083106Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T083106Z-A`
+- milestone: M-20261210T083106Z-A
+- status: completed
+- completed_at: '2026-12-12T04:38:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083106Z/issues/I-20261210T083106Z-A.md
+
+## M-20261211T163827Z-A
+- title: fix — doing TOCTOU 缓解 + 稳定本地缓存
+- status: active
+### candidate_issues
+1. `C-20261211T163827Z-A`
+- milestone: M-20261211T163827Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T163827Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/doing-toctou/raw-20261211T163827Z/issues/I-20261211T163827Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T163827Z/candidates.md#C-20261211T163827Z-A
+### committed_issues
+1. `I-20261211T163827Z-A`
+- milestone: M-20261211T163827Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/tooling/doing-toctou/raw-20261211T163827Z/issues/I-20261211T163827Z-A.md
+### completed_issues
+1. `I-20261211T163827Z-A`
+- milestone: M-20261211T163827Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/tooling/doing-toctou/raw-20261211T163827Z/issues/I-20261211T163827Z-A.md
+## M-20261211T163835Z-A
+- title: fix — 稳定本地 doing 状态 + CLI + scan 合并
+- status: active
+### candidate_issues
+1. `C-20261211T163835Z-A`
+- milestone: M-20261211T163835Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T163835Z-A`
+- promoted_issue_path: docs/B2-docs/tooling/doing-local-state/raw-20261211T163835Z/issues/I-20261211T163835Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T163835Z/candidates.md#C-20261211T163835Z-A
+### committed_issues
+1. `I-20261211T163835Z-A`
+- milestone: M-20261211T163835Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/tooling/doing-local-state/raw-20261211T163835Z/issues/I-20261211T163835Z-A.md
+### completed_issues
+1. `I-20261211T163835Z-A`
+- milestone: M-20261211T163835Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/tooling/doing-local-state/raw-20261211T163835Z/issues/I-20261211T163835Z-A.md
+## M-20261210T083136Z-A
+- title: fix — FREELY_HOME 全局命名空间语义收敛
+- status: active
+### candidate_issues
+1. `C-20261210T083136Z-A`
+- milestone: M-20261210T083136Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083136Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083136Z/issues/I-20261210T083136Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083136Z/candidates.md#C-20261210T083136Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T083136Z-A`
+- milestone: M-20261210T083136Z-A
+- status: completed
+- completed_at: '2026-12-12T04:50:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083136Z/issues/I-20261210T083136Z-A.md
+## M-20261210T083210Z-A
+- title: fix — init 使用显式 --intent/--constitution 参数
+- status: active
+### candidate_issues
+1. `C-20261210T083210Z-A`
+- milestone: M-20261210T083210Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083210Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083210Z/issues/I-20261210T083210Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083210Z/candidates.md#C-20261210T083210Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T083210Z-A`
+- milestone: M-20261210T083210Z-A
+- status: completed
+- completed_at: '2026-12-12T05:00:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083210Z/issues/I-20261210T083210Z-A.md
+## M-20261210T083153Z-A
+- title: fix — 自治授权门禁可达且持久化
+- status: active
+### candidate_issues
+1. `C-20261210T083153Z-A`
+- milestone: M-20261210T083153Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083153Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083153Z/issues/I-20261210T083153Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083153Z/candidates.md#C-20261210T083153Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T083153Z-A`
+- milestone: M-20261210T083153Z-A
+- status: completed
+- completed_at: '2026-12-12T05:12:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/init-runtime-sync/raw-20261210T083153Z/issues/I-20261210T083153Z-A.md
+## M-20261210T083245Z-A
+- title: fix — doctor install_state 用 freely root 且无静默省略
+- status: active
+### candidate_issues
+1. `C-20261210T083245Z-A`
+- milestone: M-20261210T083245Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T083245Z-A`
+- promoted_issue_path: docs/B2-docs/runtime/doctor-install-state/raw-20261210T083245Z/issues/I-20261210T083245Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T083245Z/candidates.md#C-20261210T083245Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T083245Z-A`
+- milestone: M-20261210T083245Z-A
+- status: completed
+- completed_at: '2026-12-12T05:20:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/runtime/doctor-install-state/raw-20261210T083245Z/issues/I-20261210T083245Z-A.md

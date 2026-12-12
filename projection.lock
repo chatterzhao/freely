@@ -229,7 +229,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/quality/governance-merge-gate",
       "target": "bin/governance-merge-gate",
-      "sha256": "c65b938de222bd4a2a91d36931d22b875ae9cfc3f9f3230ced45895fe65d31f9",
+      "sha256": "00ad9159bff09df70f8b0587967b27c36971dbfa2f58ac5e87c5eaf12ad59da6",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -325,7 +325,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-review-guarded",
       "target": "bin/pr-review-guarded",
-      "sha256": "37e6e2798a8a89e941733f06c6d1ad43cab1a88e95fc7859761efb0aa68853dc",
+      "sha256": "87af6f18e381ab4be7997b9f3046e513e56da862371d3120efeeb691522c61e4",
       "mode": "delegate",
       "note": "exec projection"
     },

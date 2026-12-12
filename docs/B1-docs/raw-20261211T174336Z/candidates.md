@@ -1,0 +1,21 @@
+# Candidates — raw-20261211T174336Z
+## C-20261211T174336Z-A: gate range 规范化为 merge-base
+- candidate_format_version: v2
+- title: governance-merge-gate 把 two-dot A..B 规范化为 merge-base(A,B)..B
+- status: promoted
+- decision_reason: git diff 两树比较，落后 HEAD 把上游编辑反向算成本分支改动，致反复误判阻塞。
+- next_action: B2 → 测试 → pr-create
+- revisit_trigger: three-dot 输入不重复处理（已保留）
+- acceptance_criteria:
+  - _normalize_range helper：two-dot → merge-base..head；three-dot 原样；无法算 merge-base fail-open 原样
+  - main 在 USE_RANGE_VIEW 前应用规范化；RANGE_SOURCE_REF 仍=HEAD
+  - test-gate-range-merge-base 6 ok（共享文件不被误报）+ cross-raw 9 ok 回归
+- promotion_gate: B1 判定继续；门禁强度不变。
+- open_questions: []
+- design_verdict: diff 判据错误
+- anchor_refs:
+  - docs/system/workspace/scripts/quality/governance-merge-gate:512,1216
+- promoted_issue_id: I-20261211T174336Z-A
+- promoted_issue_path: docs/B2-docs/worktree/gate-range-merge-base/raw-20261211T174336Z/issues/I-20261211T174336Z-A.md
+- milestone: M-20261211T174336Z-A
+- session_refs: []

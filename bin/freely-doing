@@ -10,5 +10,6 @@ case "$sub" in
   status) exec python3 "$ADAPTER" doing-status "$@" ;;
   handoff) exec python3 "$ADAPTER" doing-handoff "$@" ;;
   abandon) exec python3 "$ADAPTER" doing-abandon "$@" ;;
-  *) echo "usage: freely doing-{status|handoff|abandon} <raw_key>" >&2; exit 2 ;;
+  mark|unmark|get|stale) exec python3 "$ROOT/docs/system/workspace/scripts/runtime/doing_local_state.py" "$sub" "$@" ;;
+  *) echo "usage: freely doing-{status|handoff|abandon|mark|unmark|get|stale} <raw_key>" >&2; exit 2 ;;
 esac

@@ -1400,6 +1400,12 @@ parse_ai_spec() {
 global_state_dir() {
   local requested project fallback_dir
   requested="${FREELY_HOME:-$HOME/.freely}"
+  # raw-20261210T083136Z: legacy configs wrote FREELY_HOME=<install root>,
+  # which points global state into a version directory (lost on upgrade).
+  if [[ "$requested" == */versions/*-nightly || "$requested" == */versions/20[0-9][0-9]* ]]; then
+    log_warn "FREELY_HOME points to a version directory ($requested); using ~/.freely for global state"
+    requested="$HOME/.freely"
+  fi
   if [[ -n "${FREELY_HOME:-}" ]] || path_is_writable_or_creatable "$requested"; then
     echo "$requested"
     return 0
@@ -4671,7 +4677,7 @@ write_config() {
     --value "PROJECT_ROOT=$project" \
     --value "INTENT_FILE=$intent" \
     --value "CONSTITUTION_FILE=$constitution" \
-    --value "FREELY_HOME=$SELF_ROOT" \
+    --value "FREELY_INSTALL_ROOT=$SELF_ROOT" \
     --value "AI_MODEL=$model" \
     --value "AI_MODE=$mode" \
     --value "AI_REASONING_EFFORT=$reasoning_effort" \
@@ -5022,26 +5028,16 @@ print_autonomy_posture_summary() {
   echo "project: $project"
 }
 
-record_default_autonomy_contract() {
-  local project="$1" mode="$2" consent_status="$3" consent_recorded_at="$4" consent_recorded_via="$5"
-  upsert_config_key "$project" "FREELY_AUTONOMY_PROFILE" "$(freely_autonomy_profile_for_mode "$mode")"
-  upsert_config_key "$project" "FREELY_INTERACTION_POSTURE" "$(freely_interaction_posture_for_mode "$mode")"
-  upsert_config_key "$project" "FREELY_APPROVAL_POSTURE" "$(freely_approval_posture_for_mode "$mode")"
-  upsert_config_key "$project" "FREELY_ACTIVATION_CONSENT_REQUIRED" "$(freely_activation_consent_required_for_mode "$mode")"
-  upsert_config_key "$project" "FREELY_ACTIVATION_CONSENT_STATUS" "$consent_status"
-  upsert_config_key "$project" "FREELY_ACTIVATION_CONSENT_RECORDED_AT" "$consent_recorded_at"
-  upsert_config_key "$project" "FREELY_ACTIVATION_CONSENT_RECORDED_VIA" "$consent_recorded_via"
-  upsert_config_key "$project" "FREELY_SAFEGUARD_GUIDANCE_POSTURE" "recommended-nonblocking"
-  upsert_config_key "$project" "FREELY_RUNTIME_DECISION_POSTURE" "internal-ai-escalation-before-stop"
-  upsert_config_key "$project" "FREELY_MINIMAL_RISK_POSTURE" "last-resort-safe-stop"
-}
-
 require_default_autonomy_activation_consent() {
   local project="$1" accept_flag="${2:-false}"
   local phrase="I UNDERSTAND FREELY DEFAULT AUTONOMY"
   local first second recorded_at
 
-  if [[ "${AI_MODE:-}" != "auto" ]]; then
+  # raw-20261210T083153Z: init never loads config, so ${AI_MODE} is always
+  # empty here and the gate short-circuits. Read the real configured mode.
+  local _configured_mode
+  _configured_mode="$( ( unset AI_MODE; source_config "$project" >/dev/null 2>&1; printf '%s' "${AI_MODE:-}" ) )"
+  if [[ "${_configured_mode:-${AI_MODE:-}}" != "auto" ]]; then
     FREELY_INIT_CONSENT_STATUS="not-required"
     FREELY_INIT_CONSENT_RECORDED_AT="unavailable"
     FREELY_INIT_CONSENT_RECORDED_VIA="not-required"
@@ -21323,9 +21319,13 @@ CFG_EXISTS
   if [[ -f "$_cfg" ]]; then
     local _project_root; _project_root="$(git -C "$project" rev-parse --show-toplevel 2>/dev/null || echo "$project")"
     upsert_config_key "$project" "PROJECT_ROOT" "$_project_root"
-    upsert_config_key "$project" "FREELY_HOME" "$SELF_ROOT"
-    [[ -f "$project/docs/PROJECT_INTENT.md" ]] && upsert_config_key "$project" "INTENT_FILE" "$project/docs/PROJECT_INTENT.md"
-    [[ -f "$project/docs/CONSTITUTION.md" ]] && upsert_config_key "$project" "CONSTITUTION_FILE" "$project/docs/CONSTITUTION.md"
+    # raw-20261210T083136Z: FREELY_HOME is the global control-plane namespace,
+    # not the install root. Record the install root under a distinct key.
+    upsert_config_key "$project" "FREELY_INSTALL_ROOT" "$SELF_ROOT"
+    # raw-20261210T083210Z: honour the explicit --intent/--constitution args;
+    # the old hardcoded docs/ paths silently discarded caller values.
+    [[ -n "$intent" ]] && upsert_config_key "$project" "INTENT_FILE" "$intent"
+    [[ -n "$constitution" ]] && upsert_config_key "$project" "CONSTITUTION_FILE" "$constitution"
   fi
 
   # Platform configuration gate (#3336)
@@ -21561,6 +21561,14 @@ SDK_HELP
   _init_acp_tool_setup "$auto_mode" "$reset_mode"
 
   require_default_autonomy_activation_consent "$project" "$accept_default_autonomy"
+  # raw-20261210T083153Z: persist the decision; the old shell-local variables
+  # were never written back, so live-status reported the shipped template
+  # default "accepted" even though nobody consented.
+  if [[ -n "${FREELY_INIT_CONSENT_STATUS:-}" ]]; then
+    upsert_config_key "$project" "FREELY_ACTIVATION_CONSENT_STATUS" "$FREELY_INIT_CONSENT_STATUS"
+    upsert_config_key "$project" "FREELY_ACTIVATION_CONSENT_RECORDED_AT" "${FREELY_INIT_CONSENT_RECORDED_AT:-}"
+    upsert_config_key "$project" "FREELY_ACTIVATION_CONSENT_RECORDED_VIA" "${FREELY_INIT_CONSENT_RECORDED_VIA:-}"
+  fi
 
   ensure_project_agents_md "$project"
   ensure_install_lifecycle_allowlist_file "$project"
@@ -24908,13 +24916,13 @@ DOCTOR_HELP
   # A diagnosed project must also say whether the freely command it runs is
   # actually built from this source tree. Never fail silently: print the full
   # diagnosis and the repair command.
-  local _isc="$project/docs/system/workspace/scripts/quality/install-state-check.py"
+  local _isc="$SELF_ROOT/docs/system/workspace/scripts/quality/install-state-check.py"
   if [[ -f "$_isc" ]]; then
     local _isc_out _isc_rc=0
-    _isc_out="$(python3 "$_isc" --project "$project" --json 2>&1)" || _isc_rc=$?
+    _isc_out="$(python3 "$_isc" --project "$SELF_ROOT" --json 2>&1)" || _isc_rc=$?
     if [[ "$_isc_rc" -eq 0 ]]; then
       echo "install_state: ok"
-    elif git -C "$ROOT_DIR" rev-parse --git-dir >/dev/null 2>&1; then
+    elif git -C "$SELF_ROOT" rev-parse --git-dir >/dev/null 2>&1; then
       # raw-20261208T161439Z: source checkout has no packaged activation by design.
       echo "install_state: not_applicable (source checkout)"
       echo "  dev 模式无需 install_state；如需验证安装版，运行 freely-package --version auto --activate"
@@ -24923,6 +24931,9 @@ DOCTOR_HELP
       printf '%s\n' "$_isc_out"
       log_error "install state is out of sync; run: freely-package --version auto --activate"
     fi
+  else
+    # raw-20261210T083245Z: never silently omit the install_state diagnosis.
+    echo "install_state: unavailable (checker script missing at $_isc)"
   fi
 }
 
@@ -27293,6 +27304,10 @@ main() {
     task-source-scan) cmd_task_source_scan "$@" ;;
     issue-sync) cmd_issue_sync "$@" ;;
     doing-status) exec "$SELF_ROOT/bin/freely-doing" status "$@" ;;
+    doing-mark) exec "$SELF_ROOT/bin/freely-doing" mark "$@" ;;
+    doing-unmark) exec "$SELF_ROOT/bin/freely-doing" unmark "$@" ;;
+    doing-get) exec "$SELF_ROOT/bin/freely-doing" get "$@" ;;
+    doing-stale) exec "$SELF_ROOT/bin/freely-doing" stale "$@" ;;
     doing-handoff) exec "$SELF_ROOT/bin/freely-doing" handoff "$@" ;;
     doing-abandon) exec "$SELF_ROOT/bin/freely-doing" abandon "$@" ;;
     raw-issue-pull) cmd_raw_issue_pull "$@" ;;
@@ -27314,6 +27329,7 @@ main() {
     cycle) cmd_cycle "$@" ;;
     watchdog) cmd_watchdog "$@" ;;
     deploy-skills) cmd_deploy_skills "$@" ;;
+    release-ai-auth-templates) exec "$SELF_ROOT/bin/release-ai-auth-templates" "$@" ;;
     governance-check) cmd_governance_check "$@" ;;
     checkpoint-guard) cmd_checkpoint_guard "$@" ;;
     test-gate)
