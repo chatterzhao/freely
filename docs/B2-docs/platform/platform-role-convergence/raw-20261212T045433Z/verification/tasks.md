@@ -59,7 +59,8 @@
 
 ## 治理与收口（跨分片）
 
-- [x] G1 B2 产物一致性自检：I-* phase_state、pre-tests.md adequacy v2、tasks.md、IDN、milestones.md committed_issues、epics-map.svg（记录见 `verification/b2-consistency-selfcheck.md`）。
-- [ ] G2 每片 GREEN 后 `freely pr-create-guarded` → `freely pr-review-guarded` → `freely pr-merge-guarded develop <branch>`。
-- [ ] G3 absorbed 清单 13 条在 I-* 物化后由 `freely issue-sync promote-finalize` 逐个收口，不提前、不用 `wt-close --platform-only`。
-- [ ] G4 `freely wt-close --raw-key 20261212T045433Z` 收口 dev + test 工位。
+治理动作（G1–G4）是 **raw 级** 收口序列，不是某个 I-* 的能力执行切片，因此单独立档、按顺序执行并登记：
+见 `verification/governance-closeout.md`（G1 已完成；G2 进行中；G3/G4 待合并后执行）。
+
+本文件只登记 owner 的执行分解，必须全部 `[x]` 才允许推进 `completed`（pretests-gate
+`task_closeout_incomplete` 的判据）。
