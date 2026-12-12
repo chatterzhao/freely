@@ -472,6 +472,8 @@
   <rect id="story-issue-lifecycle-disposition-guidance" x="55" y="3468" width="690" height="18" fill="#fff" stroke="#f9a825" stroke-width="1" rx="2"/>
   <text x="65" y="3481" fill="#333">issue-lifecycle-disposition-guidance</text>
   <rect id="epic-platform" x="35" y="3484" width="730" height="188" fill="#e1f5fe" stroke="#0277bd" stroke-width="2" rx="4"/>
+  <rect id="story-gitee-close-guidance" x="55" y="3490" width="690" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
+  <text x="65" y="3503" fill="#333">gitee-close-guidance</text>
   <rect id="story-gitee-pr-close" y="3670" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>
   <text x="65" y="3683" fill="#333">gitee-pr-close</text>
   <rect id="story-gitee-search-fallback" y="3668" height="18" fill="#fff" stroke="#0277bd" stroke-width="1" rx="2"/>

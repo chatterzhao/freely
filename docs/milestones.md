@@ -8034,3 +8034,25 @@
 - completed_at: '2026-12-12T05:20:00Z'
 - phase_state: completed
 - issue_path: docs/B2-docs/runtime/doctor-install-state/raw-20261210T083245Z/issues/I-20261210T083245Z-A.md
+
+## M-20261212T054514Z-A
+- title: fix — gitee close 失败可操作诊断
+- status: active
+### candidate_issues
+1. `C-20261212T054514Z-A`
+- milestone: M-20261212T054514Z-A
+- status: promoted
+- promoted_issue_id: `I-20261212T054514Z-A`
+- promoted_issue_path: docs/B2-docs/platform/gitee-close-guidance/raw-20261212T054514Z/issues/I-20261212T054514Z-A.md
+- source_candidate: docs/B1-docs/raw-20261212T054514Z/candidates.md#C-20261212T054514Z-A
+### committed_issues
+1. `I-20261212T054514Z-A`
+- milestone: M-20261212T054514Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/gitee-close-guidance/raw-20261212T054514Z/issues/I-20261212T054514Z-A.md
+### completed_issues
+1. `I-20261212T054514Z-A`
+- milestone: M-20261212T054514Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/platform/gitee-close-guidance/raw-20261212T054514Z/issues/I-20261212T054514Z-A.md
