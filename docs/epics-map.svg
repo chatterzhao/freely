@@ -700,6 +700,8 @@
   <text x="65" y="4743" fill="#333">implementation-in-bin</text>
   <rect id="story-merge-lane" x="55" y="4732" width="690" height="18" fill="#fff" stroke="#4527a0" stroke-width="1" rx="2"/>
   <text x="65" y="4745" fill="#333">merge-lane</text>
+  <rect id="story-doing-toctou" x="55" y="4744" width="690" height="18" fill="#fff" stroke="#6a1b9a" stroke-width="1" rx="2"/>
+  <text x="65" y="4757" fill="#333">doing-toctou</text>
   <rect id="epic-tooling" x="35" y="4734" width="730" height="80" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2" rx="4"/>
   <rect id="story-doing-local-state" x="55" y="4740" width="690" height="18" fill="#fff" stroke="#6a1b9a" stroke-width="1" rx="2"/>
   <text x="65" y="4753" fill="#333">doing-local-state</text>
