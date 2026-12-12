@@ -7939,15 +7939,43 @@
 ### candidate_issues
 1. `C-20261212T045433Z-A`
 - milestone: M-20261212T045433Z-A
-- status: proposed
+- status: promoted
+- promoted_issue_id: I-20261212T045433Z-A
+- promoted_issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-A.md
+- source_candidate: docs/B1-docs/raw-20261212T045433Z/candidates.md#C-20261212T045433Z-A
 2. `C-20261212T045433Z-B`
 - milestone: M-20261212T045433Z-A
-- status: proposed
+- status: promoted
+- promoted_issue_id: I-20261212T045433Z-B
+- promoted_issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-B.md
+- source_candidate: docs/B1-docs/raw-20261212T045433Z/candidates.md#C-20261212T045433Z-B
 3. `C-20261212T045433Z-C`
 - milestone: M-20261212T045433Z-A
-- status: proposed
+- status: promoted
+- promoted_issue_id: I-20261212T045433Z-C
+- promoted_issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-C.md
+- source_candidate: docs/B1-docs/raw-20261212T045433Z/candidates.md#C-20261212T045433Z-C
 4. `C-20261212T045433Z-D`
 - milestone: M-20261212T045433Z-A
-- status: proposed
+- status: promoted
+- promoted_issue_id: I-20261212T045433Z-D
+- promoted_issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-D.md
+- source_candidate: docs/B1-docs/raw-20261212T045433Z/candidates.md#C-20261212T045433Z-D
 ### committed_issues
+1. `I-20261212T045433Z-A`
+- milestone: M-20261212T045433Z-A
+- phase_state: done_b2_ibm
+- issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-A.md
+2. `I-20261212T045433Z-B`
+- milestone: M-20261212T045433Z-A
+- phase_state: done_b2_ibm
+- issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-B.md
+3. `I-20261212T045433Z-C`
+- milestone: M-20261212T045433Z-A
+- phase_state: done_b2_ibm
+- issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-C.md
+4. `I-20261212T045433Z-D`
+- milestone: M-20261212T045433Z-A
+- phase_state: done_b2_ibm
+- issue_path: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/issues/I-20261212T045433Z-D.md
 ### completed_issues

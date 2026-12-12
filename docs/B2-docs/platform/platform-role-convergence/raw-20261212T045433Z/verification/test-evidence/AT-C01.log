@@ -1,0 +1,6 @@
+# AT-C01 evidence
+
+- red-green-status: pending
+- status: pending
+
+RED 阶段执行后填写实际输出；GREEN 阶段由 skill freely-test-execution 执行后填写。
