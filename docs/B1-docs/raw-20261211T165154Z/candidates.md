@@ -1,0 +1,22 @@
+# Candidates — raw-20261211T165154Z
+## C-20261211T165154Z-A: create_pr 顶层 role-aware
+- candidate_format_version: v2
+- title: create_pr 顶层在 role 模式只建 primary，不建 intake
+- status: promoted
+- decision_reason: API 建 PR 不受 git pushurl 限制，intake 会留 PR 污染「只收集 issue」语义。
+- next_action: B2 → 测试 → full
+- revisit_trigger: 其余写路径（discussion/discussion close 等）若发现同类问题另开 raw
+- acceptance_criteria:
+  - create_pr 用 resolve_roles(configured, role_env_with_config)；primary 存在则只 targets primary
+  - legacy（无 primary）保持全平台
+  - test-adapter-write-roles 4 ok（RED intake got PR → GREEN）
+- promotion_gate: B1 判定继续；不改门禁。
+- open_questions: []
+- design_verdict: 角色缺口
+- anchor_refs:
+  - docs/system/workspace/scripts/sync/platform-adapter.py:2881
+  - docs/system/workspace/scripts/sync/platform_roles.py
+- promoted_issue_id: I-20261211T165154Z-A
+- promoted_issue_path: docs/B2-docs/platform/adapter-write-roles/raw-20261211T165154Z/issues/I-20261211T165154Z-A.md
+- milestone: M-20261211T165154Z-A
+- session_refs: []

@@ -1,0 +1,7 @@
+=== 165154Z adapter write roles ===
+  [ok] primary comment written
+  [ok] no non-configured handler written
+  [ok] create_pr targets primary
+  [ok] create_pr does NOT write intake
+
+RESULT: 4 ok / 0 failed
