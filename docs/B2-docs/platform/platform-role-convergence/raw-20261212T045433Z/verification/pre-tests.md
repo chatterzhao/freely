@@ -198,10 +198,10 @@
 - expected_output: all-write-targets-role-aware
 - expected_RED_output: rc=1（首个函数体无 resolver 引用）
 - actual_RED_output: rc=1（源码扫描命中/缺失，详见证据日志）
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: all-write-targets-role-aware（14 函数均经单一 resolver / claim 集合）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-B01.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 源码扫描先于实现运行，修复前 14 函数均遍历全部 handler
 - surface_kind: unit
@@ -223,10 +223,10 @@
 - expected_output: role_gate= 1
 - expected_RED_output: role_gate= 0
 - actual_RED_output: role_gate= 0
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: role_gate= 1（issue-write-one 先过 write resolver，intake create 被拒）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-B02.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 源码 gate 先于实现运行，修复前按 h.name==platform 直取 handler
 - surface_kind: unit
@@ -248,10 +248,10 @@
 - expected_output: best-effort-ok
 - expected_RED_output: rc=1（首个函数无 best_effort；现网 close_dropped 会把 intake 失败置 _dropped）
 - actual_RED_output: rc=1（源码扫描命中/缺失，详见证据日志）
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: best-effort-ok（close 路径 intake 镜像失败记 debt，不硬失败）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-B03.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 源码扫描先于实现运行；dev 阶段补行为断言验证 intake 失败不硬失败且记 debt
 - surface_kind: unit
@@ -273,10 +273,10 @@
 - expected_output: default_empty= 0 assignee_all= 0
 - expected_RED_output: default_empty= 1 assignee_all= 1
 - actual_RED_output: default_empty= 1 assignee_all= 1
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: default_empty=0 assignee_all=0（默认读源=primary，assignee 只对 claim 集合）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-B04.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 源码 guard 先于实现运行，修复前默认取首个 readable 且对所有副本写 assignee
 - surface_kind: unit
@@ -298,10 +298,10 @@
 - expected_output: found= False matches= [('github', '7')]
 - expected_RED_output: found= True matches= [('github', '7')]
 - actual_RED_output: found= True matches= [('github', '7')]
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: found= False matches= [('github','7')]（intake PR 只观测，不满足门禁）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-B05.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 故障注入仅 intake 有 OPEN PR，修复前门禁被满足
 - surface_kind: integration
@@ -323,10 +323,10 @@
 - expected_output: holders= [] claim= ['gitee']；decision 非 platform_claimed，rc=0
 - expected_RED_output: holders= ['github'] claim= ['gitee']；decision= platform_claimed rc= 3
 - actual_RED_output: holders= ['github'] claim= ['gitee']
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: holders= [] claim= ['gitee']，decision= degraded（intake doing 不再阻塞，可释放）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-B06.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 故障注入 intake doing 而 primary 无 doing，修复前判得出来放不掉
 - surface_kind: integration

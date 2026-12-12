@@ -254,6 +254,11 @@ class PlatformHandler(ABC):
     # sync by hand (raw-20261212T045433Z §A).
     credential_env_keys: tuple = ()
     credential_cli: str = ""
+    # Capability flags: a logic-layer `if name == "<platform>"` branch is a
+    # platform literal that silently mis-handles any new handler. Declare the
+    # capability instead (raw-20261212T045433Z §A/A2 + §B).
+    supports_discussions: bool = False
+    pr_create_labels: bool = False
 
     @property
     @abstractmethod
@@ -431,6 +436,14 @@ def _handlers() -> list[PlatformHandler]:
     return [h for h in _registry if _probe_handler(h.name) is h]
 
 
+def _primary_handlers() -> list[PlatformHandler]:
+    """Available handlers ordered primary-first (§B3 read ordering)."""
+    available = _handlers()
+    order = _primary_first_order([h.name for h in available])
+    by_name = {h.name: h for h in available}
+    return [by_name[name] for name in order]
+
+
 def _handler_for(platform: str) -> Optional[PlatformHandler]:
     return _probe_handler(platform)
 
@@ -488,6 +501,7 @@ class GitHubHandler(PlatformHandler):
     remote_host = "github.com"
     credential_env_keys = ("GITHUB_ACCESS_TOKEN", "GH_TOKEN", "GITHUB_TOKEN")
     credential_cli = "gh"
+    supports_discussions = True
 
     def detect(self) -> bool:
         return self.detect_reason()[0]
@@ -1167,6 +1181,7 @@ class GiteeHandler(PlatformHandler):
     name = "gitee"
     remote_host = "gitee.com"
     credential_env_keys = ("GITEE_ACCESS_TOKEN", "GITEE_TOKEN")
+    pr_create_labels = True
 
     def detect(self) -> bool:
         return self.detect_reason()[0]
@@ -1793,6 +1808,18 @@ def create_issue(local_id: str, title: str, body: str, labels: str = "") -> dict
 DOING_LABEL = "doing"
 
 
+def _primary_first_order(names: list[str]) -> list[str]:
+    """Order platform names primary-first, then the rest in their given order.
+
+    §B3: the authoritative platform must be the first element of every read
+    mapping so `next(iter(...))` consumers never fall back to configuration
+    *order* as if it were the role.
+    """
+    claim = _claim_platforms()
+    head = [name for name in claim if name in names]
+    return head + [name for name in names if name not in head]
+
+
 def _claim_platforms() -> list[str]:
     """Platforms that participate in the `doing` claim.
 
@@ -1987,8 +2014,14 @@ def doing_status(raw_key: str) -> dict:
     Never writes labels or local records. An unreadable platform is `degraded`
     (debt), never a fabricated absence. Uses the locally recorded ids when
     available so this stays fast under network jitter.
+
+    §B3/B6: every configured replica is *observed*, but `holders` (the blocking
+    fact) is restricted to the claim set. Reporting an intake `doing` as a
+    holder let `wt_claim_decision` block on a label it could never release
+    (IL259A).
     """
     platforms = configured_platforms()
+    claim_platforms = _claim_platforms()
     observations: dict[str, dict] = {}
     degraded: list[str] = []
     known = read_local_platform_ids(raw_key)
@@ -2010,11 +2043,16 @@ def doing_status(raw_key: str) -> dict:
             "issue_id": issue_id,
             "doing": DOING_LABEL in [x.lower() for x in labels],
         }
-    holders = [p for p, o in observations.items() if o.get("doing")]
+    holders = [p for p, o in observations.items()
+               if o.get("doing") and p in claim_platforms]
+    observed_holders = [p for p, o in observations.items() if o.get("doing")]
     return {
         "raw_key": raw_key,
         "platforms": observations,
         "holders": holders,
+        "claim_platforms": claim_platforms,
+        # Observation only: intake `doing` never blocks, but it is not hidden.
+        "observed_holders": observed_holders,
         "degraded": degraded,
         "local": read_local_ownership(raw_key),
     }
@@ -2055,7 +2093,14 @@ def claim_doing(raw_key: str) -> dict:
         if not handler:
             failures[platform] = {"status": "error", "error": "handler unavailable"}
             continue
-        result = _safe(handler.add_label, issue_id, DOING_LABEL)
+        add_label = getattr(handler, "add_label", None)
+        if not callable(add_label):
+            # A handler that cannot label cannot hold the claim: report it as a
+            # failed claim instead of crashing the decision (fail-closed debt).
+            failures[platform] = {"status": "error",
+                                  "error": f"add_label unsupported on {platform}"}
+            continue
+        result = _safe(add_label, issue_id, DOING_LABEL)
         if isinstance(result, dict) and result.get("status") in ("labelled", "updated"):
             registered.append(platform)
         else:
@@ -2202,15 +2247,29 @@ def close_dropped(raw_key: str, platform_ids: dict = None, comment_body: str = "
 
     resolved: dict[str, dict] = {}
     failures: dict[str, dict] = {}
-    platforms = configured_platforms()
+    debt: dict[str, dict] = {}
+    # raw-20261212T045433Z §B2/B3: required = primary; an existing intake mirror
+    # is closed best-effort so it is not orphaned, but its failure is debt, not
+    # a reason to keep the worktree alive.
+    required, optional = _issue_write_targets(platform_ids)
+    platforms = list(required) + list(optional)
     for platform in platforms:
+        best_effort = platform in optional
         handler = _handler_for(platform)
         if not handler:
-            failures[platform] = {"status": "error", "error": _unavailable_error(platform)}
+            entry = {"status": "error", "error": _unavailable_error(platform)}
+            if best_effort:
+                debt[platform] = {**entry, "best_effort": True}
+            else:
+                failures[platform] = entry
             continue
         issue_id, error = _unique_raw_issue(handler, raw_key)
         if error:
-            failures[platform] = {"status": "error", "error": error}
+            entry = {"status": "error", "error": error}
+            if best_effort:
+                debt[platform] = {**entry, "best_effort": True}
+            else:
+                failures[platform] = entry
             continue
         resolved[platform] = {"issue_id": issue_id}
     if failures:
@@ -2234,6 +2293,10 @@ def close_dropped(raw_key: str, platform_ids: dict = None, comment_body: str = "
     )
     for platform, res in comment_results.items():
         if res.get("status") not in ("created", "skipped"):
+            if res.get("best_effort"):
+                # Intake mirror: record debt, never block the primary close.
+                debt[platform] = {**res, "best_effort": True}
+                continue
             comment_results["_dropped"] = {
                 "status": "comment_failed",
                 "error": f"comment blocked on {platform}: {res.get('error', '')}",
@@ -2243,7 +2306,10 @@ def close_dropped(raw_key: str, platform_ids: dict = None, comment_body: str = "
     close_results = close_issue(
         f"raw-{raw_key}", resolved, close_reason="not planned", comment_body=comment_body
     )
-    return {**comment_results, **close_results}
+    merged = {**comment_results, **close_results}
+    if debt:
+        merged["_best_effort_debt"] = debt
+    return merged
 
 
 def _issue_id(reference: object) -> str:
@@ -2313,15 +2379,27 @@ def close_issue_by_raw_key(raw_key: str, platform_ids: dict = None) -> dict[str,
 
     resolved = {}
     failures = {}
-    platforms = configured_platforms()
+    debt = {}
+    # §B2: required = primary, intake mirrors best-effort (see close_dropped).
+    required, optional = _issue_write_targets(platform_ids)
+    platforms = list(required) + list(optional)
     for platform in platforms:
+        best_effort = platform in optional
         handler = _handler_for(platform)
         if not handler:
-            failures[platform] = {"status": "error", "error": _unavailable_error(platform)}
+            entry = {"status": "error", "error": _unavailable_error(platform)}
+            if best_effort:
+                debt[platform] = {**entry, "best_effort": True}
+            else:
+                failures[platform] = entry
             continue
         issue_id, error = _unique_raw_issue(handler, raw_key)
         if error:
-            failures[platform] = {"status": "error", "error": error}
+            entry = {"status": "error", "error": error}
+            if best_effort:
+                debt[platform] = {**entry, "best_effort": True}
+            else:
+                failures[platform] = entry
             continue
         resolved[platform] = {"issue_id": issue_id}
     if failures:
@@ -2332,24 +2410,42 @@ def close_issue_by_raw_key(raw_key: str, platform_ids: dict = None) -> dict[str,
             )
             for platform in platforms
         }
-    return close_issue(f"raw-{raw_key}", resolved)
+    results = close_issue(f"raw-{raw_key}", resolved)
+    if debt:
+        results["_best_effort_debt"] = debt
+    return results
 
 def add_comment(local_id: str, platform_ids: dict = None, comment_body: str = "") -> dict[str, dict]:
+    """Comment on the write targets: primary required, intake mirrors best-effort.
+
+    raw-20261212T045433Z §B2: the old loop walked every available handler, so a
+    configured intake replica received authoritative comments and any intake
+    failure looked like a hard failure. Targets now come from the single write
+    resolver; an intake mirror is only mirrored (and its failure recorded as
+    `best_effort` debt), never required.
+    """
+    required, optional = _issue_write_targets(platform_ids)
     results = {}
-    for h in _handlers():
-        pid = (platform_ids or {}).get(h.name, {})
+    for platform in list(required) + list(optional):
+        best_effort = platform in optional
+        h = _handler_for(platform)
+        pid = (platform_ids or {}).get(platform, {})
         issue_id = pid.get('issue_id', '') if isinstance(pid, dict) else str(pid or '')
-        if not issue_id:
-            results[h.name] = {'status': 'skipped', 'error': f'no issue_id for {h.name}'}
+        if not h or not issue_id:
+            result = {'status': 'skipped', 'error': f'no issue_id for {platform}'}
+            results[platform] = {**result, 'best_effort': True} if best_effort else result
             continue
         try:
             state = h.get_issue_state(issue_id)
             if state and state.lower() == "closed":
-                results[h.name] = {"status": "blocked", "error": f"Issue #{issue_id} is CLOSED on {h.name}."}
+                result = {"status": "blocked", "error": f"Issue #{issue_id} is CLOSED on {platform}."}
+                results[platform] = {**result, "best_effort": True} if best_effort else result
                 continue
-            results[h.name] = _safe(h.add_comment, issue_id, comment_body)
+            result = _safe(h.add_comment, issue_id, comment_body)
+            results[platform] = {**result, "best_effort": True} if best_effort else result
         except Exception as e:
-            results[h.name] = {"status": "error", "error": str(e)[:200]}
+            result = {"status": "error", "error": str(e)[:200]}
+            results[platform] = {**result, "best_effort": True} if best_effort else result
     return results
 
 def update_issue(local_id: str, platform_ids: dict, title: str = "", body: str = "") -> dict[str, dict]:
@@ -2383,7 +2479,7 @@ def search_raw_issue(raw_key: str) -> dict[str, dict]:
     so `_discover_one` / the gate can report degraded debt, never absence.
     """
     results = {}
-    for h in _handlers():
+    for h in _primary_handlers():
         info = _safe(h.search_raw_issue, raw_key)
         if isinstance(info, dict):
             results[h.name] = info
@@ -2652,8 +2748,10 @@ def discover_raw_replicas(raw_key: str) -> dict[str, dict]:
     """Read every configured platform once; never convert uncertainty into absence.
 
     Platforms are read concurrently so one slow path cannot delay the others.
+    §B3: the mapping is ordered primary-first, so every `next(iter(...))`
+    consumer resolves the authoritative platform without re-deciding the role.
     """
-    platforms = configured_platforms()
+    platforms = _primary_first_order(configured_platforms())
     if len(platforms) <= 1:
         return {platform: _discover_one(platform, raw_key) for platform in platforms}
     with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, len(platforms))) as pool:
@@ -2777,28 +2875,47 @@ def close_local_id(local_id: str, platform_ids: dict = None,
 
     A platform with no replica reports ``absent`` (nothing to close, still
     healthy). A platform that cannot be read reports ``error`` and the caller
-    MUST NOT certify closure.
+    MUST NOT certify closure. §B1: the write targets come from the single
+    resolver, so intake mirrors are closed best-effort while the primary close
+    stays required.
     """
+    required, optional = _issue_write_targets(platform_ids)
     return _close_from_truth(find_open_replicas_by_local_id(local_id, kind),
-                             platform_ids, close_reason)
+                             platform_ids, close_reason,
+                             required=required, optional=optional)
 
 
 def _close_from_truth(truth: dict, platform_ids: dict = None,
-                      close_reason: str = "completed") -> dict:
+                      close_reason: str = "completed", required=None,
+                      optional=None) -> dict:
     """Closure body shared by single-id and batch entry points.
 
     ``truth`` is always produced by ``replica_truth.summarize`` — the single
     source of replica identity. Callers never assemble ``platform_ids`` by hand.
+    §B1/B4: required = primary, intake mirrors are ``best_effort`` so a failed
+    mirror close is recorded as debt and never blocks retirement.
     """
     results: dict[str, dict] = {}
+    if required is None or optional is None:
+        required, optional = _issue_write_targets(platform_ids)
+    optional = set(optional or ())
+    # Replicas discovered from platform truth (not from the document mapping)
+    # may exist on intake mirrors. Mirror that close best-effort so the mirror
+    # is not orphaned, while `required` stays exactly what the resolver said.
+    for platform, items in (truth.get("replicas") or {}).items():
+        if items and platform not in required:
+            optional.add(platform)
+    targets = list(required) + [p for p in sorted(optional) if p not in required]
     if not truth.get("ok"):
         detail = str((truth.get("degraded") or [{}])[0].get("error", "platform unreadable"))[:200]
         return {platform: {"status": "error", "error": f"platform unreadable: {detail}"}
-                for platform in configured_platforms()}
-    for platform in configured_platforms():
+                for platform in targets}
+    for platform in targets:
+        best_effort = platform in optional
         handler = _handler_for(platform)
         if not handler:
-            results[platform] = {"status": "error", "error": _unavailable_error(platform)}
+            result = {"status": "error", "error": _unavailable_error(platform)}
+            results[platform] = {**result, "best_effort": True} if best_effort else result
             continue
         ids = [item["issue_id"] for item in truth["replicas"].get(platform, [])]
         mapped = _issue_id((platform_ids or {}).get(platform, {}))
@@ -2817,20 +2934,28 @@ def _close_from_truth(truth: dict, platform_ids: dict = None,
                 error = outcome.get("error", "") if isinstance(outcome, dict) else str(outcome)
                 failures.append(f"{issue_id}: {error}")
         if failures:
-            results[platform] = {"status": "error", "issue_ids": closed,
-                                 "error": "; ".join(failures)[:300]}
+            result = {"status": "error", "issue_ids": closed,
+                      "error": "; ".join(failures)[:300]}
+            results[platform] = {**result, "best_effort": True} if best_effort else result
         else:
             results[platform] = {"status": "closed", "issue_ids": closed}
     return results
 
 
 def _close_local_id_exit_code(results: object) -> int:
-    """0 = every platform closed or had nothing to close; 3 = mixed; 1 = all failed."""
+    """0 = every required platform closed or had nothing to close; 3 = mixed; 1 = all failed.
+
+    §B4: intake mirrors are best-effort. Their failure is debt, so an item
+    tagged `best_effort` never turns a successful primary close into a failure.
+    """
     if not isinstance(results, dict) or not results:
         return 1
     healthy = {"closed", "absent"}
-    statuses = [item.get("status") if isinstance(item, dict) else None
-                for item in results.values()]
+    required_items = [item for item in results.values()
+                      if isinstance(item, dict) and not item.get("best_effort")]
+    if not required_items:
+        return 0  # nothing required failed; mirror debt only
+    statuses = [item.get("status") for item in required_items]
     good = [status for status in statuses if status in healthy]
     if len(good) == len(statuses):
         return 0
@@ -2844,11 +2969,16 @@ def close_local_ids(local_ids: list, kind: str = "linked",
     The OPEN records are fetched once and reused through ``_replica_summary`` —
     the same truth function the single-id path uses. A configured but unreadable
     platform still fails closed for every id; it is never treated as empty.
+    §B1: the required/best-effort split is resolved once and passed down, so an
+    intake mirror failure is `best_effort` debt instead of a hard failure.
     """
     configured = configured_platforms()
+    required, optional = _issue_write_targets({})
     records = list_open_issue_records(configured or None)
     detected = {handler.name for handler in _handlers()}
-    missing = [p for p in configured if p not in detected]
+    # A missing handler only blocks the platforms that are actually required;
+    # an unreadable intake mirror is debt, not a retirement blocker.
+    missing = [p for p in required if p not in detected]
     results: dict[str, dict] = {}
     for local_id in local_ids:
         if missing:
@@ -2857,7 +2987,8 @@ def close_local_ids(local_ids: list, kind: str = "linked",
                 for p in missing]}
         else:
             summary = _replica_summary(records, local_id, kind)
-        results[local_id] = _close_from_truth(summary, {}, close_reason)
+        results[local_id] = _close_from_truth(summary, {}, close_reason,
+                                              required=required, optional=optional)
     return results
 
 
@@ -2872,10 +3003,22 @@ def _close_local_ids_exit_code(results: object) -> int:
 
 
 def set_assignee(platform: str, issue_number: str, login: str) -> tuple[bool, str]:
+    """Assign on the claim set only: an intake mirror is never a claim holder."""
+    if platform not in _claim_platforms():
+        return False, (f"platform {platform} is not in the claim set "
+                       f"({', '.join(_claim_platforms())}); assignee is primary-only")
     h = _handler_for(platform)
     return h.set_assignee(issue_number, login) if h else (False, f"Unknown platform: {platform}")
 
 def check_and_claim_assignee(platform: str, issue_number: str, my_login: str) -> tuple[bool, str]:
+    """Read/claim an assignee, primary-first (intake is observation only).
+
+    raw-20261212T045433Z §B3/B4: pulling a raw used to walk every readable
+    replica and write an assignee there, so an intake mirror could veto the
+    worktree with "already assigned to". Blocking facts come from the claim set.
+    """
+    if platform not in _claim_platforms():
+        return True, f"{platform} is not a claim platform; assignee untouched (observation only)"
     current = get_assignees(platform, issue_number)
     if current:
         others = [a for a in current if a != my_login]
@@ -2895,7 +3038,17 @@ def fetch_pr(platform: str, pr_number: str) -> dict:
 
 
 def create_pr(branch: str, base: str = "develop", title: str = "", body: str = "") -> dict:
-    return {h.name: _safe(h.create_pr, branch, base, title, body) for h in _handlers()}
+    """Create the PR on the claim set: primary only when roles are configured.
+
+    raw-20261212T045433Z §B2: iterating every available handler opened a PR on
+    the intake mirror too, making intake a PR/doing fact source.
+    """
+    results = {}
+    for platform in _claim_platforms():
+        handler = _handler_for(platform)
+        results[platform] = (_safe(handler.create_pr, branch, base, title, body)
+                             if handler else {"status": "error", "error": _unavailable_error(platform)})
+    return results
 
 
 def pr_create_with_claim(raw_key: str, branch: str, base: str, title: str, body: str,
@@ -2910,15 +3063,22 @@ def pr_create_with_claim(raw_key: str, branch: str, base: str, title: str, body:
     Gitee writes `labels` atomically at create time; GitHub has no create-time
     label and instead adds it right after creation. A post-create confirm read
     is the cross-platform fallback and is never skipped (raw-20261208T073734Z).
+
+    §B2: the PR and its `doing` label live on the claim set (primary when roles
+    are configured). Taking `configured_platforms()[0]` used configuration
+    *order* as authority, so a repo configured `github,gitee` with primary
+    `gitee` created the PR — and the claim — on the intake mirror.
     """
-    platforms = configured_platforms()
+    platforms = _claim_platforms()
     if not platforms:
         return {"decision": "degraded", "reason": "no configured platform"}
     handler = _handler_for(platforms[0])
     if not handler:
         return {"decision": "degraded", "reason": "handler unavailable", "raw_key": raw_key}
 
-    if claim and handler.name == "gitee":
+    # A handler declares whether it can carry labels at PR-create time; a
+    # platform-name test here would silently mis-handle any new handler.
+    if claim and getattr(handler, "pr_create_labels", False):
         pr = handler.create_pr(branch, base, title, body, labels=DOING_LABEL)
     else:
         pr = handler.create_pr(branch, base, title, body)
@@ -3011,52 +3171,66 @@ def _list_prs_for_handler(handler, state: str = "all"):
 
 
 def find_prs_by_raw_key(raw_key: str, platforms=None):
-    """Query all PRs (state=all) per platform, keep head refs containing raw-<key>.
+    """Query PRs (state=all) for this raw key, authoritative set only.
 
-    Returns {"ok", "error", "matches", "platform_health"}. A read failure on any
-    platform sets ok=False (fail-closed as unknown/debt); it is never "no PR".
+    Returns {"ok", "error", "matches", "platform_health", "observed"}.
+
+    §B3/B5 (IL292B): a cross-platform duplicate judgment must use the
+    authoritative set only. With roles configured that is the primary; intake
+    matches are returned under ``observed`` so they are visible without ever
+    satisfying a gate or blocking a merge. A read failure on an authoritative
+    platform sets ok=False (unknown/debt); it is never "no PR".
     """
-    plats = platforms if platforms is not None else configured_platforms()
+    configured = platforms if platforms is not None else configured_platforms()
+    roles = resolve_roles(configured, role_env_with_config())
+    authoritative = [roles.primary] if roles.primary else list(configured)
+    observe_only = [p for p in configured if p not in authoritative]
     matches = []
+    observed = []
     health = {}
     errors = []
     needle = "raw-%s" % raw_key
-    for platform in plats:
+    for platform in authoritative + observe_only:
         handler = _handler_for(platform)
         if handler is None:
             health[platform] = {"ok": False, "error": "no handler"}
-            errors.append("%s: no handler" % platform)
+            if platform in authoritative:
+                errors.append("%s: no handler" % platform)
             continue
         try:
             prs = _list_prs_for_handler(handler, "all")
             health[platform] = {"ok": True, "error": ""}
+            bucket = matches if platform in authoritative else observed
             for pr in prs:
                 if needle in (pr.get("head_ref") or ""):
                     # raw-20261211T141830Z: tag the match with its platform so
                     # callers (pr-merge close-pr) can pick the right PR number.
-                    matches.append({**pr, "platform": platform})
+                    bucket.append({**pr, "platform": platform})
         except Exception as exc:
             health[platform] = {"ok": False, "error": str(exc)[:300]}
-            errors.append("%s: %s" % (platform, str(exc)[:200]))
+            if platform in authoritative:
+                errors.append("%s: %s" % (platform, str(exc)[:200]))
     return {"ok": not errors, "error": "; ".join(errors),
-            "matches": matches, "platform_health": health}
+            "matches": matches, "observed": observed,
+            "authoritative": authoritative, "platform_health": health}
 
 
 def pr_open_check(branch: str, platforms=None, lister=None) -> dict:
-    """Return the OPEN-PR gate result for ``branch`` across configured platforms.
+    """Return the OPEN-PR gate result for ``branch``.
 
-    The primary platform is checked first; other configured platforms are
-    checked as fallbacks. ``lister`` is injectable for offline tests and must
-    accept a platform name and return a list of PR dicts with ``head_ref``,
-    ``state``, ``number`` and ``url`` keys. A platform read failure is recorded
-    in ``health``/``error`` and is never reported as "no PR" (fail-closed).
+    §B3/B5 (IL1ZCB): the gate fact comes from the authoritative set only — the
+    configured primary. Any other configured platform is still read so a
+    replica is visible under ``observed``, but it can never satisfy the gate.
+    ``lister`` is injectable for offline tests and must accept a platform name
+    and return a list of PR dicts with ``head_ref``, ``state``, ``number`` and
+    ``url`` keys. A read failure is recorded in ``health``/``error`` and is
+    never reported as "no PR" (fail-closed).
     """
-    plats = platforms if platforms is not None else configured_platforms()
-    roles = resolve_roles(plats, role_env_with_config())
-    ordered: list[str] = []
-    if roles.primary:
-        ordered.append(roles.primary)
-    for platform in plats:
+    configured = platforms if platforms is not None else configured_platforms()
+    roles = resolve_roles(configured, role_env_with_config())
+    authoritative = [roles.primary] if roles.primary else list(configured)
+    ordered: list[str] = list(authoritative)
+    for platform in configured:
         if platform not in ordered:
             ordered.append(platform)
 
@@ -3088,8 +3262,11 @@ def pr_open_check(branch: str, platforms=None, lister=None) -> dict:
                     "url": str(pr.get("url") or ""),
                     "state": "open",
                 })
-    return {"found": bool(matches), "matches": matches,
-            "health": health, "error": "; ".join(errors)}
+    # `matches` stays observation-complete; only `blocking` (authoritative
+    # platforms) can satisfy the gate (IL1ZCB: intake must never do so).
+    blocking = [m for m in matches if m["platform"] in authoritative]
+    return {"found": bool(blocking), "matches": matches, "blocking": blocking,
+            "authoritative": authoritative, "health": health, "error": "; ".join(errors)}
 
 
 def existing_pr_gate(branch: str, local_head: str, platforms=None,
@@ -3279,9 +3456,18 @@ def close_pr(platform: str, pr_number: str) -> dict:
 # ── Discussion ──
 
 def create_discussion(session_id: str, title: str, body: str = "") -> dict[str, dict]:
+    """Create a discussion on the claim set only (never on an intake mirror).
+
+    §B2: the platform that supports discussions is declared by the handler
+    (`supports_discussions`), not by a platform-name comparison in this layer.
+    """
     results = {}
-    for h in _handlers():
-        if h.name != "github":
+    for platform in _claim_platforms():
+        h = _handler_for(platform)
+        if h is None:
+            results[platform] = {"status": "error", "error": _unavailable_error(platform)}
+            continue
+        if not getattr(h, "supports_discussions", False):
             results[h.name] = {"status": "skipped", "reason": "平台不支持 Discussions"}
             continue
         try:
@@ -3302,8 +3488,10 @@ def create_discussion(session_id: str, title: str, body: str = "") -> dict[str, 
 
 def close_discussion(session_id: str, platform_ids: dict) -> dict[str, dict]:
     results = {}
-    for h in _handlers():
-        if h.name != "github": continue
+    for platform in _claim_platforms():
+        h = _handler_for(platform)
+        if h is None or not getattr(h, "supports_discussions", False):
+            continue
         info = platform_ids.get(h.name, {})
         disc_id = info.get("discussion_id", "") if isinstance(info, dict) else info
         if disc_id: results[h.name] = {"status": "closed"}
@@ -3312,6 +3500,12 @@ def close_discussion(session_id: str, platform_ids: dict) -> dict[str, dict]:
 # ── Comment via local issue (multi-platform) ──
 
 def _comment_via_local_issue(local_id: str, comment_body: str) -> dict[str, dict]:
+    """Comment through the local mapping, on the write targets only.
+
+    §B2: the old loop added the comment to every handler that had an id, so an
+    intake mirror received authoritative comments. Targets now come from the
+    single write resolver; mirror failures are `best_effort` debt.
+    """
     raw_key = local_id[4:] if local_id.startswith("raw-") else local_id
     project_root = Path(os.environ.get("FREELY_PROJECT_ROOT", os.getcwd()))
     issue_file = project_root / "docs" / "B1-docs" / f"raw-{raw_key}" / "issue.md"
@@ -3321,18 +3515,28 @@ def _comment_via_local_issue(local_id: str, comment_body: str) -> dict[str, dict
         for h in _handlers():
             m = re.search(rf"{h.name}:\s*\n\s*issue_id:\s*'?([^'\n]+)'?", text)
             if m: platform_ids[h.name] = m.group(1)
-    for h in _handlers():
-        if h.name not in platform_ids or not platform_ids.get(h.name):
-            r = search_raw_issue(raw_key)
-            if h.name in r: platform_ids[h.name] = r[h.name].get("issue_number", "")
+    if platform_ids:
+        required, optional = _issue_write_targets({p: {"issue_id": v} for p, v in platform_ids.items()})
+    else:
+        found = search_raw_issue(raw_key)
+        platform_ids = {p: i.get("issue_number", "") for p, i in found.items()}
+        required, optional = _issue_write_targets({p: {"issue_id": v} for p, v in platform_ids.items() if v})
     if not platform_ids: return {"error": "no platform issue found for " + local_id}
     results = {}
-    for h in _handlers():
-        num = platform_ids.get(h.name, "")
+    for platform in list(required) + list(optional):
+        best_effort = platform in optional
+        num = platform_ids.get(platform, "")
         if not num or num == "?":
-            results[h.name] = {"status": "error", "error": f"no issue_id for {h.name}"}
+            result = {"status": "error", "error": f"no issue_id for {platform}"}
+            results[platform] = {**result, "best_effort": True} if best_effort else result
             continue
-        results[h.name] = _safe(h.add_comment, str(num), comment_body)
+        h = _handler_for(platform)
+        if h is None:
+            result = {"status": "error", "error": _unavailable_error(platform)}
+            results[platform] = {**result, "best_effort": True} if best_effort else result
+            continue
+        result = _safe(h.add_comment, str(num), comment_body)
+        results[platform] = {**result, "best_effort": True} if best_effort else result
     return results
 
 def delete_comment(local_id: str, platform: str, comment_id: str) -> dict:
@@ -3361,15 +3565,28 @@ def delete_comment(local_id: str, platform: str, comment_id: str) -> dict:
         issue_id = str(found.get("issue_number", "") or "").strip()
     if not issue_id or issue_id == "?":
         return {"status": "error", "error": f"no {platform} issue_id mapped for {local_id}"}
+    # §B2: an explicit delete is a write. It may target the primary, or an
+    # existing intake mirror as best-effort — never a platform outside the
+    # write targets.
+    required, optional = _issue_write_targets({platform: {"issue_id": issue_id}})
+    if platform not in list(required) + list(optional):
+        return {"status": "error", "error": f"platform {platform} is not a write target"}
     handler = _handler_for(platform)
     if not handler:
         return {"status": "error", "error": f"platform handler unavailable: {platform}"}
-    return _safe(handler.delete_comment, issue_id, comment_id)
+    result = _safe(handler.delete_comment, issue_id, comment_id)
+    return {**result, "best_effort": True} if platform in optional else result
 
 
 # ── Issue state resolution ──
 
 def _resolve_issue_state(local_id: str) -> str:
+    """Resolve the raw's platform state, primary-first.
+
+    §B3: state is a blocking fact, so the authoritative platform decides. An
+    unmapped/unreadable primary degrades to the other replicas as an explicit
+    fallback rather than silently letting an intake mirror decide.
+    """
     raw_key = local_id[4:] if local_id.startswith("raw-") else local_id
     project_root = Path(os.environ.get("FREELY_PROJECT_ROOT", os.getcwd()))
     issue_file = project_root / "docs" / "B1-docs" / f"raw-{raw_key}" / "issue.md"
@@ -3380,13 +3597,26 @@ def _resolve_issue_state(local_id: str) -> str:
             m = re.search(rf"{h.name}:\s*\n\s*issue_id:\s*'?([^'\n]+)'?", text)
             if m: platform_ids[h.name] = m.group(1)
     if not platform_ids:
-        for plat, info in search_raw_issue(raw_key).items():
-            platform_ids[plat] = info.get("issue_number", "")
+        found = search_raw_issue(raw_key)
+        for plat in _primary_first_order(list(found)):
+            platform_ids[plat] = found.get(plat, {}).get("issue_number", "")
     if not platform_ids: return "unknown"
-    for plat, num in platform_ids.items():
-        if num and (h := _handler_for(plat)):
-            state = h.get_issue_state(str(num))
-            if state and state.lower() not in ("closed",): return "open"
+    order = _primary_first_order(list(platform_ids))
+    claim = _claim_platforms()
+    authoritative = [p for p in order if p in claim]
+    for plat in order:
+        num = platform_ids.get(plat)
+        h = _handler_for(plat)
+        if not num or h is None:
+            continue
+        state = h.get_issue_state(str(num))
+        if state is None:
+            continue
+        if state.lower() != "closed":
+            return "open"
+        if plat in authoritative:
+            # Authoritative platform is CLOSED: that is the fact.
+            return "closed"
     return "closed"
 
 # ── pull_raw_issue ──
@@ -3405,7 +3635,7 @@ def severity_from_replicas(readable: dict[str, dict]) -> tuple[Optional[str], li
     and partial replicas legitimately lack it (R16.5 / R59).
     """
     values: dict[str, set[str]] = {}
-    for plat, info in readable.items():
+    for platform, info in readable.items():
         found: set[str] = set()
         for label in info.get("labels") or []:
             name = str(label).strip().lower()
@@ -3413,11 +3643,12 @@ def severity_from_replicas(readable: dict[str, dict]) -> tuple[Optional[str], li
                 value = name.split("/", 1)[1].upper()
                 if value in ("P0", "P1", "P2"):
                     found.add(value)
-        values[plat] = found
+        values[platform] = found
     distinct: set[str] = set().union(*values.values()) if values else set()
     if len(distinct) > 1:
         raise ValueError(f"severity label conflict across platforms: {values}")
-    warnings = [f"{plat}: no severity/* label" for plat, found in values.items() if not found]
+    warnings = [f"{platform}: no severity/* label"
+                for platform, found in values.items() if not found]
     return (next(iter(distinct)) if distinct else None), warnings
 
 
@@ -3437,23 +3668,24 @@ def _parse_machine_body(body: str) -> tuple[dict, str, str]:
 
 
 def pull_raw_issue(raw_key: str, target_dir: Path,
-                   preferred_platform: str = "") -> Optional[dict]:
-    """Materialize a raw issue from the first READABLE configured platform.
+                   preferred_platform: Optional[str] = None) -> Optional[dict]:
+    """Materialize a raw issue from the primary platform (primary-first).
 
-    A transient failure on one platform is uncertainty, not absence: it must
-    not block materialization when another replica is readable. Unreadable
-    platforms are returned as ``degraded_platforms`` so the caller can record
-    sync debt and use the partial-success exit code. ``preferred_platform``
-    pins the read source; an explicitly requested but unreadable platform is
-    an error (never a silent fallback).
+    A transient failure on one platform is uncertainty, not absence: when the
+    primary is unreadable an explicitly-degraded fallback read is allowed and
+    reported as debt. Unreadable platforms are returned as
+    ``degraded_platforms`` so the caller can record sync debt and use the
+    partial-success exit code. ``preferred_platform`` pins the read source; an
+    explicitly requested but unreadable platform is an error (never a silent
+    fallback).
 
-    The pre-flight raw-reconciliation gate already decides whether an
-    unreadable replica is a *fact* that must block; this function only chooses
-    a usable read source, so any non-ok replica is treated as degraded here.
+    §B3/B4: the default read source is the configured primary — the old default
+    was "first readable in config order", so `github,gitee` read the intake
+    mirror. Assignee claim writes are restricted to the claim set.
     """
     replicas = discover_raw_replicas(raw_key)
     readable = {p: i for p, i in replicas.items() if i.get("status") == "ok"}
-    degraded = [p for p, i in replicas.items() if i.get("status") != "ok"]
+    degraded_reason = [p for p, i in replicas.items() if i.get("status") != "ok"]
     if not readable:
         print(f"FATAL: raw-{raw_key} replicas are unresolved: {replicas}", file=sys.stderr)
         return None
@@ -3469,29 +3701,44 @@ def pull_raw_issue(raw_key: str, target_dir: Path,
               f"To reopen, change the platform issue state first.", file=sys.stderr)
         return None
 
+    claim_platforms = _claim_platforms()
+    primary = claim_platforms[0] if claim_platforms else ""
     if preferred_platform:
         if preferred_platform not in readable:
             print(f"FATAL: requested platform '{preferred_platform}' is not readable "
                   f"for raw-{raw_key}; configured={list(replicas)}", file=sys.stderr)
             return None
         platform = preferred_platform
+    elif primary and primary in readable:
+        platform = primary
     else:
-        # dict order == configured_platforms() order, so "first ok" keeps the
-        # historical primary when every replica is healthy.
+        # Explicit degradation: the primary is unreadable, so fall back to
+        # another readable replica and record it as debt (never silent).
         platform = next(iter(readable))
+        print(f"[degraded] raw-{raw_key}: primary {primary or '<none>'} unreadable; "
+              f"reading {platform} as an explicit debt-carrying fallback", file=sys.stderr)
 
     import yaml
     yaml.SafeLoader.yaml_implicit_resolvers.pop('tag:yaml.org,2002:timestamp', None)
 
     my_login = os.environ.get("GIT_AUTHOR_NAME", "") or os.environ.get("USER", "unknown")
-    for plat, info in readable.items():
-        ok, msg = check_and_claim_assignee(plat, info["issue_id"], my_login)
-        print(f"[assignee] {plat}: {msg}", file=sys.stderr)
+    # Assignee is a blocking fact: only the claim set may hold/claim it. An
+    # intake mirror is reported as observation and never vetoes the worktree.
+    for platform in claim_platforms:
+        info = readable.get(platform)
+        if info is None:
+            continue
+        ok, msg = check_and_claim_assignee(platform, info["issue_id"], my_login)
+        print(f"[assignee] {platform}: {msg}", file=sys.stderr)
         if not ok and "already assigned to" in msg.lower():
             print(f"FATAL: {msg}", file=sys.stderr)
             return None
         if not ok:
-            print(f"WARNING: Cannot claim assignee on {plat}, continuing anyway.", file=sys.stderr)
+            print(f"WARNING: Cannot claim assignee on {platform}, continuing anyway.", file=sys.stderr)
+    for platform, info in sorted(readable.items()):
+        if platform in claim_platforms:
+            continue
+        print(f"[assignee] {platform}: observation only (not a claim platform)", file=sys.stderr)
 
     info = readable[platform]
     issue_number = info["issue_id"]
@@ -3872,6 +4119,16 @@ if __name__ == "__main__":
         title = a[5] if len(a) > 5 else ""
         body = a[6] if len(a) > 6 else ""
         labels = a[7] if len(a) > 7 else ""
+        # raw-20261212T045433Z §B2: naming a platform must not bypass the role
+        # filter. The old `next((h for h in _handlers() if h.name == platform))`
+        # let any caller write straight to an intake mirror — including
+        # `create`, which intake must never do.
+        required, optional = _issue_write_targets({platform: {"issue_id": number or ""}})
+        if platform not in list(required) + list(optional):
+            print(json.dumps({"status": "error",
+                              "error": f"platform {platform} is not a write target; "
+                                       f"required={list(required)} best_effort={list(optional)}"}))
+            raise SystemExit(1)
         handler = next((h for h in _handlers() if h.name == platform), None)
         if handler is None:
             print(json.dumps({"status": "error", "error": f"unknown platform: {platform}"}))

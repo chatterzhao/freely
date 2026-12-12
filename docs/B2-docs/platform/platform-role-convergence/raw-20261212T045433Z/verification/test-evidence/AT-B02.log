@@ -8,3 +8,13 @@ role_gate= 0
 Traceback (most recent call last):
   File "<string>", line 1, in <module>
 AssertionError: issue-write-one bypasses role filter
+
+## GREEN (dev-loop, fix/raw-20261212T045433Z-platform-role-convergence)
+
+- command: python3 -c "... b=s[s.index('issue-write-one'):s.index('pr-open-check')]; g=int(any(x in b for x in ('_issue_write_targets','resolve_roles','_claim_platforms')))"
+- exit_code: 0
+- note: issue-write-one 在按平台名取 handler 前先过 _issue_write_targets：intake 上的 create 直接被拒。
+
+## output (GREEN)
+
+role_gate= 1

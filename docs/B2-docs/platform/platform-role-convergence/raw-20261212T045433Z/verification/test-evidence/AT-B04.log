@@ -8,3 +8,13 @@ default_empty= 1 assignee_all= 1
 Traceback (most recent call last):
   File "<string>", line 1, in <module>
 AssertionError: read path not primary-first
+
+## GREEN (dev-loop, fix/raw-20261212T045433Z-platform-role-convergence)
+
+- command: python3 -c "... d=int('preferred_platform: str = \"\"' in s); a=int('for plat, info in readable.items():' in s and 'check_and_claim_assignee(plat' in s)"
+- exit_code: 0
+- note: pull_raw_issue 默认读源改为 claim 集合首位（=primary），primary 不可读才显式降级；assignee 只对 claim 集合读写，intake 仅观测。
+
+## output (GREEN)
+
+default_empty= 0 assignee_all= 0

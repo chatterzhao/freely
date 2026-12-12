@@ -5,3 +5,12 @@
 
 ## output
 
+## GREEN (dev-loop, fix/raw-20261212T045433Z-platform-role-convergence)
+
+- command: bash -c "for f in close_dropped _close_from_truth close_local_ids; do sed -n '/^def $f(/,/^def /p' ... | grep -qF 'best_effort' || exit 1; done; echo best-effort-ok"
+- exit_code: 0
+- note: close 路径对 intake 副本为 best_effort 镜像：失败记 _best_effort_debt，不阻塞 primary 关闭；退出码忽略 best_effort 失败。
+
+## output (GREEN)
+
+best-effort-ok

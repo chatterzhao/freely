@@ -21,17 +21,17 @@
 
 ## I-20261212T045433Z-B — §B adapter 写/读路径角色化 + claim 集合一致
 
-- [ ] B1 RED：写写路径 target resolver 测试（intake 零 create / 零 PR / 零 claim / 零 push），确认失败。
-- [ ] B2 RED：写读路径 primary-first 测试（search/discover/resolve/pull 默认 preferred=primary；assignee 只写主仓），确认失败。
-- [ ] B3 RED：写 PR 门禁事实判定测试（find_prs_by_raw_key / pr_open_check 不接受 intake 作满足），确认失败。
-- [ ] B4 RED：写 claim/status/release 同集合测试（doing_status holders 与 _claim_platforms 一致；wt_claim_decision 不被 intake doing 阻塞），确认失败。
-- [ ] B5 引入单一写 target resolver，改造 create_pr / pr_create_with_claim / add_comment / close_dropped / close_issue_by_raw_key / close_local_id/_close_from_truth / close_local_ids / create_discussion / close_discussion / _comment_via_local_issue / delete_comment / set_assignee / check_and_claim_assignee。
-- [ ] B6 CLI `issue-write-one` 不得按平台名绕过角色过滤；intake 仅对已存在副本 best-effort 镜像，失败记 debt，永不硬失败。
-- [ ] B7 读路径 primary-first：`search_raw_issue` / `discover_raw_replicas` / `_resolve_issue_state` / `pull_raw_issue` 默认 preferred=primary；intake 降级显式 + receipt / debt；primary 不可读仍 fail-closed。
-- [ ] B8 `find_prs_by_raw_key` / `pr_open_check`：intake 结果只作观测/回退提示，不作 PR 门禁或跨平台重复判定事实（IL292B / IL1ZCB）。
-- [ ] B9 `doing_status` holders 与 `_claim_platforms` 同集合；`wt_claim_decision` 可判定的阻塞源必须有可释放路径（IL259A）；纯 intake 副本缺副本不成为编辑阻塞（IL28NH）。
-- [ ] B10 跑真实链路回归 GREEN（intake 零 create / 零 PR / 零 claim / 零事实判定），确认 legacy 不变。
-- [ ] B11 写 code-review + IDN，提交 dev commit。
+- [x] B1 RED：写写路径 target resolver 测试（intake 零 create / 零 PR / 零 claim / 零 push），确认失败。
+- [x] B2 RED：写读路径 primary-first 测试（search/discover/resolve/pull 默认 preferred=primary；assignee 只写主仓），确认失败。
+- [x] B3 RED：写 PR 门禁事实判定测试（find_prs_by_raw_key / pr_open_check 不接受 intake 作满足），确认失败。
+- [x] B4 RED：写 claim/status/release 同集合测试（doing_status holders 与 _claim_platforms 一致；wt_claim_decision 不被 intake doing 阻塞），确认失败。
+- [x] B5 引入单一写 target resolver，改造 create_pr / pr_create_with_claim / add_comment / close_dropped / close_issue_by_raw_key / close_local_id/_close_from_truth / close_local_ids / create_discussion / close_discussion / _comment_via_local_issue / delete_comment / set_assignee / check_and_claim_assignee。
+- [x] B6 CLI `issue-write-one` 不得按平台名绕过角色过滤；intake 仅对已存在副本 best-effort 镜像，失败记 debt，永不硬失败。
+- [x] B7 读路径 primary-first：`search_raw_issue` / `discover_raw_replicas` / `_resolve_issue_state` / `pull_raw_issue` 默认 preferred=primary；intake 降级显式 + receipt / debt；primary 不可读仍 fail-closed。
+- [x] B8 `find_prs_by_raw_key` / `pr_open_check`：intake 结果只作观测/回退提示，不作 PR 门禁或跨平台重复判定事实（IL292B / IL1ZCB）。
+- [x] B9 `doing_status` holders 与 `_claim_platforms` 同集合；`wt_claim_decision` 可判定的阻塞源必须有可释放路径（IL259A）；纯 intake 副本缺副本不成为编辑阻塞（IL28NH）。
+- [x] B10 跑真实链路回归 GREEN（intake 零 create / 零 PR / 零 claim / 零事实判定），确认 legacy 不变。
+- [x] B11 写 code-review + IDN，提交 dev commit。
 
 ## I-20261212T045433Z-C — §C 平台 I/O 收敛到 adapter + 角色接线
 

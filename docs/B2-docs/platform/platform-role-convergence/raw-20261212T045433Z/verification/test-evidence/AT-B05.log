@@ -8,3 +8,13 @@ found= True matches= [('github', '7')]
 Traceback (most recent call last):
   File "<string>", line 1, in <module>
 AssertionError: intake PR satisfied the gate
+
+## GREEN (dev-loop, fix/raw-20261212T045433Z-platform-role-convergence)
+
+- command: python3 -c "... pr_open_check('b', platforms=['github','gitee'], lister=只在github有open PR的注入)"
+- exit_code: 0
+- note: PR 门禁事实只取 primary：intake 的 OPEN PR 保留在 matches 供观测，但不进入 blocking，found=False。
+
+## output (GREEN)
+
+found= False matches= [('github', '7')]

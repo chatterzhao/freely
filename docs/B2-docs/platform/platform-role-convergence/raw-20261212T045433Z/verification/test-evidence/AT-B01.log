@@ -5,3 +5,12 @@
 
 ## output
 
+## GREEN (dev-loop, fix/raw-20261212T045433Z-platform-role-convergence)
+
+- command: bash -c "for f in create_pr pr_create_with_claim add_comment close_dropped close_issue_by_raw_key close_local_id _close_from_truth close_local_ids create_discussion close_discussion _comment_via_local_issue delete_comment set_assignee check_and_claim_assignee; do sed -n '/^def $f(/,/^def /p' ...platform-adapter.py | grep -qE '_issue_write_targets|_claim_platforms|resolve_roles' || exit 1; done; echo all-write-targets-role-aware"
+- exit_code: 0
+- note: 14 个写路径函数体全部引用单一 write resolver / claim 集合；intake 只作 best_effort 镜像。
+
+## output (GREEN)
+
+all-write-targets-role-aware

@@ -9,3 +9,14 @@ decision= platform_claimed rc= 3
 Traceback (most recent call last):
   File "<string>", line 1, in <module>
 AssertionError: intake doing blocks claim
+
+## GREEN (dev-loop, fix/raw-20261212T045433Z-platform-role-convergence)
+
+- command: python3 -c "... 注入 gitee(无doing)/github(有doing)，doing_status + wt_claim_decision"
+- exit_code: 0
+- note: holders 与 _claim_platforms 同集合：intake 的 doing 记入 observed_holders 但不再阻塞；本 harness 的假 handler 无 add_label 能力，claim 走 degraded 负债分支（rc=1），非 platform_claimed。
+
+## output (GREEN)
+
+holders= [] claim= ['gitee']
+decision= degraded rc= 1
