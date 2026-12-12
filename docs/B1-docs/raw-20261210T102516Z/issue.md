@@ -18,16 +18,17 @@ canonical_issue_path: ''
 last_synced_comment_at: {}
 hash: ''
 created_at: '2026-12-10T10:25:17Z'
-updated_at: '2026-12-12T15:27:15+08:00'
+updated_at: '2026-12-12T07:30:31Z'
 intake_id: ''
 author: platform
 channel: gitee
 session_refs: []
-platform_state: open
+platform_state: closed
 promoted_children: []
 source_candidate: ''
 completed_at: '2026-12-12T07:30:00Z'
-closeout_note: 'duplicate/already-fixed — raw-20261210T102417Z (PR #435) added same-file cp guards in tooling-sync.sh; on develop'
+closeout_note: 'duplicate/already-fixed — raw-20261210T102417Z (PR #435) added same-file
+  cp guards in tooling-sync.sh; on develop'
 severity: P1
 ---
 
