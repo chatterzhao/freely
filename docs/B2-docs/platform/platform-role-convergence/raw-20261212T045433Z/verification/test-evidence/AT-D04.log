@@ -9,3 +9,13 @@ FAIL AT-002 init upserts FREELY_CI_REQUIRED
 FAIL AT-003 shell exposes ci_required accessor
 FAIL AT-004 no CI keys keeps legacy
 SUMMARY: 0 ok, 4 failed
+
+## GREEN (dev-loop, fix/raw-20261212T045433Z-platform-role-convergence)
+
+- command: python3 docs/system/workspace/scripts/tests/unit/test-ci-config-keys-red.py
+- exit_code: 0
+- note: freely init 同时 upsert FREELY_CI_PLATFORM / FREELY_CI_REQUIRED；无 CI 键时 ci=None、ci_required=0，ci-gate 返回 not_applicable，legacy 行为不变；platform-roles.sh 暴露 freely_platform_ci_required。
+
+## output (GREEN)
+
+SUMMARY: 4 ok, 0 failed

@@ -9,3 +9,13 @@ FAIL AT-002 ci_required=1 bounded wait
 FAIL AT-003 ci_required=1 failure writes debt
 FAIL AT-004 pr-merge consumes ci_required
 SUMMARY: 0 ok, 4 failed
+
+## GREEN (dev-loop, fix/raw-20261212T045433Z-platform-role-convergence)
+
+- command: python3 docs/system/workspace/scripts/tests/unit/test-ci-required-levels-red.py
+- exit_code: 0
+- note: ci_required=0 走 evidence_only（记录不阻塞）；=1 有界等待（max_wait/interval/deadline），超时记 ci_timeout、失败记 ci_failed、读不到记 ci_unreadable，全部作为 debt 暴露；pr-merge 消费 ci_required。
+
+## output (GREEN)
+
+SUMMARY: 4 ok, 0 failed

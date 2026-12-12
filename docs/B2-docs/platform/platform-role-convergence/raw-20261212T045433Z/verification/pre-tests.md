@@ -376,10 +376,10 @@
 - expected_output: 无输出，rc=0
 - expected_RED_output: cmd-close.sh:78,80、lib-platform.sh:8,104,228 命中
 - actual_RED_output: bin/issue-sync.d/cmd-close.sh:78:    _found=$(gh issue list -R "$GH_REPO" --search "raw-${_search_key} in:title" --state open --json number --jq '.[0].number' 2>/dev/null || true)
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: rc=0，issue-sync 家族零 gh issue / gh repo view / gitee-issue.py 直连（证据 AT-C01.log）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-C01.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 源码扫描先于实现运行，修复前直连必然命中
 - surface_kind: unit
@@ -401,10 +401,10 @@
 - expected_output: 两个 grep 均 rc=0
 - expected_RED_output: raw-issue-pull:141 无条件 create，无 role 文本，rc=1
 - actual_RED_output: rc=1（源码扫描命中/缺失，详见证据日志）
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: rc=0，cmd_create 按 roles 只在 primary 创建、intake 无副本 skip；raw-issue-pull 依赖该行为（证据 AT-C02.log）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-C02.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 源码扫描先于实现；现场 #5504 在 intake 新建为可复跑 RED 证据
 - surface_kind: end_to_end
@@ -426,10 +426,10 @@
 - expected_output: 无输出，rc=0
 - expected_RED_output: batch.py:112 与 bootstrap:31,48 命中
 - actual_RED_output: rc=1（源码扫描命中/缺失，详见证据日志）
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: rc=0，batch.py 死代码删除、bootstrap 平台/仓库由 roles+detect-repo 解析（证据 AT-C03.log）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-C03.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 源码扫描先于实现运行
 - surface_kind: unit
@@ -451,10 +451,10 @@
 - expected_output: 扫描无输出；SUMMARY: N ok, 0 failed
 - expected_RED_output: freely:23259,23262、pr-merge:433,445,1021,1132、pr-review:168 命中；或 test-pr-merge-gitee-gate.py 因断言 gh pr list 存在而转 RED
 - actual_RED_output: docs/system/workspace/scripts/runtime/freely:23259:        _existing_issue=$(gh issue list --repo "$FREELY_REPO_URL" --state open --search "$_crash_title" --limit 1 --json number -
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: 扫描零命中 + test-pr-merge-gitee-gate.py OK（2 tests），AT-002 已按预告改为无直连断言（证据 AT-C04.log）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-C04.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 源码扫描 + 既有测试先于实现运行；test-pr-merge-gitee-gate.py:55 需同步改写为 adapter 断言
 - surface_kind: integration
@@ -476,10 +476,10 @@
 - expected_output: 两个 grep rc=0；SUMMARY: N ok, 0 failed
 - expected_RED_output: 无 freely_platform_code_remotes，rc=1
 - actual_RED_output: rc=1（源码扫描命中/缺失，详见证据日志）
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: 两个 grep rc=0 + test-wt-close-platform-truth.py 26 ok/0 failed（证据 AT-C05.log）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-C05.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 源码扫描先于实现运行，修复前删分支遍历全部 remote
 - surface_kind: integration
@@ -501,10 +501,10 @@
 - expected_output: 扫描通过，cross-platform gate 绿
 - expected_RED_output: gh:35 与 git:25 硬编码路径命中；五类拦截缺失
 - actual_RED_output: rc=1（源码扫描命中/缺失，详见证据日志）
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: 无绝对路径、五类拦截齐全、cross-platform gate ok（证据 AT-C06.log；原命令以 bash 跑 python 入口，实测用 python3 执行同一 gate）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-C06.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 源码扫描先于实现运行；Windows 环境必然暴露硬编码路径
 - surface_kind: integration
@@ -554,10 +554,10 @@
 - expected_output: SUMMARY: 3 ok, 0 failed
 - expected_RED_output: [FAIL] adapter exposes ci consumer；SUMMARY: 0 ok, 1 failed，rc=1
 - actual_RED_output: FAIL AT-001 adapter exposes ci consumer
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: SUMMARY: 3 ok, 0 failed（证据 AT-D01.log）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-D01.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 新增 ci 消费者测试先于实现运行，修复前 adapter 无消费者
 - surface_kind: unit
@@ -579,10 +579,10 @@
 - expected_output: SUMMARY: 4 ok, 0 failed
 - expected_RED_output: [FAIL] ci_required=1 ...；SUMMARY: 2 ok, 2 failed
 - actual_RED_output: FAIL AT-001 ci_required=0 evidence-only path
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: SUMMARY: 4 ok, 0 failed（证据 AT-D02.log）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-D02.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 新增双取值测试先于实现运行，修复前 ci_required 只解析不消费
 - surface_kind: unit
@@ -604,10 +604,10 @@
 - expected_output: SUMMARY: 2 ok, 0 failed + SUMMARY: 5 ok, 0 failed + SUMMARY: 9 ok, 0 failed
 - expected_RED_output: [FAIL] gh api check-runs sites remain；或 doc-alignment 检出自签 success 调用点
 - actual_RED_output: FAIL AT-001 adapter-based CI gate present
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: 3/5/9 ok 全部 0 failed，pr-merge 内 gh api 归零（证据 AT-D03.log）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-D03.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 新接线测试先于实现；注意 test-ci-merge-protection.py:75-81 原断言 gh api 存在，需同步改写
 - surface_kind: integration
@@ -629,10 +629,10 @@
 - expected_output: SUMMARY: 4 ok, 0 failed
 - expected_RED_output: [FAIL] init lacks FREELY_CI_PLATFORM / FREELY_CI_REQUIRED；SUMMARY: 1 ok, 3 failed
 - actual_RED_output: FAIL AT-001 init upserts FREELY_CI_PLATFORM
-- actual_output: (GREEN 阶段由 skill freely-test-execution 执行后填写)
+- actual_output: GREEN: SUMMARY: 4 ok, 0 failed（证据 AT-D04.log）
 - evidence_file: docs/B2-docs/platform/platform-role-convergence/raw-20261212T045433Z/verification/test-evidence/AT-D04.log
-- red-green-status: red
-- status: pending
+- red-green-status: green
+- status: passed
 - blocker:
 - red_how: 新配置键测试先于实现运行；与 AT-A04 共用 upsert 断言
 - surface_kind: unit

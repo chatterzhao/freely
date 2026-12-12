@@ -69,15 +69,18 @@ cmd_close() {
     fi
   fi
 
-  # Fallback 2: search GitHub by raw-key in title (raw-key is universal identifier).
-  # All artefacts carry raw-key — worktree, branch, raw issue, I-* issue.
+  # Fallback 2: resolve by identity title (raw-key is the universal identifier).
+  # All artefacts carry the raw-key — worktree, branch, raw issue, I-* issue.
+  # raw-20261212T045433Z §C3: the direct platform list call became an adapter
+  # lookup, so the close target is resolved on the authoritative platform and
+  # with the same identity rule everywhere.
   if [[ -z "$gh_id" && -n "${GH_REPO:-}" ]]; then
     local _search_key="${local_id#raw-}"
     [[ "$_search_key" == "$local_id" ]] && _search_key="${local_id#I-}"
     local _found
-    _found=$(gh issue list -R "$GH_REPO" --search "raw-${_search_key} in:title" --state open --json number --jq '.[0].number' 2>/dev/null || true)
+    _found="$(_platform_find_issue_number github "raw-${_search_key}")"
     if [[ -z "$_found" ]]; then
-      _found=$(gh issue list -R "$GH_REPO" --search "${local_id} in:title" --state open --json number --jq '.[0].number' 2>/dev/null || true)
+      _found="$(_platform_find_issue_number github "$local_id")"
     fi
     if [[ -n "$_found" ]]; then
       gh_id="$_found"

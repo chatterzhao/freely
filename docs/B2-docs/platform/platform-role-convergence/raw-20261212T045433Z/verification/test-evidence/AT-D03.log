@@ -8,3 +8,13 @@ FAIL AT-001 adapter-based CI gate present
 FAIL AT-002 no gh api check-runs call sites gh_api=2
 ok   AT-003 doc-alignment no-self-sign guard intact
 SUMMARY: 1 ok, 2 failed
+
+## GREEN (dev-loop, fix/raw-20261212T045433Z-platform-role-convergence)
+
+- command: python3 docs/system/workspace/scripts/tests/unit/test-ci-pr-merge-adapter-wiring-red.py && python3 docs/system/workspace/scripts/tests/test-governance-check-doc-alignment.py && python3 docs/system/workspace/scripts/tests/test-ci-merge-protection.py
+- exit_code: 0
+- note: pr-merge 新增 _ci_role_gate 调 adapter ci-gate；_set_governance_check_pass 改为调 governance-check-complete（adapter 内先读后 PATCH，绝不 POST 自签）。pr-merge 文件内 gh api 调用点为 0，doc-alignment 与 ci-merge-protection 的自签守护全部保持绿。
+
+## output (GREEN)
+
+SUMMARY: 3 ok, 0 failed\nSUMMARY: 5 ok, 0 failed\nSUMMARY: 9 ok, 0 failed

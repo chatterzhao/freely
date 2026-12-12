@@ -411,46 +411,70 @@ EOF
 _set_governance_check_pass() {
   # Update the governance/pr-merge-guard check run (created by CI workflow)
   # from "in_progress" to "success". This satisfies GitHub branch protection's
-  # required status check, allowing gh pr merge (without --admin) to proceed.
+  # required status check, allowing the merge to proceed.
   #
   # FAIL-CLOSED (raw-20261124T054145Z): this helper may only flip a check that
   # CI actually created. It must never mint its own success check — that would
   # let the executor self-issue the acceptance stamp. Any missing check or API
   # failure is a hard error, never a silent success.
+  #
+  # raw-20261212T045433Z §D: the platform call moved into the adapter
+  # (`governance-check-complete`). This file no longer speaks the platform CLI,
+  # so the CI gate and the PR gate resolve the platform the same way, and a
+  # non-GitHub primary is not asked for a GitHub-only endpoint.
   local source_branch="$1"
   local head_sha
   head_sha="$(git rev-parse "$source_branch" 2>/dev/null)" || {
     echo "[governance-check] FAIL: cannot resolve head_sha for $source_branch" >&2
     return 1
   }
-  if ! command -v gh &>/dev/null; then
-    echo "[governance-check] FAIL: gh CLI unavailable; cannot set governance check" >&2
+  local _adapter="$PROJECT_ROOT/docs/system/workspace/scripts/sync/platform-adapter.py"
+  if [[ ! -f "$_adapter" ]]; then
+    echo "[governance-check] FAIL: platform adapter unavailable; cannot set governance check" >&2
     return 1
   fi
+  local _out
+  if ! _out="$(python3 "$_adapter" governance-check-complete "$head_sha" 2>&1)"; then
+    echo "[governance-check] FAIL: $(printf '%s' "$_out" | tail -2 | tr '\n' ' ')" >&2
+    return 1
+  fi
+  return 0
+}
 
-  # Find the existing check run created by the CI workflow.
-  local check_run_id
-  if ! check_run_id=$(gh api "repos/{owner}/{repo}/commits/$head_sha/check-runs" \
-    --jq '.check_runs[] | select(.name == "governance/pr-merge-guard") | .id' 2>&1 | head -1); then
-    echo "[governance-check] FAIL: cannot query check runs: $check_run_id" >&2
+_ci_role_gate() {
+  # raw-20261212T045433Z §D: CI state is read from the CODE/CI platform only.
+  # The adapter owns both the platform choice (roles.ci) and the ci_required
+  # semantics (0 = evidence only, 1 = bounded wait for green). This gate does
+  # not call the platform API itself and keeps the legacy path untouched when
+  # no CI role is configured.
+  local source_branch="$1" pr_number="${2:-}"
+  local _adapter="$PROJECT_ROOT/docs/system/workspace/scripts/sync/platform-adapter.py"
+  if [[ ! -f "$_adapter" ]]; then
+    echo "[CI-GATE] FAIL: platform adapter unavailable; cannot decide CI" >&2
     return 1
   fi
-
-  if [[ -z "$check_run_id" ]]; then
-    echo "[governance-check] FAIL: no governance/pr-merge-guard check on $head_sha; " >&2
-    echo "[governance-check] CI must create it first — refusing to self-issue success." >&2
-    return 1
-  fi
-
-  if ! gh api -X PATCH "repos/{owner}/{repo}/check-runs/$check_run_id" \
-      --field status="completed" \
-      --field conclusion="success" \
-      --field 'output[title]=Governance gates passed' \
-      --field 'output[summary]=All pr-merge-guarded governance gates passed.' \
-      >/dev/null 2>&1; then
-    echo "[governance-check] FAIL: could not set check $check_run_id to success" >&2
-    return 1
-  fi
+  local head_sha _max_wait="${FREELY_CI_MAX_WAIT:-600}" _out="" _rc=0
+  head_sha="$(git rev-parse "$source_branch" 2>/dev/null || true)"
+  _out="$(python3 "$_adapter" ci-gate --branch "$source_branch" \
+            --pr "$pr_number" --sha "$head_sha" --max-wait "$_max_wait" 2>&1)" || _rc=$?
+  local _decision
+  _decision="$(printf '%s\n' "$_out" | python3 -c 'import json, sys
+try:
+    print(json.load(sys.stdin).get("decision", ""))
+except Exception:
+    print("")' 2>/dev/null || true)"
+  case "$_decision" in
+    pass)
+      echo "[CI-GATE] ci_required=1: green on the CI platform (adapter list_ci_checks)" ;;
+    evidence_only)
+      echo "[CI-GATE] ci_required=0: CI state recorded as evidence only (non-blocking)" ;;
+    not_applicable)
+      echo "[CI-GATE] no CI role configured; legacy behaviour unchanged" ;;
+    *)
+      echo "[CI-GATE] FAIL: CI decision=${_decision:-unknown} (rc=$_rc) on ci_required=1" >&2
+      printf '%s\n' "$_out" >&2
+      return 1 ;;
+  esac
   return 0
 }
 
@@ -1012,15 +1036,11 @@ do_initial_merge() {
         pr_found=1
       fi
     fi
-    # Legacy fallback: keep GitHub-only projects working when the adapter is
-    # unavailable or cannot find the PR (backward compatibility, never a bypass).
-    # GitHub-only CLI fallback is lawful only when GitHub is the primary
-    # platform; on a gitee-primary project it would consult the intake platform
-    # for a PR that does not exist there (raw-20261211T082251Z).
-    if [[ "$pr_found" == "0" && ( -z "$_PM_PRIMARY_PLATFORM" || "$_PM_PRIMARY_PLATFORM" == "github" ) ]] && command -v gh &>/dev/null; then
-      local gh_pr; gh_pr="$(gh pr list --head "$source_branch" --state OPEN --json number -q '.[0].number' 2>/dev/null || true)"
-      [[ -n "$gh_pr" ]] && { echo "[MERGE-GUARD] PR gate: GitHub PR #$gh_pr exists"; pr_found=1; }
-    fi
+    # raw-20261212T045433Z §C: the legacy direct-PR-list fallback is gone. It
+    # contradicted the platform-neutral gate above: on a gitee-primary project
+    # it either found nothing (harmless noise) or, worse, satisfied the gate
+    # from the intake platform. The adapter's pr-open-check already covers the
+    # authoritative platform and reports intake hits as observation only.
     [[ "$pr_found" == "0" ]] && { echo "[MERGE-GUARD] no open PR found." >&2; exit 1; }
   fi
   if [[ "$dry_run" != "1" ]]; then
@@ -1127,10 +1147,21 @@ LOCAL_REMOTE_SYNC
   # gh pr merge --merge --body does NOT work. Use local merge.
   local merge_message; merge_message="$(render_merge_message "pr-merge-guarded" "$source_branch")"
   # ── Save PR number before merge so we can close it after success ──
+  # raw-20261212T045433Z §C: resolved through the adapter, on the authoritative
+  # platform only — the same fact the PR gate above used.
   local _pr_number=""
-  if command -v gh &>/dev/null && [[ -z "$_PM_PRIMARY_PLATFORM" || "$_PM_PRIMARY_PLATFORM" == "github" ]]; then
-    _pr_number="$(gh pr list --head "$source_branch" --state OPEN --json number -q '.[0].number' 2>/dev/null || true)"
+  local _pr_adapter="$PROJECT_ROOT/docs/system/workspace/scripts/sync/platform-adapter.py"
+  if [[ -f "$_pr_adapter" ]]; then
+    _pr_number="$(python3 "$_pr_adapter" pr-open-check "$source_branch" 2>/dev/null | python3 -c 'import json, sys
+try:
+    data = json.load(sys.stdin)
+    first = (data.get("matches") or [{}])[0]
+    print(first.get("number", ""))
+except Exception:
+    print("")' 2>/dev/null || true)"
   fi
+  # ── CI role gate (raw-20261212T045433Z §D) ──
+  _ci_role_gate "$source_branch" "$_pr_number" || { echo "[MERGE-GUARD] aborting merge: CI gate did not pass" >&2; exit 1; }
   git fetch github "$target" 2>/dev/null || true; git fetch origin "$target" 2>/dev/null || true
   # ── Issue-sync before merge: update phase_state in fix worktree,
   # commit + push so the worktree stays clean for wt-close.

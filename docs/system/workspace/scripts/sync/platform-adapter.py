@@ -1173,6 +1173,64 @@ class GitHubHandler(PlatformHandler):
                         "conclusion": c.get("state", ""), "link": link})
         return out
 
+    # ── CI check-runs for a commit (raw-20261212T045433Z §D) ──
+    def list_check_runs(self, head_sha: str) -> Optional[list[dict]]:
+        """Check-runs attached to ``head_sha``. ``None`` = read failure (unknown).
+
+        Kept separate from ``list_ci_checks``: that one is PR-scoped and answers
+        "did this PR pass", this one answers "what is on this commit right now",
+        which is what a bounded wait has to poll.
+        """
+        repo = self._repo()
+        if not repo or not head_sha:
+            return None
+        try:
+            r = run_text(["gh", "api", f"repos/{repo}/commits/{head_sha}/check-runs",
+                          "--jq", ".check_runs"],
+                         capture_output=True, text=True, timeout=30)
+        except Exception:
+            return None
+        if r.returncode != 0 or not r.stdout.strip():
+            return None
+        try:
+            payload = json.loads(r.stdout)
+        except Exception:
+            return None
+        if not isinstance(payload, list):
+            return None
+        return [{"id": str(c.get("id", "")),
+                 "name": str(c.get("name", "")),
+                 "status": str(c.get("status", "")),
+                 "conclusion": str(c.get("conclusion") or ""),
+                 "link": str(c.get("html_url") or "")}
+                for c in payload if isinstance(c, dict)]
+
+    def complete_check_run(self, check_run_id: str, title: str, summary: str) -> dict:
+        """Flip an EXISTING check-run to success. NEVER creates one.
+
+        Self-issuing the acceptance stamp is the bypass this method must not
+        reintroduce: the only mutation is a PATCH of an id the caller read from
+        the platform, and the caller (pr-merge-guarded) is required to have
+        found a CI-created check first.
+        """
+        repo = self._repo()
+        if not repo or not check_run_id:
+            return {"status": "error", "error": "missing repo or check-run id"}
+        try:
+            r = run_text(["gh", "api", "-X", "PATCH",
+                          f"repos/{repo}/check-runs/{check_run_id}",
+                          "--field", "status=completed",
+                          "--field", "conclusion=success",
+                          "--field", f"output[title]={title}",
+                          "--field", f"output[summary]={summary}"],
+                         capture_output=True, text=True, timeout=30)
+        except Exception as exc:
+            return {"status": "error", "error": str(exc)[:200]}
+        if r.returncode != 0:
+            return {"status": "error",
+                    "error": ((r.stderr or "") + (r.stdout or "")).strip()[:200]}
+        return {"status": "completed", "id": str(check_run_id)}
+
 # ══════════════════════════════════════════════
 # Gitee Handler
 # ══════════════════════════════════════════════
@@ -1833,6 +1891,116 @@ def _claim_platforms() -> list[str]:
     configured = configured_platforms()
     roles = resolve_roles(configured, role_env_with_config())
     return [roles.primary] if roles.primary else configured
+
+
+def _registered_handler(platform: str) -> Optional[PlatformHandler]:
+    """Registry lookup WITHOUT a probe.
+
+    Identity questions (which remote carries code, which repo does a platform
+    point at) must be answerable for a platform whose CLI is momentarily
+    unavailable: availability is a separate fact from configuration.
+    """
+    for handler in _registry:
+        if handler.name == platform:
+            return handler
+    return None
+
+
+def roles_snapshot() -> dict:
+    """Capability roles as one JSON payload — the single shell-facing contract.
+
+    raw-20261212T045433Z §C: `bin/issue-sync*`, `wt-close` and the guarded
+    wrappers used to re-derive "primary vs intake" from config.toml on their
+    own, so each new platform needed the same edit in four shells. They now
+    read this snapshot instead. A resolved role is always a member of the
+    configured set; diagnostics stay visible rather than being dropped.
+    """
+    configured = configured_platforms()
+    roles = resolve_roles(configured, role_env_with_config())
+    required, best_effort = _issue_write_targets({})
+    code = [roles.primary] if roles.primary else list(configured)
+    if roles.ci and roles.ci not in code:
+        code.append(roles.ci)
+    return {
+        "configured": list(configured),
+        "primary": roles.primary,
+        "intake": list(roles.intake),
+        "ci": roles.ci,
+        "ci_required": bool(roles.ci_required),
+        "legacy": bool(roles.legacy),
+        "role_based": bool(roles.role_based),
+        "claim": _claim_platforms(),
+        "required_write": list(required),
+        "best_effort_write": list(best_effort),
+        "code_delivery": list(dict.fromkeys(code)),
+        "diagnostics": list(roles.diagnostics),
+    }
+
+
+def code_remotes() -> dict:
+    """Git remotes that may receive CODE (branch push / branch delete).
+
+    Legacy (no roles) keeps every configured platform, which is exactly the old
+    "delete the branch everywhere" behaviour. With roles, an intake mirror is
+    issue-entry only — deleting a branch there is an unauthorized write that
+    used to fail the whole `wt-close` after the merge was already done.
+    """
+    snapshot = roles_snapshot()
+    remotes: list[str] = []
+    unresolved: list[str] = []
+    for platform in snapshot["code_delivery"]:
+        handler = _registered_handler(platform)
+        name = handler.remote_name() if handler else ""
+        if name:
+            if name not in remotes:
+                remotes.append(name)
+        else:
+            unresolved.append(platform)
+    return {
+        "role_based": snapshot["role_based"],
+        "platforms": snapshot["code_delivery"],
+        "remotes": remotes,
+        "unresolved": unresolved,
+    }
+
+
+def detect_repo_for(platform: str) -> str:
+    """`owner/repo` for one platform, through its handler (no shell `gh` call)."""
+    handler = _handler_for(platform)
+    return handler.detect_repo() if handler else ""
+
+
+def find_issue_by_title(platform: str, needle: str, state: str = "open") -> dict:
+    """Resolve ONE issue number by identity title match.
+
+    Platform-neutral replacement for the `gh issue list --search` /
+    `gitee-issue.py list` fallbacks that lived in `issue-sync close` and
+    `_gitee_find_by_local_id` (§C). Those call sites hard-coded a platform and
+    duplicated the read contract; this one asks the handler.
+
+    A platform outside the claim set is `skipped`, not searched: an intake
+    mirror is not an authoritative lookup/close target. A failed read is
+    `unknown` — never `absent` (fail-closed; rerun after the platform recovers).
+    """
+    target = str(needle or "").strip()
+    if not target:
+        return {"status": "error", "error": "empty title needle"}
+    if platform not in _claim_platforms():
+        return {"status": "skipped",
+                "reason": f"{platform} is not a claim/primary platform; "
+                          f"an intake replica is not a lookup target"}
+    handler = _handler_for(platform)
+    if handler is None:
+        return {"status": "error", "error": _unavailable_error(platform)}
+    rows = handler.search_issues(target, state=state)
+    if rows is None:
+        return {"status": "unknown", "error": "platform read failed; not an absence"}
+    for row in rows:
+        title = str(row.get("title") or "")
+        if target in title:
+            return {"status": "found", "number": str(row.get("number") or ""),
+                    "url": str(row.get("url") or ""), "title": title}
+    return {"status": "absent"}
 
 
 # ── doing claim: read-only status + local ownership ──
@@ -3308,6 +3476,185 @@ def existing_pr_gate(branch: str, local_head: str, platforms=None,
     return result
 
 
+# ── CI role consumer (raw-20261212T045433Z §D) ──
+
+CI_GATE_CHECK = "governance/pr-merge-guard"
+
+
+def _normalized_check_state(row: dict) -> str:
+    """Collapse the two platform shapes into one: success/failure/pending/skipped.
+
+    GitHub's `pr checks` reports ``state`` (SUCCESS…), REST check-runs report
+    ``status`` + ``conclusion``. Consumers must not branch on the shape.
+    """
+    status = str(row.get("status") or "").strip().lower()
+    conclusion = str(row.get("conclusion") or "").strip().lower()
+    if not conclusion:
+        conclusion = str(row.get("state") or "").strip().lower()
+    if conclusion == "success":
+        return "success"
+    if conclusion in ("failure", "timed_out", "cancelled", "action_required", "error"):
+        return "failure"
+    if conclusion in ("skipped", "neutral"):
+        return "skipped"
+    if status and status != "completed":
+        return "pending"
+    return "pending"
+
+
+def _checks_for_platform(platform: str, *, pr_number: str = "",
+                         head_sha: str = "") -> Optional[list[dict]]:
+    handler = _handler_for(platform)
+    if handler is None:
+        return None
+    if pr_number:
+        rows = handler.list_ci_checks(str(pr_number))
+    elif head_sha and hasattr(handler, "list_check_runs"):
+        rows = handler.list_check_runs(str(head_sha))
+    else:
+        return None
+    if rows is None:
+        return None
+    return [{"name": str(row.get("name") or ""),
+             "state": _normalized_check_state(row),
+             "link": str(row.get("link") or "")} for row in rows]
+
+
+def _verdict(checks: list[dict]) -> str:
+    if not checks:
+        return "empty"
+    if any(c["state"] == "failure" for c in checks):
+        return "fail"
+    if any(c["state"] == "pending" for c in checks):
+        return "pending"
+    return "pass"
+
+
+def ci_checks_for_roles(branch: str = "", pr_number: str = "", head_sha: str = "",
+                        max_wait: int = 0, interval: int = 15) -> dict:
+    """CI state read ONLY from the code/CI platform, honouring ``ci_required``.
+
+    Two facts this replaces (raw-20261212T045433Z §D):
+
+    * ``FREELY_CI_PLATFORM`` was parsed but never consumed, so a repository
+      whose CI runs on one platform asked the other and got a false "no CI".
+    * ``FREELY_CI_REQUIRED`` was parsed but never consumed either: 1 and 0
+      behaved identically, so "CI must be green" was a comment, not a gate.
+
+    Behaviour:
+      * no CI role configured      -> ``not_applicable`` (legacy unchanged)
+      * ``ci_required`` false       -> ``evidence_only`` (records, never blocks)
+      * ``ci_required`` true        -> bounded wait up to ``max_wait`` seconds,
+        then ``pass`` / ``fail`` / ``timeout`` / ``unknown``. A read failure is
+        ``unknown`` + debt, never a silent pass.
+    """
+    snapshot = roles_snapshot()
+    ci_platform = snapshot["ci"]
+    required = bool(snapshot["ci_required"])
+    waited = 0
+    if not ci_platform:
+        return {
+            "role_based": snapshot["role_based"],
+            "ci_platform": None,
+            "ci_required": required,
+            "decision": "not_applicable",
+            "verdict": "not_applicable",
+            "checks": {},
+            "debt": [],
+            "evidence": {
+                "reason": "no FREELY_CI_PLATFORM configured; legacy behaviour unchanged",
+                "branch": branch,
+            },
+            "waited": 0,
+            "max_wait": max(0, int(max_wait)),
+        }
+
+    targets = [ci_platform]
+    interval = max(1, int(interval))
+    max_wait = max(0, int(max_wait))
+    deadline = time.monotonic() + max_wait
+    checks: dict[str, list[dict] | None] = {}
+    verdict = "unknown"
+    while True:
+        checks = {platform: _checks_for_platform(platform, pr_number=pr_number,
+                                                 head_sha=head_sha)
+                  for platform in targets}
+        if any(value is None for value in checks.values()):
+            verdict = "unknown"
+            break
+        verdict = _verdict([c for rows in checks.values() for c in (rows or [])])
+        if required and verdict in ("pending", "empty") and time.monotonic() < deadline:
+            time.sleep(min(interval, max(0.0, deadline - time.monotonic())))
+            waited = max_wait - max(0, int(deadline - time.monotonic()))
+            continue
+        break
+
+    debt: list[dict] = []
+    if required:
+        if verdict == "fail":
+            debt.append({"scope": "ci", "code": "ci_failed",
+                         "detail": f"check-runs not green on {ci_platform}"})
+        elif verdict in ("pending", "empty"):
+            debt.append({"scope": "ci", "code": "ci_timeout",
+                         "detail": f"no green check-run on {ci_platform} within {max_wait}s"})
+        elif verdict == "unknown":
+            debt.append({"scope": "ci", "code": "ci_unreadable",
+                         "detail": f"cannot read check-runs on {ci_platform}"})
+        decision = {"pass": "pass", "fail": "fail"}.get(verdict, verdict)
+        if verdict in ("pending", "empty"):
+            decision = "timeout"
+    else:
+        decision = "evidence_only"
+
+    return {
+        "role_based": snapshot["role_based"],
+        "ci_platform": ci_platform,
+        "ci_required": required,
+        "decision": decision,
+        "verdict": verdict,
+        "checks": checks,
+        "debt": debt,
+        "evidence": {"branch": branch, "pr_number": pr_number, "head_sha": head_sha},
+        "waited": waited,
+        "max_wait": max_wait,
+    }
+
+
+def complete_governance_check(head_sha: str,
+                              name: str = CI_GATE_CHECK) -> dict:
+    """Mark the CI-created governance check as success — after finding it.
+
+    Fail-closed by construction: the id must come from the platform, so a
+    repository whose CI never ran cannot get a green stamp from this call
+    (raw-20261124T054145Z).
+    """
+    snapshot = roles_snapshot()
+    platform = snapshot["primary"]
+    if not platform:
+        return {"status": "error", "error": "no primary platform configured"}
+    handler = _handler_for(platform)
+    if handler is None:
+        return {"status": "error", "error": _unavailable_error(platform)}
+    read_runs = getattr(handler, "list_check_runs", None)
+    complete = getattr(handler, "complete_check_run", None)
+    if not callable(read_runs) or not callable(complete):
+        return {"status": "not_supported", "platform": platform,
+                "error": f"{platform} has no check-run channel"}
+    runs = read_runs(str(head_sha))
+    if runs is None:
+        return {"status": "error", "platform": platform,
+                "error": "cannot read check-runs (unknown, not absent)"}
+    found = [run for run in runs if str(run.get("name") or "") == name]
+    if not found:
+        return {"status": "error", "platform": platform,
+                "error": f"no {name} check on {head_sha}; CI must create it first "
+                         f"(refusing to self-issue success)"}
+    outcome = complete(str(found[0].get("id") or ""),
+                       "Governance gates passed",
+                       "All pr-merge-guarded governance gates passed.")
+    return {"platform": platform, "check_run": str(found[0].get("id") or ""), **outcome}
+
+
 def guarded_pr_update(
     branch: str, base: str = "develop", title: str = "", body: str = ""
 ) -> dict:
@@ -4051,6 +4398,44 @@ if __name__ == "__main__":
         # Read-only view of the single platform config (#4136). Shell callers
         # must use configured platform names, never git remote names.
         print(json.dumps(configured_platforms()))
+    elif len(a) > 1 and a[1] == "roles":
+        # raw-20261212T045433Z §C: the ONE role payload shells may read.
+        print(json.dumps(roles_snapshot(), indent=2, ensure_ascii=False))
+    elif len(a) > 1 and a[1] == "code-remotes":
+        print(json.dumps(code_remotes(), indent=2, ensure_ascii=False))
+    elif len(a) > 1 and a[1] == "detect-repo":
+        print(detect_repo_for(a[2] if len(a) > 2 else ""))
+    elif len(a) > 1 and a[1] == "find-issue-by-title":
+        platform_arg = a[2] if len(a) > 2 else ""
+        needle_arg = a[3] if len(a) > 3 else ""
+        state_arg = a[4] if len(a) > 4 else "open"
+        outcome = find_issue_by_title(platform_arg, needle_arg, state=state_arg)
+        print(json.dumps(outcome, indent=2, ensure_ascii=False))
+        # 0 = found, 2 = absent (a verdict), 1 = unknown/unavailable (fail-closed).
+        raise SystemExit(0 if outcome["status"] == "found"
+                         else (2 if outcome["status"] == "absent" else 1))
+    elif len(a) > 1 and a[1] == "ci-gate":
+        # ci-gate --branch <b> [--pr <n>] [--sha <sha>] [--max-wait <s>]
+        opts: dict[str, str] = {}
+        i = 2
+        while i < len(a):
+            key = a[i].lstrip("-")
+            opts[key] = a[i + 1] if i + 1 < len(a) else ""
+            i += 2
+        ci_result = ci_checks_for_roles(
+            branch=opts.get("branch", ""),
+            pr_number=opts.get("pr", ""),
+            head_sha=opts.get("sha", ""),
+            max_wait=int(opts.get("max-wait", "0") or 0),
+            interval=int(opts.get("interval", "15") or 15),
+        )
+        print(json.dumps(ci_result, indent=2, ensure_ascii=False))
+        raise SystemExit(0 if ci_result["decision"] in ("pass", "evidence_only", "not_applicable") else 1)
+    elif len(a) > 1 and a[1] == "governance-check-complete":
+        outcome = complete_governance_check(a[2] if len(a) > 2 else "",
+                                            a[3] if len(a) > 3 else CI_GATE_CHECK)
+        print(json.dumps(outcome, indent=2, ensure_ascii=False))
+        raise SystemExit(0 if outcome.get("status") == "completed" else 1)
     elif len(a) > 1 and a[1] == "merge-pr":
         print(json.dumps(merge_pr(a[2], a[3]), indent=2))
     elif len(a) > 1 and a[1] == "close-pr":
@@ -4124,7 +4509,12 @@ if __name__ == "__main__":
         # let any caller write straight to an intake mirror — including
         # `create`, which intake must never do.
         required, optional = _issue_write_targets({platform: {"issue_id": number or ""}})
-        if platform not in list(required) + list(optional):
+        # An EMPTY target set means "no platform configuration to judge by"
+        # (bare checkout, fixture tree): the explicit platform stands. A
+        # configured repository always yields at least one target, so a named
+        # intake mirror is still refused there.
+        allowed = list(required) + list(optional)
+        if allowed and platform not in allowed:
             print(json.dumps({"status": "error",
                               "error": f"platform {platform} is not a write target; "
                                        f"required={list(required)} best_effort={list(optional)}"}))
@@ -4139,7 +4529,9 @@ if __name__ == "__main__":
             elif action == "comment":
                 result = handler.add_comment(number, body)
             elif action == "close":
-                result = handler.close_issue(number)
+                # `body` carries the optional farewell comment (empty is the
+                # common case); handlers ignore it when blank.
+                result = handler.close_issue(number, "", body)
             elif action == "update":
                 result = handler.update_issue(number, title, body)
                 for lbl in [x for x in labels.split(",") if x]:

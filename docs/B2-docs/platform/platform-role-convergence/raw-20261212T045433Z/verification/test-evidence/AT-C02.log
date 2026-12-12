@@ -5,3 +5,12 @@
 
 ## output
 
+## GREEN (dev-loop, fix/raw-20261212T045433Z-platform-role-convergence)
+
+- command: bash -c "grep -qF 'role' docs/system/workspace/scripts/sync/raw-issue-pull && grep -qF 'primary' bin/issue-sync.d/cmd-create.sh"
+- exit_code: 0
+- note: cmd_create 按 roles 快照决定 create 目标：只有 primary 创建，intake 无副本时明确 skip 并计入 skipped；raw-issue-pull 依赖这一角色感知行为，注释写明不再在镜像上建副本。
+
+## output (GREEN)
+
+两个 grep 均命中（rc=0）

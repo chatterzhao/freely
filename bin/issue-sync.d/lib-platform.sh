@@ -1,68 +1,160 @@
 #!/usr/bin/env bash
 # lib-platform.sh — sourced by bin/issue-sync, never executed directly.
 # Platform I/O: repo detection, write wrappers, platform_ids bookkeeping.
+#
+# raw-20261212T045433Z §C3: every platform call in this file goes through
+# `platform-adapter.py`. The shell used to speak the platform CLIs directly,
+# which meant a third place to teach when a platform was added and a silent
+# second implementation of the write contract.
 
-# ── platform detection ───────────────────────────────────
-
-_gh_repo() {
-  gh repo view --json nameWithOwner -q '.nameWithOwner' 2>/dev/null || echo ""
-}
-
-# Accept every remote URL shape git can hand us: scp-like (`git@host:owner/repo.git`),
-# ssh/https URLs, and host paths. The previous awk kept the `git@host:` prefix and the
-# trailing `.git`, producing a value no API accepts (#4149).
-_gitee_repo_from_url() {
-  local url="${1:-}" path
-  [[ -n "$url" ]] || return 0
-  path="${url#*://}"
-  if [[ "$path" == "$url" ]]; then
-    path="${url#*:}"          # scp-like: [user@]host:owner/repo(.git)
-  else
-    path="${path#*/}"         # drop scheme + host
-  fi
-  path="${path#/}"
-  path="${path%.git}"
-  [[ "$path" == */* ]] && printf '%s\n' "$path"
-  return 0
-}
-
-_gitee_repo() {
-  local url
-  url=$(git remote get-url origin 2>/dev/null || true)
-  if [[ "$url" != *gitee* ]]; then
-    url=$(git remote -v 2>/dev/null | awk '/gitee.*\(push\)/ {print $2; exit}')
-  fi
-  _gitee_repo_from_url "$url"
-}
-
-# ── GitHub ops ───────────────────────────────────────────
-# #4166: writes go through platform-adapter.py (`issue-write-one`), so this
-# script only orchestrates. Direct shell-level platform writes meant every
-# entry point had its own label/body/error behaviour.
+# ── adapter entry points ─────────────────────────────────
 
 _platform_adapter_py() {
   printf '%s\n' "$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py"
 }
 
-_gh_write() {
-  local action="$1"; shift
-  FREELY_PLATFORM_REPO="$GH_REPO" \
-    python3 "$(_platform_adapter_py)" issue-write-one github "$action" "$@"
+_platform_roles_json() {
+  python3 "$(_platform_adapter_py)" roles 2>/dev/null || true
+}
+
+# Print one field of the role snapshot, one list item per line.
+# Returns non-zero when the snapshot cannot be read so callers keep the legacy
+# (all-configured-platform) behaviour instead of guessing a role.
+_roles_field() {
+  local field="$1"
+  FIELD="$field" python3 -c 'import json, os, sys
+field = os.environ.get("FIELD", "")
+try:
+    payload = json.load(sys.stdin)
+except Exception:
+    raise SystemExit(1)
+value = payload.get(field)
+if isinstance(value, list):
+    for item in value:
+        print(item)
+elif isinstance(value, bool):
+    print("1" if value else "0")
+elif value is not None:
+    print(value)
+'
+}
+
+_platform_configured() {
+  local configured
+  configured="$(python3 "$(_platform_adapter_py)" configured-platforms 2>/dev/null || true)"
+  if [[ -n "$configured" ]] && printf '%s' "$configured" | python3 -c 'import json, sys
+try:
+    data = json.load(sys.stdin)
+except Exception:
+    raise SystemExit(1)
+if not isinstance(data, list):
+    raise SystemExit(1)
+for item in data:
+    print(item)
+' 2>/dev/null; then
+    return 0
+  fi
+  # Adapter unavailable or answering a shape we do not understand: fall back to
+  # the environment, which is where the configured set comes from anyway.
+  printf '%s' "${FREELY_REPO_PLATFORMS:-}" | tr ',' '\n' | sed '/^[[:space:]]*$/d'
+}
+
+# Repo detection belongs to the handler: `detect-repo <platform>` asks the
+# adapter, so a new platform does not need another URL pattern here.
+_platform_detect_repo() {
+  local platform="$1"
+  [[ -f "$(_platform_adapter_py)" ]] || return 0
+  python3 "$(_platform_adapter_py)" detect-repo "$platform" 2>/dev/null || true
+}
+
+_gh_repo() { _platform_detect_repo github; }
+_gitee_repo() { _platform_detect_repo gitee; }
+
+_platform_repo_for() {
+  case "$1" in
+    gitee) printf '%s' "${GITEE_REPO:-}" ;;
+    github) printf '%s' "${GH_REPO:-}" ;;
+    *) printf '' ;;
+  esac
+}
+
+_platform_issue_url() {
+  local platform="$1" number="$2"
+  case "$platform" in
+    gitee) printf 'https://gitee.com/%s/issues/%s' "${GITEE_REPO:-}" "$number" ;;
+    github) printf 'https://github.com/%s/issues/%s' "${GH_REPO:-}" "$number" ;;
+    *) printf '' ;;
+  esac
+}
+
+# ── writes: one adapter call per action ──────────────────
+# argv contract: issue-write-one <platform> <action> <number> <title> <body> <labels>
+
+_platform_write() {
+  local platform="$1" action="$2"; shift 2
+  FREELY_PLATFORM_REPO="$(_platform_repo_for "$platform")" \
+    python3 "$(_platform_adapter_py)" issue-write-one "$platform" "$action" "$@"
+}
+
+# "<status>\t<issue_id>\t<url>" for one create attempt.
+_platform_create() {
+  local platform="$1" title="$2" body="$3" labels="$4"
+  _platform_write "$platform" create "" "$title" "$body" "$labels" 2>/dev/null \
+    | PLATFORM="$platform" python3 -c 'import json, os, sys
+platform = os.environ.get("PLATFORM", "")
+try:
+    payload = json.load(sys.stdin)
+except Exception:
+    print("\t".join(["error", "", ""]))
+    raise SystemExit(0)
+item = payload.get(platform) or {}
+print("\t".join([str(item.get("status") or "error"),
+                 str(item.get("issue_id") or ""),
+                 str(item.get("url") or "")]))
+'
+}
+
+# 0 = the platform accepted the write, non-zero = it did not. The adapter
+# reports an intake mirror miss in its JSON; a lifecycle failure is still a
+# non-zero exit, so callers keep their existing accounting.
+_platform_action_ok() {
+  local platform="$1" action="$2"; shift 2
+  _platform_write "$platform" "$action" "$@" >/dev/null 2>&1
+}
+
+_platform_fetch() {
+  local platform="$1" number="$2"
+  FREELY_PLATFORM_REPO="$(_platform_repo_for "$platform")" \
+    python3 "$(_platform_adapter_py)" fetch "$platform" "$number" 2>/dev/null || true
+}
+
+# Identity lookup by title through the adapter (§C3). Prints the number when a
+# replica is found; empty means "no replica" or "unknown" — callers must treat
+# the empty string as "keep looking", never as "closed".
+_platform_find_issue_number() {
+  local platform="$1" needle="$2" state="${3:-open}"
+  [[ -f "$(_platform_adapter_py)" ]] || return 1
+  python3 "$(_platform_adapter_py)" find-issue-by-title "$platform" "$needle" "$state" 2>/dev/null \
+    | python3 -c 'import json, sys
+try:
+    data = json.load(sys.stdin)
+except Exception:
+    print("")
+else:
+    print(data.get("number", "") if data.get("status") == "found" else "")
+' 2>/dev/null || true
 }
 
 _gh_create() {
   local title="$1" body="$2" labels="$3"
-  local result url
-  result="$(_gh_write create "" "$title" "$body" "$labels" 2>&1 || true)"
-  # The adapter answers JSON, so stop at the closing quote instead of taking
-  # the rest of the line (`NEW88"}}` used to become the issue id).
-  url=$(printf '%s\n' "$result" | grep -o 'https://github.com/[^"]*' | head -1)
+  local status issue_id url
+  IFS=$'\t' read -r status issue_id url <<<"$(_platform_create github "$title" "$body" "$labels")"
   printf '%s\n' "${url:-}"
 }
 
 _gh_comment() {
   local issue_number="$1" message="$2"
-  if _gh_write comment "$issue_number" "" "$message" >/dev/null 2>&1; then
+  if _platform_action_ok github comment "$issue_number" "" "$message" ""; then
     echo "ok"
   else
     echo "fail"
@@ -72,8 +164,8 @@ _gh_comment() {
 _gh_close() {
   local issue_number="$1" reason="${2:-completed}"
   # The adapter closes through the platform handler; `--reason` is not part of
-  # the cross-platform contract, so the closed state is what callers can rely on.
-  if _gh_write close "$issue_number" >/dev/null 2>&1; then
+  # the cross-platform contract, so the closed state is what callers rely on.
+  if _platform_action_ok github close "$issue_number" "" "" ""; then
     echo "ok"; return 0
   fi
   echo "fail"; return 1
@@ -81,49 +173,55 @@ _gh_close() {
 
 _gh_update() {
   local issue_number="$1" title="$2" body="$3" labels="$4"
-  # raw-20261207T072749Z §1.3: swallowing the write error and echoing ok
-  # made GitHub write failures undetectable, so `issue-sync update` reported
-  # success without writing.
-  # Mirror _gh_close: surface the real exit status to the caller.
-  if _gh_write update "$issue_number" "$title" "$body" "$labels" >/dev/null 2>&1; then
+  # raw-20261207T072749Z §1.3: swallowing the write error and echoing ok made
+  # GitHub write failures undetectable. Mirror _gh_close and surface the real
+  # exit status to the caller.
+  if _platform_action_ok github update "$issue_number" "$title" "$body" "$labels"; then
     echo "ok"; return 0
   fi
   echo "fail"; return 1
 }
 
-# ── Gitee ops ────────────────────────────────────────────
+# ── Gitee wrappers (same adapter channel) ───────────────
 
-# Gitee writes use the SAME CLI contract the adapter uses
-# (`gitee-issue.py --repo <repo> <subcommand> [flags]`). The previous helper passed
-# a JSON blob as a positional argument, so argparse exited 2 on every call and
-# a trailing `|| echo` fallback then turned that into a valid-looking empty
-# result, so every write "succeeded" without touching the platform (#4149).
-_gitee_cli() {
-  local action="$1"; shift
-  [[ -n "${GITEE_REPO:-}" ]] || { echo "[issue-sync] gitee repo unknown" >&2; return 2; }
-  python3 "$ROOT_DIR/docs/system/workspace/scripts/runtime/gitee-issue.py" \
-    --repo "$GITEE_REPO" "$action" "$@"
+_gitee_create() {
+  local status issue_id url
+  IFS=$'\t' read -r status issue_id url <<<"$(_platform_create gitee "${1:-}" "${2:-}" "${3:-}")"
+  if [[ "$status" == "created" || "$status" == "backfilled" ]]; then
+    printf '%s\n' "$issue_id"
+  fi
 }
 
-_gitee_create()  { _gitee_cli create --title "${1:-}" --body "${2:-}"; }
-_gitee_update()  {
+_gitee_update() {
   local num="${1:-}" title="${2:-}" body="${3:-}" labels="${4:-}"
-  local -a args=(update "$num" --title "$title" --body "$body")
   # Preserve a cross-device `doing` claim: the document-derived labels never
-  # include it, and Gitee PATCH replaces the whole set (raw-20261208T080623Z).
-  [[ -n "$labels" ]] && args+=(--labels "$labels")
-  [[ -n "$labels" ]] && args+=(--preserve-doing)
-  _gitee_cli "${args[@]}"
+  # include it, and the platform replaces the whole set (raw-20261208T080623Z).
+  _platform_action_ok gitee update "$num" "$title" "$body" "$labels" && printf 'ok\n'
 }
-_gitee_comment() { _gitee_cli comment "${1:-}" --body "${2:-}"; }
+
+_gitee_comment() {
+  _platform_action_ok gitee comment "${1:-}" "" "${2:-}" "" && printf 'ok\n'
+}
 
 _gitee_close() {
   local num="${1:-}" comment="${2:-}"
-  if [[ -n "$comment" ]]; then
-    _gitee_cli close "$num" --comment "$comment"
-  else
-    _gitee_cli close "$num"
-  fi
+  # `close` carries the optional farewell comment in the platform contract.
+  local rc=0
+  _platform_write gitee close "$num" "" "$comment" "" >/dev/null 2>&1 || rc=$?
+  [[ "$rc" -eq 0 ]] && return 0
+  return 1
+}
+
+_gitee_cli() {
+  # Kept for call sites that only need a READ (cmd-comment state probe). Writes
+  # must use the explicit wrappers above so their contract stays visible.
+  local action="$1"; shift
+  case "$action" in
+    get) _platform_fetch gitee "${1:-}" ;;
+    *)
+      echo "[issue-sync] unsupported gitee read action: $action" >&2
+      return 2 ;;
+  esac
 }
 
 # Pull the platform id out of the JSON the CLI prints.
@@ -136,6 +234,7 @@ except Exception:
 else:
     print(d.get("number") or d.get("id") or "")'
 }
+
 
 # ── platform_ids helpers ─────────────────────────────────
 
@@ -217,47 +316,26 @@ _gitee_find_by_local_id() {
   else
     search_prefix="[${local_id}]"
   fi
-  # raw-20261209T083444Z: search EVERY state, not just `open`. A raw replica
-  # that was already closed (or whose title drifted) used to be invisible here,
-  # so `issue-sync update` reported the platform as `skipped` and the stale copy
-  # could never be reconciled -> permanent `content_diverged` deadlock. Paginate
-  # so a replica beyond the first page is still found. The caller registers the
-  # hit via `_update_platform_ids`.
-  local page=1 per_page=100 max_pages=30 out count num
-  while [[ "$page" -le "$max_pages" ]]; do
-    out=$(python3 "$ROOT_DIR/docs/system/workspace/scripts/runtime/gitee-issue.py" \
-      --repo "${GITEE_REPO:-}" list --state all --page "$page" --per-page "$per_page" 2>/dev/null || true)
-    num=$(SEARCH_PREFIX="$search_prefix" python3 -c "
-import sys,json,os
-prefix=os.environ.get('SEARCH_PREFIX','')
+  # raw-20261209T083444Z: search EVERY state, not just `open` — a replica that
+  # was already closed (or whose title drifted) used to be invisible here, so
+  # `issue-sync update` reported `skipped` and the stale copy could never be
+  # reconciled (permanent `content_diverged` deadlock).
+  # raw-20261212T045433Z §C3: the paginated platform list loop moved into the
+  # adapter (`find-issue-by-title`), which owns pagination, the 403 fallback
+  # and the identity-prefix rule.
+  local outcome num
+  [[ -f "$(_platform_adapter_py)" ]] || return 1
+  outcome="$(python3 "$(_platform_adapter_py)" find-issue-by-title \
+    gitee "$search_prefix" all 2>/dev/null || true)"
+  num="$(printf '%s' "$outcome" | python3 -c 'import json, sys
 try:
-    issues=json.load(sys.stdin)
+    data = json.load(sys.stdin)
 except Exception:
-    issues=[]
-if isinstance(issues, dict):
-    issues=issues.get('items') or []
-for i in issues:
-    if prefix and prefix in (i.get('title','') or ''):
-        print(i.get('number', i.get('id','')))
-        break
-" <<<"$out" 2>/dev/null || true)
-    if [[ -n "$num" && "$num" != "null" ]]; then
-      echo "$num"
-      return 0
-    fi
-    count=$(COUNT_JSON="$out" python3 -c "
-import os,json
-try:
-    issues=json.loads(os.environ.get('COUNT_JSON','[]'))
-except Exception:
-    issues=[]
-if isinstance(issues, dict):
-    issues=issues.get('items') or []
-print(len(issues))
-" 2>/dev/null || echo 0)
-    [[ "${count:-0}" -lt "$per_page" ]] && break
-    page=$((page + 1))
-  done
+    print("")
+else:
+    print(data.get("number", "") if data.get("status") == "found" else "")
+' 2>/dev/null || true)"
+  [[ -n "$num" ]] && { printf '%s\n' "$num"; return 0; }
   return 1
 }
 

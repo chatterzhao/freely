@@ -142,8 +142,8 @@ def static_bootstrap() -> None:
     adapter = read(ADAPTER)
     expect("gh issue delete" not in bootstrap,
            "issue-sync-bootstrap does not call gh issue delete")
-    expect("issue-write-one github delete" in bootstrap,
-           "issue-sync-bootstrap deletes through the adapter")
+    expect("issue-write-one" in bootstrap and "delete" in bootstrap,
+           "issue-sync-bootstrap deletes through the adapter (role-resolved platform)")
     expect("def delete_issue" in adapter, "adapter exposes delete_issue")
     expect('action == "delete"' in adapter, "adapter dispatches the delete action")
 

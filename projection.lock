@@ -285,7 +285,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/sync/issue-sync-bootstrap",
       "target": "bin/issue-sync-bootstrap",
-      "sha256": "7570a590c2f10a53ff42d4af66dabe1b5094675a82cf41b05a78420409b1a2ba",
+      "sha256": "59031ac767e579ff81810b86b1edd9c6463ff2e029c6717bfd81118af64b315c",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -309,7 +309,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-merge-guarded",
       "target": "bin/pr-merge-guarded",
-      "sha256": "6dc8ba7815eb7b2c11f529096f8453056e2b0f5c5b5f1350871fdfd3d385c1a7",
+      "sha256": "edc8a224eec9fee47d3a2af191434c0f5dbf686618165fe82f518eb32fe79a68",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -317,7 +317,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/pr-review-guarded",
       "target": "bin/pr-review-guarded",
-      "sha256": "37e6e2798a8a89e941733f06c6d1ad43cab1a88e95fc7859761efb0aa68853dc",
+      "sha256": "9c64b430ee54f9034841d4e1e3c7495d3490212d82557f17ac17df275f3abc2a",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -357,7 +357,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/sync/raw-issue-pull",
       "target": "bin/raw-issue-pull",
-      "sha256": "5e901726a1a60d19bbcbbc43413340ff9021f7e92c390fe308e869e559d7c0b2",
+      "sha256": "e740378bc38edc128cd017aa8bffae25e740f41b4328560b2b6a22219eb58c7a",
       "mode": "delegate",
       "note": "exec projection"
     },
@@ -621,7 +621,7 @@
       "kind": "bin",
       "source": "docs/system/workspace/scripts/worktree/wt-close",
       "target": "bin/wt-close",
-      "sha256": "7cbdb0ff8b9ab296e8fd89a38192c18ae12cdd1ed54cb4e6c5c338c445b42aa7",
+      "sha256": "0bbd5c23d0d8bf18dbddb2119d2a57602de975fc3e1675ce43fc8b62cad04c70",
       "mode": "delegate",
       "note": "exec projection"
     },

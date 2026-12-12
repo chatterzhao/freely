@@ -10,6 +10,8 @@ if [[ -f "$(dirname "${BASH_SOURCE[0]}")/../runtime/platform-roles.sh" ]]; then
   source "$(dirname "${BASH_SOURCE[0]}")/../runtime/platform-roles.sh"
 else
   freely_platform_primary() { printf '\n'; }
+  freely_platform_code_remotes() { git remote 2>/dev/null | grep -v '^all$' || true; }
+  freely_platform_primary_name() { printf '\n'; }
 fi
 
 # Paths from config.toml (single source of truth)
@@ -1401,11 +1403,23 @@ fi
 # wt-close performs platform/worktree cleanup only and never writes issue files.
 
 # ── Phase 4: Remote branch delete ──
+# raw-20261212T045433Z §C7: only a code-delivery remote may lose a branch.
+# Iterating every remote meant an intake mirror (issue entry only) received a
+# delete it was never allowed to accept, and the delete target was guessed from
+# the URL (`grep -qi gitee`) instead of from the configured roles. The role
+# helper is the single source of "who carries code"; legacy keeps every remote.
 
 remotes=()
 while IFS= read -r remote; do
+  [[ -n "$remote" ]] || continue
   remotes+=("$remote")
-done < <(git remote 2>/dev/null || true)
+done < <(freely_platform_code_remotes "$PROJECT_ROOT" 2>/dev/null || true)
+if [[ ${#remotes[@]} -eq 0 ]]; then
+  # No role config and a helper that returned nothing: keep today's cleanup.
+  while IFS= read -r remote; do
+    [[ -n "$remote" && "$remote" != "all" ]] && remotes+=("$remote")
+  done < <(git remote 2>/dev/null || true)
+fi
 
 _gitee_remote() {
   local remote="$1"

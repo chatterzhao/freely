@@ -164,8 +164,17 @@ fi
 echo "Step 0/5: worktree clean ✓"
 
 # ── Step 1: Find PR number ──
-if command -v gh &>/dev/null; then
-  pr_number=$(gh pr list --head "$review_branch" --state open --json number -q '.[0].number' 2>/dev/null || true)
+# raw-20261212T045433Z §C6: PR facts come from the adapter, on the authoritative
+# platform only. A direct PR-list call asked GitHub even when Gitee was primary,
+# so the review recorded "PR: local" (or the wrong number) on such projects.
+_pr_adapter="$ROOT_DIR/docs/system/workspace/scripts/sync/platform-adapter.py"
+if [[ -f "$_pr_adapter" ]]; then
+  pr_number="$(python3 "$_pr_adapter" pr-open-check "$review_branch" 2>/dev/null | python3 -c 'import json, sys
+try:
+    data = json.load(sys.stdin)
+    print((data.get("matches") or [{}])[0].get("number", ""))
+except Exception:
+    print("")' 2>/dev/null || true)"
 fi
 if [[ -z "$pr_number" ]]; then
   pr_number="local"

@@ -1,6 +1,29 @@
 #!/usr/bin/env bash
-# git wrapper: strip --no-verify from push/commit to prevent hook bypass.
-# All protected operations must go through freely commands.
+# git wrapper (raw-20261212T045433Z §C8): strip --no-verify so hooks cannot be
+# bypassed. Protected operations must go through freely commands.
+#
+# The real binary is resolved from PATH. A hard-coded Linux path only existed
+# on one layout, so on macOS/Windows this wrapper broke `git` entirely — worse
+# than not having it.
+set -u
+
+_self_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+
+_resolve_real_git() {
+  local dir candidate
+  local IFS=':'
+  for dir in $PATH; do
+    [[ -n "$dir" ]] || continue
+    [[ "$(cd "$dir" 2>/dev/null && pwd -P)" == "$_self_dir" ]] && continue
+    for candidate in "$dir/git" "$dir/git.exe"; do
+      [[ -f "$candidate" && -x "$candidate" ]] || continue
+      printf '%s\n' "$candidate"
+      return 0
+    done
+  done
+  return 1
+}
+
 args=()
 skip_next=false
 for arg in "$@"; do
@@ -22,4 +45,10 @@ for arg in "$@"; do
       ;;
   esac
 done
-exec /usr/bin/git "${args[@]}"
+
+_real_git="$(_resolve_real_git || true)"
+if [[ -z "$_real_git" ]]; then
+  echo "[git-wrapper] real git not found on PATH (only this shim)" >&2
+  exit 127
+fi
+exec "$_real_git" "${args[@]}"

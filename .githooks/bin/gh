@@ -1,37 +1,104 @@
 #!/usr/bin/env bash
-# gh wrapper: intercept dangerous gh commands → direct to freely equivalents
+# gh wrapper (raw-20261212T045433Z §C8).
+#
+# Every platform write must go through `freely` / the platform adapter, because
+# those are the only places that know the configured capability roles: which
+# platform is authoritative, which is an issue-entry mirror, and where CI runs.
+# A raw `gh` call bypasses all of it.
+#
+# Two things changed in this rewrite:
+#   * the real binary is resolved from PATH instead of a hard-coded Homebrew
+#     path, so the shim works on macOS, Linux, WSL and Windows alike;
+#   * the interception list covers the verbs that actually mutate or answer
+#     platform facts (`issue create|comment|list`, `pr list`, `api`) instead of
+#     only the two obvious `pr` verbs.
+#
+# Rules: docs/CROSS_PLATFORM_CONTRACT.md (no absolute tool paths).
+set -u
+
+_self_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+
+# Print the first real gh outside this shim directory.
+_resolve_real_gh() {
+  local dir candidate
+  local IFS=':'
+  for dir in $PATH; do
+    [[ -n "$dir" ]] || continue
+    [[ "$(cd "$dir" 2>/dev/null && pwd -P)" == "$_self_dir" ]] && continue
+    for candidate in "$dir/gh" "$dir/gh.exe"; do
+      [[ -f "$candidate" && -x "$candidate" ]] || continue
+      printf '%s\n' "$candidate"
+      return 0
+    done
+  done
+  return 1
+}
+
+_block() {
+  printf '%s\n' "$1" >&2
+  exit 1
+}
+
 case "$*" in
   *"pr create"*|*"pr new"*)
-    cat >&2 <<'MSG'
-[BLOCKED] gh pr create 不允许直接使用。
+    _block "[BLOCKED] gh pr create 不允许直接使用。
   直接用 gh pr create = 跳过 pull develop、dry-run gate、push 门禁。
 
   ✅ 使用封装命令: freely pr-create-guarded
-     它封装了: pull develop → 冲突处理 → dry-run gate → 双平台 push → 双平台创建 PR
-MSG
-    exit 1
+     它封装了: pull develop → 冲突处理 → dry-run gate → 角色化 push → 主平台创建 PR"
     ;;
   *"pr merge"*)
-    cat >&2 <<'MSG'
-[BLOCKED] gh pr merge 不允许直接使用。即使 --admin 也不行。
-  直接用 gh pr merge = 跳过 PR gate、promotion gate、双平台同步。
+    _block "[BLOCKED] gh pr merge 不允许直接使用。即使 --admin 也不行。
+  直接用 gh pr merge = 跳过 PR gate、promotion gate、CI 角色门禁。
 
   ✅ 使用封装命令: freely pr-merge-guarded develop <branch>
-     它封装了: PR gate → promotion gate → merge → develop-push → 双平台同步
-MSG
-    exit 1
+     它封装了: PR gate → promotion gate → CI 门禁 → merge → develop push → 主平台同步"
+    ;;
+  *"pr list"*)
+    _block "[BLOCKED] gh pr list 不允许直接使用。
+  直接 list 只看 GitHub；仓库的 primary 平台可能是 Gitee，PR 事实只存在于 primary。
+
+  ✅ 使用封装命令: python3 docs/system/workspace/scripts/sync/platform-adapter.py pr-open-check <branch>"
+    ;;
+  *"issue create"*)
+    _block "[BLOCKED] gh issue create 不允许直接使用。
+  直接用 gh issue create = 只在 intake 镜像上建副本，主平台看不到这条 issue。
+
+  ✅ 使用封装命令: freely issue-sync create <local_id>
+     它封装了: 主平台创建 + intake 已有副本 best-effort 镜像（角色化，不会在 intake 新建）"
+    ;;
+  *"issue comment"*)
+    _block "[BLOCKED] gh issue comment 不允许直接使用。
+  直接用 gh issue comment 绕过 adapter 的角色规则与关闭态检查。
+
+  ✅ 使用封装命令: freely issue-sync comment <local_id>"
+    ;;
+  *"issue list"*)
+    _block "[BLOCKED] gh issue list 不允许直接使用。
+  直接 list 只查 GitHub，会把 intake 镜像的结果当成生命周期事实。
+
+  ✅ 使用封装命令: python3 docs/system/workspace/scripts/sync/platform-adapter.py find-issue-by-title <platform> <needle>
+     或: freely issue-sync status <local_id>（按角色解析的主平台查询）"
     ;;
   *"issue close"*|*"issue reopen"*)
-    cat >&2 <<'MSG'
-[BLOCKED] gh issue close/reopen 不允许直接使用。
-  直接用 gh issue close = 只关了一个平台，另一个平台 issue 会残留在 open 状态。
+    _block "[BLOCKED] gh issue close/reopen 不允许直接使用。
+  直接用 gh issue close = 只关了一个平台，另一个平台的副本会残留在 open 状态。
 
   ✅ 使用封装命令: freely wt-close --raw-key <key> --platform-only
-     它封装了: 双平台 close issue（GitHub + Gitee）
-MSG
-    exit 1
+     它封装了: 按角色关闭每个已有副本（primary 必须成功，intake best-effort）"
     ;;
-  *)
-    exec /opt/homebrew/bin/gh "$@"
+  *" api "*|api\ *)
+    _block "[BLOCKED] gh api 不允许直接使用。
+  绕过 adapter = 绕过角色规则、错误处理和仓库作用域；CI check-run 也不能自签 success。
+
+  ✅ 使用封装命令: python3 docs/system/workspace/scripts/sync/platform-adapter.py <command>
+     （ci-gate / governance-check-complete / pr-open-check / issue-write-one ...）"
     ;;
 esac
+
+_real_gh="$(_resolve_real_gh || true)"
+if [[ -z "$_real_gh" ]]; then
+  echo "[gh-wrapper] real gh not found on PATH (only this shim)" >&2
+  exit 127
+fi
+exec "$_real_gh" "$@"

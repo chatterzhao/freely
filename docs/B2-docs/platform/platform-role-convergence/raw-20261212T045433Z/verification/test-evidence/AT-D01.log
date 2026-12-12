@@ -8,3 +8,13 @@ FAIL AT-001 adapter exposes ci consumer
 ok   AT-002 ci consumer calls list_ci_checks
 FAIL AT-003 ci consumer scoped to roles.ci
 SUMMARY: 1 ok, 2 failed
+
+## GREEN (dev-loop, fix/raw-20261212T045433Z-platform-role-convergence)
+
+- command: python3 docs/system/workspace/scripts/tests/unit/test-ci-role-consumer-red.py
+- exit_code: 0
+- note: adapter 新增 ci_checks_for_roles()：只读 roles.ci（未配置则不适用），并调用 list_ci_checks / list_check_runs；intake 永不作为 CI 事实源。
+
+## output (GREEN)
+
+SUMMARY: 3 ok, 0 failed

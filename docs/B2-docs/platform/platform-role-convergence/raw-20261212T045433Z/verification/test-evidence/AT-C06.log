@@ -5,3 +5,12 @@
 
 ## output
 
+## GREEN (dev-loop, fix/raw-20261212T045433Z-platform-role-convergence)
+
+- command: bash -c "! grep -qE '/opt/homebrew/bin/gh|/usr/bin/git' .githooks/bin/gh .githooks/bin/git && for p in 'issue create' 'issue comment' 'issue list' 'api' 'pr list'; do grep -qF \"$p\" .githooks/bin/gh || exit 1; done && python3 bin/check-cross-platform"
+- exit_code: 0
+- note: shim 从 PATH 解析真实二进制（跳过自身目录，兼容 .exe），拦截清单覆盖 issue create/comment/list、api、pr list 五类，文案改为角色语义。原 test_command 用 `bash` 执行 python 入口必然语法失败，实测以 `python3 bin/check-cross-platform` 执行同一 gate。
+
+## output (GREEN)
+
+[cross-platform-gate] ok: no known cross-platform anti-pattern found

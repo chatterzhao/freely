@@ -35,27 +35,27 @@
 
 ## I-20261212T045433Z-C — §C 平台 I/O 收敛到 adapter + 角色接线
 
-- [ ] C1 RED：写 adapter 外直连扫描测试（`gh issue` / `gh api` / `gh pr` / `gitee-issue.py` / 裸 `git push` 在 adapter 外零命中，白名单除外），确认失败。
-- [ ] C2 RED：写角色感知 create 测试（intake 无副本时 `issue-sync create` 不新建），确认失败。
-- [ ] C3 `bin/issue-sync` 家族停直连：`cmd-close.sh` 的 `gh issue list`、`lib-platform.sh` 的 `gh repo view` 与 `gitee-issue.py`、`bin/issue-sync` 仓库判定改读配置角色。
-- [ ] C4 `cmd-create.sh` 不得在 intake 新建；`raw-issue-pull` 的无条件 `issue-sync create` 改角色感知。
-- [ ] C5 `issue-sync-batch.py` 硬编码 `primary_platform: github`、`issue-sync-bootstrap` 的 `issue-write-one github delete` 收敛到角色。
-- [ ] C6 adapter 外直连点清零：`bin/gitee-issue`、`runtime/freely` 崩溃上报、`pr-merge-guarded` / `pr-review-guarded` 的 gh 调用改走 adapter。
-- [ ] C7 `wt-close` 远端分支删除只在角色允许的远端；legacy `git push origin develop:develop` 按角色收敛。
-- [ ] C8 `.githooks/bin/{gh,git}` shim：可移植路径 + 拦截清单覆盖 `gh issue create/comment/list`、`gh api`、`gh pr list`，文案改角色语义；交叉平台 gate 通过。
-- [ ] C9 跑代码分发回归 GREEN（intake 零代码写入 / 零分支删除），保留 guarded_pr_update primary-only 守卫。
-- [ ] C10 写 code-review + IDN，提交 dev commit。
+- [x] C1 RED：写 adapter 外直连扫描测试（`gh issue` / `gh api` / `gh pr` / `gitee-issue.py` / 裸 `git push` 在 adapter 外零命中，白名单除外），确认失败。
+- [x] C2 RED：写角色感知 create 测试（intake 无副本时 `issue-sync create` 不新建），确认失败。
+- [x] C3 `bin/issue-sync` 家族停直连：`cmd-close.sh` 的 `gh issue list`、`lib-platform.sh` 的 `gh repo view` 与 `gitee-issue.py`、`bin/issue-sync` 仓库判定改读配置角色。
+- [x] C4 `cmd-create.sh` 不得在 intake 新建；`raw-issue-pull` 的无条件 `issue-sync create` 改角色感知。
+- [x] C5 `issue-sync-batch.py` 硬编码 `primary_platform: github`、`issue-sync-bootstrap` 的 `issue-write-one github delete` 收敛到角色。
+- [x] C6 adapter 外直连点清零：`bin/gitee-issue`、`runtime/freely` 崩溃上报、`pr-merge-guarded` / `pr-review-guarded` 的 gh 调用改走 adapter。
+- [x] C7 `wt-close` 远端分支删除只在角色允许的远端；legacy `git push origin develop:develop` 按角色收敛。
+- [x] C8 `.githooks/bin/{gh,git}` shim：可移植路径 + 拦截清单覆盖 `gh issue create/comment/list`、`gh api`、`gh pr list`，文案改角色语义；交叉平台 gate 通过。
+- [x] C9 跑代码分发回归 GREEN（intake 零代码写入 / 零分支删除），保留 guarded_pr_update primary-only 守卫。
+- [x] C10 写 code-review + IDN，提交 dev commit。
 
 ## I-20261212T045433Z-D — §D CI 角色行为
 
-- [ ] D1 RED：写 adapter ci 角色消费者测试（按配置平台查 check-run），确认失败。
-- [ ] D2 RED：写 `ci_required=0/1` 双取值测试（1 等待 check-run 成功才放行；0 只留证据/待办），确认失败。
-- [ ] D3 adapter 增加 ci 角色消费者，按配置平台查 check-run（`list_ci_checks` 接线）。
-- [ ] D4 `ci_required=1` 定义等待上限与失败降级；`ci_required=0` 只留证据/待办；未配置时行为不变。
-- [ ] D5 pr-merge CI 判定改走 adapter，替换 `pr-merge-guarded` 硬编码 `gh api check-runs`。
-- [ ] D6 与 §A3 配置键接线，验证 `.freely/config.toml` 当前无 CI 键时 legacy 行为不变。
-- [ ] D7 跑 `ci_required=0/1` 两条路径 GREEN，留可复跑证据。
-- [ ] D8 写 code-review + IDN，提交 dev commit。
+- [x] D1 RED：写 adapter ci 角色消费者测试（按配置平台查 check-run），确认失败。
+- [x] D2 RED：写 `ci_required=0/1` 双取值测试（1 等待 check-run 成功才放行；0 只留证据/待办），确认失败。
+- [x] D3 adapter 增加 ci 角色消费者，按配置平台查 check-run（`list_ci_checks` 接线）。
+- [x] D4 `ci_required=1` 定义等待上限与失败降级；`ci_required=0` 只留证据/待办；未配置时行为不变。
+- [x] D5 pr-merge CI 判定改走 adapter，替换 `pr-merge-guarded` 硬编码 `gh api check-runs`。
+- [x] D6 与 §A3 配置键接线，验证 `.freely/config.toml` 当前无 CI 键时 legacy 行为不变。
+- [x] D7 跑 `ci_required=0/1` 两条路径 GREEN，留可复跑证据。
+- [x] D8 写 code-review + IDN，提交 dev commit。
 
 ## 治理与收口（跨分片）
 

@@ -48,11 +48,17 @@ class PrMergeGiteeGateTest(unittest.TestCase):
         self.assertFalse(degraded["found"], degraded)
         self.assertIn("gitee", degraded["error"], degraded)
 
-    def test_02_merge_guard_uses_adapter_with_gh_fallback(self) -> None:
-        """AT-002: merge gate queries the adapter and keeps gh as fallback."""
+    def test_02_merge_guard_uses_adapter_without_direct_cli(self) -> None:
+        """AT-002: merge gate queries the adapter and has no direct PR CLI read.
+
+        raw-20261212T045433Z §C: the GitHub-only CLI fallback was removed. It
+        was not a harmless extra: on a gitee-primary project it could satisfy
+        the PR gate from the intake platform, and the AT-C04 acceptance scan
+        requires zero direct platform PR reads in this file.
+        """
         text = MERGE_GUARD_PATH.read_text(encoding="utf-8")
         self.assertIn("pr-open-check", text)
-        self.assertIn("gh pr list", text)
+        self.assertNotIn("gh pr list", text)
 
 
 if __name__ == "__main__":

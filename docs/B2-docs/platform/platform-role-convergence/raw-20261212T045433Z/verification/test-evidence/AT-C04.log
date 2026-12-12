@@ -11,3 +11,13 @@ docs/system/workspace/scripts/worktree/pr-merge-guarded:445:  if ! gh api -X PAT
 docs/system/workspace/scripts/worktree/pr-merge-guarded:1021:      local gh_pr; gh_pr="$(gh pr list --head "$source_branch" --state OPEN --json number -q '.[0].number' 2>/dev/null || true)"
 docs/system/workspace/scripts/worktree/pr-merge-guarded:1132:    _pr_number="$(gh pr list --head "$source_branch" --state OPEN --json number -q '.[0].number' 2>/dev/null || true)"
 docs/system/workspace/scripts/worktree/pr-review-guarded:168:  pr_number=$(gh pr list --head "$review_branch" --state open --json number -q '.[0].number' 2>/dev/null || true)
+
+## GREEN (dev-loop, fix/raw-20261212T045433Z-platform-role-convergence)
+
+- command: bash -c "! grep -nE 'gh issue (list|comment)|gh api|gh pr list' docs/system/workspace/scripts/runtime/freely docs/system/workspace/scripts/worktree/pr-merge-guarded docs/system/workspace/scripts/worktree/pr-review-guarded && python3 docs/system/workspace/scripts/tests/test-pr-merge-gitee-gate.py"
+- exit_code: 0
+- note: 崩溃上报改走 adapter roles + find-issue-by-title + issue-write-one；pr-merge 的 PR gate 与 PR number 只读 pr-open-check；pr-review 的 PR number 同源。test-pr-merge-gitee-gate.py:AT-002 同步改为「无直接 PR CLI 读取」断言（pre-tests 已预告该改写）。
+
+## output (GREEN)
+
+Ran 2 tests in 0.429s\n\nOK

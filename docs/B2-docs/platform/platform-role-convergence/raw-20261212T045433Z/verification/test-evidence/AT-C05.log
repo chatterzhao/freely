@@ -5,3 +5,12 @@
 
 ## output
 
+## GREEN (dev-loop, fix/raw-20261212T045433Z-platform-role-convergence)
+
+- command: bash -c "grep -qF 'freely_platform_code_remotes' docs/system/workspace/scripts/worktree/wt-close && grep -qF 'freely_platform_primary' docs/system/workspace/scripts/worktree/wt-close && python3 docs/system/workspace/scripts/tests/test-wt-close-platform-truth.py"
+- exit_code: 0
+- note: wt-close Phase 4 的删除目标来自 freely_platform_code_remotes（legacy=全部 remote，role-based=primary+ci），intake 不再收到分支删除；legacy develop 推送仍由 freely_platform_primary 守卫。
+
+## output (GREEN)
+
+SUMMARY: 26 ok, 0 failed

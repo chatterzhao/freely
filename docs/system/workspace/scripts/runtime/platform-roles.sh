@@ -117,13 +117,17 @@ freely_platform_ci_required() {
 
 # Print every remote that should receive authoritative code.
 # Legacy: all git remotes (excluding the aggregate 'all'). Role-based: the
-# resolved primary remote only (intake platforms are never code remotes).
+# resolved primary remote, plus the CI remote when one is configured (the CI
+# capability receives branch pushes to trigger Actions, so a branch delete
+# there is a code operation too). Intake platforms are never code remotes.
 freely_platform_code_remotes() {
   local project="${1:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}"
-  local primary remote
+  local primary ci remote
   primary="$(freely_platform_primary "$project")"
   if [[ -n "$primary" ]]; then
     printf '%s\n' "$primary"
+    ci="$(freely_platform_ci "$project" 2>/dev/null || true)"
+    [[ -n "$ci" && "$ci" != "$primary" ]] && printf '%s\n' "$ci"
     return 0
   fi
   for remote in $(git -C "$project" remote 2>/dev/null); do

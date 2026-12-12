@@ -138,6 +138,10 @@ if [[ -f "$target/issue.md" ]]; then
   if [[ -x "$ROOT_DIR/bin/issue-sync" ]]; then
     # STDOUT must remain exactly one JSON document: wt-create parses it to
     # verify the materialized identity. Route every diagnostic to STDERR.
+    # raw-20261212T045433Z §C4: `issue-sync create` is role-aware — it creates
+    # on the primary only and never invents an intake replica, so this
+    # unconditional call no longer plants a duplicate raw on the mirror. The
+    # title normalization still applies to replicas that already exist.
     if ! "$ROOT_DIR/bin/issue-sync" --project "$caller_root" create "$local_id" >&2; then
       echo "[WARN] raw-issue-pull: issue-sync create failed for $local_id (platform title normalization may be incomplete)" >&2
     fi

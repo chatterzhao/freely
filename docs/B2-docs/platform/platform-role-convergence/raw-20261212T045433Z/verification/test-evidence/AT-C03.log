@@ -5,3 +5,12 @@
 
 ## output
 
+## GREEN (dev-loop, fix/raw-20261212T045433Z-platform-role-convergence)
+
+- command: bash -c "! grep -qF 'primary_platform: github' bin/issue-sync-batch.py && ! grep -qF 'gh issue create' bin/issue-sync-batch.py && ! grep -qF 'issue-write-one github delete' docs/system/workspace/scripts/sync/issue-sync-bootstrap && ! grep -qF 'gh repo view' docs/system/workspace/scripts/sync/issue-sync-bootstrap"
+- exit_code: 0
+- note: issue-sync-batch.py 的 ~140 行不可达死代码（含硬编码 platform_ids.github / primary_platform: github）删除，只保留重定向；bootstrap 的平台与仓库由 adapter roles + detect-repo 解析，delete 走 issue-write-one <platform>。
+
+## output (GREEN)
+
+(no output)

@@ -11,3 +11,13 @@ bin/issue-sync.d/lib-platform.sh:8:  gh repo view --json nameWithOwner -q '.name
 bin/issue-sync.d/lib-platform.sh:97:# (`gitee-issue.py --repo <repo> <subcommand> [flags]`). The previous helper passed
 bin/issue-sync.d/lib-platform.sh:104:  python3 "$ROOT_DIR/docs/system/workspace/scripts/runtime/gitee-issue.py" \
 bin/issue-sync.d/lib-platform.sh:228:    out=$(python3 "$ROOT_DIR/docs/system/workspace/scripts/runtime/gitee-issue.py" \
+
+## GREEN (dev-loop, fix/raw-20261212T045433Z-platform-role-convergence)
+
+- command: bash -c "! grep -nE 'gh issue (list|create|comment)|gh repo view|gitee-issue\\.py' bin/issue-sync bin/issue-sync.d/*.sh"
+- exit_code: 0
+- note: issue-sync 家族的 repo 检测改走 adapter detect-repo，写入改走 issue-write-one，按标题查找改走 find-issue-by-title；lib-platform.sh 不再出现任何平台 CLI 名。
+
+## output (GREEN)
+
+(no output)

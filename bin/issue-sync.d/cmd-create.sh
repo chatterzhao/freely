@@ -15,8 +15,18 @@ cmd_create() {
   body=$(_issue_body "$file" "$local_id")
   labels=$(_labels "$file")
 
-  local -a _created=() _failed=()
-  [[ -n "${GH_REPO:-}" ]] || true
+  # ── Capability roles (raw-20261212T045433Z §C4) ──
+  # The primary creates. An intake mirror is issue-entry only: "no replica
+  # there" is not a missing sync, and creating one put a duplicate raw on a
+  # platform the lifecycle never reads for facts. Legacy (no role config) keeps
+  # today's "create on every configured platform" behaviour.
+  local _roles_json="" _role_primary="" _role_legacy="1"
+  _roles_json="$(_platform_roles_json 2>/dev/null || true)"
+  if [[ -n "$_roles_json" ]]; then
+    _role_primary="$(printf '%s' "$_roles_json" | _roles_field primary || true)"
+    _role_legacy="$(printf '%s' "$_roles_json" | _roles_field legacy || true)"
+    _role_legacy="${_role_legacy:-1}"
+  fi
 
   # ── #4225: consult platform-side identity before creating on a platform that
   # is missing from the local cache. `platform_ids` can be partial after a
@@ -24,95 +34,78 @@ cmd_create() {
   # replica. Only engage for raw-* issues and only when some configured
   # platform is actually missing locally — the healthy path (all ids present)
   # does zero extra I/O and behaves byte-identically. ──
-  local _guard_on=0 _receipt="" _kind
+  local _guard_on=0 _receipt="" _kind _platform _repo
   _kind="$(_fm_get "$file" "kind")"
   if [[ "$local_id" == raw-* && "$_kind" == "raw" \
         && -f "$_ADAPTER_SCRIPT" && -f "$_GUARD_SCRIPT" ]]; then
     local _missing=0
-    if [[ -n "${GH_REPO:-}" ]] && ! _already_on_platform "$file" github; then _missing=1; fi
-    if [[ -n "${GITEE_REPO:-}" ]] && ! _already_on_platform "$file" gitee; then _missing=1; fi
+    while IFS= read -r _platform; do
+      [[ -n "$_platform" ]] || continue
+      [[ -n "$(_platform_repo_for "$_platform")" ]] || continue
+      _already_on_platform "$file" "$_platform" || _missing=1
+    done < <(_platform_configured)
     if [[ "$_missing" == "1" ]]; then
       _guard_on=1
       _receipt="$(_replica_receipt "${local_id#raw-}")"
     fi
   fi
 
-  # GitHub
-  if [[ -n "${GH_REPO:-}" ]]; then
-    if _already_on_platform "$file" "github"; then
-      echo "[issue-sync] skip create: $local_id already on GitHub"
-      _created+=("github")
-    else
-      local _st _rid _rurl
-      IFS=$'\t' read -r _st _rid _rurl <<<"$(_replica_decide "$_guard_on" "$_receipt" github)"
-      case "$_st" in
-        present)
-          # A canonical replica already exists on the platform. Backfill the
-          # cached id instead of creating a duplicate (#4225).
-          echo "[issue-sync] GitHub: replica $_rid already exists on platform; backfilling platform_ids (no create)"
-          _update_platform_ids "$file" "github" "$_rid" "$_rurl"
-          _created+=("github")
-          ;;
-        indeterminate)
-          # Transport blip / ambiguous identity is not a verdict (R7/#4195).
-          # Refuse to create: creating now could duplicate an existing replica.
-          echo "[issue-sync] GitHub: platform-side identity undetermined; refusing to create (rerun after platform recovers)" >&2
-          _failed+=("github")
-          ;;
-        *)  # absent — platform confirmed no replica; original create path.
-          echo "[issue-sync] GitHub: creating issue..."
-          local url=""
-          url=$(_gh_create "$title" "$body" "$labels") || url=""
-          if [[ -n "$url" ]]; then
-            local gh_num; gh_num=$(basename "$url")
-            echo "[issue-sync] GitHub: $url"
-            _update_platform_ids "$file" "github" "$gh_num" "$url"
-            _created+=("github")
-          else
-            echo "[issue-sync] GitHub: FAILED (no issue url returned)" >&2
-            _failed+=("github")
-          fi
-          ;;
-      esac
+  local -a _created=() _failed=() _skipped=()
+  while IFS= read -r _platform; do
+    [[ -n "$_platform" ]] || continue
+    _repo="$(_platform_repo_for "$_platform")"
+    if [[ -z "$_repo" ]]; then
+      echo "[issue-sync] $_platform: repo unknown on this checkout; skipped"
+      _skipped+=("$_platform")
+      continue
     fi
-  fi
 
-  # Gitee. The token lives in gitee-issue.py (freely_user_env); gating here on a
-  # shell variable this script never assigns silently skipped the whole channel.
-  if [[ -n "${GITEE_REPO:-}" ]]; then
-    if _already_on_platform "$file" "gitee"; then
-      echo "[issue-sync] skip create: $local_id already on Gitee"
-      _created+=("gitee")
-    else
-      local _gst _grid _grurl
-      IFS=$'\t' read -r _gst _grid _grurl <<<"$(_replica_decide "$_guard_on" "$_receipt" gitee)"
-      case "$_gst" in
-        present)
-          echo "[issue-sync] Gitee: replica $_grid already exists on platform; backfilling platform_ids (no create)"
-          _update_platform_ids "$file" "gitee" "$_grid" "$_grurl"
-          _created+=("gitee")
-          ;;
-        indeterminate)
-          echo "[issue-sync] Gitee: platform-side identity undetermined; refusing to create (rerun after platform recovers)" >&2
-          _failed+=("gitee")
-          ;;
-        *)  # absent — original create path.
-          echo "[issue-sync] Gitee: creating issue..."
-          local out="" rc=0 num=""
-          out=$(_gitee_create "$title" "$body" 2>&1) || rc=$?
-          num=$(printf '%s' "$out" | _gitee_issue_number_from_json 2>/dev/null || true)
-          if [[ "$rc" -eq 0 && -n "$num" ]]; then
-            echo "[issue-sync] Gitee: created $num"
-            _update_platform_ids "$file" "gitee" "$num" "https://gitee.com/$GITEE_REPO/issues/$num"
-            _created+=("gitee")
-          else
-            echo "[issue-sync] Gitee: FAILED (rc=$rc) $(printf '%s' "$out" | tail -1)" >&2
-            _failed+=("gitee")
-          fi
-          ;;
-      esac
+    if _already_on_platform "$file" "$_platform"; then
+      echo "[issue-sync] skip create: $local_id already on $_platform"
+      _created+=("$_platform")
+      continue
     fi
-  fi
+
+    # Intake mirror without a replica: nothing to mirror, and creating one is
+    # exactly the write intake must never perform.
+    if [[ "$_role_legacy" != "1" && -n "$_role_primary" && "$_platform" != "$_role_primary" ]]; then
+      echo "[issue-sync] $_platform: intake mirror has no replica; create skipped (primary-only)"
+      _skipped+=("$_platform")
+      continue
+    fi
+
+    local _st _rid _rurl
+    IFS=$'\t' read -r _st _rid _rurl <<<"$(_replica_decide "$_guard_on" "$_receipt" "$_platform")"
+    case "$_st" in
+      present)
+        # A canonical replica already exists on the platform. Backfill the
+        # cached id instead of creating a duplicate (#4225).
+        echo "[issue-sync] $_platform: replica $_rid already exists on platform; backfilling platform_ids (no create)"
+        _update_platform_ids "$file" "$_platform" "$_rid" "$_rurl"
+        _created+=("$_platform")
+        ;;
+      indeterminate)
+        # Transport blip / ambiguous identity is not a verdict (R7/#4195).
+        # Refuse to create: creating now could duplicate an existing replica.
+        echo "[issue-sync] $_platform: platform-side identity undetermined; refusing to create (rerun after platform recovers)" >&2
+        _failed+=("$_platform")
+        ;;
+      *)  # absent — platform confirmed no replica; original create path.
+        echo "[issue-sync] $_platform: creating issue..."
+        local _status="" _id="" _url=""
+        IFS=$'\t' read -r _status _id _url <<<"$(_platform_create "$_platform" "$title" "$body" "$labels")"
+        if [[ "$_status" == "created" && -n "$_id" ]]; then
+          [[ -n "$_url" ]] || _url="$(_platform_issue_url "$_platform" "$_id")"
+          echo "[issue-sync] $_platform: $_url"
+          _update_platform_ids "$file" "$_platform" "$_id" "$_url"
+          _created+=("$_platform")
+        else
+          echo "[issue-sync] $_platform: FAILED (create returned '$_status')" >&2
+          _failed+=("$_platform")
+        fi
+        ;;
+    esac
+  done < <(_platform_configured)
 
   # platform_state is a claim about ALL configured platforms. Writing it while any
   # platform has no id is exactly the self-certification #4149 is about, and the
@@ -126,11 +119,15 @@ cmd_create() {
     # could never pass its pre-check without a manual batch run
     # (raw-20261114T033013Z).
     _fm_set_str "$file" "platform_state" "open"
-    echo "[issue-sync] create complete: $local_id"
+    if [[ ${#_skipped[@]} -gt 0 ]]; then
+      echo "[issue-sync] create complete: $local_id (skipped=${_skipped[*]})"
+    else
+      echo "[issue-sync] create complete: $local_id"
+    fi
     return 0
   fi
   if [[ ${#_created[@]} -eq 0 ]]; then
-    echo "[issue-sync] create FAILED on every configured platform: ${_failed[*]}" >&2
+    echo "[issue-sync] create FAILED on every write platform: ${_failed[*]}" >&2
     exit 1
   fi
   echo "[issue-sync] create PARTIAL: created=${_created[*]} failed=${_failed[*]}" >&2
