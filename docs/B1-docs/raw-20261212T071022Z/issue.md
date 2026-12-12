@@ -9,6 +9,10 @@ platform_ids:
     issue_id: IL2B6C
     url: https://gitee.com/zhaoquan/freely/issues/IL2B6C
     synced_at: '2026-12-12T17:30:00Z'
+  github:
+    issue_id: '5511'
+    url: https://github.com/chatterzhao/freely/issues/5511
+    synced_at: '2026-12-12T17:40:00Z'
 primary_platform: gitee
 canonical_issue_path: docs/B2-docs/worktree/wt-adopt-pr-empty-clone/raw-20261212T071022Z/issues/I-20261212T071022Z-A.md
 last_synced_comment_at: {}
