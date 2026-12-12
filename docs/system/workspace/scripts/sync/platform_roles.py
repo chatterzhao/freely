@@ -44,9 +44,41 @@ def _truthy(value: object) -> bool:
     return str(value or "").strip().lower() in {"1", "true", "yes", "on"}
 
 
+_ROLE_KEYS = (
+    "FREELY_PRIMARY_PLATFORM",
+    "FREELY_INTAKE_PLATFORMS",
+    "FREELY_CI_PLATFORM",
+    "FREELY_CI_REQUIRED",
+)
+
+
+def read_config_roles(project: object) -> dict[str, str]:
+    """Read role variables from ``<project>/.freely/config.toml``.
+
+    raw-20261211T010338Z: Python-side callers used env only, so a project
+    configured via config.toml (gitee primary / github intake) silently fell
+    back to legacy all-platform behaviour. I/O stays isolated in this helper;
+    resolve_roles remains pure when no project is supplied.
+    """
+    if not project:
+        return {}
+    import tomllib
+    from pathlib import Path
+
+    cfg = Path(str(project)) / ".freely" / "config.toml"
+    if not cfg.is_file():
+        return {}
+    try:
+        data = tomllib.loads(cfg.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    return {key: str(data[key]) for key in _ROLE_KEYS if data.get(key) is not None}
+
+
 def resolve_roles(
     configured_platforms: Iterable[str],
     environ: Mapping[str, str] | None = None,
+    project: object = None,
 ) -> PlatformRoles:
     """Resolve roles from environment configuration.
 
@@ -62,7 +94,13 @@ def resolve_roles(
     Unknown / misconfigured roles are recorded as diagnostics rather than
     silently dropped (LAWS.md 4f/4g: no silent degradation).
     """
-    env = environ if environ is not None else {}
+    env = dict(environ) if environ is not None else {}
+    # config.toml is a fallback: an explicitly exported environment value
+    # always wins, preserving opt-in semantics and existing callers.
+    if project is None:
+        project = env.get("FREELY_PROJECT_ROOT") or ""
+    for key, value in read_config_roles(project).items():
+        env.setdefault(key, value)
     configured = tuple(dict.fromkeys(str(p).strip() for p in configured_platforms if str(p).strip()))
     configured_set = set(configured)
 
