@@ -56,7 +56,7 @@ sync_project_tooling_from_source() {
 	  # non-compliant AgentCard. Sync it with the rest of the tooling.
 	  local _roles_src="$source_project/docs/system/workspace/agents/agent-roles.toml"
 	  local _roles_dst="$target_project/docs/system/workspace/agents/agent-roles.toml"
-	  if [[ -f "$_roles_src" ]]; then
+	  if [[ -f "$_roles_src" && "$_roles_src" != "$_roles_dst" ]]; then
 	    mkdir -p "$(dirname "$_roles_dst")"
 	    cp "$_roles_src" "$_roles_dst"
 	  fi
