@@ -1,0 +1,24 @@
+# Candidates — raw-20261211T163835Z
+## C-20261211T163835Z-A: 稳定本地 doing 状态 + CLI + scan 只读合并
+- candidate_format_version: v2
+- title: doing_local_state 模块 + freely doing mark/unmark/get/stale + scan 合并
+- status: promoted
+- decision_reason: scan 快照每次覆盖，doing 标签需独立稳定存储 + 官方入口 + marked_at 供 1h 判断。
+- next_action: B2 → 测试 → pr-create
+- revisit_trigger: 平台 CAS 不支持（见 163827Z guidance）
+- acceptance_criteria:
+  - mark 写 .freely/state/doing-local.json（raw_key/marked_at/holder/reason/source）
+  - scan 只读合并不改 batches/summary/state
+  - stale 1h 判断（marked_at 超窗口）
+  - CLI mark/unmark/get/stale 端到端；16 ok
+- promotion_gate: B1 判定继续。
+- open_questions: []
+- design_verdict: 设计缺口
+- anchor_refs:
+  - docs/system/workspace/scripts/runtime/doing_local_state.py
+  - docs/system/workspace/scripts/runtime/task-lifecycle-scan.py
+  - docs/system/workspace/scripts/tests/test-doing-local-state.py
+- promoted_issue_id: I-20261211T163835Z-A
+- promoted_issue_path: docs/B2-docs/tooling/doing-local-state/raw-20261211T163835Z/issues/I-20261211T163835Z-A.md
+- milestone: M-20261211T163835Z-A
+- session_refs: []
