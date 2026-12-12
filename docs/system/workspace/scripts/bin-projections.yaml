@@ -127,12 +127,6 @@
       "followup": ""
     },
     {
-      "path": "bin/issue-sync-batch.py",
-      "lines": 144,
-      "class": "standalone-tool",
-      "reason": "DEPRECATED reference copy with no callers; not a runtime entry"
-    },
-    {
       "path": "bin/migrate-issue-phase-state",
       "lines": 63,
       "class": "standalone-tool",

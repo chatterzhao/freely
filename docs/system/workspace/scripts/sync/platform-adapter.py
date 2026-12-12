@@ -4071,21 +4071,24 @@ def pull_raw_issue(raw_key: str, target_dir: Path,
     my_login = os.environ.get("GIT_AUTHOR_NAME", "") or os.environ.get("USER", "unknown")
     # Assignee is a blocking fact: only the claim set may hold/claim it. An
     # intake mirror is reported as observation and never vetoes the worktree.
-    for platform in claim_platforms:
-        info = readable.get(platform)
-        if info is None:
+    # NB: the loop variable must not be ``platform`` — that name holds the
+    # selected read source for the body below, and shadowing it silently read
+    # the last claim platform instead of the chosen replica.
+    for claim_platform in claim_platforms:
+        claim_info = readable.get(claim_platform)
+        if claim_info is None:
             continue
-        ok, msg = check_and_claim_assignee(platform, info["issue_id"], my_login)
-        print(f"[assignee] {platform}: {msg}", file=sys.stderr)
+        ok, msg = check_and_claim_assignee(claim_platform, claim_info["issue_id"], my_login)
+        print(f"[assignee] {claim_platform}: {msg}", file=sys.stderr)
         if not ok and "already assigned to" in msg.lower():
             print(f"FATAL: {msg}", file=sys.stderr)
             return None
         if not ok:
-            print(f"WARNING: Cannot claim assignee on {platform}, continuing anyway.", file=sys.stderr)
-    for platform, info in sorted(readable.items()):
-        if platform in claim_platforms:
+            print(f"WARNING: Cannot claim assignee on {claim_platform}, continuing anyway.", file=sys.stderr)
+    for observed_platform in sorted(readable):
+        if observed_platform in claim_platforms:
             continue
-        print(f"[assignee] {platform}: observation only (not a claim platform)", file=sys.stderr)
+        print(f"[assignee] {observed_platform}: observation only (not a claim platform)", file=sys.stderr)
 
     info = readable[platform]
     issue_number = info["issue_id"]
@@ -4234,7 +4237,7 @@ def pull_raw_issue(raw_key: str, target_dir: Path,
     )
     return {"path": str(target_dir / "issue.md"), "local_id": f"raw-{raw_key}",
             "platform": platform, "issue_number": issue_number, "platform_ids": platform_ids,
-            "degraded_platforms": degraded, "partial": bool(degraded)}
+            "degraded_platforms": degraded_reason, "partial": bool(degraded_reason)}
 
 def _created_at_to_key(created_at: str) -> Optional[str]:
     try:
