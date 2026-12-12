@@ -7703,6 +7703,27 @@
 - phase_state: completed
 - issue_path: docs/B2-docs/platform/gitee-search-fallback/raw-20261211T141947Z/issues/I-20261211T141947Z-A.md
 
+## M-20261211T141535Z-A
+- title: fix — 非 pass review verdict 留痕
+- status: active
+### candidate_issues
+1. `C-20261211T141535Z-A`
+- milestone: M-20261211T141535Z-A
+- status: promoted
+- promoted_issue_id: `I-20261211T141535Z-A`
+- promoted_issue_path: docs/B2-docs/review/nonpass-trace/raw-20261211T141535Z/issues/I-20261211T141535Z-A.md
+- source_candidate: docs/B1-docs/raw-20261211T141535Z/candidates.md#C-20261211T141535Z-A
+### committed_issues
+1. `I-20261211T141535Z-A`
+- milestone: M-20261211T141535Z-A
+- status: completed
+- phase_state: completed
+- issue_path: docs/B2-docs/review/nonpass-trace/raw-20261211T141535Z/issues/I-20261211T141535Z-A.md
+### completed_issues
+1. `I-20261211T141535Z-A`
+- milestone: M-20261211T141535Z-A
+- phase_state: completed
+- issue_path: docs/B2-docs/review/nonpass-trace/raw-20261211T141535Z/issues/I-20261211T141535Z-A.md
 ## M-20261210T082641Z-A
 - title: fix — init --auto 先 materialize 再校验（greenfield bootstrap）
 - status: active
