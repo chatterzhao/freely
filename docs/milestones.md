@@ -7800,3 +7800,21 @@
 - milestone: M-20261211T141643Z-A
 - phase_state: completed
 - issue_path: docs/B2-docs/review/fork-exit/raw-20261211T141643Z/issues/I-20261211T141643Z-A.md
+## M-20261210T082947Z-A
+- title: fix — 面向宿主项目的 AGENTS 模板与绝对路径清理
+- status: active
+### candidate_issues
+1. `C-20261210T082947Z-A`
+- milestone: M-20261210T082947Z-A
+- status: promoted
+- promoted_issue_id: `I-20261210T082947Z-A`
+- promoted_issue_path: docs/B2-docs/docs/entry-doc/raw-20261210T082947Z/issues/I-20261210T082947Z-A.md
+- source_candidate: docs/B1-docs/raw-20261210T082947Z/candidates.md#C-20261210T082947Z-A
+### committed_issues
+### completed_issues
+1. `I-20261210T082947Z-A`
+- milestone: M-20261210T082947Z-A
+- status: completed
+- completed_at: '2026-12-12T04:10:00Z'
+- phase_state: completed
+- issue_path: docs/B2-docs/docs/entry-doc/raw-20261210T082947Z/issues/I-20261210T082947Z-A.md

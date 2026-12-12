@@ -103,8 +103,8 @@ MUST 强制在任何工作开始前遵守`freely-workflow-guarded-execution`这�
 
   	     Freely 自举端到端门禁（daemon 型项目参考）的 pre-tests.md 应定义自举验证所需步骤，通过预置脚本 `freely test-pre-merge-selfhost <project>` 执行。成功标准：打包版本能开发 Freely 自己。这个测试落地了"编译器自举"——用上一个版本开发下一个版本。通过 → pr-merge-guarded develop <feature-branch> 合并；失败 → 丢弃 test-pre-merge，修 feature。
    - 跑测试先判 lane：dedicated `feature/*`、`feature/premerge-*`、`release/*`、`hotfix/*` writable worktree 跑 `feature-local`；`test-pre-merge-*` 跑 `premerge-integration`；受保护分支 merge 后 followthrough 跑 `post-merge-followthrough`。不要把 `develop` 当成主线前预测试环境。
-   - 测 worker/feature lane 示例：`/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/20260420-feature-startup-task-source-patrol-and-reconcile/bin/freely live-status --project /Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/20260420-feature-startup-task-source-patrol-and-reconcile`
-   - 测未 merge 的主管态示例：`/Users/zhaoyu/Downloads/code/my-freely/freely-worktrees/20260420-feature-startup-task-source-patrol-and-reconcile/bin/freely daemon start --project /Users/zhaoyu/Downloads/code/my-freely/freely`
+   - 测 worker/feature lane 示例：`<project-root>/freely-worktrees/<feature-lane>/bin/freely live-status --project <project-root>/freely-worktrees/<feature-lane>`
+   - 测未 merge 的主管态示例：`<project-root>/freely-worktrees/<feature-lane>/bin/freely daemon start --project <project-root>`
 2. **大重构先做 fleet sequencing audit**：若当前任务会同时改多层真源、跨多个现有 worktree / issue，或可能重排架构主干，先运行 `git worktree list --porcelain`、`freely wt-fleet-status`、`freely live-status --project <project-root>`、`freely fleet-status --project <project-root>`，并把结果与 `docs/milestones.md` / 相关 `progress` 对齐。优先收束 `dirty` 或仍在 `desired=running` 的 worktree，识别必须先合并的上游治理树，再决定是否开大重构 lane；不要在 fleet 状态模糊时直接开始深层重构。
 3. **首跳先判 loop，不要先判 cleanup**：
    - 如果是 Freely 自举中暴露的新共性问题，先判它是否应成为 Freely 能力发现；若边界未稳定，先进入 B1_IBM（`docs/B1-docs/`）

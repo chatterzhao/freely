@@ -8783,7 +8783,7 @@ ensure_project_agents_md() {
   local project="$1"
   local agents_file="$project/AGENTS.md"
   local claude_file="$project/CLAUDE.md"
-  local template="$SELF_ROOT/docs/system/workspace/AGENTS.md.example"
+  local template="$SELF_ROOT/templates/AGENTS.project.md.template"
 
   # Generate CLAUDE.md for Claude Code compatibility.
   # Claude Code reads CLAUDE.md from project root; codex and opencode read AGENTS.md.
